@@ -1,0 +1,161 @@
+name: VP and Director job scan
+
+# Three ways in, one scan:
+#   schedule           every 4 hours: 02:15, 06:15, 10:15, 14:15, 18:15 and 22:15 UTC (07:45 IST onwards)
+#   workflow_dispatch  "Run workflow" on GitHub, or the dashboard Refresh button with a saved token
+#   issues             the dashboard's "Open scan request" link; only the repository owner's request runs
+on:
+  schedule:
+    - cron: "15 2 * * *"              # also sends the daily top-10 list
+    - cron: "15 6,10,14,18,22 * * *"
+  workflow_dispatch:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'issues' && !(github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')) && format('ignored-{0}', github.run_id) || 'scan' }}
+  cancel-in-progress: false
+
+jobs:
+  # LinkedIn is read in four parts, one after another, so it is never asked by several machines at once.
+  linkedin1:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: "1"
+  linkedin2:
+    needs: linkedin1
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: "2"
+      prior_guard: ${{ needs.linkedin1.outputs.guard }}
+  linkedin3:
+    needs: linkedin2
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: "3"
+      prior_guard: ${{ needs.linkedin2.outputs.guard }}
+  linkedin4:
+    needs: linkedin3
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: "4"
+      prior_guard: ${{ needs.linkedin3.outputs.guard }}
+
+  # Indeed, Naukri and employer career sites run at the same time as LinkedIn.
+  boards:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -u -m scanner.pipeline --boards-out shards/boards.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-boards
+          path: shards/boards.json
+          if-no-files-found: error
+          retention-days: 1
+
+  finish:
+    needs: [linkedin1, linkedin2, linkedin3, linkedin4, boards]
+    if: >-
+      always() && !cancelled() && (github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      issues: write
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main                  # start from the newest saved results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+
+      - name: Merge, read descriptions, score and publish data
+        env:
+          LINKEDIN_MINUTES: "20"
+          SCAN_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'issues' && 'dashboard request' || 'manual' }}
+        run: python -u -m scanner.pipeline --shards-in 'shards/*.json'
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data state
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Scan results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for try in 1 2 3; do
+            git fetch origin main
+            git rebase -X theirs origin/main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
+
+      - name: Daily top-10 list
+        # GitHub emails the owner about the new issue. Turn it off with the repository variable DIGEST_ISSUE=off.
+        if: github.event.schedule == '15 2 * * *' && vars.DIGEST_ISSUE != 'off'
+        run: |
+          gh label create digest --repo "$GITHUB_REPOSITORY" --color 0d5c4a --description "Daily top-10 list" --force
+          for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --label digest --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY"
+          done
+          { cat site/data/digest.md; printf '\nDashboard: %s\n\n@%s\n' "$SITE_URL" "$GITHUB_REPOSITORY_OWNER"; } > "$RUNNER_TEMP/digest.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --label digest --title "Top VP and Director roles · $(TZ=Asia/Kolkata date '+%d %b %Y')" --body-file "$RUNNER_TEMP/digest.md"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish dashboard
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Close dashboard request
+        if: github.event_name == 'issues'
+        run: |
+          { printf 'Scan finished and the dashboard is updated: %s\n\n' "$SITE_URL"; cat site/data/digest.md; } > "$RUNNER_TEMP/done.md"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/done.md"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+      - name: Report a failed request
+        if: failure() && github.event_name == 'issues'
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The scan failed. Log $RUN_URL"

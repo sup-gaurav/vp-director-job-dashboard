@@ -1,0 +1,391 @@
+"""Offline tests: no network. Run with `python -m unittest discover -s tests`."""
+import json
+import os
+import sys
+import tempfile
+import types
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+_tmp = tempfile.mkdtemp(prefix="vpdir-test-")
+os.environ["DASH_DATA_DIR"], os.environ["DASH_STATE_DIR"] = os.path.join(_tmp, "data"), os.path.join(_tmp, "state")
+
+from bs4 import BeautifulSoup  # noqa: E402
+
+from scanner import common, indeed, linkedin, pipeline, portals, rules  # noqa: E402
+from scanner.scoring import Scorer  # noqa: E402
+
+FIX = ROOT / "tests" / "fixtures"
+SCORING, EMPLOYERS, SEARCH = (common.load_json(common.CONFIG / f"{n}.json") for n in ("scoring", "employers", "search"))
+SCORER = Scorer(SCORING, EMPLOYERS)
+NOW = datetime.now(timezone.utc)
+LONG = " Leads a team and manages stakeholders across regions." * 8
+
+
+class Reply:
+    def __init__(self, data):
+        self.data = data
+
+    def json(self):
+        return self.data
+
+
+class LevelTests(unittest.TestCase):
+    def level(self, title, description=""):
+        return rules.level_of(title, description)[0]
+
+    def test_wanted_titles(self):
+        for title, level in [("Vice President - Data Science", "VP"), ("Data Analytics Lead, VP", "VP"), ("Lead Engineer_Vice President_Mumbai", "VP"), ("AVP, Regulatory Reporting", "AVP"),
+                             ("Assistant Vice President", "AVP"), ("Associate Vice-President, MIS", "AVP"), ("Assitant Vice President, KYC", "AVP"), ("Deputy Vice President", "AVP"),
+                             ("SVP Analytics", "SVP / EVP"), ("Senior Vice President", "SVP / EVP"), ("Director Analytics", "Director"), ("Sr Director, BI", "Director"),
+                             ("Associate Director - Risk", "Associate Director"), ("Managing Director", "Managing / Executive Director"), ("Executive Director, Data", "Managing / Executive Director"),
+                             ("Head of Analytics", "Head"), ("Global Head, Reporting", "Head"), ("Chief Data Officer", "Chief officer")]:
+            self.assertEqual(self.level(title), level, title)
+
+    def test_unwanted_titles(self):
+        for title in ["Executive Assistant to Director", "EA to Vice President", "Secretary to the Managing Director", "Senior Manager Analytics", "Data Analyst", "Creative Director", "Branch Head",
+                      "Headcount Analyst", "Internship - Office of the Director", "VPN Engineer", "Directory Services Engineer", "Relationship Officer"]:
+            self.assertEqual(self.level(title), "", title)
+
+    def test_grade_stated_in_description(self):
+        self.assertEqual(rules.level_of("Credit Officer", "Corporate Title: Vice President. Location: Pune"), ("VP", "description"))
+        self.assertEqual(rules.level_of("Model Lead", "Assistant Vice President Expectations"), ("AVP", "description"))
+        self.assertEqual(self.level("Analyst", "You will report to the Vice President and support the Director."), "")
+
+
+class ToolTests(unittest.TestCase):
+    def test_each_tool(self):
+        for text, tool in [("Python required", "Python"), ("PL/SQL", "SQL"), ("Python, SQL, and Tableau", "SQL"), ("SQL and Python", "SQL"), ("SQL/PLSQL", "SQL"), ("SAS programming", "SAS"), ("PowerBI", "Power BI"), ("Tableau", "Tableau"), ("build dashboards", "Dashboarding"), ("dashboarding experience", "Dashboarding"),
+                           ("advanced MS Excel", "Advanced Excel"), ("Excel (Advanced)", "Advanced Excel"), ("pivot tables", "Advanced Excel"), ("financial models in Excel", "Advanced Excel"), ("Excel macros and VBA", "VBA"), ("Alteryx", "Alteryx"), ("QlikView", "Qlik")]:
+            self.assertIn(tool, rules.tools_in(text), text)
+
+    def test_lookalikes_do_not_count(self):
+        for text in ["Excel in a fast-paced environment", "You will excel at advanced negotiation", "MS Office (Word, Excel, PowerPoint)", "SaaS products", "R&D budget", "SAS 70 audit", "Sparkling personality", "pythonic", "lead generation (MQL, SQL, BANT-qualified leads)", "sales qualified leads (SQL)", "MQL to SQL conversion"]:
+            self.assertEqual(rules.tools_in(text), [], text)
+
+    def test_evidence_quotes_the_posting(self):
+        quotes = rules.tool_evidence("Leads reporting. " * 20 + "Hands-on SQL and Tableau needed. " + "Travel is limited. " * 20)
+        self.assertIn("Hands-on SQL", quotes[0]["text"])
+        self.assertLess(len(quotes[0]["text"]), 180)
+
+    def test_country(self):
+        for place in ["MH, IN", "Mumbai, India", "Bengaluru", "Hyderabad, Telangana, India", "1401-G-India: Hyderabad"]:
+            self.assertTrue(rules.in_india(place), place)
+        for place in ["Hyderabad, Texas, USA", "London, GB", "Indianapolis, IN, USA", "Dublin", ""]:
+            self.assertFalse(rules.in_india(place), place)
+
+
+class ScoreTests(unittest.TestCase):
+    def job(self, title="Vice President, Data Analytics", company="Barclays", text="Python, SQL, SAS and Power BI." + LONG, location="Mumbai, India", age=5, **extra):
+        return SCORER.score({"title": title, "company": company, "location": location, "facts": SCORER.read(title, text) if text else None, **extra}, age)
+
+    def test_three_rules(self):
+        self.assertIsNone(self.job()["excluded"])
+        self.assertEqual(self.job(text="No tools here." + LONG)["excluded"], "no_tool")
+        self.assertEqual(self.job(text=None)["excluded"], "tool_unconfirmed")
+        self.assertIsNone(self.job(title="VP, SQL Reporting", text=None)["excluded"])
+        self.assertEqual(self.job(title="Manager")["excluded"], "not_senior")
+        self.assertEqual(self.job(location="London, UK")["excluded"], "non_india")
+
+    def test_low_score_never_hides_a_qualifying_job(self):
+        low = self.job("VP Marketing", "Tiny Co", "Uses dashboards. Java, PHP, Ruby and Kotlin." + LONG, "Goa, India", 400)
+        self.assertIsNone(low["excluded"])
+        self.assertEqual(low["band"], "Tier 3")
+
+    def test_best_match_reaches_tier_one(self):
+        self.assertEqual(self.job()["band"], "Tier 1")
+        self.assertLessEqual(self.job()["score"]["total"], 100)
+
+    def test_other_languages_cost_points(self):
+        self.assertLess(self.job(text="Python, SQL, SAS and Power BI. Also Java and Scala." + LONG)["score"]["total"], self.job()["score"]["total"])
+        self.assertIn("R", self.job(text="Python, R and SQL")["penalized"])
+        self.assertEqual(self.job(text="R&D team, Go to market, swift response")["penalized"], [])
+
+    def test_weights_match_the_tables(self):
+        self.assertEqual(sum(SCORING["weights"].values()), 100)
+        self.assertEqual(max(SCORING["function"].values()), SCORING["weights"]["function"])
+        self.assertEqual(max(SCORING["seniority"].values()), SCORING["weights"]["seniority"])
+        self.assertEqual(set(SCORING["tools"]), {name for name, _ in rules.TOOLS})
+        self.assertEqual(set(SCORING["seniority"]), {name for name, _ in rules.LEVELS})
+        self.assertEqual(set(SCORING["function"]) - {"Other"}, {name for name, _ in rules.FUNCTIONS})
+
+    def test_experience(self):
+        for text, low in [("8-12 years of experience", 8), ("minimum 10 years", 10), ("15+ years in banking", 15), ("Our 150 years of history", None), ("over the past 10 years we grew", None)]:
+            found = SCORER.experience(text)
+            self.assertEqual(found and found["min"], low, text)
+
+
+class RegistryTests(unittest.TestCase):
+    def test_employers(self):
+        rows = EMPLOYERS["employers"]
+        self.assertGreaterEqual(len(rows), 300)
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        for r in rows:
+            self.assertTrue(r["careers_url"].startswith("https://"), r["name"])
+            self.assertTrue(not r["portal_url"] or r["portal_url"].startswith("https://"), r["name"])
+            self.assertIn(r["tier"], SCORING["employer"]["tier_points"])
+            self.assertEqual(SCORER.match_employer(r["name"])["id"], r["id"])
+
+    def test_names_as_boards_print_them(self):
+        for shown, name in [("JPMorganChase", "JPMorgan Chase"), ("BA Continuum India Pvt Ltd", "Bank of America"), ("Barclays Bank Plc", "Barclays"), ("EXL Service", "EXL"), ("Citi India", "Citi")]:
+            self.assertEqual((SCORER.match_employer(shown) or {}).get("name"), name, shown)
+        self.assertIsNone(SCORER.match_employer("Target Hospitality Recruiters Mumbai"))
+
+    def test_search_plan(self):
+        ids = [q["id"] for q in SEARCH["linkedin"]["skill_queries"] + SEARCH["indeed"]["queries"]]
+        self.assertEqual(len(set(ids)), len(ids))
+        crons = SEARCH["schedule"]["hours_utc"]
+        text = (ROOT / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        self.assertIn(f'"{SEARCH["schedule"]["minute_utc"]} {crons[0]} * * *"', text)
+        self.assertIn(f'"{SEARCH["schedule"]["minute_utc"]} {",".join(map(str, crons[1:]))} * * *"', text)
+
+
+class LinkedInTests(unittest.TestCase):
+    def test_cards(self):
+        cards = linkedin.parse_cards((FIX / "linkedin_search.html").read_text(encoding="utf-8"))
+        self.assertEqual([c["job_id"] for c in cards], ["4470000001", "4470000002"])
+        self.assertEqual((cards[0]["title"], cards[0]["company"], cards[0]["posted_text"]), ("AVP - Credit Risk Modelling", "Barclays", "3 hours ago"))
+
+    def test_detail(self):
+        detail = linkedin.parse_detail((FIX / "linkedin_detail.html").read_text(encoding="utf-8"))
+        self.assertEqual((detail["applicants_n"], detail["seniority_level"], detail["reposted"]), (24, "Mid-Senior level", True))
+        self.assertEqual(detail["apply_url"], "https://search.jobs.barclays/job/noida/avp/13015/1")
+
+    def test_blocked_page_is_not_an_empty_result(self):
+        self.assertTrue(linkedin.looks_blocked("<html><body class='authwall'>Sign in to LinkedIn</body></html>"))
+
+    def test_time_window_tightens_a_day_reading(self):
+        self.assertEqual(common.posted_estimate(NOW, common.relative_bounds("1 day ago"), 30)[1], NOW - timedelta(hours=30))
+
+
+class IndeedTests(unittest.TestCase):
+    def frame(self, rows, errors=None):
+        return types.SimpleNamespace(attrs={"errors": errors or {}}, to_dict=lambda _: rows)
+
+    def row(self, n):
+        return {"id": f"in-{n}", "title": "AVP", "company": "X", "job_url": f"https://in.indeed.com/viewjob?jk={n}", "location": "KA, India", "description": "Based in Bangalore", "date_posted": NOW.date(), "job_url_direct": float("nan")}
+
+    def test_pages_until_short_page(self):
+        calls = []
+
+        def scrape(**kw):
+            calls.append(kw["offset"])
+            return self.frame([self.row(kw["offset"] + i) for i in range(50 if kw["offset"] < 100 else 10)])
+        rows, status = indeed.run_query("x", 72, 4, common.Budget(60), scrape)
+        self.assertEqual((calls, len(rows), status["state"]), ([0, 50, 100], 110, "ok"))
+        self.assertEqual((rows[0]["location"], rows[0]["apply_url"]), ("Bengaluru, Karnataka, India", ""))
+
+    def test_failure_is_a_gap_not_zero_jobs(self):
+        self.assertEqual(indeed.run_query("x", 72, 4, common.Budget(60), lambda **kw: self.frame([], {"indeed": "HTTP 429"}))[1]["state"], "error")
+
+        def broken(**kw):
+            raise RuntimeError("HTTP 429")
+        self.assertEqual(indeed.run_query("x", 72, 4, common.Budget(60), broken)[1]["state"], "throttled")
+
+    def test_city_only_when_certain(self):
+        self.assertEqual(indeed.place("Maharashtra, India", "Mumbai or Pune"), "Maharashtra, India")
+        self.assertEqual(indeed.place("HR, India", ""), "Haryana, India")
+        self.assertEqual(indeed.place("Pune, MH, IN", ""), "Pune, Maharashtra, India")
+
+    def test_salary(self):
+        pay = {"min_amount": 4000000, "max_amount": 5500000, "currency": "INR", "interval": "yearly"}
+        self.assertEqual(indeed.salary(pay), "₹40–55 lakh a year")
+        self.assertEqual(indeed.salary({**pay, "min_amount": 20000, "max_amount": 30000}), "")
+        self.assertEqual(indeed.salary({"min_amount": float("nan"), "max_amount": float("nan")}), "")
+
+
+class PortalTests(unittest.TestCase):
+    known = staticmethod(lambda url: False)
+
+    def test_structured_data(self):
+        page = '<script type="application/ld+json">{"@graph":[{"@type":"JobPosting","title":"VP Analytics","url":"/job/1","datePosted":"2026-11-10T01:00:00Z","jobLocation":{"address":{"addressCountry":"India"}}}]}</script>'
+        rows, _ = portals.structured(page, "https://example.org/careers", "Example")
+        self.assertEqual((rows[0]["date_posted"], rows[0]["job_url"]), ("2026-11-10T01:00:00Z", "https://example.org/job/1"))
+
+    def test_microdata_keeps_only_the_day(self):
+        page = '<span itemprop="title">AVP</span><meta itemprop="datePosted" content="Wed Dec 23 02:00:00 UTC 2026"><meta itemprop="addressCountry" content="IN"><span itemprop="description">SQL</span>'
+        rows, _ = portals.structured(page, "https://example.org/job/1/", "HSBC")
+        self.assertEqual((rows[0]["date_posted"], rows[0]["location"]), ("2026-12-23", "IN"))
+
+    def test_india_filter(self):
+        nested = [{"facetParameter": "g", "values": [{"facetParameter": "locations", "values": [{"descriptor": "1401-G-India: Pune", "id": "a"}, {"descriptor": "Beijing", "id": "b"}]}, {"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "c"}]}]}]
+        self.assertEqual(portals.india_facets(nested), {"locationCountry": ["c"]})
+        self.assertEqual(portals.india_facets(nested[0]["values"][:1]), {"locations": ["a"]})
+
+    def feed(self, ages, known=()):
+        jobs = [{"title": "Vice President" if i % 10 == 0 else "Analyst", "externalPath": f"/job/{i}", "locationsText": "Pune", "postedOn": a} for i, a in enumerate(ages)]
+        calls = []
+
+        class Fake:
+            def known(self, url):
+                return url in known
+
+            def request(self, url, payload=None):
+                calls.append((url, payload))
+                if payload is None:
+                    return Reply({"jobPostingInfo": {"title": "Vice President", "jobDescription": "<p>SQL</p>", "location": "Pune", "country": {"descriptor": "India"}, "startDate": NOW.date().isoformat(), "externalUrl": url}})
+                o = payload["offset"]
+                return Reply({"jobPostings": jobs[o:o + 20], "total": len(jobs) if o == 0 else 0, "facets": [{"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "x"}]}]})
+        out = []
+        rows = portals.Sink(out.append)
+        return portals.workday("https://t.wd1.myworkdayjobs.com/Careers", "T", Fake(), rows, False), out, rows, calls
+
+    def test_workday_reads_past_page_two(self):
+        status, out, rows, _ = self.feed(["Posted Today"] * 130)
+        self.assertEqual((status, len(out), len(out) + rows.seen), ("exhausted_published_feed", 13, 130))
+        self.assertEqual(out[0]["location"], "Pune, India")
+
+    def test_workday_stops_once_postings_are_old(self):
+        status, out, rows, _ = self.feed(["Posted Today"] * 20 + ["Posted 9 Days Ago"] * 400)
+        self.assertEqual((status, len(out)), ("recent_postings_complete", 2))
+        self.assertLess(rows.seen, 80)
+
+    def test_known_job_pages_are_not_opened_again(self):
+        _, out, _, calls = self.feed(["Posted Today"] * 20, {"https://t.wd1.myworkdayjobs.com/Careers/job/0"})
+        self.assertTrue(out[0]["seen_only"])
+        self.assertEqual(sum(payload is None for _, payload in calls), 1)
+
+    def test_workday_date_must_agree_with_its_label(self):
+        self.assertEqual(self.feed(["Posted 2 Days Ago"] * 20)[1][0]["date_posted"], "")
+
+    def test_listed_place(self):
+        soup = BeautifulSoup('<table><tr><td><a class="jobTitle-link">x</a></td><td><span class="jobLocation">Mumbai, IN</span></td></tr></table>', "html.parser")
+        self.assertEqual(portals.listed_place(soup.a), "Mumbai, IN")
+
+    def test_one_refused_link_does_not_drop_the_employer(self):
+        page = '<a href="https://t.wd1.myworkdayjobs.com/Careers">all jobs</a><a href="/job/7">Vice President, Analytics</a>'
+        job = '<script type="application/ld+json">{"@type":"JobPosting","title":"Vice President, Analytics","description":"SQL"}</script>'
+
+        class Fake:
+            known = staticmethod(lambda url: False)
+
+            def guard(self):
+                pass
+
+            def allowed(self, url):
+                return url
+
+            def request(self, url, payload=None):
+                if "myworkdayjobs" in url:
+                    raise portals.RateLimited(url)
+                return types.SimpleNamespace(text=job if "/job/7" in url else page)
+        rows = []
+        status = portals.read_employer({"name": "T", "careers_url": "https://t.example/careers", "read_careers": True}, Fake(), rows.append)
+        self.assertEqual([r["title"] for r in rows], ["Vice President, Analytics"])
+        self.assertEqual(status["state"], "partial")
+
+    def test_day_only_dates(self):
+        seen = datetime(2026, 12, 23, 6, 0, tzinfo=timezone.utc)            # 11:30 in India
+        posted, earliest, latest, precision = portals.posted({"date_posted": "2026-12-23"}, seen)
+        self.assertEqual((earliest, latest, precision), (datetime(2026, 12, 22, 18, 30, tzinfo=timezone.utc), seen, "day"))
+        self.assertEqual(portals.posted({"date_posted": "2026-12-23T01:15:00Z"}, seen)[3], "hour")
+        self.assertIsNone(portals.posted({"date_posted": ""}, seen))
+
+    def test_unsafe_addresses_are_refused(self):
+        client = portals.Client(["https://example.org/x"], 1e18)
+        for url in ["http://example.org/a", "https://user:pw@example.org/", "https://evil.example.com/"]:
+            with self.assertRaises(ValueError):
+                client.allowed(url)
+
+
+def scan():
+    sys.argv = ["pipeline"]
+    args = types.SimpleNamespace(full=False, max_queries=0, max_details=5, no_secondary=True, rescore=False)
+    for f in (common.DATA, common.STATE):
+        if f.exists():
+            for p in f.iterdir():
+                p.unlink()
+    return pipeline.Scan(args)
+
+
+def listing(platform, n, title="Vice President, Data Analytics", company="Barclays", location="Pune, Maharashtra, India", text="Python and SQL." + LONG, **extra):
+    return {"platform": platform, "job_id": str(n), "title": title, "company": company, "location": location, "url": f"https://{platform}.example/{n}", "description": text, **extra}
+
+
+class PipelineTests(unittest.TestCase):
+    def published(self, s, *rows):
+        for row in rows:
+            s.keep(dict(row), s.started, (s.started - timedelta(hours=3), s.started - timedelta(hours=4), s.started - timedelta(hours=2), "hour"), "S01", assume_india=True)
+        s.merge()
+        s.publish()
+        return common.load_json(common.DATA / "jobs.json")["jobs"]
+
+    def test_same_role_on_two_sites_is_one_entry(self):
+        jobs = self.published(scan(), listing("linkedin", 1), listing("indeed", 2, company="Barclays Bank Plc", title="Vice President - Data Analytics"))
+        self.assertEqual((len(jobs), jobs[0]["platforms"], jobs[0]["company"]), (1, ["indeed", "linkedin"], "Barclays"))
+
+    def test_state_only_location_joins_the_same_role(self):
+        jobs = self.published(scan(), listing("indeed", 2, location="Maharashtra, India"), listing("linkedin", 1))
+        self.assertEqual([(j["city"], len(j["sources"])) for j in jobs], [("Pune", 2)])
+
+    def test_different_cities_stay_apart(self):
+        self.assertEqual(len(self.published(scan(), listing("linkedin", 1), listing("linkedin", 2, location="Mumbai, India"))), 2)
+
+    def test_later_listing_without_text_keeps_the_tools(self):
+        jobs = self.published(scan(), listing("indeed", 1), listing("linkedin", 2, text=""))
+        self.assertEqual((jobs[0]["tools"], jobs[0]["excluded"]), (["Python", "SQL"], None))
+
+    def test_junior_jobs_are_not_stored(self):
+        s = scan()
+        self.assertEqual(self.published(s, listing("linkedin", 1, title="Senior Analyst")), [])
+        self.assertEqual(s.archive["jobs"], {})
+
+    def test_grade_found_in_the_description(self):
+        s = scan()
+        s.keep(listing("linkedin", 1, title="Credit Officer", text=""), s.started, None, "C001", assume_india=True, grade_unknown=True)
+        s.merge()
+        job = next(iter(s.archive["jobs"].values()))
+        s.read(job, "Corporate Title: Vice President. SQL." + LONG)
+        s.publish()
+        self.assertEqual(common.load_json(common.DATA / "jobs.json")["jobs"][0]["level"], "VP")
+        s.read(job, "Corporate Title: Analyst. SQL." + LONG)
+        s.publish()
+        self.assertEqual(common.load_json(common.DATA / "jobs.json")["jobs"], [])
+
+    def test_shard_round_trip(self):
+        a, b = scan(), pipeline.Scan(types.SimpleNamespace(full=False, max_queries=0, max_details=5))
+        a.keep(listing("linkedin", 1), a.started, (a.started, a.started, a.started, "hour"), "S01", assume_india=True)
+        a.queries = [{"id": "S01", "kind": "skill", "state": "ok"}]
+        path = Path(_tmp) / "shard.json"
+        a.write_shard(path, "linkedin-1")
+        self.assertEqual(b.read_shards(str(path)), {"linkedin-1"})
+        b.merge()
+        self.assertEqual(len(b.archive["jobs"]), 1)
+
+    def test_linkedin_turns_cover_everyone(self):
+        s = scan()
+        seen = set()
+        for turn in range(SEARCH["linkedin"]["rotate"]):
+            for q in s.linkedin_plan():
+                if q["kind"] == "company":
+                    seen.add(q["employer_id"])
+                    s.archive["learned"].setdefault(q["employer_id"], {})["searched_at"] = f"2026-12-2{turn}T00:00:00Z"
+        self.assertEqual(len(seen), len(EMPLOYERS["employers"]))
+
+    def test_rescore_before_the_first_scan(self):
+        s = scan()
+        s.rescore()
+        self.assertEqual(common.load_json(common.DATA / "status.json")["state"], "never_run")
+        self.assertTrue(common.load_json(common.DATA / "config.json")["employers"])
+
+    def test_digest_puts_the_last_30_hours_first(self):
+        s = scan()
+        self.published(s, listing("linkedin", 1))
+        text = (common.DATA / "digest.md").read_text(encoding="utf-8")
+        self.assertIn("1. **Vice President, Data Analytics** · Barclays · Pune", text)
+
+
+class SiteTests(unittest.TestCase):
+    def test_page_points_at_this_repository(self):
+        page = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        for name in ("core.js", "views.js", "app.js", "styles.css"):
+            self.assertIn(name, page)
+            self.assertTrue((ROOT / "site" / name).exists())
+        self.assertIn('content="vp-director-job-dashboard"', page)
+
+
+if __name__ == "__main__":
+    unittest.main()

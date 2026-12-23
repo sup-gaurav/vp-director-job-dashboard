@@ -1,0 +1,60 @@
+{
+ "version": "1.0",
+ "note": "Points decide the order of the shortlist. They never decide whether a job qualifies: that takes a VP/Director level, a named tool and a workplace in India.",
+ "weights": {"tools": 30, "function": 22, "seniority": 20, "employer": 12, "location": 6, "freshness": 10},
+ "bands": [
+  {"label": "Tier 1", "min": 80, "range": "80-100", "meaning": "Apply first"},
+  {"label": "Tier 2", "min": 65, "range": "65-79", "meaning": "Strong match"},
+  {"label": "Tier 3", "min": 0, "range": "Under 65", "meaning": "Qualifies; lower priority"}
+ ],
+ "windows": {"primary_hours": 30, "secondary_hours": 72, "secondary_trigger_below": 10, "verified_single_platform_hours": 12, "retain_days": 14},
+ "tools": {
+  "Python": 9, "SQL": 9, "SAS": 9, "Power BI": 8, "Tableau": 6, "Advanced Excel": 6, "Dashboarding": 5, "VBA": 4,
+  "Qlik": 4, "Looker": 4, "Alteryx": 4, "Snowflake": 4, "Databricks": 4, "Spark": 3, "Cloud warehouse": 3, "SPSS / Stata": 3, "Other BI": 3
+ },
+ "function": {
+  "Data & analytics": 22, "Risk & compliance": 19, "Finance": 17, "Product & strategy": 15, "Operations": 14,
+  "Other": 12, "Sales & marketing": 9, "People": 8, "Software & IT": 6
+ },
+ "seniority": {
+  "VP": 20, "SVP / EVP": 20, "Director": 20, "Managing / Executive Director": 20, "Chief officer": 18, "Head": 19, "Associate Director": 18, "AVP": 16
+ },
+ "employer": {
+  "tier_points": {"A1": 12, "A2": 11, "A3": 11, "B1": 11, "B2": 11, "B3": 9, "B4": 10, "B5": 8, "C1": 9, "C2": 8, "C3": 7, "D1": 11, "D2": 12, "D3": 9,
+   "E1": 10, "F1": 10, "F2": 10, "F3": 10, "G1": 10, "G2": 8, "H1": 10, "H2": 9, "I1": 10, "I2": 8, "J1": 9, "K1": 7},
+  "non_target_financial": 6, "non_target_other": 5,
+  "financial_hint": "bank|financ|capital|credit|lending|nbfc|insur|securit|invest|asset|wealth|fintech|payments?|loans?|ratings?|bureau|analytics|consult|advisory"
+ },
+ "penalties": {
+  "each": 5, "cap": 20,
+  "languages": {
+   "Java": "\\bjava\\b", "C++": "(?<!\\w)c\\+\\+(?!\\w)", "C#": "(?<!\\w)c#(?!\\w)", "JavaScript": "\\bjavascript\\b", "TypeScript": "\\btypescript\\b",
+   "Go": "\\bgolang\\b|(?-i:\\bGo\\b)(?=\\s*(?:,|/|\\)|programming|language))", "Rust": "\\brust\\b", "Ruby": "\\bruby\\b", "PHP": "\\bphp\\b",
+   "Swift": "(?-i:\\bSwift\\b)(?=\\s*(?:,|/|\\)|and\\s+Objective|programming|language))", "Kotlin": "\\bkotlin\\b", "Scala": "\\bscala\\b", "Perl": "\\bperl\\b", "MATLAB": "\\bmatlab\\b",
+   "R": "\\brstudio\\b|(?-i:\\bR)\\s*(?:programming|studio)\\b|\\b(?:python|sas|sql|stata|spss|julia)\\s*(?:,|/|\\bor\\b|\\band\\b|&|,\\s*and|,\\s*or)\\s*(?-i:R)\\b(?!\\s*&|'|’)|(?<![\\w&])(?-i:R)\\s*(?:,|/|\\bor\\b|\\band\\b)\\s*(?:python|sas|sql|stata|spss|julia)\\b"
+  }
+ },
+ "location": {
+  "primary": {"points": 6, "cities": {
+    "Delhi NCR": "gurugram|gurgaon|delhi|noida|\\bncr\\b|faridabad|ghaziabad",
+    "Mumbai": "mumbai|navi mumbai|thane|bombay|powai|\\bbkc\\b",
+    "Bengaluru": "bengaluru|bangalore",
+    "Pune": "\\bpune\\b"}},
+  "secondary": {"points": 5, "cities": {
+    "Hyderabad": "hyderabad|secunderabad|telangana", "Chennai": "chennai|madras", "Kolkata": "kolkata|calcutta",
+    "Ahmedabad / GIFT City": "ahmedabad|gift city|gandhinagar"}},
+  "state_only": {"points": 4, "states": ["Maharashtra", "Karnataka", "Tamil Nadu", "Haryana", "Uttar Pradesh", "West Bengal", "Gujarat"]},
+  "remote": {"points": 5, "pattern": "remote|work from home|\\bwfh\\b|anywhere in india|pan india"},
+  "other_india": {"points": 3, "pattern": "india|jaipur|kochi|coimbatore|indore|chandigarh|mohali|vadodara|nagpur|lucknow|bhubaneswar|thiruvananthapuram|trivandrum|mysuru|mysore|surat|goa|visakhapatnam|maharashtra|karnataka|tamil nadu|haryana|uttar pradesh|west bengal|gujarat|rajasthan|kerala"}
+ },
+ "freshness": {
+  "age_points": [{"max_hours": 12, "points": 7}, {"max_hours": 30, "points": 6}, {"max_hours": 48, "points": 4}, {"max_hours": 72, "points": 2}, {"max_hours": 168, "points": 1}],
+  "unknown_age_points": 1,
+  "applicant_points": [{"max": 25, "points": 3}, {"max": 100, "points": 2}, {"max": 200, "points": 1}],
+  "unknown_applicant_points": 1
+ },
+ "exclusions": [
+  {"id": "no_tool", "label": "No tool named", "detail": "VP/Director level in India, but the description names none of the tools. Plain “MS Excel” or “MS Office” does not count."},
+  {"id": "tool_unconfirmed", "label": "Tool not confirmed", "detail": "The full description has not been read yet, so the tool rule could not be checked. Later scans try again."}
+ ]
+}

@@ -1,0 +1,7560 @@
+{
+ "categories": {
+  "A": "Investment banks",
+  "B": "Global universal banks",
+  "C": "Indian banks & lenders",
+  "D": "Consulting & Big 4",
+  "E": "Analytics & research services",
+  "F": "Ratings, bureaus & market data",
+  "G": "Payments & fintech",
+  "H": "Asset managers & insurance",
+  "I": "Technology & product",
+  "J": "Capability centres (retail, health, energy, industry)",
+  "K": "IT & business services"
+ },
+ "tiers": {
+  "A1": "Bulge bracket",
+  "A2": "European & Japanese investment banks",
+  "A3": "Custody & specialist banks",
+  "B1": "US banks",
+  "B2": "European banks",
+  "B3": "Canadian banks",
+  "B4": "Asia-Pacific banks",
+  "B5": "Gulf banks with India centres",
+  "C1": "Large Indian banks",
+  "C2": "NBFCs & housing finance",
+  "C3": "Small finance & newer banks",
+  "D1": "Big 4",
+  "D2": "Strategy consulting",
+  "D3": "Specialist advisory",
+  "E1": "Analytics & knowledge services",
+  "F1": "Credit bureaus",
+  "F2": "Rating agencies",
+  "F3": "Exchanges & market data",
+  "G1": "Global payments",
+  "G2": "Indian fintech",
+  "H1": "Asset managers & funds",
+  "H2": "Insurance",
+  "I1": "Global technology",
+  "I2": "Software & internet",
+  "J1": "Global capability centres",
+  "K1": "IT & business services"
+ },
+ "employers": [
+  {
+   "n": 1,
+   "id": "jpmorgan-chase",
+   "name": "JPMorgan Chase",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "JPMorgan",
+   "aliases": [
+    "JPMorgan Chase",
+    "JPMorganChase",
+    "JPMorgan",
+    "J.P. Morgan",
+    "JP Morgan",
+    "JPMorgan Chase & Co"
+   ],
+   "careers_url": "https://www.jpmorganchase.com/careers",
+   "portal_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?location=India&locationId=300000000289360&locationLevel=country&mode=location",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1068",
+     "name": "JPMorganChase"
+    },
+    {
+     "id": "1067",
+     "name": "J.P. Morgan"
+    },
+    {
+     "id": "10117963",
+     "name": "J.P. Morgan Private Bank"
+    },
+    {
+     "id": "143949932",
+     "name": "JPMorgan Chase"
+    },
+    {
+     "id": "34163840",
+     "name": "Jpmorgan Service India Private Limited."
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 2,
+   "id": "goldman-sachs",
+   "name": "Goldman Sachs",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Goldman Sachs",
+   "aliases": [
+    "Goldman Sachs"
+   ],
+   "careers_url": "https://www.goldmansachs.com/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1382",
+     "name": "Goldman Sachs"
+    },
+    {
+     "id": "60668960",
+     "name": "Goldman Sachs (Asia) LLC"
+    },
+    {
+     "id": "64157167",
+     "name": "GOLDMAN SACHS GROUP UK LIMITED"
+    },
+    {
+     "id": "56859610",
+     "name": "GOLDMAN SACHS INTERNATIONAL"
+    },
+    {
+     "id": "82234",
+     "name": "Goldman Sachs Specialty Lending Group"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 3,
+   "id": "morgan-stanley",
+   "name": "Morgan Stanley",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Morgan Stanley",
+   "aliases": [
+    "Morgan Stanley",
+    "Morgan Stanley Advantage Services"
+   ],
+   "careers_url": "https://www.morganstanley.com/careers/career-opportunities-search/",
+   "portal_url": "https://ms.wd5.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "497017",
+     "name": "Morgan Stanley"
+    },
+    {
+     "id": "1292145",
+     "name": "Morgan Stanley Institutional Consulting Solutions"
+    },
+    {
+     "id": "3030",
+     "name": "E*TRADE from Morgan Stanley"
+    },
+    {
+     "id": "108865942",
+     "name": "Morgan Stanley-us"
+    },
+    {
+     "id": "145239678",
+     "name": "Morgan Stanley"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 4,
+   "id": "bank-of-america",
+   "name": "Bank of America",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Bank of America",
+   "aliases": [
+    "Bank of America",
+    "BofA",
+    "BA Continuum",
+    "Bank of America Merrill Lynch"
+   ],
+   "careers_url": "https://careers.bankofamerica.com/en-us/job-search/india",
+   "portal_url": "https://ghr.wd1.myworkdayjobs.com/Lateral-APAC",
+   "grade_in_description": true,
+   "linkedin_ids": [
+    {
+     "id": "1123",
+     "name": "Bank of America"
+    },
+    {
+     "id": "30875716",
+     "name": "Bank of America Business"
+    },
+    {
+     "id": "3797085",
+     "name": "Bank of America Merrill Lynch"
+    },
+    {
+     "id": "8888852",
+     "name": "Bank of America Private Bank"
+    },
+    {
+     "id": "734489",
+     "name": "Bank of America Merchant Services"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 5,
+   "id": "citi",
+   "name": "Citi",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Citi",
+   "aliases": [
+    "Citi",
+    "Citigroup",
+    "Citibank",
+    "Citicorp Services India",
+    "Citicorp"
+   ],
+   "careers_url": "https://jobs.citi.com/employment/india-risk-management-jobs/287/19624/1269750/2",
+   "portal_url": "https://citi.wd5.myworkdayjobs.com/2",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "11448",
+     "name": "Citi"
+    },
+    {
+     "id": "1444949",
+     "name": "Citi India"
+    },
+    {
+     "id": "1363825",
+     "name": "CITI"
+    }
+   ],
+   "read_careers": true
+  },
+  {
+   "n": 6,
+   "id": "barclays",
+   "name": "Barclays",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Barclays",
+   "aliases": [
+    "Barclays",
+    "Barclays Global Service Centre",
+    "Barclays Bank"
+   ],
+   "careers_url": "https://search.jobs.barclays/india",
+   "portal_url": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays",
+   "grade_in_description": true,
+   "linkedin_ids": [
+    {
+     "id": "1426",
+     "name": "Barclays"
+    },
+    {
+     "id": "64236958",
+     "name": "Barclays PLC"
+    }
+   ],
+   "read_careers": true
+  },
+  {
+   "n": 7,
+   "id": "deutsche-bank",
+   "name": "Deutsche Bank",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Deutsche Bank",
+   "aliases": [
+    "Deutsche Bank",
+    "Deutsche India",
+    "DWS Group",
+    "DWS"
+   ],
+   "careers_url": "https://careers.db.com/",
+   "portal_url": "https://db.wd3.myworkdayjobs.com/DBWebsite/",
+   "grade_in_description": true,
+   "linkedin_ids": [
+    {
+     "id": "1262",
+     "name": "Deutsche Bank"
+    },
+    {
+     "id": "89217974",
+     "name": "Deutsche Bank Finanzberatung"
+    },
+    {
+     "id": "118303905",
+     "name": "Deutsche Bank"
+    },
+    {
+     "id": "916467",
+     "name": "Deutsche Bank in Nederland"
+    },
+    {
+     "id": "92044803",
+     "name": "Deutsche Bank Easy"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 8,
+   "id": "ubs",
+   "name": "UBS",
+   "category": "A",
+   "tier": "A1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "UBS",
+   "aliases": [
+    "UBS",
+    "Credit Suisse"
+   ],
+   "careers_url": "https://jobs.ubs.com/TGnewUI/Search/home/Home?partnerid=25008&siteid=5012",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1214",
+     "name": "UBS"
+    },
+    {
+     "id": "103247427",
+     "name": "UBS"
+    },
+    {
+     "id": "1284",
+     "name": "Credit Suisse"
+    },
+    {
+     "id": "65236041",
+     "name": "Credit Suisse Funds AG"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 9,
+   "id": "bnp-paribas",
+   "name": "BNP Paribas",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "BNP Paribas",
+   "aliases": [
+    "BNP Paribas",
+    "BNP Paribas India Solutions",
+    "BNP Paribas CIB"
+   ],
+   "careers_url": "https://group.bnpparibas/en/careers/all-job-offers/india",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1508",
+     "name": "BNP Paribas"
+    },
+    {
+     "id": "3880216",
+     "name": "BNP Paribas CIB"
+    },
+    {
+     "id": "282760",
+     "name": "BNP Paribas Cardif"
+    },
+    {
+     "id": "1519",
+     "name": "BNP Paribas Fortis"
+    },
+    {
+     "id": "631981",
+     "name": "BNP Paribas Asset Management"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 10,
+   "id": "societe-generale",
+   "name": "Societe Generale",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Societe Generale",
+   "aliases": [
+    "Societe Generale",
+    "Société Générale",
+    "Societe Generale Global Solution Centre",
+    "SG Global Solutions"
+   ],
+   "careers_url": "https://careers.societegenerale.com/en/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1691",
+     "name": "Societe Generale"
+    },
+    {
+     "id": "9371944",
+     "name": "Societe Generale Global Solution Centre"
+    },
+    {
+     "id": "3496831",
+     "name": "Societe Generale Corporate and Investment Banking - SGCIB"
+    },
+    {
+     "id": "34743962",
+     "name": "Société Générale Cameroun"
+    },
+    {
+     "id": "3572047",
+     "name": "Societe Generale Assurances"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 11,
+   "id": "credit-agricole-cib",
+   "name": "Credit Agricole CIB",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Crédit Agricole CIB",
+   "aliases": [
+    "Credit Agricole CIB",
+    "Crédit Agricole CIB",
+    "Crédit Agricole",
+    "CACIB"
+   ],
+   "careers_url": "https://www.credit-agricole.com/en/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2579",
+     "name": "Crédit Agricole CIB"
+    },
+    {
+     "id": "29073769",
+     "name": "CREDIT AGRICOLE CIB SERVICES PRIVATE LIMITED"
+    },
+    {
+     "id": "64061789",
+     "name": "CREDIT AGRICOLE CIB HOLDINGS LIMITED"
+    },
+    {
+     "id": "39029197",
+     "name": "Credit Agricole CIB, Spain Branch"
+    },
+    {
+     "id": "63996673",
+     "name": "Crédit Agricole CIB Finance (Guernsey) Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 12,
+   "id": "natixis",
+   "name": "Natixis",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Natixis",
+   "aliases": [
+    "Natixis"
+   ],
+   "careers_url": "https://careers.natixis.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 13,
+   "id": "nomura",
+   "name": "Nomura",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Nomura",
+   "aliases": [
+    "Nomura",
+    "Nomura Services India"
+   ],
+   "careers_url": "https://careers.nomura.com/Nomura/go/Career-Opportunities-India/9050900/",
+   "portal_url": "https://careers.nomura.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "4440",
+     "name": "Nomura"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 14,
+   "id": "mufg",
+   "name": "MUFG",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "MUFG",
+   "aliases": [
+    "MUFG",
+    "MUFG Global Service",
+    "Mitsubishi UFJ",
+    "MUFG Bank",
+    "Mitsubishi UFJ Financial Group"
+   ],
+   "careers_url": "https://www.bk.mufg.jp/global/careers/opportunities/index.html",
+   "portal_url": "https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3795888",
+     "name": "MUFG"
+    },
+    {
+     "id": "34208650",
+     "name": "Mitsubishi UFJ Financial Group, Inc. (MUFG)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 15,
+   "id": "mizuho",
+   "name": "Mizuho",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Mizuho",
+   "aliases": [
+    "Mizuho",
+    "Mizuho Bank",
+    "Mizuho Global Services",
+    "Mizuho Financial Group"
+   ],
+   "careers_url": "https://www.mizuhogroup.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "7318",
+     "name": "Mizuho"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 16,
+   "id": "smbc",
+   "name": "SMBC",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "SMBC",
+   "aliases": [
+    "SMBC",
+    "SMFG",
+    "Sumitomo Mitsui Banking Corporation",
+    "SMBC Group",
+    "Sumitomo Mitsui",
+    "Sumitomo Mitsui Financial Group"
+   ],
+   "careers_url": "https://www.smbcgroup.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "8336",
+     "name": "SMBC Group"
+    },
+    {
+     "id": "109640658",
+     "name": "SMBC Global Services"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 17,
+   "id": "macquarie-group",
+   "name": "Macquarie Group",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Macquarie Group",
+   "aliases": [
+    "Macquarie Group",
+    "Macquarie"
+   ],
+   "careers_url": "https://www.macquarie.com/in/en/careers.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 18,
+   "id": "jefferies",
+   "name": "Jefferies",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Jefferies",
+   "aliases": [
+    "Jefferies"
+   ],
+   "careers_url": "https://www.google.com/search?q=Jefferies+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 19,
+   "id": "bny",
+   "name": "BNY",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "BNY",
+   "aliases": [
+    "BNY",
+    "BNY Mellon",
+    "Bank of New York Mellon"
+   ],
+   "careers_url": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/jobs",
+   "portal_url": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "162750",
+     "name": "BNY"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 20,
+   "id": "state-street",
+   "name": "State Street",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "State Street",
+   "aliases": [
+    "State Street",
+    "State Street Corporation",
+    "State Street Global Advisors"
+   ],
+   "careers_url": "https://careers.statestreet.com/india",
+   "portal_url": "https://statestreet.wd1.myworkdayjobs.com/Global",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1767",
+     "name": "State Street"
+    },
+    {
+     "id": "24795036",
+     "name": "State Street Investment Management"
+    },
+    {
+     "id": "29081324",
+     "name": "State Street HCL Services Pvt Ltd"
+    },
+    {
+     "id": "90851130",
+     "name": "State Street Syntel Services"
+    },
+    {
+     "id": "9323009",
+     "name": "State Street Bank, Quincy, IL"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 21,
+   "id": "northern-trust",
+   "name": "Northern Trust",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Northern Trust",
+   "aliases": [
+    "Northern Trust",
+    "Northern Trust Corporation",
+    "Northern Trust Asset Management"
+   ],
+   "careers_url": "https://www.northerntrust.com/about-us/careers",
+   "portal_url": "https://ntrs.wd1.myworkdayjobs.com/northerntrust",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3831",
+     "name": "Northern Trust"
+    },
+    {
+     "id": "3833",
+     "name": "Northern Trust Asset Management"
+    },
+    {
+     "id": "10447985",
+     "name": "Northern Trust Asset Servicing"
+    },
+    {
+     "id": "3186076",
+     "name": "Northern Trust Wealth Management"
+    },
+    {
+     "id": "10522758",
+     "name": "Northern Trust Company Ltd"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 22,
+   "id": "oaknorth",
+   "name": "OakNorth",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "OakNorth",
+   "aliases": [
+    "OakNorth",
+    "OakNorth Bank"
+   ],
+   "careers_url": "https://oaknorth.co.uk/jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 23,
+   "id": "wells-fargo",
+   "name": "Wells Fargo",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Wells Fargo",
+   "aliases": [
+    "Wells Fargo",
+    "Wells Fargo India"
+   ],
+   "careers_url": "https://www.wellsfargojobs.com/en/jobs/",
+   "portal_url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1235",
+     "name": "Wells Fargo"
+    },
+    {
+     "id": "1409",
+     "name": "Wells Fargo Advisors"
+    },
+    {
+     "id": "29082158",
+     "name": "Wells Fargo India Solutions Private Ltd"
+    },
+    {
+     "id": "9637",
+     "name": "Wells Fargo Insurance Services"
+    },
+    {
+     "id": "54708154",
+     "name": "WELLS FARGO HOME MTG"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 24,
+   "id": "u-s-bank",
+   "name": "U.S. Bank",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "U.S. Bank",
+   "aliases": [
+    "U.S. Bank",
+    "US Bank",
+    "U.S. Bancorp",
+    "US Bancorp"
+   ],
+   "careers_url": "https://careers.usbank.com/",
+   "portal_url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2532",
+     "name": "U.S. Bank"
+    },
+    {
+     "id": "28662821",
+     "name": "U.S. Bancorp Advisors"
+    },
+    {
+     "id": "61776023",
+     "name": "U.S. Bank National Association"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 25,
+   "id": "capital-one",
+   "name": "Capital One",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Capital One",
+   "aliases": [
+    "Capital One"
+   ],
+   "careers_url": "https://www.capitalonecareers.com/location/india-jobs/234/1269750/2",
+   "portal_url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1419",
+     "name": "Capital One"
+    },
+    {
+     "id": "14382577",
+     "name": "Capital One"
+    },
+    {
+     "id": "64659217",
+     "name": "Capital One Hall"
+    },
+    {
+     "id": "312855",
+     "name": "Capital One Advisers"
+    },
+    {
+     "id": "51588458",
+     "name": "Capital One Center"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 26,
+   "id": "synchrony",
+   "name": "Synchrony",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Synchrony",
+   "aliases": [
+    "Synchrony",
+    "Synchrony Financial"
+   ],
+   "careers_url": "https://www.synchronycareers.com/en/About-Us-India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 27,
+   "id": "pnc-financial-services",
+   "name": "PNC Financial Services",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "PNC",
+   "aliases": [
+    "PNC Financial Services",
+    "PNC",
+    "PNC Bank",
+    "PNC Financial"
+   ],
+   "careers_url": "https://careers.pnc.com/",
+   "portal_url": "https://pnc.wd5.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "4167",
+     "name": "PNC"
+    },
+    {
+     "id": "3097647",
+     "name": "PNC INC."
+    },
+    {
+     "id": "61030183",
+     "name": "Pnc Bank P N C Bank"
+    },
+    {
+     "id": "22328746",
+     "name": "PNC Solutions"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 28,
+   "id": "hsbc",
+   "name": "HSBC",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "HSBC",
+   "aliases": [
+    "HSBC",
+    "HSBC Global Services",
+    "HSBC Global Capability Centres",
+    "HSBC Technology India",
+    "HSBC Bank"
+   ],
+   "careers_url": "https://apply.careers.hsbc.com/search/",
+   "portal_url": "https://apply.careers.hsbc.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1241",
+     "name": "HSBC"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 29,
+   "id": "standard-chartered",
+   "name": "Standard Chartered",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Standard Chartered",
+   "aliases": [
+    "Standard Chartered",
+    "Standard Chartered Bank",
+    "Standard Chartered GBS"
+   ],
+   "careers_url": "https://www.sc.com/en/global-careers/experienced-hire/spotlight-career-opportunities/careers-in-india/",
+   "portal_url": "https://jobs.standardchartered.com/",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2235",
+     "name": "Standard Chartered"
+    },
+    {
+     "id": "97908995",
+     "name": "Standard Chartered India"
+    },
+    {
+     "id": "102867016",
+     "name": "Standard Chartered Singapore"
+    },
+    {
+     "id": "18838764",
+     "name": "SC Ventures by Standard Chartered"
+    },
+    {
+     "id": "82147851",
+     "name": "Standard Chartered"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 30,
+   "id": "natwest-group",
+   "name": "NatWest Group",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "NatWest Group",
+   "aliases": [
+    "NatWest Group",
+    "NatWest",
+    "RBS"
+   ],
+   "careers_url": "https://jobs.natwestgroup.com/search/jobs/in/country/india",
+   "portal_url": "",
+   "grade_in_description": true,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 31,
+   "id": "lloyds-banking-group",
+   "name": "Lloyds Banking Group",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Lloyds Banking Group",
+   "aliases": [
+    "Lloyds Banking Group",
+    "Lloyds Technology Centre"
+   ],
+   "careers_url": "https://www.lloydstechnologycentre.com/",
+   "portal_url": "https://lbg.wd3.myworkdayjobs.com/Lloyds_Technology_Centre",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 32,
+   "id": "ing",
+   "name": "ING",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "ING",
+   "aliases": [
+    "ING",
+    "ING Bank",
+    "ING Hubs"
+   ],
+   "careers_url": "https://www.ing.jobs/",
+   "portal_url": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2594164",
+     "name": "ING"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 33,
+   "id": "rabobank",
+   "name": "Rabobank",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Rabobank",
+   "aliases": [
+    "Rabobank"
+   ],
+   "careers_url": "https://rabobank.jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1970",
+     "name": "Rabobank"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 34,
+   "id": "santander",
+   "name": "Santander",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Santander",
+   "aliases": [
+    "Santander",
+    "Banco Santander",
+    "Santander Consumer",
+    "Santander Bank"
+   ],
+   "careers_url": "https://www.santander.com/en/careers",
+   "portal_url": "https://santander.wd3.myworkdayjobs.com/SantanderCareers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2873",
+     "name": "Santander"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 35,
+   "id": "abn-amro",
+   "name": "ABN AMRO",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "ABN AMRO",
+   "aliases": [
+    "ABN AMRO"
+   ],
+   "careers_url": "https://www.abnamro.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1173",
+     "name": "ABN AMRO Bank N.V."
+    },
+    {
+     "id": "2948083",
+     "name": "ABN AMRO MeesPierson"
+    },
+    {
+     "id": "1092452",
+     "name": "ABN AMRO Clearing Bank"
+    },
+    {
+     "id": "64673824",
+     "name": "ABN AMRO Deutschland"
+    },
+    {
+     "id": "19188683",
+     "name": "ABN AMRO UK"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 36,
+   "id": "royal-bank-of-canada",
+   "name": "Royal Bank of Canada",
+   "category": "B",
+   "tier": "B3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "RBC",
+   "aliases": [
+    "Royal Bank of Canada",
+    "RBC",
+    "RBC Capital Markets"
+   ],
+   "careers_url": "https://jobs.rbc.com/",
+   "portal_url": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1808",
+     "name": "RBC"
+    },
+    {
+     "id": "1800",
+     "name": "RBC Capital Markets"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 37,
+   "id": "td-bank",
+   "name": "TD Bank",
+   "category": "B",
+   "tier": "B3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "TD Bank",
+   "aliases": [
+    "TD Bank",
+    "TD",
+    "TD Securities",
+    "TD Bank Group"
+   ],
+   "careers_url": "https://jobs.td.com/",
+   "portal_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2775",
+     "name": "TD"
+    },
+    {
+     "id": "33315467",
+     "name": "TD Securities"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 38,
+   "id": "scotiabank",
+   "name": "Scotiabank",
+   "category": "B",
+   "tier": "B3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Scotiabank",
+   "aliases": [
+    "Scotiabank",
+    "Bank of Nova Scotia"
+   ],
+   "careers_url": "https://jobs.scotiabank.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3139",
+     "name": "Scotiabank"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 39,
+   "id": "bmo-financial-group",
+   "name": "BMO Financial Group",
+   "category": "B",
+   "tier": "B3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "BMO",
+   "aliases": [
+    "BMO Financial Group",
+    "BMO",
+    "BMO Financial",
+    "BMO Bank of Montreal",
+    "Bank of Montreal"
+   ],
+   "careers_url": "https://jobs.bmo.com/",
+   "portal_url": "https://bmo.wd3.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2587",
+     "name": "BMO"
+    },
+    {
+     "id": "391056",
+     "name": "BMO"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 40,
+   "id": "cibc",
+   "name": "CIBC",
+   "category": "B",
+   "tier": "B3",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "CIBC",
+   "aliases": [
+    "CIBC"
+   ],
+   "careers_url": "https://www.cibc.com/en/about-cibc/careers.html",
+   "portal_url": "https://cibc.wd3.myworkdayjobs.com/search",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1826",
+     "name": "CIBC"
+    },
+    {
+     "id": "111524963",
+     "name": "CIBC India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 41,
+   "id": "dbs-bank",
+   "name": "DBS Bank",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "DBS",
+   "aliases": [
+    "DBS Bank",
+    "DBS",
+    "DBS Tech India",
+    "DBS Bank India"
+   ],
+   "careers_url": "https://www.dbs.com/careers/teams/india.page",
+   "portal_url": "https://dbs.wd3.myworkdayjobs.com/DBS_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "163379",
+     "name": "DBS Bank"
+    },
+    {
+     "id": "83065322",
+     "name": "DBS Solutions"
+    },
+    {
+     "id": "11244656",
+     "name": "dbs"
+    },
+    {
+     "id": "10824317",
+     "name": "DBS Group"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 42,
+   "id": "anz",
+   "name": "ANZ",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "ANZ",
+   "aliases": [
+    "ANZ",
+    "Australia and New Zealand Banking Group",
+    "ANZ Bengaluru"
+   ],
+   "careers_url": "https://www.anz.com.au/careers/our-teams/group-capability-centre/bengaluru/",
+   "portal_url": "https://careers.anz.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2437",
+     "name": "ANZ"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 43,
+   "id": "national-australia-bank",
+   "name": "National Australia Bank",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "NAB",
+   "aliases": [
+    "National Australia Bank",
+    "NAB",
+    "NAB Innovation Centre India",
+    "NAB India"
+   ],
+   "careers_url": "https://www.nab.com.au/about-us/careers",
+   "portal_url": "https://nab.wd3.myworkdayjobs.com/nab_careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2357",
+     "name": "NAB"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 44,
+   "id": "commonwealth-bank-of-australia",
+   "name": "Commonwealth Bank of Australia",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Commonwealth Bank",
+   "aliases": [
+    "Commonwealth Bank of Australia",
+    "CommBank",
+    "Commonwealth Bank",
+    "CBA",
+    "CBA India"
+   ],
+   "careers_url": "https://www.commbank.com.au/about-us/careers.html",
+   "portal_url": "https://cba.wd3.myworkdayjobs.com/CommBank_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2848",
+     "name": "Commonwealth Bank"
+    },
+    {
+     "id": "141914",
+     "name": "Commonwealth Bank & Trust Company"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 45,
+   "id": "westpac",
+   "name": "Westpac",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Westpac",
+   "aliases": [
+    "Westpac",
+    "Westpac Group"
+   ],
+   "careers_url": "https://www.westpac.com.au/about-westpac/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3597",
+     "name": "Westpac"
+    },
+    {
+     "id": "2729759",
+     "name": "Westpac Group"
+    },
+    {
+     "id": "3107976",
+     "name": "WestPac"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 46,
+   "id": "emirates-nbd",
+   "name": "Emirates NBD",
+   "category": "B",
+   "tier": "B5",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Emirates NBD",
+   "aliases": [
+    "Emirates NBD",
+    "Emirates Islamic"
+   ],
+   "careers_url": "https://www.emiratesnbd.com/en/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "707016",
+     "name": "Emirates NBD"
+    },
+    {
+     "id": "105404033",
+     "name": "Emirates NBD Egypt"
+    },
+    {
+     "id": "107664139",
+     "name": "Emirates NBD KSA"
+    },
+    {
+     "id": "97041299",
+     "name": "Emirates National Bank of Dubai - Emirates Nbd"
+    },
+    {
+     "id": "33677165",
+     "name": "Emirates NBD PJSC"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 47,
+   "id": "first-abu-dhabi-bank",
+   "name": "First Abu Dhabi Bank",
+   "category": "B",
+   "tier": "B5",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "First Abu Dhabi Bank",
+   "aliases": [
+    "First Abu Dhabi Bank",
+    "FAB"
+   ],
+   "careers_url": "https://www.bankfab.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "13332020",
+     "name": "First Abu Dhabi Bank (FAB)"
+    },
+    {
+     "id": "90617837",
+     "name": "First Abu Dhabi Bank Misr (FABMISR)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 48,
+   "id": "mashreq-bank",
+   "name": "Mashreq Bank",
+   "category": "B",
+   "tier": "B5",
+   "focus": "Banking operations, risk, finance and data",
+   "query": "Mashreq",
+   "aliases": [
+    "Mashreq Bank",
+    "Mashreq"
+   ],
+   "careers_url": "https://www.mashreq.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "11425",
+     "name": "Mashreq"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 49,
+   "id": "hdfc-bank",
+   "name": "HDFC Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "HDFC Bank",
+   "aliases": [
+    "HDFC Bank"
+   ],
+   "careers_url": "https://www.hdfc.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "164151",
+     "name": "HDFC Bank"
+    },
+    {
+     "id": "33953647",
+     "name": "HDFC Bank Limited"
+    },
+    {
+     "id": "92839957",
+     "name": "HDFC BANK LTD"
+    },
+    {
+     "id": "107703920",
+     "name": "HDFC Bank"
+    },
+    {
+     "id": "2083850",
+     "name": "HDFC Bank RBG"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 50,
+   "id": "icici-bank",
+   "name": "ICICI Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "ICICI Bank",
+   "aliases": [
+    "ICICI Bank"
+   ],
+   "careers_url": "https://www.icicicareers.com/CareerApplicant/career/job-listing/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2967",
+     "name": "ICICI Bank"
+    },
+    {
+     "id": "64191731",
+     "name": "ICICI Bank UK"
+    },
+    {
+     "id": "116164017",
+     "name": "ICICI Bank Hong Kong"
+    },
+    {
+     "id": "33989154",
+     "name": "Icici Bank Limited.(Two Wheeler Fiance Dep)"
+    },
+    {
+     "id": "34137781",
+     "name": "Icici Bank Limited (Auto Loan Dept)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 51,
+   "id": "axis-bank",
+   "name": "Axis Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Axis Bank",
+   "aliases": [
+    "Axis Bank"
+   ],
+   "careers_url": "https://www.axis.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "162609",
+     "name": "Axis Bank"
+    },
+    {
+     "id": "33991104",
+     "name": "Axis Bank Limited"
+    },
+    {
+     "id": "146734337",
+     "name": "Axis Bank Fraud hai"
+    },
+    {
+     "id": "33919653",
+     "name": "Axis Bank Limited(Thru Seven-S Banking.)"
+    },
+    {
+     "id": "97357236",
+     "name": "Axis Bank - Akota, Vadodara"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 52,
+   "id": "kotak-mahindra-bank",
+   "name": "Kotak Mahindra Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Kotak",
+   "aliases": [
+    "Kotak Mahindra Bank",
+    "Kotak",
+    "Kotak Mahindra"
+   ],
+   "careers_url": "https://www.kotak.bank.in/en/career.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5632",
+     "name": "Kotak Mahindra Bank"
+    },
+    {
+     "id": "33231311",
+     "name": "Kotak Private"
+    },
+    {
+     "id": "34124370",
+     "name": "Kotak Mahindra Prime Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 53,
+   "id": "state-bank-of-india",
+   "name": "State Bank of India",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "State Bank of India",
+   "aliases": [
+    "State Bank of India",
+    "SBI"
+   ],
+   "careers_url": "https://sbi.bank.in/web/careers/current-openings",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 54,
+   "id": "indusind-bank",
+   "name": "IndusInd Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "IndusInd Bank",
+   "aliases": [
+    "IndusInd Bank",
+    "IndusInd"
+   ],
+   "careers_url": "https://www.indusind.com/in/en/careers.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "30265",
+     "name": "IndusInd Bank"
+    },
+    {
+     "id": "33603603",
+     "name": "IndusInd Bank Limited"
+    },
+    {
+     "id": "207761",
+     "name": "Bharat Financial Inclusion Limited (100% subsidiary of IndusInd Bank Ltd.)"
+    },
+    {
+     "id": "33963852",
+     "name": "Indusind Bank Limited Pune"
+    },
+    {
+     "id": "33644477",
+     "name": "Indusind Bank Tech Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 55,
+   "id": "yes-bank",
+   "name": "YES BANK",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "YES BANK",
+   "aliases": [
+    "YES BANK"
+   ],
+   "careers_url": "https://www.yes.bank.in/work-with-us/career-opportunities",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "269604",
+     "name": "YES BANK"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 56,
+   "id": "idfc-first-bank",
+   "name": "IDFC FIRST Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "IDFC First Bank",
+   "aliases": [
+    "IDFC FIRST Bank",
+    "IDFC Bank"
+   ],
+   "careers_url": "https://careers.idfcfirst.bank.in/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "21175",
+     "name": "IDFC FIRST Bank"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 57,
+   "id": "federal-bank",
+   "name": "Federal Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Federal Bank",
+   "aliases": [
+    "Federal Bank"
+   ],
+   "careers_url": "https://www.federal.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 58,
+   "id": "idbi-bank",
+   "name": "IDBI Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "IDBI Bank",
+   "aliases": [
+    "IDBI Bank"
+   ],
+   "careers_url": "https://www.idbi.bank.in/idbi-bank-careers-current-openings.aspx",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 59,
+   "id": "rbl-bank",
+   "name": "RBL Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "RBL Bank",
+   "aliases": [
+    "RBL Bank"
+   ],
+   "careers_url": "https://www.rbl.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 60,
+   "id": "bandhan-bank",
+   "name": "Bandhan Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Bandhan Bank",
+   "aliases": [
+    "Bandhan Bank"
+   ],
+   "careers_url": "https://bandhan.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 61,
+   "id": "bank-of-baroda",
+   "name": "Bank of Baroda",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Bank of Baroda",
+   "aliases": [
+    "Bank of Baroda"
+   ],
+   "careers_url": "https://www.google.com/search?q=Bank+of+Baroda+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 62,
+   "id": "punjab-national-bank",
+   "name": "Punjab National Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Punjab National Bank",
+   "aliases": [
+    "Punjab National Bank"
+   ],
+   "careers_url": "https://www.google.com/search?q=Punjab+National+Bank+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 63,
+   "id": "bajaj-finserv",
+   "name": "Bajaj Finserv",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Bajaj",
+   "aliases": [
+    "Bajaj Finserv",
+    "Bajaj Finance",
+    "Bajaj Housing Finance",
+    "Bajaj Finserv Limited"
+   ],
+   "careers_url": "https://www.bajajfinserv.in/careers-finance",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1092003",
+     "name": "Bajaj Finserv"
+    },
+    {
+     "id": "27633598",
+     "name": "Bajaj Housing Finance Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 64,
+   "id": "aditya-birla-capital",
+   "name": "Aditya Birla Capital",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Aditya Birla Capital",
+   "aliases": [
+    "Aditya Birla Capital",
+    "Aditya Birla Sun Life"
+   ],
+   "careers_url": "https://www.adityabirlacapital.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "40439053",
+     "name": "Aditya Birla Capital"
+    },
+    {
+     "id": "102177361",
+     "name": "ABCD Aditya Birla Capital Digital"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 65,
+   "id": "tata-capital",
+   "name": "Tata Capital",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Tata Capital",
+   "aliases": [
+    "Tata Capital",
+    "Tata Capital Limited"
+   ],
+   "careers_url": "https://www.tatacapital.com/careers.html",
+   "portal_url": "https://eofh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "274087",
+     "name": "Tata Capital"
+    },
+    {
+     "id": "143600052",
+     "name": "Tata Capital Limited"
+    },
+    {
+     "id": "76790367",
+     "name": "Tata Capital Ltd - Cleantech Finance"
+    },
+    {
+     "id": "34099772",
+     "name": "Tata Capital Limited. (E-Nxt Financials Limited.)"
+    },
+    {
+     "id": "34041026",
+     "name": "Tata Capital Limited Through E-Nxt Financial Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 66,
+   "id": "l-and-t-finance",
+   "name": "L&T Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "L&T Finance",
+   "aliases": [
+    "L&T Finance"
+   ],
+   "careers_url": "https://www.ltfinance.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 67,
+   "id": "piramal-finance",
+   "name": "Piramal Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Piramal Finance",
+   "aliases": [
+    "Piramal Finance",
+    "Piramal Capital"
+   ],
+   "careers_url": "https://www.piramalfinance.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 68,
+   "id": "shriram-finance",
+   "name": "Shriram Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Shriram Finance",
+   "aliases": [
+    "Shriram Finance",
+    "Shriram Group"
+   ],
+   "careers_url": "https://www.shriramfinance.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "572332",
+     "name": "Shriram Finance Limited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 69,
+   "id": "cholamandalam-investment-and-finance",
+   "name": "Cholamandalam Investment and Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Cholamandalam Investment and Finance",
+   "aliases": [
+    "Cholamandalam Investment and Finance",
+    "Chola"
+   ],
+   "careers_url": "https://www.cholamandalam.com/people/why-chola",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 70,
+   "id": "smfg-india-credit",
+   "name": "SMFG India Credit",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "SMFG India Credit",
+   "aliases": [
+    "SMFG India Credit",
+    "Fullerton India",
+    "SMFG India",
+    "Fullerton India Credit",
+    "SMFG Grihashakti"
+   ],
+   "careers_url": "https://www.smfgindiacredit.com/careers.aspx",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "96374455",
+     "name": "SMFG India Credit"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 71,
+   "id": "pnb-housing-finance",
+   "name": "PNB Housing Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "PNB Housing Finance",
+   "aliases": [
+    "PNB Housing Finance"
+   ],
+   "careers_url": "https://www.pnbhousing.com/about-us/employee/careers",
+   "portal_url": "https://www.pnbhousing.com/current-openings",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 72,
+   "id": "home-credit-india",
+   "name": "Home Credit India",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Home Credit India",
+   "aliases": [
+    "Home Credit India"
+   ],
+   "careers_url": "https://talent.homecredit.co.in/homecredit/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 73,
+   "id": "sbi-card",
+   "name": "SBI Card",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "SBI Card",
+   "aliases": [
+    "SBI Card",
+    "SBI Cards"
+   ],
+   "careers_url": "https://www.sbicard.com/en/who-we-are/open-positions.page",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 74,
+   "id": "poonawalla-fincorp",
+   "name": "Poonawalla Fincorp",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Poonawalla Fincorp",
+   "aliases": [
+    "Poonawalla Fincorp"
+   ],
+   "careers_url": "https://www.google.com/search?q=Poonawalla+Fincorp+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 75,
+   "id": "mahindra-finance",
+   "name": "Mahindra Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Mahindra Finance",
+   "aliases": [
+    "Mahindra Finance",
+    "Mahindra & Mahindra Financial Services"
+   ],
+   "careers_url": "https://www.google.com/search?q=Mahindra+Finance+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 76,
+   "id": "hero-fincorp",
+   "name": "Hero FinCorp",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Hero FinCorp",
+   "aliases": [
+    "Hero FinCorp"
+   ],
+   "careers_url": "https://www.google.com/search?q=Hero+FinCorp+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 77,
+   "id": "muthoot-finance",
+   "name": "Muthoot Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Muthoot Finance",
+   "aliases": [
+    "Muthoot Finance"
+   ],
+   "careers_url": "https://www.google.com/search?q=Muthoot+Finance+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 78,
+   "id": "au-small-finance-bank",
+   "name": "AU Small Finance Bank",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "AU Small Finance Bank",
+   "aliases": [
+    "AU Small Finance Bank"
+   ],
+   "careers_url": "https://www.au.bank.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 79,
+   "id": "equitas-small-finance-bank",
+   "name": "Equitas Small Finance Bank",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Equitas Small Finance Bank",
+   "aliases": [
+    "Equitas Small Finance Bank"
+   ],
+   "careers_url": "https://horizonecareer.peoplestrong.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 80,
+   "id": "ujjivan-small-finance-bank",
+   "name": "Ujjivan Small Finance Bank",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Ujjivan Small Finance Bank",
+   "aliases": [
+    "Ujjivan Small Finance Bank"
+   ],
+   "careers_url": "https://www.ujjivansfb.bank.in/careers-home",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 81,
+   "id": "jio-financial-services",
+   "name": "Jio Financial Services",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "Jio Financial Services",
+   "aliases": [
+    "Jio Financial Services"
+   ],
+   "careers_url": "https://www.google.com/search?q=Jio+Financial+Services+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 82,
+   "id": "slice",
+   "name": "slice",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Lending, risk, analytics and business intelligence",
+   "query": "slice",
+   "aliases": [
+    "slice",
+    "slice small finance bank"
+   ],
+   "careers_url": "https://slice.bank.in/careers/open-positions/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 83,
+   "id": "deloitte",
+   "name": "Deloitte",
+   "category": "D",
+   "tier": "D1",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Deloitte",
+   "aliases": [
+    "Deloitte",
+    "Deloitte India",
+    "Deloitte USI",
+    "Deloitte Middle East",
+    "Deloitte Touche Tohmatsu"
+   ],
+   "careers_url": "https://southasiacareers.deloitte.com/go/Deloitte-India/718244/",
+   "portal_url": "https://southasiacareers.deloitte.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1038",
+     "name": "Deloitte"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 84,
+   "id": "ey",
+   "name": "EY",
+   "category": "D",
+   "tier": "D1",
+   "focus": "Client analytics, risk and transformation",
+   "query": "EY",
+   "aliases": [
+    "EY",
+    "Ernst & Young",
+    "EY GDS",
+    "EY India"
+   ],
+   "careers_url": "https://careers.ey.com/",
+   "portal_url": "https://careers.ey.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1073",
+     "name": "EY"
+    },
+    {
+     "id": "1145485",
+     "name": "EY Technology Solutions"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 85,
+   "id": "kpmg",
+   "name": "KPMG",
+   "category": "D",
+   "tier": "D1",
+   "focus": "Client analytics, risk and transformation",
+   "query": "KPMG",
+   "aliases": [
+    "KPMG",
+    "KPMG Global Services",
+    "KPMG India",
+    "KPMG US",
+    "KPMG Assurance and Consulting"
+   ],
+   "careers_url": "https://kpmg.com/in/en/careers/experienced-professionals.html",
+   "portal_url": "https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2525300",
+     "name": "KPMG"
+    },
+    {
+     "id": "2525298",
+     "name": "KPMG India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 86,
+   "id": "pwc",
+   "name": "PwC",
+   "category": "D",
+   "tier": "D1",
+   "focus": "Client analytics, risk and transformation",
+   "query": "PwC",
+   "aliases": [
+    "PwC",
+    "PwC Acceleration Center",
+    "PwC India",
+    "PwC AC",
+    "PwC Middle East",
+    "PricewaterhouseCoopers",
+    "PwC Acceleration Centers",
+    "PwC Acceleration Center India"
+   ],
+   "careers_url": "https://www.pwc.in/careers.html",
+   "portal_url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1044",
+     "name": "PwC"
+    },
+    {
+     "id": "1092713",
+     "name": "PwC India"
+    },
+    {
+     "id": "14524301",
+     "name": "PwC Acceleration Center India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 87,
+   "id": "mckinsey-and-company",
+   "name": "McKinsey & Company",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "McKinsey",
+   "aliases": [
+    "McKinsey & Company",
+    "McKinsey",
+    "QuantumBlack"
+   ],
+   "careers_url": "https://www.mckinsey.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1371",
+     "name": "McKinsey & Company"
+    },
+    {
+     "id": "2522926",
+     "name": "McKinsey New Ventures (part of McKinsey & Company)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 88,
+   "id": "boston-consulting-group",
+   "name": "Boston Consulting Group",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "BCG",
+   "aliases": [
+    "Boston Consulting Group",
+    "BCG",
+    "BCG X",
+    "Boston Consulting Group (BCG)"
+   ],
+   "careers_url": "https://careers.bcg.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1784",
+     "name": "Boston Consulting Group (BCG)"
+    },
+    {
+     "id": "87191758",
+     "name": "BCG X"
+    },
+    {
+     "id": "859805",
+     "name": "BCG"
+    },
+    {
+     "id": "16016756",
+     "name": "BCG"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 89,
+   "id": "bain-and-company",
+   "name": "Bain & Company",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Bain",
+   "aliases": [
+    "Bain & Company",
+    "Bain Capability Network",
+    "Bain"
+   ],
+   "careers_url": "https://www.bain.com/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2114",
+     "name": "Bain & Company"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 90,
+   "id": "oliver-wyman",
+   "name": "Oliver Wyman",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Oliver Wyman",
+   "aliases": [
+    "Oliver Wyman",
+    "Oliver Wyman Group"
+   ],
+   "careers_url": "https://www.oliverwyman.com/careers.html",
+   "portal_url": "https://mmc.wd1.myworkdayjobs.com/MMC",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2454",
+     "name": "Oliver Wyman"
+    },
+    {
+     "id": "46011",
+     "name": "Oliver Wyman Vector"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 91,
+   "id": "kearney",
+   "name": "Kearney",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Kearney",
+   "aliases": [
+    "Kearney"
+   ],
+   "careers_url": "https://www.google.com/search?q=Kearney+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 92,
+   "id": "roland-berger",
+   "name": "Roland Berger",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Roland Berger",
+   "aliases": [
+    "Roland Berger"
+   ],
+   "careers_url": "https://www.rolandberger.com/en/Careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3950",
+     "name": "Roland Berger"
+    },
+    {
+     "id": "7475935",
+     "name": "Roland Berger Stiftung"
+    },
+    {
+     "id": "24542854",
+     "name": "Roland Berger Strategy Consultants"
+    },
+    {
+     "id": "78783998",
+     "name": "ALEXEC Consulting | a Roland Berger company"
+    },
+    {
+     "id": "108128276",
+     "name": "Roland Berger Consulting D"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 93,
+   "id": "accenture",
+   "name": "Accenture",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Accenture",
+   "aliases": [
+    "Accenture",
+    "Accenture in India",
+    "Accenture India",
+    "Accenture Middle East"
+   ],
+   "careers_url": "https://www.accenture.com/in-en/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1033",
+     "name": "Accenture"
+    },
+    {
+     "id": "9215331",
+     "name": "Accenture in India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 94,
+   "id": "alvarez-and-marsal",
+   "name": "Alvarez & Marsal",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Alvarez Marsal",
+   "aliases": [
+    "Alvarez & Marsal",
+    "A&M"
+   ],
+   "careers_url": "https://www.alvarezandmarsal.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "162399",
+     "name": "Alvarez & Marsal"
+    },
+    {
+     "id": "5056759",
+     "name": "Alvarez & Marsal Capital"
+    },
+    {
+     "id": "80198080",
+     "name": "Alvarez & Marsal Consumer and Retail Group"
+    },
+    {
+     "id": "104967428",
+     "name": "Alvarez & Marsal Private Wealth Partners"
+    },
+    {
+     "id": "75637705",
+     "name": "Alvarez & Marsal | Mexico"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 95,
+   "id": "fti-consulting",
+   "name": "FTI Consulting",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "FTI Consulting",
+   "aliases": [
+    "FTI Consulting"
+   ],
+   "careers_url": "https://fticonsulting.jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5509",
+     "name": "FTI Consulting"
+    },
+    {
+     "id": "229121",
+     "name": "FTI Consulting"
+    },
+    {
+     "id": "1312949",
+     "name": "FTI Consulting"
+    },
+    {
+     "id": "88465704",
+     "name": "FTI Consulting Nigeria"
+    },
+    {
+     "id": "59901647",
+     "name": "FTI CONSULTING ACUITY LLC"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 96,
+   "id": "protiviti",
+   "name": "Protiviti",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Protiviti",
+   "aliases": [
+    "Protiviti"
+   ],
+   "careers_url": "https://www.protiviti.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3920",
+     "name": "Protiviti"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 97,
+   "id": "capco",
+   "name": "Capco",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Capco",
+   "aliases": [
+    "Capco",
+    "Wipro Capco"
+   ],
+   "careers_url": "https://www.capco.com/Careers/Job-Search",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5470",
+     "name": "Capco"
+    },
+    {
+     "id": "134854206",
+     "name": "CAPCO"
+    },
+    {
+     "id": "9443072",
+     "name": "Capco-LLC"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 98,
+   "id": "bdo",
+   "name": "BDO",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "BDO",
+   "aliases": [
+    "BDO",
+    "BDO India"
+   ],
+   "careers_url": "https://www.google.com/search?q=BDO+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 99,
+   "id": "grant-thornton",
+   "name": "Grant Thornton",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Grant Thornton",
+   "aliases": [
+    "Grant Thornton",
+    "Grant Thornton Bharat"
+   ],
+   "careers_url": "https://www.google.com/search?q=Grant+Thornton+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 100,
+   "id": "crowe",
+   "name": "Crowe",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Crowe",
+   "aliases": [
+    "Crowe"
+   ],
+   "careers_url": "https://crowe.wd12.myworkdayjobs.com/External_Careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 101,
+   "id": "kroll",
+   "name": "Kroll",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Kroll",
+   "aliases": [
+    "Kroll"
+   ],
+   "careers_url": "https://www.google.com/search?q=Kroll+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 102,
+   "id": "zs-associates",
+   "name": "ZS Associates",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "ZS Associates",
+   "aliases": [
+    "ZS Associates",
+    "ZS"
+   ],
+   "careers_url": "https://jobs.zs.com/all/jobs",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 103,
+   "id": "acies",
+   "name": "Acies",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Client analytics, risk and transformation",
+   "query": "Acies",
+   "aliases": [
+    "Acies"
+   ],
+   "careers_url": "https://www.acies.consulting/careers.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 104,
+   "id": "exl",
+   "name": "EXL",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "EXL",
+   "aliases": [
+    "EXL",
+    "EXL Service",
+    "EXL Services",
+    "EXLService"
+   ],
+   "careers_url": "https://www.exlservice.com/careers",
+   "portal_url": "https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/jobs?location=India&locationId=300000000467203",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "163743",
+     "name": "EXL"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 105,
+   "id": "genpact",
+   "name": "Genpact",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Genpact",
+   "aliases": [
+    "Genpact"
+   ],
+   "careers_url": "https://www.genpact.com/careers",
+   "portal_url": "https://genpact.wd108.myworkdayjobs.com/External_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "210064",
+     "name": "Genpact"
+    },
+    {
+     "id": "1291231",
+     "name": "Genpact"
+    },
+    {
+     "id": "54903285",
+     "name": "Genpact LLC"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 106,
+   "id": "fractal-analytics",
+   "name": "Fractal Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Fractal",
+   "aliases": [
+    "Fractal Analytics",
+    "Fractal"
+   ],
+   "careers_url": "https://fractal.wd1.myworkdayjobs.com/Careers",
+   "portal_url": "https://fractal.wd1.myworkdayjobs.com/Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "26945",
+     "name": "Fractal"
+    },
+    {
+     "id": "11869488",
+     "name": "FRACTAL"
+    },
+    {
+     "id": "64671417",
+     "name": "FRACTAL"
+    },
+    {
+     "id": "104141378",
+     "name": "Fractal"
+    },
+    {
+     "id": "69721501",
+     "name": "Fractal"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 107,
+   "id": "tiger-analytics",
+   "name": "Tiger Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Tiger Analytics",
+   "aliases": [
+    "Tiger Analytics"
+   ],
+   "careers_url": "https://careers.tigeranalytics.com/tigeranalytics/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2010798",
+     "name": "Tiger Analytics"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 108,
+   "id": "latentview-analytics",
+   "name": "LatentView Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "LatentView",
+   "aliases": [
+    "LatentView Analytics",
+    "LatentView"
+   ],
+   "careers_url": "https://www.latentview.com/career/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "91921",
+     "name": "LatentView Analytics"
+    },
+    {
+     "id": "110711240",
+     "name": "LatentView Analytics​"
+    },
+    {
+     "id": "21386847",
+     "name": "LATENTVIEW ANALYTICS UK LIMITED"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 109,
+   "id": "mu-sigma",
+   "name": "Mu Sigma",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Mu Sigma",
+   "aliases": [
+    "Mu Sigma",
+    "Mu Sigma Inc",
+    "Mu Sigma Business Solutions"
+   ],
+   "careers_url": "https://www.mu-sigma.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "37734",
+     "name": "Mu Sigma Inc."
+    },
+    {
+     "id": "1799074",
+     "name": "MU Sigma Group 美優管顧"
+    },
+    {
+     "id": "15314527",
+     "name": "Mu Sigma Upsilon Sorority Incorporated"
+    },
+    {
+     "id": "105656264",
+     "name": "MU Sigma Eta Rho"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 110,
+   "id": "tredence",
+   "name": "Tredence",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Tredence",
+   "aliases": [
+    "Tredence"
+   ],
+   "careers_url": "https://www.tredence.com/explore-career-in-ds-with-tredence",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 111,
+   "id": "evalueserve",
+   "name": "Evalueserve",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Evalueserve",
+   "aliases": [
+    "Evalueserve"
+   ],
+   "careers_url": "https://www.evalueserve.com/careers/",
+   "portal_url": "https://www.evalueserve.com/in-en/jobs/",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "4951",
+     "name": "Evalueserve"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 112,
+   "id": "acuity-knowledge-partners",
+   "name": "Acuity Knowledge Partners",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Acuity",
+   "aliases": [
+    "Acuity Knowledge Partners",
+    "Acuity Analytics",
+    "Acuity"
+   ],
+   "careers_url": "https://www.acuityanalytics.com/working-here/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "7172",
+     "name": "Acuity"
+    },
+    {
+     "id": "30242966",
+     "name": "Acuity Analytics"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 113,
+   "id": "sg-analytics",
+   "name": "SG Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "SG Analytics",
+   "aliases": [
+    "SG Analytics"
+   ],
+   "careers_url": "https://www.sganalytics.com/careers/jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 114,
+   "id": "wns",
+   "name": "WNS",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "WNS",
+   "aliases": [
+    "WNS",
+    "WNS Global Services"
+   ],
+   "careers_url": "https://www.google.com/search?q=WNS+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 115,
+   "id": "sutherland",
+   "name": "Sutherland",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Sutherland",
+   "aliases": [
+    "Sutherland"
+   ],
+   "careers_url": "https://jobs.smartrecruiters.com/Sutherland",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 116,
+   "id": "concentrix",
+   "name": "Concentrix",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Concentrix",
+   "aliases": [
+    "Concentrix"
+   ],
+   "careers_url": "https://www.google.com/search?q=Concentrix+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 117,
+   "id": "nielseniq",
+   "name": "NielsenIQ",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "NielsenIQ",
+   "aliases": [
+    "NielsenIQ",
+    "NIQ"
+   ],
+   "careers_url": "https://jobs.smartrecruiters.com/NielsenIQ",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 118,
+   "id": "kantar",
+   "name": "Kantar",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Kantar",
+   "aliases": [
+    "Kantar"
+   ],
+   "careers_url": "https://www.google.com/search?q=Kantar+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 119,
+   "id": "gartner",
+   "name": "Gartner",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Gartner",
+   "aliases": [
+    "Gartner"
+   ],
+   "careers_url": "https://www.google.com/search?q=Gartner+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 120,
+   "id": "sigmoid",
+   "name": "Sigmoid",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Sigmoid",
+   "aliases": [
+    "Sigmoid"
+   ],
+   "careers_url": "https://boards.greenhouse.io/sigmoid",
+   "portal_url": "https://boards.greenhouse.io/sigmoid",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 121,
+   "id": "course5-intelligence",
+   "name": "Course5 Intelligence",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "Course5 Intelligence",
+   "aliases": [
+    "Course5 Intelligence"
+   ],
+   "careers_url": "https://www.google.com/search?q=Course5+Intelligence+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 122,
+   "id": "mathco",
+   "name": "MathCo",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Analytics delivery and data products",
+   "query": "MathCo",
+   "aliases": [
+    "MathCo",
+    "TheMathCompany"
+   ],
+   "careers_url": "https://www.google.com/search?q=MathCo+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 123,
+   "id": "experian",
+   "name": "Experian",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "Experian",
+   "aliases": [
+    "Experian",
+    "Experian India"
+   ],
+   "careers_url": "https://www.experian.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2534",
+     "name": "Experian"
+    },
+    {
+     "id": "13581033",
+     "name": "Experian India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 124,
+   "id": "equifax",
+   "name": "Equifax",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "Equifax",
+   "aliases": [
+    "Equifax",
+    "Equifax India"
+   ],
+   "careers_url": "https://careers.equifax.com/en/jobs/",
+   "portal_url": "https://equifax.wd5.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3695",
+     "name": "Equifax"
+    },
+    {
+     "id": "1418427",
+     "name": "Equifax India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 125,
+   "id": "transunion",
+   "name": "TransUnion",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "TransUnion",
+   "aliases": [
+    "TransUnion",
+    "TransUnion CIBIL",
+    "CIBIL"
+   ],
+   "careers_url": "https://www.transunioncibil.com/careers/careers-at-tu",
+   "portal_url": "https://transunion.wd5.myworkdayjobs.com/transunion",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "4310",
+     "name": "TransUnion"
+    },
+    {
+     "id": "137020",
+     "name": "TransUnion CIBIL Limited"
+    },
+    {
+     "id": "100947333",
+     "name": "TransUnion®"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 126,
+   "id": "crif",
+   "name": "CRIF",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "CRIF",
+   "aliases": [
+    "CRIF",
+    "CRIF High Mark",
+    "CRIF India",
+    "CRIF Solutions"
+   ],
+   "careers_url": "https://www.crif.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "10722",
+     "name": "CRIF"
+    },
+    {
+     "id": "489066",
+     "name": "CRIF India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 127,
+   "id": "fico",
+   "name": "FICO",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "FICO",
+   "aliases": [
+    "FICO"
+   ],
+   "careers_url": "https://www.fico.com/en/careers",
+   "portal_url": "https://fico.wd1.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 128,
+   "id": "dun-and-bradstreet",
+   "name": "Dun & Bradstreet",
+   "category": "F",
+   "tier": "F1",
+   "focus": "Data, ratings and research",
+   "query": "Dun & Bradstreet",
+   "aliases": [
+    "Dun & Bradstreet"
+   ],
+   "careers_url": "https://www.google.com/search?q=Dun+Bradstreet+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 129,
+   "id": "crisil",
+   "name": "CRISIL",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "CRISIL",
+   "aliases": [
+    "CRISIL",
+    "CRISIL Limited",
+    "Crisil Integral IQ"
+   ],
+   "careers_url": "https://career.crisil.com/crisil/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "163261",
+     "name": "Crisil"
+    },
+    {
+     "id": "11182",
+     "name": "Crisil Integral IQ"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 130,
+   "id": "s-and-p-global",
+   "name": "S&P Global",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "S&P Global",
+   "aliases": [
+    "S&P Global",
+    "S&P Global Market Intelligence",
+    "S&P Global Ratings",
+    "S&P"
+   ],
+   "careers_url": "https://careers.spglobal.com/",
+   "portal_url": "https://spgi.wd5.myworkdayjobs.com/SPGI_Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2934",
+     "name": "S&P Global"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 131,
+   "id": "moody-s",
+   "name": "Moody's",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "Moody's",
+   "aliases": [
+    "Moody's",
+    "Moody's Analytics",
+    "Moodys",
+    "Moody's Corporation"
+   ],
+   "careers_url": "https://careers.moodys.com/en/location/india-jobs/49841/1269750/2",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "165033",
+     "name": "Moody's Corporation"
+    },
+    {
+     "id": "306019",
+     "name": "Moody's Analytics"
+    },
+    {
+     "id": "4873",
+     "name": "Moody's Ratings"
+    },
+    {
+     "id": "68168188",
+     "name": "Moody's Local"
+    },
+    {
+     "id": "16691",
+     "name": "Moody's Analytics Knowledge Services"
+    }
+   ],
+   "read_careers": true
+  },
+  {
+   "n": 132,
+   "id": "fitch-group",
+   "name": "Fitch Group",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "Fitch Ratings",
+   "aliases": [
+    "Fitch Group",
+    "Fitch Ratings",
+    "India Ratings",
+    "India Ratings & Research"
+   ],
+   "careers_url": "https://careers.fitch.group/go/View-All-Jobs/8883701/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "163842",
+     "name": "Fitch Ratings"
+    },
+    {
+     "id": "16293131",
+     "name": "FITCH RATINGS LTD"
+    },
+    {
+     "id": "2729733",
+     "name": "India Ratings & Research - A Fitch Group Company"
+    },
+    {
+     "id": "19386143",
+     "name": "FITCH RATINGS INC. LTD"
+    },
+    {
+     "id": "27892088",
+     "name": "INDIA RATINGS AND RESEARCH PRIVATE LIMITED"
+    }
+   ],
+   "read_careers": true
+  },
+  {
+   "n": 133,
+   "id": "icra",
+   "name": "ICRA",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "ICRA",
+   "aliases": [
+    "ICRA",
+    "ICRA Limited",
+    "ICRA Analytics"
+   ],
+   "careers_url": "https://www.icra.in/Home/Careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "164281",
+     "name": "ICRA"
+    },
+    {
+     "id": "31371476",
+     "name": "ICRA Analytics"
+    },
+    {
+     "id": "5374958",
+     "name": "iCRA"
+    },
+    {
+     "id": "68998823",
+     "name": "ICRA"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 134,
+   "id": "careedge",
+   "name": "CareEdge",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "CARE Ratings",
+   "aliases": [
+    "CareEdge",
+    "CARE Ratings",
+    "CARE Ratings Limited",
+    "CareEdge Ratings"
+   ],
+   "careers_url": "https://www.careratings.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "136953968",
+     "name": "The Care Ratings"
+    },
+    {
+     "id": "33560682",
+     "name": "Credit Analysis & Research Limited (Care Ratings)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 135,
+   "id": "morningstar",
+   "name": "Morningstar",
+   "category": "F",
+   "tier": "F2",
+   "focus": "Data, ratings and research",
+   "query": "Morningstar",
+   "aliases": [
+    "Morningstar",
+    "Morningstar DBRS",
+    "DBRS Morningstar"
+   ],
+   "careers_url": "https://careers.morningstar.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5161",
+     "name": "Morningstar"
+    },
+    {
+     "id": "2093881",
+     "name": "Morningstar Corporation"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 136,
+   "id": "lseg",
+   "name": "LSEG",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "LSEG",
+   "aliases": [
+    "LSEG",
+    "London Stock Exchange Group",
+    "Refinitiv"
+   ],
+   "careers_url": "https://www.lseg.com/en/careers",
+   "portal_url": "https://lseg.wd3.myworkdayjobs.com/Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 137,
+   "id": "bloomberg",
+   "name": "Bloomberg",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "Bloomberg",
+   "aliases": [
+    "Bloomberg",
+    "Bloomberg LP"
+   ],
+   "careers_url": "https://careers.bloomberg.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2494",
+     "name": "Bloomberg"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 138,
+   "id": "msci",
+   "name": "MSCI",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "MSCI",
+   "aliases": [
+    "MSCI"
+   ],
+   "careers_url": "https://www.google.com/search?q=MSCI+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 139,
+   "id": "factset",
+   "name": "FactSet",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "FactSet",
+   "aliases": [
+    "FactSet"
+   ],
+   "careers_url": "https://www.factset.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "163755",
+     "name": "FactSet"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 140,
+   "id": "ice",
+   "name": "ICE",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "ICE",
+   "aliases": [
+    "ICE",
+    "Intercontinental Exchange"
+   ],
+   "careers_url": "https://careers.theice.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "252398",
+     "name": "ICE"
+    },
+    {
+     "id": "2958659",
+     "name": "ICE"
+    },
+    {
+     "id": "11002451",
+     "name": "ICE"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 141,
+   "id": "nasdaq",
+   "name": "Nasdaq",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "Nasdaq",
+   "aliases": [
+    "Nasdaq"
+   ],
+   "careers_url": "https://www.nasdaq.com/about/careers",
+   "portal_url": "https://nasdaq.wd1.myworkdayjobs.com/Global_External_Site",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5128",
+     "name": "Nasdaq"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 142,
+   "id": "broadridge",
+   "name": "Broadridge",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "Broadridge",
+   "aliases": [
+    "Broadridge"
+   ],
+   "careers_url": "https://www.broadridge.com/careers",
+   "portal_url": "https://broadridge.wd5.myworkdayjobs.com/Careers",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 143,
+   "id": "ss-and-c-technologies",
+   "name": "SS&C Technologies",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "SS&C Technologies",
+   "aliases": [
+    "SS&C Technologies",
+    "SS&C"
+   ],
+   "careers_url": "https://www.google.com/search?q=SS+C+Technologies+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 144,
+   "id": "numerix",
+   "name": "Numerix",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "Numerix",
+   "aliases": [
+    "Numerix"
+   ],
+   "careers_url": "https://www.numerix.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 145,
+   "id": "nse",
+   "name": "NSE",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Data, ratings and research",
+   "query": "NSE",
+   "aliases": [
+    "NSE",
+    "National Stock Exchange of India"
+   ],
+   "careers_url": "https://www.google.com/search?q=NSE+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 146,
+   "id": "american-express",
+   "name": "American Express",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "American Express",
+   "aliases": [
+    "American Express",
+    "American Express Global Business Travel",
+    "Amex",
+    "American Express Global Business Services"
+   ],
+   "careers_url": "https://www.americanexpress.com/en-us/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1277",
+     "name": "American Express"
+    },
+    {
+     "id": "2419120",
+     "name": "American Express Business"
+    },
+    {
+     "id": "9291107",
+     "name": "American Express Global Business Travel"
+    },
+    {
+     "id": "76147581",
+     "name": "American Express Saudi Arabia"
+    },
+    {
+     "id": "429206",
+     "name": "American Express Middle East"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 147,
+   "id": "mastercard",
+   "name": "Mastercard",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Mastercard",
+   "aliases": [
+    "Mastercard"
+   ],
+   "careers_url": "https://careers.mastercard.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3015",
+     "name": "Mastercard"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 148,
+   "id": "visa",
+   "name": "Visa",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Visa",
+   "aliases": [
+    "Visa",
+    "Visa Inc"
+   ],
+   "careers_url": "https://www.visa.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 149,
+   "id": "paypal",
+   "name": "PayPal",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "PayPal",
+   "aliases": [
+    "PayPal",
+    "PayPal India"
+   ],
+   "careers_url": "https://careers.pypl.com/locations/india/",
+   "portal_url": "https://paypal.wd1.myworkdayjobs.com/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1482",
+     "name": "PayPal"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 150,
+   "id": "stripe",
+   "name": "Stripe",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Stripe",
+   "aliases": [
+    "Stripe"
+   ],
+   "careers_url": "https://stripe.com/jobs",
+   "portal_url": "https://boards.greenhouse.io/stripe",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2135371",
+     "name": "Stripe"
+    },
+    {
+     "id": "72229844",
+     "name": "STRIPE"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 151,
+   "id": "fiserv",
+   "name": "Fiserv",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Fiserv",
+   "aliases": [
+    "Fiserv"
+   ],
+   "careers_url": "https://www.google.com/search?q=Fiserv+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 152,
+   "id": "fis",
+   "name": "FIS",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "FIS",
+   "aliases": [
+    "FIS"
+   ],
+   "careers_url": "https://www.google.com/search?q=FIS+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 153,
+   "id": "worldpay",
+   "name": "Worldpay",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Worldpay",
+   "aliases": [
+    "Worldpay"
+   ],
+   "careers_url": "https://www.google.com/search?q=Worldpay+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 154,
+   "id": "global-payments",
+   "name": "Global Payments",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Global Payments",
+   "aliases": [
+    "Global Payments"
+   ],
+   "careers_url": "https://www.google.com/search?q=Global+Payments+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 155,
+   "id": "adyen",
+   "name": "Adyen",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Adyen",
+   "aliases": [
+    "Adyen"
+   ],
+   "careers_url": "https://boards.greenhouse.io/adyen",
+   "portal_url": "https://boards.greenhouse.io/adyen",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 156,
+   "id": "airwallex",
+   "name": "Airwallex",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Airwallex",
+   "aliases": [
+    "Airwallex"
+   ],
+   "careers_url": "https://jobs.ashbyhq.com/airwallex",
+   "portal_url": "https://jobs.ashbyhq.com/airwallex",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 157,
+   "id": "revolut",
+   "name": "Revolut",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Revolut",
+   "aliases": [
+    "Revolut"
+   ],
+   "careers_url": "https://www.revolut.com/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5356541",
+     "name": "Revolut"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 158,
+   "id": "coinbase",
+   "name": "Coinbase",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, lending and product analytics",
+   "query": "Coinbase",
+   "aliases": [
+    "Coinbase"
+   ],
+   "careers_url": "https://boards.greenhouse.io/coinbase",
+   "portal_url": "https://boards.greenhouse.io/coinbase",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 159,
+   "id": "paytm",
+   "name": "Paytm",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Paytm",
+   "aliases": [
+    "Paytm",
+    "Paytm One97",
+    "One97 Communications",
+    "Paytm Payments",
+    "Paytm Money"
+   ],
+   "careers_url": "https://paytmone97careers.peoplestrong.com/",
+   "portal_url": "https://jobs.lever.co/paytm/",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2340144",
+     "name": "Paytm"
+    },
+    {
+     "id": "13604877",
+     "name": "Paytm Money"
+    },
+    {
+     "id": "13420511",
+     "name": "Paytm Payments Bank"
+    },
+    {
+     "id": "109022166",
+     "name": "PAYTM SERVICES PVT LTD"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 160,
+   "id": "phonepe",
+   "name": "PhonePe",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "PhonePe",
+   "aliases": [
+    "PhonePe"
+   ],
+   "careers_url": "https://www.phonepe.com/careers/job-openings/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "10479149",
+     "name": "PhonePe"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 161,
+   "id": "razorpay",
+   "name": "Razorpay",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Razorpay",
+   "aliases": [
+    "Razorpay"
+   ],
+   "careers_url": "https://razorpay.com/jobs/",
+   "portal_url": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3788927",
+     "name": "Razorpay"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 162,
+   "id": "cred",
+   "name": "CRED",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "CRED",
+   "aliases": [
+    "CRED"
+   ],
+   "careers_url": "https://careers.cred.club/",
+   "portal_url": "https://jobs.lever.co/cred",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "14485479",
+     "name": "CRED"
+    },
+    {
+     "id": "35544742",
+     "name": "CRED"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 163,
+   "id": "payu",
+   "name": "PayU",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "PayU",
+   "aliases": [
+    "PayU",
+    "PayU Finance",
+    "PayU India",
+    "LazyPay"
+   ],
+   "careers_url": "https://corporate.payu.com/careers/",
+   "portal_url": "https://careers.payu.in/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2046824",
+     "name": "PayU"
+    },
+    {
+     "id": "109284603",
+     "name": "PayU Finance"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 164,
+   "id": "bharatpe",
+   "name": "BharatPe",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "BharatPe",
+   "aliases": [
+    "BharatPe"
+   ],
+   "careers_url": "https://bharatpe.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "14510217",
+     "name": "BharatPe"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 165,
+   "id": "groww",
+   "name": "Groww",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Groww",
+   "aliases": [
+    "Groww"
+   ],
+   "careers_url": "https://boards.greenhouse.io/groww",
+   "portal_url": "https://boards.greenhouse.io/groww",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 166,
+   "id": "navi",
+   "name": "Navi",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Navi",
+   "aliases": [
+    "Navi"
+   ],
+   "careers_url": "https://navi.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 167,
+   "id": "zeta",
+   "name": "Zeta",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Zeta",
+   "aliases": [
+    "Zeta"
+   ],
+   "careers_url": "https://www.zeta.tech/in/careers/work-with-us",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 168,
+   "id": "credit-saison-india",
+   "name": "Credit Saison India",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Credit Saison India",
+   "aliases": [
+    "Credit Saison India",
+    "Credit Saison",
+    "Saison Omni"
+   ],
+   "careers_url": "https://creditsaison.in/careers",
+   "portal_url": "https://saison.wd102.myworkdayjobs.com/Credit_Saison_India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "35584344",
+     "name": "Credit Saison India"
+    },
+    {
+     "id": "77111518",
+     "name": "Life@Credit Saison India"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 169,
+   "id": "moneyview",
+   "name": "Moneyview",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Moneyview",
+   "aliases": [
+    "Moneyview"
+   ],
+   "careers_url": "https://moneyview.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 170,
+   "id": "fibe",
+   "name": "Fibe",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Fibe",
+   "aliases": [
+    "Fibe",
+    "EarlySalary",
+    "Fibe India",
+    "Social Worth Technologies"
+   ],
+   "careers_url": "https://www.fibe.in/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "10225830",
+     "name": "Fibe.India (Formerly EarlySalary)"
+    },
+    {
+     "id": "87109659",
+     "name": "Fibe"
+    },
+    {
+     "id": "80037984",
+     "name": "Fibe"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 171,
+   "id": "kreditbee",
+   "name": "KreditBee",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "KreditBee",
+   "aliases": [
+    "KreditBee",
+    "Finnovation Tech Solutions",
+    "KrazyBee"
+   ],
+   "careers_url": "https://www.kreditbee.in/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "14453810",
+     "name": "KreditBee"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 172,
+   "id": "lendingkart",
+   "name": "Lendingkart",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Lendingkart",
+   "aliases": [
+    "Lendingkart"
+   ],
+   "careers_url": "https://www.lendingkart.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "9195040",
+     "name": "Lendingkart"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 173,
+   "id": "perfios",
+   "name": "Perfios",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Perfios",
+   "aliases": [
+    "Perfios"
+   ],
+   "careers_url": "https://perfios.ai/careers/?ref_page=careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 174,
+   "id": "jupiter",
+   "name": "Jupiter",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Jupiter Money",
+   "aliases": [
+    "Jupiter",
+    "Jupiter Money",
+    "Amica Financial Technologies"
+   ],
+   "careers_url": "https://jupiter.money/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 175,
+   "id": "fi-money",
+   "name": "Fi Money",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Fi Money",
+   "aliases": [
+    "Fi Money",
+    "epiFi",
+    "EpiFi Technologies"
+   ],
+   "careers_url": "https://fi.money/careers",
+   "portal_url": "https://jobs.lever.co/epifi",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 176,
+   "id": "pine-labs",
+   "name": "Pine Labs",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Pine Labs",
+   "aliases": [
+    "Pine Labs"
+   ],
+   "careers_url": "https://www.google.com/search?q=Pine+Labs+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 177,
+   "id": "policybazaar",
+   "name": "Policybazaar",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payments, lending and product analytics",
+   "query": "Policybazaar",
+   "aliases": [
+    "Policybazaar",
+    "PB Fintech"
+   ],
+   "careers_url": "https://www.google.com/search?q=Policybazaar+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 178,
+   "id": "blackrock",
+   "name": "BlackRock",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "BlackRock",
+   "aliases": [
+    "BlackRock"
+   ],
+   "careers_url": "https://careers.blackrock.com/location/india-jobs/45831/1269750/2/1",
+   "portal_url": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "4764",
+     "name": "BlackRock"
+    }
+   ],
+   "read_careers": true
+  },
+  {
+   "n": 179,
+   "id": "fidelity-investments",
+   "name": "Fidelity Investments",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Fidelity",
+   "aliases": [
+    "Fidelity Investments",
+    "Fidelity International",
+    "Fidelity",
+    "FMR",
+    "Fidelity Investments India",
+    "FMR India"
+   ],
+   "careers_url": "https://jobs.fidelity.com/",
+   "portal_url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1307",
+     "name": "Fidelity Investments"
+    },
+    {
+     "id": "1313",
+     "name": "Fidelity International"
+    },
+    {
+     "id": "5054473",
+     "name": "Fidelity Services Group"
+    },
+    {
+     "id": "33851565",
+     "name": "Fidelity Investments India Private Limited � Bangalore"
+    },
+    {
+     "id": "33552772",
+     "name": "Fidelity Investments Management Services"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 180,
+   "id": "vanguard",
+   "name": "Vanguard",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Vanguard",
+   "aliases": [
+    "Vanguard"
+   ],
+   "careers_url": "https://www.vanguardjobs.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3184",
+     "name": "Vanguard"
+    },
+    {
+     "id": "108291840",
+     "name": "Vanguard India"
+    },
+    {
+     "id": "3086244",
+     "name": "Vanguard Limited"
+    },
+    {
+     "id": "70884071",
+     "name": "VANGUARD"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 181,
+   "id": "invesco",
+   "name": "Invesco",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Invesco",
+   "aliases": [
+    "Invesco"
+   ],
+   "careers_url": "https://careers.invesco.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3582438",
+     "name": "Invesco"
+    },
+    {
+     "id": "10126493",
+     "name": "INVESCO"
+    },
+    {
+     "id": "2985870",
+     "name": "Invesco Group, Corp"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 182,
+   "id": "franklin-templeton",
+   "name": "Franklin Templeton",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Franklin Templeton",
+   "aliases": [
+    "Franklin Templeton"
+   ],
+   "careers_url": "https://careers.franklintempleton.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3676",
+     "name": "Franklin Templeton"
+    },
+    {
+     "id": "2470432",
+     "name": "Franklin Templeton India"
+    },
+    {
+     "id": "44651",
+     "name": "Franklin Templeton Investment Solutions (FTIS)"
+    },
+    {
+     "id": "80185950",
+     "name": "Franklin Templeton"
+    },
+    {
+     "id": "5232",
+     "name": "Legg Mason (Acquired by Franklin Templeton)"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 183,
+   "id": "ameriprise-financial",
+   "name": "Ameriprise Financial",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Ameriprise Financial",
+   "aliases": [
+    "Ameriprise Financial",
+    "Ameriprise"
+   ],
+   "careers_url": "https://www.ameriprise.com/careers/india-jobs",
+   "portal_url": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 184,
+   "id": "t-rowe-price",
+   "name": "T. Rowe Price",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "T Rowe Price",
+   "aliases": [
+    "T. Rowe Price"
+   ],
+   "careers_url": "https://troweprice.jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "157329",
+     "name": "T. Rowe Price"
+    },
+    {
+     "id": "33283388",
+     "name": "T. Rowe Price UK"
+    },
+    {
+     "id": "77298384",
+     "name": "T. Rowe Price Hong Kong"
+    },
+    {
+     "id": "84856437",
+     "name": "T. Rowe Price Singapore"
+    },
+    {
+     "id": "69374899",
+     "name": "T. Rowe Price Australia"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 185,
+   "id": "schroders",
+   "name": "Schroders",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Schroders",
+   "aliases": [
+    "Schroders"
+   ],
+   "careers_url": "https://www.schroders.com/en/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "5494",
+     "name": "Schroders"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 186,
+   "id": "d-e-shaw",
+   "name": "D. E. Shaw",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "D. E. Shaw",
+   "aliases": [
+    "D. E. Shaw",
+    "The D. E. Shaw Group",
+    "D. E. Shaw India"
+   ],
+   "careers_url": "https://www.google.com/search?q=D+E+Shaw+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 187,
+   "id": "arcesium",
+   "name": "Arcesium",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Arcesium",
+   "aliases": [
+    "Arcesium"
+   ],
+   "careers_url": "https://www.google.com/search?q=Arcesium+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 188,
+   "id": "point72",
+   "name": "Point72",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Point72",
+   "aliases": [
+    "Point72"
+   ],
+   "careers_url": "https://boards.greenhouse.io/point72",
+   "portal_url": "https://boards.greenhouse.io/point72",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 189,
+   "id": "blackstone",
+   "name": "Blackstone",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Blackstone",
+   "aliases": [
+    "Blackstone"
+   ],
+   "careers_url": "https://www.google.com/search?q=Blackstone+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 190,
+   "id": "ares-management",
+   "name": "Ares Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Ares Management",
+   "aliases": [
+    "Ares Management",
+    "Ares"
+   ],
+   "careers_url": "https://www.google.com/search?q=Ares+Management+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 191,
+   "id": "apollo-global-management",
+   "name": "Apollo Global Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Apollo Global Management",
+   "aliases": [
+    "Apollo Global Management"
+   ],
+   "careers_url": "https://www.google.com/search?q=Apollo+Global+Management+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 192,
+   "id": "apex-group",
+   "name": "Apex Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Apex Group",
+   "aliases": [
+    "Apex Group"
+   ],
+   "careers_url": "https://www.google.com/search?q=Apex+Group+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 193,
+   "id": "principal-global-services",
+   "name": "Principal Global Services",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Principal Global Services",
+   "aliases": [
+    "Principal Global Services",
+    "Principal Financial Group"
+   ],
+   "careers_url": "https://www.google.com/search?q=Principal+Global+Services+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 194,
+   "id": "voya-financial",
+   "name": "Voya Financial",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Voya Financial",
+   "aliases": [
+    "Voya Financial",
+    "Voya India"
+   ],
+   "careers_url": "https://www.voyaindia.com/career/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 195,
+   "id": "icici-prudential",
+   "name": "ICICI Prudential",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "ICICI Prudential",
+   "aliases": [
+    "ICICI Prudential",
+    "ICICI Prudential AMC",
+    "ICICI Prudential Asset Management",
+    "ICICI Prudential Life Insurance"
+   ],
+   "careers_url": "https://www.icicipruamc.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "38882",
+     "name": "ICICI Prudential AMC Ltd"
+    },
+    {
+     "id": "18077886",
+     "name": "ICICI Prudential Mutual Fund"
+    },
+    {
+     "id": "29069637",
+     "name": "ICICI PRUDENTIAL ASSET MANAGEMENT COMPANY LIMITED"
+    },
+    {
+     "id": "33627068",
+     "name": "Icici Prudential Life Insurance Company Limited (Priority Circle"
+    },
+    {
+     "id": "33996010",
+     "name": "Icici Prudential Life Insurance Company PrivateLimited"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 196,
+   "id": "allianz",
+   "name": "Allianz",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Allianz",
+   "aliases": [
+    "Allianz",
+    "Allianz Services",
+    "Allianz Technology"
+   ],
+   "careers_url": "https://careers.allianz.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2979",
+     "name": "Allianz"
+    },
+    {
+     "id": "76838843",
+     "name": "Allianz Services"
+    },
+    {
+     "id": "3964931",
+     "name": "Allianz Technology"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 197,
+   "id": "zurich-insurance",
+   "name": "Zurich Insurance",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Zurich",
+   "aliases": [
+    "Zurich Insurance",
+    "Zurich"
+   ],
+   "careers_url": "https://careers.zurich.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2458",
+     "name": "Zurich Insurance"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 198,
+   "id": "axa",
+   "name": "AXA",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "AXA",
+   "aliases": [
+    "AXA",
+    "AXA XL"
+   ],
+   "careers_url": "https://careers.axa.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2221",
+     "name": "AXA"
+    },
+    {
+     "id": "11813143",
+     "name": "AXA XL"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 199,
+   "id": "prudential-plc",
+   "name": "Prudential plc",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Prudential plc",
+   "aliases": [
+    "Prudential plc",
+    "Prudential"
+   ],
+   "careers_url": "https://www.prudentialplc.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "232579",
+     "name": "Prudential plc"
+    },
+    {
+     "id": "11240069",
+     "name": "Africa Prudential Plc"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 200,
+   "id": "metlife",
+   "name": "MetLife",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "MetLife",
+   "aliases": [
+    "MetLife"
+   ],
+   "careers_url": "https://jobs.metlife.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2213",
+     "name": "MetLife"
+    },
+    {
+     "id": "13687993",
+     "name": "Metlife"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 201,
+   "id": "aig",
+   "name": "AIG",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "AIG",
+   "aliases": [
+    "AIG",
+    "American International Group"
+   ],
+   "careers_url": "https://www.aig.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1760",
+     "name": "AIG"
+    },
+    {
+     "id": "2880666",
+     "name": "AIG"
+    },
+    {
+     "id": "122463931",
+     "name": "AIG"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 202,
+   "id": "chubb",
+   "name": "Chubb",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Chubb",
+   "aliases": [
+    "Chubb"
+   ],
+   "careers_url": "https://careers.chubb.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1269",
+     "name": "Chubb"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 203,
+   "id": "swiss-re",
+   "name": "Swiss Re",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Swiss Re",
+   "aliases": [
+    "Swiss Re",
+    "SwissRe"
+   ],
+   "careers_url": "https://careers.swissre.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 204,
+   "id": "munich-re",
+   "name": "Munich Re",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Munich Re",
+   "aliases": [
+    "Munich Re",
+    "Munich Reinsurance"
+   ],
+   "careers_url": "https://careers.munichre.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "8346",
+     "name": "Munich Re"
+    },
+    {
+     "id": "1848829",
+     "name": "Munich Re Specialty"
+    },
+    {
+     "id": "74149514",
+     "name": "Munich Re Specialty - North America"
+    },
+    {
+     "id": "509924",
+     "name": "Munich Re Automation Solutions"
+    },
+    {
+     "id": "78849477",
+     "name": "Munich Re Ventures"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 205,
+   "id": "marsh-mclennan",
+   "name": "Marsh McLennan",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Marsh McLennan",
+   "aliases": [
+    "Marsh McLennan",
+    "Marsh",
+    "Mercer",
+    "Guy Carpenter"
+   ],
+   "careers_url": "https://careers.marshmclennan.com/",
+   "portal_url": "https://mmc.wd1.myworkdayjobs.com/MMC",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 206,
+   "id": "aon",
+   "name": "Aon",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Aon",
+   "aliases": [
+    "Aon"
+   ],
+   "careers_url": "https://jobs.aon.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 207,
+   "id": "wtw",
+   "name": "WTW",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "WTW",
+   "aliases": [
+    "WTW",
+    "Willis Towers Watson"
+   ],
+   "careers_url": "https://careers.wtwco.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "3994",
+     "name": "WTW"
+    },
+    {
+     "id": "4676751",
+     "name": "Wtw Corp"
+    },
+    {
+     "id": "5880705",
+     "name": "WTW inc."
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 208,
+   "id": "sun-life",
+   "name": "Sun Life",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Sun Life",
+   "aliases": [
+    "Sun Life",
+    "Sun Life Financial"
+   ],
+   "careers_url": "https://www.sunlife.com/en/careers/",
+   "portal_url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 209,
+   "id": "hdfc-life",
+   "name": "HDFC Life",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "HDFC Life",
+   "aliases": [
+    "HDFC Life"
+   ],
+   "careers_url": "https://www.google.com/search?q=HDFC+Life+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 210,
+   "id": "sbi-life-insurance",
+   "name": "SBI Life Insurance",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "SBI Life Insurance",
+   "aliases": [
+    "SBI Life Insurance",
+    "SBI Life"
+   ],
+   "careers_url": "https://www.google.com/search?q=SBI+Life+Insurance+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 211,
+   "id": "icici-lombard",
+   "name": "ICICI Lombard",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "ICICI Lombard",
+   "aliases": [
+    "ICICI Lombard"
+   ],
+   "careers_url": "https://www.google.com/search?q=ICICI+Lombard+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 212,
+   "id": "max-life-insurance",
+   "name": "Max Life Insurance",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Max Life Insurance",
+   "aliases": [
+    "Max Life Insurance",
+    "Axis Max Life Insurance"
+   ],
+   "careers_url": "https://www.google.com/search?q=Max+Life+Insurance+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 213,
+   "id": "tata-aia-life-insurance",
+   "name": "Tata AIA Life Insurance",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Tata AIA Life Insurance",
+   "aliases": [
+    "Tata AIA Life Insurance",
+    "Tata AIA"
+   ],
+   "careers_url": "https://www.google.com/search?q=Tata+AIA+Life+Insurance+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 214,
+   "id": "bajaj-allianz",
+   "name": "Bajaj Allianz",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Investment, actuarial and operations analytics",
+   "query": "Bajaj Allianz",
+   "aliases": [
+    "Bajaj Allianz"
+   ],
+   "careers_url": "https://www.google.com/search?q=Bajaj+Allianz+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 215,
+   "id": "amazon",
+   "name": "Amazon",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Amazon",
+   "aliases": [
+    "Amazon",
+    "Amazon Web Services (AWS)",
+    "AWS",
+    "Amazon India"
+   ],
+   "careers_url": "https://www.amazon.jobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 216,
+   "id": "google",
+   "name": "Google",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Google",
+   "aliases": [
+    "Google",
+    "Google India"
+   ],
+   "careers_url": "https://www.google.com/about/careers/applications/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 217,
+   "id": "microsoft",
+   "name": "Microsoft",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Microsoft",
+   "aliases": [
+    "Microsoft",
+    "Microsoft India",
+    "Microsoft Global Delivery"
+   ],
+   "careers_url": "https://jobs.careers.microsoft.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 218,
+   "id": "apple",
+   "name": "Apple",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Apple",
+   "aliases": [
+    "Apple",
+    "Apple India"
+   ],
+   "careers_url": "https://jobs.apple.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 219,
+   "id": "meta",
+   "name": "Meta",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Meta",
+   "aliases": [
+    "Meta",
+    "Meta India"
+   ],
+   "careers_url": "https://www.metacareers.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 220,
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "NVIDIA",
+   "aliases": [
+    "NVIDIA",
+    "NVIDIA India"
+   ],
+   "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 221,
+   "id": "intel",
+   "name": "Intel",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Intel",
+   "aliases": [
+    "Intel",
+    "Intel India"
+   ],
+   "careers_url": "https://jobs.intel.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 222,
+   "id": "ibm",
+   "name": "IBM",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "IBM",
+   "aliases": [
+    "IBM",
+    "IBM India",
+    "IBM Global Services"
+   ],
+   "careers_url": "https://www.ibm.com/in-en/careers/search",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 223,
+   "id": "oracle",
+   "name": "Oracle",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Oracle Financials",
+   "aliases": [
+    "Oracle",
+    "Oracle India"
+   ],
+   "careers_url": "https://careers.oracle.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 224,
+   "id": "sap",
+   "name": "SAP",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "SAP Financial Services",
+   "aliases": [
+    "SAP",
+    "SAP Labs India"
+   ],
+   "careers_url": "https://jobs.sap.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 225,
+   "id": "salesforce",
+   "name": "Salesforce",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Salesforce",
+   "aliases": [
+    "Salesforce",
+    "Salesforce India"
+   ],
+   "careers_url": "https://careers.salesforce.com/",
+   "portal_url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 226,
+   "id": "adobe",
+   "name": "Adobe",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Adobe",
+   "aliases": [
+    "Adobe",
+    "Adobe India"
+   ],
+   "careers_url": "https://careers.adobe.com/",
+   "portal_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1480",
+     "name": "Adobe"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 227,
+   "id": "cisco",
+   "name": "Cisco",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Cisco",
+   "aliases": [
+    "Cisco"
+   ],
+   "careers_url": "https://www.google.com/search?q=Cisco+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 228,
+   "id": "dell-technologies",
+   "name": "Dell Technologies",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Dell Technologies",
+   "aliases": [
+    "Dell Technologies"
+   ],
+   "careers_url": "https://www.google.com/search?q=Dell+Technologies+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 229,
+   "id": "hp",
+   "name": "HP",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "HP",
+   "aliases": [
+    "HP"
+   ],
+   "careers_url": "https://www.google.com/search?q=HP+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 230,
+   "id": "qualcomm",
+   "name": "Qualcomm",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "Qualcomm",
+   "aliases": [
+    "Qualcomm"
+   ],
+   "careers_url": "https://www.google.com/search?q=Qualcomm+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 231,
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Product, business and data analytics",
+   "query": "LinkedIn",
+   "aliases": [
+    "LinkedIn"
+   ],
+   "careers_url": "https://www.google.com/search?q=LinkedIn+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 232,
+   "id": "uber",
+   "name": "Uber",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Uber",
+   "aliases": [
+    "Uber",
+    "Uber India"
+   ],
+   "careers_url": "https://www.uber.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 233,
+   "id": "airbnb",
+   "name": "Airbnb",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Airbnb",
+   "aliases": [
+    "Airbnb",
+    "Airbnb India"
+   ],
+   "careers_url": "https://careers.airbnb.com/",
+   "portal_url": "https://boards.greenhouse.io/airbnb",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 234,
+   "id": "booking-holdings",
+   "name": "Booking Holdings",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Booking Holdings",
+   "aliases": [
+    "Booking Holdings",
+    "Booking.com",
+    "Priceline"
+   ],
+   "careers_url": "https://careers.booking.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 235,
+   "id": "expedia-group",
+   "name": "Expedia Group",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Expedia Group",
+   "aliases": [
+    "Expedia Group"
+   ],
+   "careers_url": "https://lifeatexpediagroup.com/jobs",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 236,
+   "id": "flipkart",
+   "name": "Flipkart",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Flipkart",
+   "aliases": [
+    "Flipkart"
+   ],
+   "careers_url": "https://www.google.com/search?q=Flipkart+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 237,
+   "id": "myntra",
+   "name": "Myntra",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Myntra",
+   "aliases": [
+    "Myntra"
+   ],
+   "careers_url": "https://www.google.com/search?q=Myntra+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 238,
+   "id": "meesho",
+   "name": "Meesho",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Meesho",
+   "aliases": [
+    "Meesho"
+   ],
+   "careers_url": "https://jobs.lever.co/meesho",
+   "portal_url": "https://jobs.lever.co/meesho",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 239,
+   "id": "swiggy",
+   "name": "Swiggy",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Swiggy",
+   "aliases": [
+    "Swiggy"
+   ],
+   "careers_url": "https://www.google.com/search?q=Swiggy+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 240,
+   "id": "zomato",
+   "name": "Zomato",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Zomato",
+   "aliases": [
+    "Zomato",
+    "Eternal"
+   ],
+   "careers_url": "https://www.google.com/search?q=Zomato+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 241,
+   "id": "ola",
+   "name": "Ola",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Ola",
+   "aliases": [
+    "Ola"
+   ],
+   "careers_url": "https://www.google.com/search?q=Ola+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 242,
+   "id": "makemytrip",
+   "name": "MakeMyTrip",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "MakeMyTrip",
+   "aliases": [
+    "MakeMyTrip"
+   ],
+   "careers_url": "https://www.google.com/search?q=MakeMyTrip+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 243,
+   "id": "databricks",
+   "name": "Databricks",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Databricks",
+   "aliases": [
+    "Databricks"
+   ],
+   "careers_url": "https://www.databricks.com/company/careers",
+   "portal_url": "https://boards.greenhouse.io/databricks",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 244,
+   "id": "snowflake",
+   "name": "Snowflake",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Snowflake",
+   "aliases": [
+    "Snowflake"
+   ],
+   "careers_url": "https://jobs.ashbyhq.com/snowflake",
+   "portal_url": "https://jobs.ashbyhq.com/snowflake",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 245,
+   "id": "teradata",
+   "name": "Teradata",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Teradata",
+   "aliases": [
+    "Teradata"
+   ],
+   "careers_url": "https://careers.teradata.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 246,
+   "id": "sas",
+   "name": "SAS",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "SAS",
+   "aliases": [
+    "SAS",
+    "SAS Institute"
+   ],
+   "careers_url": "https://www.sas.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "1491",
+     "name": "SAS"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 247,
+   "id": "servicenow",
+   "name": "ServiceNow",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "ServiceNow",
+   "aliases": [
+    "ServiceNow"
+   ],
+   "careers_url": "https://www.google.com/search?q=ServiceNow+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 248,
+   "id": "workday",
+   "name": "Workday",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Workday",
+   "aliases": [
+    "Workday"
+   ],
+   "careers_url": "https://www.workday.com/en-us/company/careers.html",
+   "portal_url": "https://workday.wd5.myworkdayjobs.com/Workday",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 249,
+   "id": "okta",
+   "name": "Okta",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Okta",
+   "aliases": [
+    "Okta"
+   ],
+   "careers_url": "https://boards.greenhouse.io/okta",
+   "portal_url": "https://boards.greenhouse.io/okta",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 250,
+   "id": "zscaler",
+   "name": "Zscaler",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Zscaler",
+   "aliases": [
+    "Zscaler"
+   ],
+   "careers_url": "https://boards.greenhouse.io/zscaler",
+   "portal_url": "https://boards.greenhouse.io/zscaler",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 251,
+   "id": "mongodb",
+   "name": "MongoDB",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "MongoDB",
+   "aliases": [
+    "MongoDB"
+   ],
+   "careers_url": "https://boards.greenhouse.io/mongodb",
+   "portal_url": "https://boards.greenhouse.io/mongodb",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 252,
+   "id": "rubrik",
+   "name": "Rubrik",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Rubrik",
+   "aliases": [
+    "Rubrik"
+   ],
+   "careers_url": "https://boards.greenhouse.io/rubrik",
+   "portal_url": "https://boards.greenhouse.io/rubrik",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 253,
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Cloudflare",
+   "aliases": [
+    "Cloudflare"
+   ],
+   "careers_url": "https://boards.greenhouse.io/cloudflare",
+   "portal_url": "https://boards.greenhouse.io/cloudflare",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 254,
+   "id": "highradius",
+   "name": "HighRadius",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "HighRadius",
+   "aliases": [
+    "HighRadius"
+   ],
+   "careers_url": "https://boards.greenhouse.io/highradius",
+   "portal_url": "https://boards.greenhouse.io/highradius",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 255,
+   "id": "zoominfo",
+   "name": "ZoomInfo",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "ZoomInfo",
+   "aliases": [
+    "ZoomInfo"
+   ],
+   "careers_url": "https://boards.greenhouse.io/zoominfo",
+   "portal_url": "https://boards.greenhouse.io/zoominfo",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 256,
+   "id": "inmobi",
+   "name": "InMobi",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "InMobi",
+   "aliases": [
+    "InMobi"
+   ],
+   "careers_url": "https://boards.greenhouse.io/inmobi",
+   "portal_url": "https://boards.greenhouse.io/inmobi",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 257,
+   "id": "celonis",
+   "name": "Celonis",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Celonis",
+   "aliases": [
+    "Celonis"
+   ],
+   "careers_url": "https://boards.greenhouse.io/celonis",
+   "portal_url": "https://boards.greenhouse.io/celonis",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 258,
+   "id": "datadog",
+   "name": "Datadog",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Datadog",
+   "aliases": [
+    "Datadog"
+   ],
+   "careers_url": "https://boards.greenhouse.io/datadog",
+   "portal_url": "https://boards.greenhouse.io/datadog",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 259,
+   "id": "twilio",
+   "name": "Twilio",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Twilio",
+   "aliases": [
+    "Twilio"
+   ],
+   "careers_url": "https://boards.greenhouse.io/twilio",
+   "portal_url": "https://boards.greenhouse.io/twilio",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 260,
+   "id": "freshworks",
+   "name": "Freshworks",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Freshworks",
+   "aliases": [
+    "Freshworks"
+   ],
+   "careers_url": "https://www.google.com/search?q=Freshworks+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 261,
+   "id": "zoho",
+   "name": "Zoho",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Zoho",
+   "aliases": [
+    "Zoho"
+   ],
+   "careers_url": "https://www.google.com/search?q=Zoho+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 262,
+   "id": "atlassian",
+   "name": "Atlassian",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Atlassian",
+   "aliases": [
+    "Atlassian"
+   ],
+   "careers_url": "https://www.google.com/search?q=Atlassian+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 263,
+   "id": "samsara",
+   "name": "Samsara",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Samsara",
+   "aliases": [
+    "Samsara"
+   ],
+   "careers_url": "https://boards.greenhouse.io/samsara",
+   "portal_url": "https://boards.greenhouse.io/samsara",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 264,
+   "id": "agoda",
+   "name": "Agoda",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Product, business and data analytics",
+   "query": "Agoda",
+   "aliases": [
+    "Agoda"
+   ],
+   "careers_url": "https://boards.greenhouse.io/agoda",
+   "portal_url": "https://boards.greenhouse.io/agoda",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 265,
+   "id": "walmart-global-tech",
+   "name": "Walmart Global Tech",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Walmart Global Tech",
+   "aliases": [
+    "Walmart Global Tech",
+    "Walmart",
+    "Walmart India"
+   ],
+   "careers_url": "https://careers.walmart.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 266,
+   "id": "target",
+   "name": "Target",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Target India",
+   "aliases": [
+    "Target",
+    "Target in India",
+    "Target India"
+   ],
+   "careers_url": "https://corporate.target.com/careers",
+   "portal_url": "https://target.wd5.myworkdayjobs.com/targetcareers",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 267,
+   "id": "lowe-s",
+   "name": "Lowe's",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Lowe's",
+   "aliases": [
+    "Lowe's",
+    "Lowe's India"
+   ],
+   "careers_url": "https://www.google.com/search?q=Lowe+s+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 268,
+   "id": "tesco",
+   "name": "Tesco",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Tesco Business Services",
+   "aliases": [
+    "Tesco",
+    "Tesco Business Solutions",
+    "Tesco Business Services",
+    "Tesco Bengaluru"
+   ],
+   "careers_url": "https://www.tescobusinesssolutions.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 269,
+   "id": "best-buy",
+   "name": "Best Buy",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Best Buy India",
+   "aliases": [
+    "Best Buy",
+    "Best Buy India"
+   ],
+   "careers_url": "https://corporate.bestbuy.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 270,
+   "id": "pepsico",
+   "name": "PepsiCo",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "PepsiCo",
+   "aliases": [
+    "PepsiCo",
+    "PepsiCo India"
+   ],
+   "careers_url": "https://www.pepsicojobs.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 271,
+   "id": "unilever",
+   "name": "Unilever",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Unilever",
+   "aliases": [
+    "Unilever",
+    "Hindustan Unilever",
+    "Unilever India"
+   ],
+   "careers_url": "https://careers.unilever.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 272,
+   "id": "procter-and-gamble",
+   "name": "Procter & Gamble",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Procter & Gamble",
+   "aliases": [
+    "Procter & Gamble",
+    "P&G",
+    "Procter & Gamble India"
+   ],
+   "careers_url": "https://www.pgcareers.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 273,
+   "id": "nestl",
+   "name": "Nestlé",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Nestlé",
+   "aliases": [
+    "Nestlé",
+    "Nestle",
+    "Nestle India"
+   ],
+   "careers_url": "https://www.nestle.com/jobs",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 274,
+   "id": "the-coca-cola-company",
+   "name": "The Coca-Cola Company",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "The Coca-Cola Company",
+   "aliases": [
+    "The Coca-Cola Company",
+    "Coca-Cola",
+    "Coca-Cola India"
+   ],
+   "careers_url": "https://careers.coca-colacompany.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 275,
+   "id": "mondelez-international",
+   "name": "Mondelez International",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Mondelez International",
+   "aliases": [
+    "Mondelez International",
+    "Mondelez"
+   ],
+   "careers_url": "https://www.google.com/search?q=Mondelez+International+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 276,
+   "id": "shell",
+   "name": "Shell",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Shell",
+   "aliases": [
+    "Shell",
+    "Shell India",
+    "Shell Energy"
+   ],
+   "careers_url": "https://www.shell.com/careers.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 277,
+   "id": "bp",
+   "name": "bp",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "bp",
+   "aliases": [
+    "bp",
+    "BP India",
+    "BP Global"
+   ],
+   "careers_url": "https://www.bp.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 278,
+   "id": "exxonmobil",
+   "name": "ExxonMobil",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "ExxonMobil",
+   "aliases": [
+    "ExxonMobil"
+   ],
+   "careers_url": "https://www.google.com/search?q=ExxonMobil+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 279,
+   "id": "siemens",
+   "name": "Siemens",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Siemens",
+   "aliases": [
+    "Siemens",
+    "Siemens India"
+   ],
+   "careers_url": "https://www.siemens.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 280,
+   "id": "ge-vernova",
+   "name": "GE Vernova",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "GE Vernova",
+   "aliases": [
+    "GE Vernova"
+   ],
+   "careers_url": "https://www.google.com/search?q=GE+Vernova+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 281,
+   "id": "ge-aerospace",
+   "name": "GE Aerospace",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "GE Aerospace",
+   "aliases": [
+    "GE Aerospace"
+   ],
+   "careers_url": "https://www.google.com/search?q=GE+Aerospace+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 282,
+   "id": "bosch",
+   "name": "Bosch",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Bosch",
+   "aliases": [
+    "Bosch",
+    "Bosch Global Software Technologies",
+    "Bosch Global Software"
+   ],
+   "careers_url": "https://www.bosch.in/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 283,
+   "id": "honeywell",
+   "name": "Honeywell",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Honeywell",
+   "aliases": [
+    "Honeywell"
+   ],
+   "careers_url": "https://www.google.com/search?q=Honeywell+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 284,
+   "id": "schneider-electric",
+   "name": "Schneider Electric",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Schneider Electric",
+   "aliases": [
+    "Schneider Electric"
+   ],
+   "careers_url": "https://www.google.com/search?q=Schneider+Electric+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 285,
+   "id": "caterpillar",
+   "name": "Caterpillar",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Caterpillar",
+   "aliases": [
+    "Caterpillar"
+   ],
+   "careers_url": "https://www.google.com/search?q=Caterpillar+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 286,
+   "id": "ford-motor-company",
+   "name": "Ford Motor Company",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Ford Motor Company",
+   "aliases": [
+    "Ford Motor Company",
+    "Ford"
+   ],
+   "careers_url": "https://www.careers.ford.com/en/India-jobs",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 287,
+   "id": "mercedes-benz",
+   "name": "Mercedes-Benz",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Mercedes-Benz",
+   "aliases": [
+    "Mercedes-Benz"
+   ],
+   "careers_url": "https://www.google.com/search?q=Mercedes+Benz+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 288,
+   "id": "maersk",
+   "name": "Maersk",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Maersk",
+   "aliases": [
+    "Maersk",
+    "A.P. Moller - Maersk"
+   ],
+   "careers_url": "https://www.google.com/search?q=Maersk+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 289,
+   "id": "optum",
+   "name": "Optum",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Optum",
+   "aliases": [
+    "Optum",
+    "UnitedHealth Group"
+   ],
+   "careers_url": "https://www.google.com/search?q=Optum+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 290,
+   "id": "evernorth",
+   "name": "Evernorth",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Evernorth",
+   "aliases": [
+    "Evernorth",
+    "The Cigna Group"
+   ],
+   "careers_url": "https://www.google.com/search?q=Evernorth+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 291,
+   "id": "pfizer",
+   "name": "Pfizer",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Pfizer",
+   "aliases": [
+    "Pfizer",
+    "Pfizer India"
+   ],
+   "careers_url": "https://www.pfizer.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 292,
+   "id": "johnson-and-johnson",
+   "name": "Johnson & Johnson",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Johnson & Johnson",
+   "aliases": [
+    "Johnson & Johnson",
+    "J&J India"
+   ],
+   "careers_url": "https://careers.jnj.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 293,
+   "id": "novartis",
+   "name": "Novartis",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Novartis",
+   "aliases": [
+    "Novartis",
+    "Novartis India"
+   ],
+   "careers_url": "https://www.novartis.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 294,
+   "id": "gsk",
+   "name": "GSK",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "GSK",
+   "aliases": [
+    "GSK",
+    "GSK India"
+   ],
+   "careers_url": "https://www.gsk.com/en-gb/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 295,
+   "id": "sanofi",
+   "name": "Sanofi",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Sanofi",
+   "aliases": [
+    "Sanofi",
+    "Sanofi India"
+   ],
+   "careers_url": "https://careers.sanofi.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 296,
+   "id": "astrazeneca",
+   "name": "AstraZeneca",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "AstraZeneca",
+   "aliases": [
+    "AstraZeneca",
+    "AstraZeneca India"
+   ],
+   "careers_url": "https://careers.astrazeneca.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 297,
+   "id": "takeda",
+   "name": "Takeda",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Takeda",
+   "aliases": [
+    "Takeda"
+   ],
+   "careers_url": "https://www.google.com/search?q=Takeda+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 298,
+   "id": "msd",
+   "name": "MSD",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "MSD",
+   "aliases": [
+    "MSD",
+    "Merck"
+   ],
+   "careers_url": "https://www.google.com/search?q=MSD+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 299,
+   "id": "eli-lilly",
+   "name": "Eli Lilly",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Eli Lilly",
+   "aliases": [
+    "Eli Lilly",
+    "Lilly",
+    "Eli Lilly and Company"
+   ],
+   "careers_url": "https://www.google.com/search?q=Eli+Lilly+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 300,
+   "id": "novo-nordisk",
+   "name": "Novo Nordisk",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Novo Nordisk",
+   "aliases": [
+    "Novo Nordisk"
+   ],
+   "careers_url": "https://www.google.com/search?q=Novo+Nordisk+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 301,
+   "id": "amgen",
+   "name": "Amgen",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Amgen",
+   "aliases": [
+    "Amgen"
+   ],
+   "careers_url": "https://www.google.com/search?q=Amgen+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 302,
+   "id": "abbvie",
+   "name": "AbbVie",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "AbbVie",
+   "aliases": [
+    "AbbVie"
+   ],
+   "careers_url": "https://jobs.smartrecruiters.com/AbbVie",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 303,
+   "id": "iqvia",
+   "name": "IQVIA",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "IQVIA",
+   "aliases": [
+    "IQVIA"
+   ],
+   "careers_url": "https://www.google.com/search?q=IQVIA+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 304,
+   "id": "philips",
+   "name": "Philips",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Philips",
+   "aliases": [
+    "Philips"
+   ],
+   "careers_url": "https://www.google.com/search?q=Philips+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 305,
+   "id": "medtronic",
+   "name": "Medtronic",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Medtronic",
+   "aliases": [
+    "Medtronic"
+   ],
+   "careers_url": "https://www.google.com/search?q=Medtronic+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 306,
+   "id": "reliance-industries",
+   "name": "Reliance Industries",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Reliance Industries",
+   "aliases": [
+    "Reliance Industries",
+    "Reliance Retail",
+    "Jio"
+   ],
+   "careers_url": "https://www.google.com/search?q=Reliance+Industries+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 307,
+   "id": "bharti-airtel",
+   "name": "Bharti Airtel",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Bharti Airtel",
+   "aliases": [
+    "Bharti Airtel",
+    "Airtel"
+   ],
+   "careers_url": "https://www.google.com/search?q=Bharti+Airtel+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 308,
+   "id": "tata-digital",
+   "name": "Tata Digital",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finance, supply chain, commercial and data analytics",
+   "query": "Tata Digital",
+   "aliases": [
+    "Tata Digital"
+   ],
+   "careers_url": "https://www.google.com/search?q=Tata+Digital+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 309,
+   "id": "tata-consultancy-services",
+   "name": "Tata Consultancy Services",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "TCS",
+   "aliases": [
+    "Tata Consultancy Services",
+    "TCS",
+    "TCS BFSI"
+   ],
+   "careers_url": "https://www.tcs.com/careers/india",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 310,
+   "id": "infosys",
+   "name": "Infosys",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Infosys",
+   "aliases": [
+    "Infosys",
+    "Infosys Finacle",
+    "Infosys BPM"
+   ],
+   "careers_url": "https://www.infosys.com/careers/apply.html",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 311,
+   "id": "wipro",
+   "name": "Wipro",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Wipro",
+   "aliases": [
+    "Wipro",
+    "Wipro BPM",
+    "Wipro BFSI"
+   ],
+   "careers_url": "https://careers.wipro.com/viewalljobs/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 312,
+   "id": "hcltech",
+   "name": "HCLTech",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "HCLTech",
+   "aliases": [
+    "HCLTech",
+    "HCL Technologies",
+    "HCL BFSI"
+   ],
+   "careers_url": "https://www.hcltech.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 313,
+   "id": "cognizant",
+   "name": "Cognizant",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Cognizant",
+   "aliases": [
+    "Cognizant",
+    "Cognizant Technology Solutions"
+   ],
+   "careers_url": "https://careers.cognizant.com/india-en/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 314,
+   "id": "capgemini",
+   "name": "Capgemini",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Capgemini",
+   "aliases": [
+    "Capgemini",
+    "Capgemini Invent",
+    "Capgemini Financial Services"
+   ],
+   "careers_url": "https://www.capgemini.com/in-en/careers/join-capgemini/",
+   "portal_url": "https://careers.capgemini.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "157240",
+     "name": "Capgemini"
+    },
+    {
+     "id": "1075",
+     "name": "Capgemini Invent"
+    },
+    {
+     "id": "100049664",
+     "name": "Capgemini"
+    },
+    {
+     "id": "112267413",
+     "name": "Capgemini"
+    },
+    {
+     "id": "143682915",
+     "name": "CAPGEMINI TECHNOLOGY SERVICES INDIA LIMITED"
+    }
+   ],
+   "read_careers": false
+  },
+  {
+   "n": 315,
+   "id": "tech-mahindra",
+   "name": "Tech Mahindra",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Tech Mahindra",
+   "aliases": [
+    "Tech Mahindra",
+    "Tech Mahindra BFSI"
+   ],
+   "careers_url": "https://careers.techmahindra.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 316,
+   "id": "ltimindtree",
+   "name": "LTIMindtree",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "LTIMindtree",
+   "aliases": [
+    "LTIMindtree",
+    "LTM"
+   ],
+   "careers_url": "https://www.google.com/search?q=LTIMindtree+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 317,
+   "id": "ibm-consulting",
+   "name": "IBM Consulting",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "IBM Consulting",
+   "aliases": [
+    "IBM Consulting"
+   ],
+   "careers_url": "https://www.google.com/search?q=IBM+Consulting+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 318,
+   "id": "dxc-technology",
+   "name": "DXC Technology",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "DXC Technology",
+   "aliases": [
+    "DXC Technology"
+   ],
+   "careers_url": "https://www.google.com/search?q=DXC+Technology+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 319,
+   "id": "epam-systems",
+   "name": "EPAM Systems",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "EPAM Systems",
+   "aliases": [
+    "EPAM Systems",
+    "EPAM"
+   ],
+   "careers_url": "https://www.google.com/search?q=EPAM+Systems+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 320,
+   "id": "nagarro",
+   "name": "Nagarro",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Nagarro",
+   "aliases": [
+    "Nagarro"
+   ],
+   "careers_url": "https://www.nagarro.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 321,
+   "id": "persistent-systems",
+   "name": "Persistent Systems",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Persistent Systems",
+   "aliases": [
+    "Persistent Systems",
+    "Persistent"
+   ],
+   "careers_url": "https://www.persistent.com/careers/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 322,
+   "id": "publicis-sapient",
+   "name": "Publicis Sapient",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Publicis Sapient",
+   "aliases": [
+    "Publicis Sapient",
+    "Sapient"
+   ],
+   "careers_url": "https://careers.publicissapient.com/",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 323,
+   "id": "thoughtworks",
+   "name": "Thoughtworks",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Thoughtworks",
+   "aliases": [
+    "Thoughtworks"
+   ],
+   "careers_url": "https://www.thoughtworks.com/careers",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 324,
+   "id": "ntt-data",
+   "name": "NTT DATA",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "NTT DATA",
+   "aliases": [
+    "NTT DATA"
+   ],
+   "careers_url": "https://www.google.com/search?q=NTT+DATA+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 325,
+   "id": "virtusa",
+   "name": "Virtusa",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Virtusa",
+   "aliases": [
+    "Virtusa"
+   ],
+   "careers_url": "https://www.google.com/search?q=Virtusa+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 326,
+   "id": "mphasis",
+   "name": "Mphasis",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Data and analytics practices",
+   "query": "Mphasis",
+   "aliases": [
+    "Mphasis"
+   ],
+   "careers_url": "https://www.google.com/search?q=Mphasis+careers+India",
+   "portal_url": "",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  }
+ ],
+ "extra_boards": [
+  {
+   "id": "anaplan",
+   "name": "Anaplan",
+   "portal_url": "https://boards.greenhouse.io/anaplan"
+  },
+  {
+   "id": "roblox",
+   "name": "Roblox",
+   "portal_url": "https://boards.greenhouse.io/roblox"
+  },
+  {
+   "id": "purestorage",
+   "name": "Pure Storage",
+   "portal_url": "https://boards.greenhouse.io/purestorage"
+  },
+  {
+   "id": "imc",
+   "name": "IMC Trading",
+   "portal_url": "https://boards.greenhouse.io/imc"
+  },
+  {
+   "id": "appian",
+   "name": "Appian",
+   "portal_url": "https://boards.greenhouse.io/appian"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "portal_url": "https://jobs.ashbyhq.com/elevenlabs"
+  },
+  {
+   "id": "gitlab",
+   "name": "GitLab",
+   "portal_url": "https://boards.greenhouse.io/gitlab"
+  },
+  {
+   "id": "commvault",
+   "name": "Commvault",
+   "portal_url": "https://boards.greenhouse.io/commvault"
+  },
+  {
+   "id": "elastic",
+   "name": "Elastic",
+   "portal_url": "https://boards.greenhouse.io/elastic"
+  },
+  {
+   "id": "hevo",
+   "name": "Hevo Data",
+   "portal_url": "https://jobs.lever.co/hevodata"
+  },
+  {
+   "id": "fivetran",
+   "name": "Fivetran",
+   "portal_url": "https://boards.greenhouse.io/fivetran"
+  },
+  {
+   "id": "6sense",
+   "name": "6sense",
+   "portal_url": "https://boards.greenhouse.io/6sense"
+  },
+  {
+   "id": "toast",
+   "name": "Toast",
+   "portal_url": "https://boards.greenhouse.io/toast"
+  },
+  {
+   "id": "newrelic",
+   "name": "New Relic",
+   "portal_url": "https://boards.greenhouse.io/newrelic"
+  },
+  {
+   "id": "druva",
+   "name": "Druva",
+   "portal_url": "https://boards.greenhouse.io/druva"
+  },
+  {
+   "id": "braze",
+   "name": "Braze",
+   "portal_url": "https://boards.greenhouse.io/braze"
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "portal_url": "https://boards.greenhouse.io/figma"
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "portal_url": "https://jobs.ashbyhq.com/notion"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "portal_url": "https://jobs.ashbyhq.com/openai"
+  },
+  {
+   "id": "sumologic",
+   "name": "Sumo Logic",
+   "portal_url": "https://boards.greenhouse.io/sumologic"
+  },
+  {
+   "id": "clickhouse",
+   "name": "ClickHouse",
+   "portal_url": "https://jobs.ashbyhq.com/clickhouse"
+  },
+  {
+   "id": "flexport",
+   "name": "Flexport",
+   "portal_url": "https://boards.greenhouse.io/flexport"
+  },
+  {
+   "id": "harvey",
+   "name": "Harvey",
+   "portal_url": "https://jobs.ashbyhq.com/harvey"
+  },
+  {
+   "id": "atlan-ash",
+   "name": "Atlan",
+   "portal_url": "https://jobs.ashbyhq.com/atlan"
+  },
+  {
+   "id": "hackerone",
+   "name": "HackerOne",
+   "portal_url": "https://jobs.ashbyhq.com/hackerone"
+  },
+  {
+   "id": "mixpanel",
+   "name": "Mixpanel",
+   "portal_url": "https://boards.greenhouse.io/mixpanel"
+  },
+  {
+   "id": "launchdarkly",
+   "name": "LaunchDarkly",
+   "portal_url": "https://boards.greenhouse.io/launchdarkly"
+  },
+  {
+   "id": "neo4j",
+   "name": "Neo4j",
+   "portal_url": "https://boards.greenhouse.io/neo4j"
+  },
+  {
+   "id": "duolingo",
+   "name": "Duolingo",
+   "portal_url": "https://boards.greenhouse.io/duolingo"
+  },
+  {
+   "id": "pingidentity",
+   "name": "Ping Identity",
+   "portal_url": "https://boards.greenhouse.io/pingidentity"
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "portal_url": "https://jobs.ashbyhq.com/zapier"
+  }
+ ]
+}

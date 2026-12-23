@@ -1,0 +1,481 @@
+{
+ "linkedin": {
+  "company_terms": [
+   "vice president",
+   "VP",
+   "AVP",
+   "director",
+   "head of"
+  ],
+  "max_pages_company": 2,
+  "max_pages_skill": 6,
+  "rotate": 3,
+  "company_name_reject": "stadium|plaza|foundation|chapter|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|ayco|\\bpage\\b|fort ?,|alumni|\\bfans?\\b|recruit",
+  "skill_queries": [
+   {
+    "id": "S01",
+    "set": "Level × tool",
+    "label": "VP / SVP + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Python\""
+   },
+   {
+    "id": "S02",
+    "set": "Level × tool",
+    "label": "AVP + Python",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Python\""
+   },
+   {
+    "id": "S03",
+    "set": "Level × tool",
+    "label": "Director + Python",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Python\""
+   },
+   {
+    "id": "S04",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + Python",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Python\""
+   },
+   {
+    "id": "S05",
+    "set": "Level × tool",
+    "label": "VP / SVP + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"SQL\""
+   },
+   {
+    "id": "S06",
+    "set": "Level × tool",
+    "label": "AVP + SQL",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"SQL\""
+   },
+   {
+    "id": "S07",
+    "set": "Level × tool",
+    "label": "Director + SQL",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"SQL\""
+   },
+   {
+    "id": "S08",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + SQL",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"SQL\""
+   },
+   {
+    "id": "S09",
+    "set": "Level × tool",
+    "label": "VP / SVP + SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"SAS\""
+   },
+   {
+    "id": "S10",
+    "set": "Level × tool",
+    "label": "AVP + SAS",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"SAS\""
+   },
+   {
+    "id": "S11",
+    "set": "Level × tool",
+    "label": "Director + SAS",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"SAS\""
+   },
+   {
+    "id": "S12",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + SAS",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"SAS\""
+   },
+   {
+    "id": "S13",
+    "set": "Level × tool",
+    "label": "VP / SVP + Power BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Power BI\""
+   },
+   {
+    "id": "S14",
+    "set": "Level × tool",
+    "label": "AVP + Power BI",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Power BI\""
+   },
+   {
+    "id": "S15",
+    "set": "Level × tool",
+    "label": "Director + Power BI",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Power BI\""
+   },
+   {
+    "id": "S16",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + Power BI",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Power BI\""
+   },
+   {
+    "id": "S17",
+    "set": "Level × tool",
+    "label": "VP / SVP + Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Tableau\""
+   },
+   {
+    "id": "S18",
+    "set": "Level × tool",
+    "label": "AVP + Tableau",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Tableau\""
+   },
+   {
+    "id": "S19",
+    "set": "Level × tool",
+    "label": "Director + Tableau",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Tableau\""
+   },
+   {
+    "id": "S20",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + Tableau",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Tableau\""
+   },
+   {
+    "id": "S21",
+    "set": "Level × tool",
+    "label": "VP / SVP + Advanced Excel",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")"
+   },
+   {
+    "id": "S22",
+    "set": "Level × tool",
+    "label": "AVP + Advanced Excel",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")"
+   },
+   {
+    "id": "S23",
+    "set": "Level × tool",
+    "label": "Director + Advanced Excel",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")"
+   },
+   {
+    "id": "S24",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + Advanced Excel",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")"
+   },
+   {
+    "id": "S25",
+    "set": "Level × tool",
+    "label": "VP / SVP + Dashboards",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S26",
+    "set": "Level × tool",
+    "label": "AVP + Dashboards",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S27",
+    "set": "Level × tool",
+    "label": "Director + Dashboards",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S28",
+    "set": "Level × tool",
+    "label": "Associate Director / Head + Dashboards",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S29",
+    "set": "Role themes",
+    "label": "Data & analytics leaders",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND (\"Data Analytics\" OR \"Business Intelligence\" OR \"Data Science\")"
+   },
+   {
+    "id": "S30",
+    "set": "Role themes",
+    "label": "Risk analytics leaders",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Risk Analytics\" OR \"Credit Risk\" OR \"Model Risk\")"
+   },
+   {
+    "id": "S31",
+    "set": "Role themes",
+    "label": "Finance & reporting leaders",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Financial Reporting\" OR \"FP&A\" OR \"Regulatory Reporting\" OR \"MIS\")"
+   },
+   {
+    "id": "S32",
+    "set": "Role themes",
+    "label": "Data governance leaders",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Data Governance\" OR \"Data Quality\" OR \"Data Management\")"
+   },
+   {
+    "id": "S33",
+    "set": "Role themes",
+    "label": "Product & strategy analytics",
+    "keywords": "(\"Director\" OR \"Head of\" OR \"Associate Director\" OR \"VP\") AND (\"Product Analytics\" OR \"Strategy\" OR \"Business Analytics\")"
+   },
+   {
+    "id": "S34",
+    "set": "Role themes",
+    "label": "Fraud & AML analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Fraud\" OR \"AML\" OR \"Financial Crime\") AND (\"SQL\" OR \"Python\" OR \"SAS\")"
+   },
+   {
+    "id": "S35",
+    "set": "Role themes",
+    "label": "Operations & transformation",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Transformation\" OR \"Business Analyst\" OR \"Operations\") AND (\"SQL\" OR \"Tableau\" OR \"Power BI\")"
+   },
+   {
+    "id": "S36",
+    "set": "Role themes",
+    "label": "Marketing & customer analytics",
+    "keywords": "(\"Director\" OR \"Head of\" OR \"VP\" OR \"AVP\") AND (\"Marketing Analytics\" OR \"Customer Analytics\" OR \"Commercial Analytics\")"
+   }
+  ]
+ },
+ "indeed": {
+  "max_pages": 4,
+  "queries": [
+   {
+    "id": "I01",
+    "label": "Vice President titles",
+    "keywords": "title:(\"vice president\")"
+   },
+   {
+    "id": "I02",
+    "label": "VP, SVP and EVP titles",
+    "keywords": "title:(VP OR SVP OR EVP)"
+   },
+   {
+    "id": "I03",
+    "label": "AVP and DVP titles",
+    "keywords": "title:(AVP OR DVP)"
+   },
+   {
+    "id": "I04",
+    "label": "Assistant and associate VP titles",
+    "keywords": "title:(\"assistant vice president\" OR \"associate vice president\" OR \"deputy vice president\")"
+   },
+   {
+    "id": "I05",
+    "label": "Senior and executive VP titles",
+    "keywords": "title:(\"senior vice president\" OR \"executive vice president\")"
+   },
+   {
+    "id": "I06",
+    "label": "Director titles",
+    "keywords": "title:(director)"
+   },
+   {
+    "id": "I07",
+    "label": "Associate and assistant director titles",
+    "keywords": "title:(\"associate director\" OR \"assistant director\" OR \"deputy director\")"
+   },
+   {
+    "id": "I08",
+    "label": "Managing, executive and senior director titles",
+    "keywords": "title:(\"managing director\" OR \"executive director\" OR \"senior director\")"
+   },
+   {
+    "id": "I09",
+    "label": "Head of titles",
+    "keywords": "title:(\"head of\")"
+   },
+   {
+    "id": "I10",
+    "label": "VP titles naming a tool",
+    "keywords": "title:(\"vice president\" OR VP OR AVP OR SVP) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)"
+   },
+   {
+    "id": "I11",
+    "label": "Director and head titles naming a tool",
+    "keywords": "title:(director OR \"head of\") (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)"
+   },
+   {
+    "id": "I12",
+    "label": "Grade stated in the description",
+    "keywords": "(\"corporate title\" OR \"vice president expectations\") (\"vice president\" OR VP OR AVP OR director) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)"
+   }
+  ]
+ },
+ "naukri": {
+  "skill_searches": [
+   {
+    "label": "VP + SQL / Python",
+    "k": "vice president sql python",
+    "experience": 10
+   },
+   {
+    "label": "VP data analytics",
+    "k": "vice president data analytics",
+    "experience": 10
+   },
+   {
+    "label": "AVP + SQL",
+    "k": "assistant vice president sql",
+    "experience": 8
+   },
+   {
+    "label": "AVP + SAS",
+    "k": "avp sas",
+    "experience": 8
+   },
+   {
+    "label": "AVP + Power BI",
+    "k": "avp power bi",
+    "experience": 8
+   },
+   {
+    "label": "Director data analytics",
+    "k": "director data analytics",
+    "experience": 12
+   },
+   {
+    "label": "Director + Power BI / Tableau",
+    "k": "director power bi tableau",
+    "experience": 12
+   },
+   {
+    "label": "Associate Director analytics",
+    "k": "associate director analytics",
+    "experience": 10
+   },
+   {
+    "label": "Head of analytics",
+    "k": "head of analytics",
+    "experience": 12
+   },
+   {
+    "label": "Head of MIS & reporting",
+    "k": "head mis reporting",
+    "experience": 10
+   },
+   {
+    "label": "VP risk analytics",
+    "k": "vice president risk analytics",
+    "experience": 10
+   },
+   {
+    "label": "VP + advanced Excel",
+    "k": "vice president advanced excel",
+    "experience": 10
+   }
+  ]
+ },
+ "manual_platforms": [
+  {
+   "id": "iimjobs",
+   "name": "iimjobs.com",
+   "cadence": "Weekly",
+   "cadence_days": 7,
+   "why": "Senior analytics, finance and consulting roles",
+   "params": "VP / Director / AVP · India",
+   "links": [
+    {
+     "label": "Analytics director",
+     "url": "https://www.iimjobs.com/k/analytics-director-jobs"
+    },
+    {
+     "label": "VP analytics",
+     "url": "https://www.iimjobs.com/k/vp-analytics-jobs"
+    },
+    {
+     "label": "Head of analytics",
+     "url": "https://www.iimjobs.com/k/head-of-analytics-jobs"
+    },
+    {
+     "label": "SAS",
+     "url": "https://www.iimjobs.com/k/sas-jobs"
+    }
+   ]
+  },
+  {
+   "id": "efc",
+   "name": "eFinancialCareers",
+   "cadence": "Weekly",
+   "cadence_days": 7,
+   "why": "Banking and asset-management VP and Director roles",
+   "params": "Analytics, risk and finance · India",
+   "links": [
+    {
+     "label": "Analytics, India",
+     "url": "https://www.efinancialcareers.com/jobs/analytics/in/india"
+    },
+    {
+     "label": "Vice president, India",
+     "url": "https://www.efinancialcareers.com/jobs/vice-president/in/india"
+    }
+   ]
+  },
+  {
+   "id": "instahyre",
+   "name": "Instahyre",
+   "cadence": "Weekly",
+   "cadence_days": 7,
+   "why": "Technology, product and analytics firms",
+   "params": "Director / VP Analytics · India",
+   "links": [
+    {
+     "label": "Analytics leadership",
+     "url": "https://www.instahyre.com/search-jobs/?q=director%20analytics"
+    }
+   ]
+  },
+  {
+   "id": "foundit",
+   "name": "foundit (Monster)",
+   "cadence": "Weekly",
+   "cadence_days": 7,
+   "why": "Broad Indian job board",
+   "params": "VP / AVP with SQL · India",
+   "links": [
+    {
+     "label": "AVP SQL",
+     "url": "https://www.foundit.in/srp/results?query=avp%20sql&locations=India"
+    },
+    {
+     "label": "Director analytics",
+     "url": "https://www.foundit.in/srp/results?query=director%20analytics&locations=India"
+    }
+   ]
+  },
+  {
+   "id": "wellfound",
+   "name": "Wellfound",
+   "cadence": "Weekly",
+   "cadence_days": 7,
+   "why": "Startups hiring heads and directors of data",
+   "params": "Head / Director · India",
+   "links": [
+    {
+     "label": "Head of analytics, India",
+     "url": "https://wellfound.com/jobs?q=head%20of%20analytics&location=india"
+    }
+   ]
+  },
+  {
+   "id": "cutshort",
+   "name": "Cutshort",
+   "cadence": "Monthly",
+   "cadence_days": 30,
+   "why": "Data and analytics leadership roles",
+   "params": "Director / VP Analytics",
+   "links": [
+    {
+     "label": "Analytics leadership",
+     "url": "https://cutshort.io/jobs/analytics-manager-jobs"
+    }
+   ]
+  }
+ ],
+ "schedule": {
+  "cron_utc": "15 2,6,10,14,18,22 * * *",
+  "hours_utc": [
+   2,
+   6,
+   10,
+   14,
+   18,
+   22
+  ],
+  "minute_utc": 15,
+  "label": "Every 4 hours"
+ }
+}

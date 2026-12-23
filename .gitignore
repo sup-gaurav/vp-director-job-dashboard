@@ -1,5 +1,5 @@
 __pycache__/
-*.tmp
-diagnostics/
-diagnostic-output/
+*.pyc
+.venv/
+shards/
 .claude/
