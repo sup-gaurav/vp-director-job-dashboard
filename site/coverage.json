@@ -7,10 +7,1269 @@
   "publication"
  ],
  "employers_configured": 108,
- "employer_entries_attempted": 102,
- "employer_listing_scans_with_gaps": 83,
+ "employer_entries_attempted": 108,
+ "employer_listing_scans_with_gaps": 73,
  "board_queries_with_gaps": 157,
  "board_searches": {
+  "linkedin:0": {
+   "query": "\"vice president\" python",
+   "source": "linkedin",
+   "state": "deferred_rate_limit",
+   "windows": 1,
+   "observations": 10,
+   "errors": {
+    "linkedin": "response status code 429 (blocked: use a proxy)"
+   },
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:1": {
+   "query": "\"director\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:2": {
+   "query": "\"assistant vice president\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:3": {
+   "query": "\"associate director\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:4": {
+   "query": "\"AVP\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:5": {
+   "query": "\"senior vice president\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:6": {
+   "query": "\"head of\" python",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:7": {
+   "query": "\"vice president\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:8": {
+   "query": "\"director\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:9": {
+   "query": "\"assistant vice president\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:10": {
+   "query": "\"associate director\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:11": {
+   "query": "\"AVP\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:12": {
+   "query": "\"senior vice president\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:13": {
+   "query": "\"head of\" sql",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:14": {
+   "query": "\"vice president\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:15": {
+   "query": "\"director\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:16": {
+   "query": "\"assistant vice president\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:17": {
+   "query": "\"associate director\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:18": {
+   "query": "\"AVP\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:19": {
+   "query": "\"senior vice president\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:20": {
+   "query": "\"head of\" power bi",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:21": {
+   "query": "\"vice president\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:22": {
+   "query": "\"director\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:23": {
+   "query": "\"assistant vice president\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:24": {
+   "query": "\"associate director\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:25": {
+   "query": "\"AVP\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:26": {
+   "query": "\"senior vice president\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:27": {
+   "query": "\"head of\" sas",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:28": {
+   "query": "\"vice president\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:29": {
+   "query": "\"director\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:30": {
+   "query": "\"assistant vice president\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:31": {
+   "query": "\"associate director\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:32": {
+   "query": "\"AVP\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:33": {
+   "query": "\"senior vice president\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:34": {
+   "query": "\"head of\" tableau",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:35": {
+   "query": "\"vice president\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:36": {
+   "query": "\"director\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:37": {
+   "query": "\"assistant vice president\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:38": {
+   "query": "\"associate director\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:39": {
+   "query": "\"AVP\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:40": {
+   "query": "\"senior vice president\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:41": {
+   "query": "\"head of\" advanced excel",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:42": {
+   "query": "\"vice president\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:43": {
+   "query": "\"director\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:44": {
+   "query": "\"assistant vice president\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:45": {
+   "query": "\"associate director\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:46": {
+   "query": "\"AVP\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:47": {
+   "query": "\"senior vice president\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:48": {
+   "query": "\"head of\" dashboard",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:49": {
+   "query": "Citi vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:50": {
+   "query": "JPMorganChase vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:51": {
+   "query": "HSBC vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:52": {
+   "query": "Barclays vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:53": {
+   "query": "Wells Fargo vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:54": {
+   "query": "Deutsche Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:55": {
+   "query": "Goldman Sachs vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:56": {
+   "query": "Morgan Stanley vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:57": {
+   "query": "Bank of America vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:58": {
+   "query": "Standard Chartered vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:59": {
+   "query": "UBS vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:60": {
+   "query": "BNP Paribas vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:61": {
+   "query": "Societe Generale vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:62": {
+   "query": "NatWest Group vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:63": {
+   "query": "DBS Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:64": {
+   "query": "MUFG vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:65": {
+   "query": "Nomura vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:66": {
+   "query": "Macquarie Group vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:67": {
+   "query": "BNY vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:68": {
+   "query": "State Street vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:69": {
+   "query": "Northern Trust vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:70": {
+   "query": "American Express vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:71": {
+   "query": "Synchrony vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:72": {
+   "query": "Capital One vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:73": {
+   "query": "ANZ vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:74": {
+   "query": "BlackRock vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:75": {
+   "query": "HDFC Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:76": {
+   "query": "ICICI Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:77": {
+   "query": "Axis Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:78": {
+   "query": "Kotak Mahindra Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:79": {
+   "query": "State Bank of India vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:80": {
+   "query": "IDFC FIRST Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:81": {
+   "query": "YES BANK vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:82": {
+   "query": "Federal Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:83": {
+   "query": "IDBI Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:84": {
+   "query": "RBL Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:85": {
+   "query": "AU Small Finance Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:86": {
+   "query": "Equitas Small Finance Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:87": {
+   "query": "Ujjivan Small Finance Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:88": {
+   "query": "Bandhan Bank vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:89": {
+   "query": "SBI Card vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:90": {
+   "query": "Bajaj Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:91": {
+   "query": "Tata Capital vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:92": {
+   "query": "Aditya Birla Capital vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:93": {
+   "query": "Piramal Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:94": {
+   "query": "Shriram Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:95": {
+   "query": "Cholamandalam Investment and Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:96": {
+   "query": "L&T Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:97": {
+   "query": "PNB Housing Finance vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:98": {
+   "query": "Home Credit India vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:99": {
+   "query": "Credit Saison India vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:100": {
+   "query": "PayU vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:101": {
+   "query": "PayPal vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:102": {
+   "query": "OakNorth vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:103": {
+   "query": "Zeta vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:104": {
+   "query": "PhonePe vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:105": {
+   "query": "Paytm One97 vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:106": {
+   "query": "Moneyview vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:107": {
+   "query": "Navi vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:108": {
+   "query": "Fibe vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:109": {
+   "query": "SMFG India Credit vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:110": {
+   "query": "CRED vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:111": {
+   "query": "slice vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:112": {
+   "query": "Lendingkart vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:113": {
+   "query": "Perfios vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:114": {
+   "query": "Ford Motor Company vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:115": {
+   "query": "EXL vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:116": {
+   "query": "Evalueserve vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:117": {
+   "query": "Accenture vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:118": {
+   "query": "Deloitte vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:119": {
+   "query": "EY vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:120": {
+   "query": "KPMG vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:121": {
+   "query": "PwC vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:122": {
+   "query": "Capco vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:123": {
+   "query": "ZS vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:124": {
+   "query": "Fractal vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:125": {
+   "query": "Tiger Analytics vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:126": {
+   "query": "LatentView Analytics vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:127": {
+   "query": "Genpact vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:128": {
+   "query": "TCS vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:129": {
+   "query": "Cognizant vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:130": {
+   "query": "Infosys vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:131": {
+   "query": "Wipro vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:132": {
+   "query": "Capgemini vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:133": {
+   "query": "IBM vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:134": {
+   "query": "Crowe vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:135": {
+   "query": "Tredence vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:136": {
+   "query": "SG Analytics vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:137": {
+   "query": "Acuity Analytics vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:138": {
+   "query": "Acies vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:139": {
+   "query": "Moody's vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:140": {
+   "query": "Fitch Group vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:141": {
+   "query": "S&P Global vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:142": {
+   "query": "CRISIL vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:143": {
+   "query": "ICRA vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:144": {
+   "query": "CARE Ratings vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:145": {
+   "query": "Experian vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:146": {
+   "query": "Equifax vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:147": {
+   "query": "TransUnion vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:148": {
+   "query": "FICO vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:149": {
+   "query": "LSEG vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:150": {
+   "query": "Broadridge vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:151": {
+   "query": "Target vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:152": {
+   "query": "Adobe vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:153": {
+   "query": "Salesforce vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:154": {
+   "query": "Sun Life vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:155": {
+   "query": "Nasdaq vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
+  "linkedin:156": {
+   "query": "Workday vice president",
+   "source": "linkedin",
+   "windows": 0,
+   "observations": 0,
+   "state": "deferred_rate_limit",
+   "retry_not_before": "2026-12-23T05:01:22.094037+00:00"
+  },
   "indeed:0": {
    "query": "title:(\"vice president\")",
    "source": "indeed",
@@ -94,1315 +1353,17 @@
    "state": "empty_terminal_observed",
    "windows": 1,
    "observations": 5
-  },
-  "linkedin:0": {
-   "query": "\"vice president\" python",
-   "source": "linkedin",
-   "state": "deferred_rate_limit",
-   "windows": 2,
-   "observations": 35,
-   "errors": {
-    "linkedin": "response status code 429 (blocked: use a proxy)"
-   },
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:1": {
-   "query": "\"director\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:2": {
-   "query": "\"assistant vice president\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:3": {
-   "query": "\"associate director\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:4": {
-   "query": "\"AVP\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:5": {
-   "query": "\"senior vice president\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:6": {
-   "query": "\"head of\" python",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:7": {
-   "query": "\"vice president\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:8": {
-   "query": "\"director\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:9": {
-   "query": "\"assistant vice president\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:10": {
-   "query": "\"associate director\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:11": {
-   "query": "\"AVP\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:12": {
-   "query": "\"senior vice president\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:13": {
-   "query": "\"head of\" sql",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:14": {
-   "query": "\"vice president\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:15": {
-   "query": "\"director\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:16": {
-   "query": "\"assistant vice president\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:17": {
-   "query": "\"associate director\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:18": {
-   "query": "\"AVP\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:19": {
-   "query": "\"senior vice president\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:20": {
-   "query": "\"head of\" power bi",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:21": {
-   "query": "\"vice president\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:22": {
-   "query": "\"director\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:23": {
-   "query": "\"assistant vice president\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:24": {
-   "query": "\"associate director\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:25": {
-   "query": "\"AVP\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:26": {
-   "query": "\"senior vice president\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:27": {
-   "query": "\"head of\" sas",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:28": {
-   "query": "\"vice president\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:29": {
-   "query": "\"director\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:30": {
-   "query": "\"assistant vice president\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:31": {
-   "query": "\"associate director\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:32": {
-   "query": "\"AVP\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:33": {
-   "query": "\"senior vice president\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:34": {
-   "query": "\"head of\" tableau",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:35": {
-   "query": "\"vice president\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:36": {
-   "query": "\"director\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:37": {
-   "query": "\"assistant vice president\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:38": {
-   "query": "\"associate director\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:39": {
-   "query": "\"AVP\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:40": {
-   "query": "\"senior vice president\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:41": {
-   "query": "\"head of\" advanced excel",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:42": {
-   "query": "\"vice president\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:43": {
-   "query": "\"director\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:44": {
-   "query": "\"assistant vice president\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:45": {
-   "query": "\"associate director\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:46": {
-   "query": "\"AVP\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:47": {
-   "query": "\"senior vice president\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:48": {
-   "query": "\"head of\" dashboard",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:49": {
-   "query": "Citi vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:50": {
-   "query": "JPMorganChase vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:51": {
-   "query": "HSBC vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:52": {
-   "query": "Barclays vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:53": {
-   "query": "Wells Fargo vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:54": {
-   "query": "Deutsche Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:55": {
-   "query": "Goldman Sachs vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:56": {
-   "query": "Morgan Stanley vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:57": {
-   "query": "Bank of America vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:58": {
-   "query": "Standard Chartered vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:59": {
-   "query": "UBS vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:60": {
-   "query": "BNP Paribas vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:61": {
-   "query": "Societe Generale vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:62": {
-   "query": "NatWest Group vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:63": {
-   "query": "DBS Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:64": {
-   "query": "MUFG vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:65": {
-   "query": "Nomura vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:66": {
-   "query": "Macquarie Group vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:67": {
-   "query": "BNY vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:68": {
-   "query": "State Street vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:69": {
-   "query": "Northern Trust vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:70": {
-   "query": "American Express vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:71": {
-   "query": "Synchrony vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:72": {
-   "query": "Capital One vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:73": {
-   "query": "ANZ vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:74": {
-   "query": "BlackRock vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:75": {
-   "query": "HDFC Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:76": {
-   "query": "ICICI Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:77": {
-   "query": "Axis Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:78": {
-   "query": "Kotak Mahindra Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:79": {
-   "query": "State Bank of India vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:80": {
-   "query": "IDFC FIRST Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:81": {
-   "query": "YES BANK vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:82": {
-   "query": "Federal Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:83": {
-   "query": "IDBI Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:84": {
-   "query": "RBL Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:85": {
-   "query": "AU Small Finance Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:86": {
-   "query": "Equitas Small Finance Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:87": {
-   "query": "Ujjivan Small Finance Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:88": {
-   "query": "Bandhan Bank vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:89": {
-   "query": "SBI Card vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:90": {
-   "query": "Bajaj Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:91": {
-   "query": "Tata Capital vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:92": {
-   "query": "Aditya Birla Capital vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:93": {
-   "query": "Piramal Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:94": {
-   "query": "Shriram Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:95": {
-   "query": "Cholamandalam Investment and Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:96": {
-   "query": "L&T Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:97": {
-   "query": "PNB Housing Finance vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:98": {
-   "query": "Home Credit India vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:99": {
-   "query": "Credit Saison India vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:100": {
-   "query": "PayU vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:101": {
-   "query": "PayPal vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:102": {
-   "query": "OakNorth vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:103": {
-   "query": "Zeta vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:104": {
-   "query": "PhonePe vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:105": {
-   "query": "Paytm One97 vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:106": {
-   "query": "Moneyview vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:107": {
-   "query": "Navi vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:108": {
-   "query": "Fibe vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:109": {
-   "query": "SMFG India Credit vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:110": {
-   "query": "CRED vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:111": {
-   "query": "slice vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:112": {
-   "query": "Lendingkart vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:113": {
-   "query": "Perfios vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:114": {
-   "query": "Ford Motor Company vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:115": {
-   "query": "EXL vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:116": {
-   "query": "Evalueserve vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:117": {
-   "query": "Accenture vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:118": {
-   "query": "Deloitte vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:119": {
-   "query": "EY vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:120": {
-   "query": "KPMG vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:121": {
-   "query": "PwC vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:122": {
-   "query": "Capco vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:123": {
-   "query": "ZS vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:124": {
-   "query": "Fractal vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:125": {
-   "query": "Tiger Analytics vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:126": {
-   "query": "LatentView Analytics vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:127": {
-   "query": "Genpact vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:128": {
-   "query": "TCS vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:129": {
-   "query": "Cognizant vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:130": {
-   "query": "Infosys vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:131": {
-   "query": "Wipro vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:132": {
-   "query": "Capgemini vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:133": {
-   "query": "IBM vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:134": {
-   "query": "Crowe vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:135": {
-   "query": "Tredence vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:136": {
-   "query": "SG Analytics vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:137": {
-   "query": "Acuity Analytics vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:138": {
-   "query": "Acies vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:139": {
-   "query": "Moody's vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:140": {
-   "query": "Fitch Group vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:141": {
-   "query": "S&P Global vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:142": {
-   "query": "CRISIL vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:143": {
-   "query": "ICRA vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:144": {
-   "query": "CARE Ratings vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:145": {
-   "query": "Experian vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:146": {
-   "query": "Equifax vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:147": {
-   "query": "TransUnion vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:148": {
-   "query": "FICO vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:149": {
-   "query": "LSEG vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:150": {
-   "query": "Broadridge vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:151": {
-   "query": "Target vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:152": {
-   "query": "Adobe vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:153": {
-   "query": "Salesforce vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:154": {
-   "query": "Sun Life vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:155": {
-   "query": "Nasdaq vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
-  },
-  "linkedin:156": {
-   "query": "Workday vice president",
-   "source": "linkedin",
-   "windows": 0,
-   "observations": 0,
-   "state": "deferred_rate_limit",
-   "retry_not_before": "2026-12-23T04:42:56.000007+00:00"
   }
  },
  "employers": {
-  "HSBC": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 30,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Nomura": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 168,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "BNY": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 50,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "ANZ": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 17,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Tata Capital": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 25,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "EXL": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 100,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "EY": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 558,
-   "issues": [],
+  "Citi": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 14,
+   "returned_observations": 6,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
   "JPMorganChase": {
@@ -1415,144 +1376,64 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Deloitte": {
+  "HSBC": {
    "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
-   "returned_observations": 346,
+   "returned_observations": 30,
    "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "KPMG": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 75,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Capgemini": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 50,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Citi": {
+  "Barclays": {
    "state": "completed_with_gaps",
-   "urls_inspected": 14,
-   "returned_observations": 6,
+   "urls_inspected": 34,
+   "returned_observations": 32,
+   "issues": [
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Wells Fargo": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 61,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Deutsche Bank": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 100,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Goldman Sachs": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
    "issues": [
     "pagination_not_verified",
-    "rate_limited:citi.wd5.myworkdayjobs.com"
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Morgan Stanley": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
   "Bank of America": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 7,
-   "returned_observations": 2,
-   "issues": [
-    "pagination_not_verified",
-    "rate_limited:ghr.wd1.myworkdayjobs.com"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Societe Generale": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Axis Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "YES BANK": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "AU Small Finance Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "SBI Card": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Piramal Finance": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "PNB Housing Finance": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 2,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Paytm One97": {
    "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
-   "returned_observations": 185,
+   "returned_observations": 6,
    "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "SMFG India Credit": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Perfios": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Accenture": {
+  "Standard Chartered": {
    "state": "completed_with_gaps",
    "urls_inspected": 2,
    "returned_observations": 0,
@@ -1561,7 +1442,7 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Tiger Analytics": {
+  "UBS": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -1571,27 +1452,7 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Cognizant": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "IBM": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Acuity Analytics": {
+  "BNP Paribas": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -1601,17 +1462,7 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "S&P Global": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "ConnectTimeout",
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Experian": {
+  "Societe Generale": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -1631,6 +1482,27 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "DBS Bank": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 2,
+   "returned_observations": 80,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "MUFG": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 80,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Nomura": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 168,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Macquarie Group": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
@@ -1641,113 +1513,14 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "American Express": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "BlackRock": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 5,
-   "returned_observations": 4,
-   "issues": [
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Kotak Mahindra Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Federal Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Equitas Small Finance Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "PermissionError",
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Bajaj Finance": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 2,
-   "returned_observations": 0,
-   "issues": [
-    "PermissionError",
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Shriram Finance": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Home Credit India": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "OakNorth": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 59,
-   "returned_observations": 0,
-   "issues": [
-    "PermissionError",
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Moneyview": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "CRED": {
+  "BNY": {
    "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
-   "returned_observations": 15,
+   "returned_observations": 50,
    "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Ford Motor Company": {
+  "State Street": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -1757,77 +1530,14 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Capco": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
+  "Northern Trust": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 2,
+   "returned_observations": 60,
+   "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "LatentView Analytics": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Infosys": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Acies": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "CRISIL": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Equifax": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Goldman Sachs": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "UBS": {
+  "American Express": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -1847,117 +1557,21 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "HDFC Bank": {
-   "state": "completed_with_gaps",
+  "Capital One": {
+   "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
+   "returned_observations": 8,
+   "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "State Bank of India": {
-   "state": "completed_with_gaps",
+  "ANZ": {
+   "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
+   "returned_observations": 17,
+   "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "IDBI Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "PermissionError",
-    "pagination_not_verified"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Ujjivan Small Finance Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Cholamandalam Investment and Finance": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Zeta": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Navi": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "slice": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "ZS": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Wipro": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Tredence": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Moody's": {
+  "BlackRock": {
    "state": "completed_with_gaps",
    "urls_inspected": 5,
    "returned_observations": 4,
@@ -1966,47 +1580,7 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "ICRA": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Barclays": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 34,
-   "returned_observations": 16,
-   "issues": [
-    "pagination_not_verified",
-    "rate_limited:barclays.wd3.myworkdayjobs.com"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Morgan Stanley": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "BNP Paribas": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 1,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified",
-    "requires_source_specific_adapter"
-   ],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "State Street": {
+  "HDFC Bank": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -2026,6 +1600,36 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "Axis Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Kotak Mahindra Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "State Bank of India": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "IDFC FIRST Bank": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
@@ -2033,6 +1637,36 @@
    "issues": [
     "pagination_not_verified",
     "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "YES BANK": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "ReadTimeout",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Federal Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "IDBI Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
@@ -2046,6 +1680,36 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "AU Small Finance Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Equitas Small Finance Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Ujjivan Small Finance Bank": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Bandhan Bank": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
@@ -2056,13 +1720,70 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "SBI Card": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Bajaj Finance": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 2,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Tata Capital": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 25,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Aditya Birla Capital": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
    "issues": [
-    "ReadTimeout",
-    "pagination_not_verified"
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Piramal Finance": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Shriram Finance": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Cholamandalam Investment and Finance": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
@@ -2076,12 +1797,67 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "PNB Housing Finance": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 2,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Home Credit India": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Credit Saison India": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 31,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "PayU": {
    "state": "completed_with_gaps",
    "urls_inspected": 2,
    "returned_observations": 0,
    "issues": [
+    "PermissionError",
     "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "PayPal": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 58,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "OakNorth": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 59,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Zeta": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
@@ -2095,7 +1871,61 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "Paytm One97": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 185,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Moneyview": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Navi": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Fibe": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "SMFG India Credit": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "CRED": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 15,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "slice": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
@@ -2115,6 +1945,33 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "Perfios": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Ford Motor Company": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "EXL": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 100,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Evalueserve": {
    "state": "completed_with_gaps",
    "urls_inspected": 2,
@@ -2124,13 +1981,168 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "Accenture": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 2,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Deloitte": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 347,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "EY": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 558,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "KPMG": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 75,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "PwC": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 60,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Capco": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "ZS": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Fractal": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 60,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Tiger Analytics": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "LatentView Analytics": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Genpact": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 320,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "TCS": {
    "state": "completed_with_gaps",
    "urls_inspected": 1,
    "returned_observations": 0,
    "issues": [
-    "HTTPError:403",
+    "PermissionError",
     "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Cognizant": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Infosys": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Wipro": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Capgemini": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 50,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "IBM": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Crowe": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 51,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Tredence": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
@@ -2144,11 +2156,70 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
+  "Acuity Analytics": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "PermissionError",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Acies": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Moody's": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 5,
+   "returned_observations": 4,
+   "issues": [
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
   "Fitch Group": {
    "state": "completed_with_gaps",
    "urls_inspected": 11,
    "returned_observations": 10,
    "issues": [
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "S&P Global": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "ConnectTimeout",
+    "pagination_not_verified"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "CRISIL": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "ICRA": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "HTTPError:404",
     "pagination_not_verified"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
@@ -2163,135 +2234,95 @@
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Wells Fargo": {
-   "state": "exhausted_accessible_listing",
+  "Experian": {
+   "state": "completed_with_gaps",
    "urls_inspected": 1,
-   "returned_observations": 61,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Deutsche Bank": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
    "returned_observations": 0,
    "issues": [
-    "rate_limited:db.wd3.myworkdayjobs.com"
-   ]
-  },
-  "Standard Chartered": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 2,
-   "returned_observations": 0,
-   "issues": [
-    "pagination_not_verified"
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
    ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "DBS Bank": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 2,
-   "returned_observations": 80,
-   "issues": [],
+  "Equifax": {
+   "state": "completed_with_gaps",
+   "urls_inspected": 1,
+   "returned_observations": 0,
+   "issues": [
+    "pagination_not_verified",
+    "requires_source_specific_adapter"
+   ],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "MUFG": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:mufgub.wd3.myworkdayjobs.com"
-   ]
-  },
-  "Northern Trust": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:ntrs.wd1.myworkdayjobs.com"
-   ]
-  },
-  "Capital One": {
+  "TransUnion": {
    "state": "exhausted_accessible_listing",
    "urls_inspected": 1,
    "returned_observations": 8,
    "issues": [],
    "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
-  "Credit Saison India": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 31,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "PayPal": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 58,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "PwC": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:pwc.wd3.myworkdayjobs.com"
-   ]
-  },
-  "Fractal": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:fractal.wd1.myworkdayjobs.com"
-   ]
-  },
-  "Genpact": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 320,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "Crowe": {
-   "state": "exhausted_accessible_listing",
-   "urls_inspected": 1,
-   "returned_observations": 51,
-   "issues": [],
-   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
-  },
-  "TransUnion": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:transunion.wd5.myworkdayjobs.com"
-   ]
-  },
   "FICO": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:fico.wd1.myworkdayjobs.com"
-   ]
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 6,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
   "LSEG": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:lseg.wd3.myworkdayjobs.com"
-   ]
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 60,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   },
   "Broadridge": {
-   "state": "completed_with_gaps",
-   "urls_inspected": 0,
-   "returned_observations": 0,
-   "issues": [
-    "rate_limited:broadridge.wd5.myworkdayjobs.com"
-   ]
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 30,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Target": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 59,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Adobe": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 57,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Salesforce": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 60,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Sun Life": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 6,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Nasdaq": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 2,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
+  },
+  "Workday": {
+   "state": "exhausted_accessible_listing",
+   "urls_inspected": 1,
+   "returned_observations": 19,
+   "issues": [],
+   "note": "HTML discovery uses structured JobPosting data and observed links; unhandled dynamic portals are coverage gaps, not zero vacancies"
   }
  },
  "coverage_complete": false,

@@ -4,14 +4,16 @@
 - Capital Markets Credit Risk Manager, SVP (Hybrid) | Citi | Power BI, Tableau, Dashboarding, Advanced Excel | https://jobs.citi.com/job/mumbai/capital-markets-credit-risk-manager-svp-hybrid/287/102849938912
 - Manager/AVP - Senior Data Engineer | Macquarie Group | Python, SQL, Power BI | https://in.indeed.com/viewjob?jk=50d9a1f992bef20b
 - Asset & Wealth Management- RE Valuations - Vice President- Bengaluru | Goldman Sachs | Power BI, Tableau, Advanced Excel | https://in.indeed.com/viewjob?jk=db44fb3715436e57
-- Data Analytics & Platform Strategy Lead, VP | Deutsche Bank | Dashboarding, Looker, Cloud warehouse | https://in.indeed.com/viewjob?jk=426118416406776a
+- Data Analytics & Platform Strategy Lead, VP | Deutsche Bank | Dashboarding, Looker, Cloud warehouse | https://db.wd3.myworkdayjobs.com/DBWebsite/job/do-not-use-Bangalore-Velankani-Tech-Park/Data-Analytics---Platform-Strategy-Lead--VP_R0451697-1
 - Vice President - Credit Analytics | OakNorth | Advanced Excel | https://in.indeed.com/viewjob?jk=86bf3c4b3877274b
 - Assistant Vice President - Sustainability - Wholesale Non Financial Risk | HSBC | Power BI, Dashboarding, Advanced Excel, Qlik | https://in.indeed.com/viewjob?jk=e7f26abd5b93e034
 - Data Risk Management – AVP | Barclays | Dashboarding | https://search.jobs.barclays/job/noida/data-risk-management-avp/13015/94817767152
 - Data Risk Management – AVP | Barclays | Dashboarding | https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Noida-Candor-TechSpace/Data---Records-Business-Partner-AVP_JR-0000111706/apply
 - Vice President, Business & Change Manager – Wealth Regulatory Reporting Operations | Citi | SQL, Dashboarding | https://in.indeed.com/viewjob?jk=a9f3bab911882218
 - Assistant Vice President | EXL | Power BI, Advanced Excel | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/23997
+- Assistant Vice President_Global Financial Crimes Compliance Testing | MUFG | Python | https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/MUFG-Global-Service-Private-Ltd---Bengaluru-BCIT/Assistant-Vice-President-Global-Financial-Crimes-Compliance-Testing_10081657-WD-1
 - Associate Director, Data & Analytics | Invesco | Snowflake, Databricks, Cloud warehouse | https://in.indeed.com/viewjob?jk=607ce31bfbf4c880
+- Forward Deployed Engineer- Assistant Vice President | MUFG | Python, SQL | https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/MUFG-Global-Service-Private-Ltd---Bengaluru-BCIT/Forward-Deployed-Engineer--Assistant-Vice-President_10081665-WD-1
 - T&T | Engineering | Associate Director | Azure Databricks | Bengaluru | Deloitte | Power BI, Databricks, Cloud warehouse | https://southasiacareers.deloitte.com/job/Bengaluru-T&T-Engineering-Associate-Director-Azure-Databricks-Bengaluru/61793944
 - Vice President | Nomura | Advanced Excel, VBA | https://careers.nomura.com/Nomura/job/Mumbai-Vice-President-400076/1460606600
 - AVP, Business Analyst & Change Specialist – Wealth Regulatory Reporting Operations | Citi | SQL, Dashboarding | https://in.indeed.com/viewjob?jk=415a086b8a91316e
@@ -22,7 +24,7 @@
 - Vice President, Full-Stack Engineer | BNY | SQL, Spark | https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/job/83066
 - The Core Engineering-L2-Bengaluru-Vice President-Software Engineering | Goldman Sachs | Python | https://in.indeed.com/viewjob?jk=feadd6e76a68420e
 - AVP, Internal Financial Controls Framework | Standard Chartered Bank | Dashboarding | https://in.indeed.com/viewjob?jk=a776d391eb70d6c5
-- Assistant Vice President, Forward Deployed Engineer | MUFG | Python, SQL | https://in.indeed.com/viewjob?jk=1962de37d374397a
+- Assistant Vice President, Forward Deployed Engineer | MUFG | Python, SQL | https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/MUFG-Global-Service-Private-Ltd---Bengaluru-BCIT/Assistant-Vice-President--Forward-Deployed-Engineer_10081689-WD-3
 - Associate Director | DT Product Architect  | Bengaluru | Engineering | Platform Development & Int | Deloitte | Python | https://southasiacareers.deloitte.com/job/Bengaluru-Associate-Director-DT-Product-Architect-Bengaluru-Engineering-Platform-Development-&-Int/61784644
 - Forward Deployed Engineer- Assistant Vice President | MUFG | Python, SQL | https://in.indeed.com/viewjob?jk=186d2329dc7c23a8
 - Senior Application Support Analyst - Production Support - Assistant Vice President | Citi | Python, SQL | https://in.indeed.com/viewjob?jk=3bfed29207f91807
