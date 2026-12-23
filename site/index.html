@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VP &amp; Director Jobs — Tool-driven, last 48 hours</title>
+<style>
+body{font:15px system-ui;background:#f3f6fb;color:#24334a;max-width:1100px;margin:auto;padding:20px}
+header,article,details{background:white;padding:16px;border-radius:8px;margin:12px 0}
+h1{margin:0 0 8px;font-size:26px}h2{font-size:18px;margin:0 0 6px}a{color:#174b88}
+input,select,button{font:inherit;padding:9px;margin:4px 4px 4px 0;max-width:100%;border:1px solid #b9c5d6;border-radius:6px;background:white;color:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7fb0ec;outline-offset:1px}
+.filters{display:flex;flex-wrap:wrap}.filters input{flex:1 1 180px}
+.notice{background:#fff1cc;padding:14px;border-radius:8px}.muted{font-size:13px;color:#52637b}
+.tabs button[aria-pressed=true]{background:#174b88;border-color:#174b88;color:white}
+.chip{display:inline-block;font-size:13px;padding:3px 9px;margin:0 6px 6px 0;border-radius:12px;background:#e4edf9;color:#174b88}
+.chip.level{background:#174b88;color:white}.chip.hot{background:#1d6b45;color:white}
+article p{margin:6px 0}article.applied{opacity:.65}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid #e3e9f1;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+<header>
+  <h1>VP &amp; Director Jobs — Gaurav Singh</h1>
+  <p>Every job here is VP or Director level, in India, posted in the last 48 hours, and names at least one data tool such as Python, SQL, SAS, Power BI, dashboards or advanced Excel.</p>
+  <p id="status" class="muted">Loading…</p>
+  <a id="runs" href="#">Scan and deployment logs</a>
+</header>
+<p id="funnel" class="muted"></p>
+<div class="tabs" role="group" aria-label="Which list to show">
+  <button id="tab-jobs" aria-pressed="true">Shortlist</button><button id="tab-leads" aria-pressed="false">Tool not confirmed</button>
+</div>
+<p id="leads-note" class="notice" hidden>These are recent VP/Director jobs in India whose description could not be read, mostly from LinkedIn. Open the listing to see whether it asks for Python, SQL, Power BI and so on. They are kept apart because they have not passed the tool rule.</p>
+<div class="filters">
+  <input id="q" aria-label="Search title or company" placeholder="Search title / company">
+  <input id="loc" aria-label="Location" placeholder="Location">
+  <select id="level" aria-label="Level"><option value="">All levels</option></select>
+  <select id="tool" aria-label="Tool"><option value="">Any tool</option></select>
+  <select id="family" aria-label="Job type"><option value="">All job types</option><option value="!Software &amp; IT">All except Software &amp; IT</option></select>
+  <select id="tier" aria-label="Score"><option value="">All score tiers</option><option>hot</option><option>good</option><option>monitor</option><option>stretch</option></select>
+  <button id="refresh">Reload published results</button>
+</div>
+<p id="count" aria-live="polite"></p>
+<main id="jobs"></main>
+<details><summary>Sources checked and what was left out</summary><div id="health" class="scroll"></div></details>
+<script>
+'use strict';
+let jobs=[],leads=[],data={},apps={},view='jobs',expiryTimer;
+const e=id=>document.getElementById(id),APPS='vp-director-applications-v1';
+try{apps=JSON.parse(localStorage.getItem(APPS)||'{}');if(!apps||typeof apps!=='object')apps={}}catch(_){}
+function n(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
+function fresh(j){const f=j.freshness||{},low=Date.parse(f.earliest_possible_at),high=Date.parse(f.latest_possible_at),expiry=Date.parse(f.expires_at),now=Date.now();return f.status==='within_48h'&&Number.isFinite(low)&&Number.isFinite(high)&&Number.isFinite(expiry)&&low<=high&&high<=now&&low>=now-172800000&&now<=expiry}
+function link(text,address){try{const u=new URL(address);if(!['http:','https:'].includes(u.protocol))return null;const a=n('a',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch(_){return null}}
+function sourceName(s){return s==='linkedin'?'LinkedIn':s==='indeed'?'Indeed':(s||'').startsWith('employer:')?'company site':s}
+function options(id,values){const box=e(id),keep=box.value;box.querySelectorAll('option[data-auto]').forEach(o=>o.remove());for(const v of values){const o=n('option',v);o.dataset.auto='1';box.append(o)}box.value=[...box.options].some(o=>o.value===keep)?keep:''}
+function tally(list,pick){const c=new Map();for(const j of list)for(const v of [].concat(pick(j)||[]))c.set(v,(c.get(v)||0)+1);return [...c].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function card(j){
+  const a=n('article',undefined,apps[j.id]?'applied':'');a.append(n('h2',j.title),n('p',[j.company,j.location,j.work_mode].filter(Boolean).join(' · ')));
+  const chips=n('p');chips.append(n('span',j.level,'chip level'));if(j.tier==='hot')chips.append(n('span','Top match','chip hot'));for(const t of j.tools||[])chips.append(n('span',t,'chip'));a.append(chips);
+  if(!(j.tools||[]).length&&(j.matched_queries||[]).length)a.append(n('p','Found by searching: '+j.matched_queries.slice(0,3).join(' · '),'muted'));
+  const day=new Date(j.freshness.evidence_value),posted=Number.isNaN(+day)?j.freshness.evidence_value:day.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:/^\d{4}-\d\d-\d\d$/.test(j.freshness.evidence_value)?'UTC':undefined});
+  a.append(n('p','Posted '+posted+' · '+j.family+' · '+j.match_score+' points ('+j.tier+') · from '+(j.sites||[j.site]).map(sourceName).join(' and ')+(j.level_source==='description'?' · level stated in the description':''),'muted'));
+  const row=n('p'),apply=link('View listing / apply',j.job_url);if(!apply)return null;row.append(apply);
+  const other=j.other_url&&link('Other copy',j.other_url);if(other)row.append(' · ',other);
+  a.append(row);const extra=j.more_openings||[];if(extra.length){const more=n('p',(extra.length+1)+' openings for this role. Others: ','muted');extra.forEach((u,i)=>{const x=link(String(i+2),u);if(x)more.append(x,' ')});a.append(more)}
+  const button=n('button',apps[j.id]?'Applied '+apps[j.id]+' — undo':'Mark applied');button.onclick=()=>{if(apps[j.id])delete apps[j.id];else apps[j.id]=new Date().toLocaleDateString();try{localStorage.setItem(APPS,JSON.stringify(apps))}catch(_){alert('Browser storage unavailable')}render()};a.append(button);return a
+}
+function render(){
+  const shortlist=jobs.filter(fresh),unconfirmed=leads.filter(fresh),current=view==='jobs'?shortlist:unconfirmed;
+  clearTimeout(expiryTimer);const all=shortlist.concat(unconfirmed);if(all.length)expiryTimer=setTimeout(render,Math.max(1,Math.min(...all.map(j=>Date.parse(j.freshness.expires_at)))-Date.now()+1));
+  e('tab-jobs').textContent='Shortlist ('+shortlist.length+')';e('tab-leads').textContent='Tool not confirmed ('+unconfirmed.length+')';for(const k of ['jobs','leads'])e('tab-'+k).setAttribute('aria-pressed',String(view===k));e('leads-note').hidden=view!=='leads';e('tool').disabled=view==='leads';
+  options('level',tally(current,j=>j.level));options('tool',tally(shortlist,j=>j.tools));options('family',tally(current,j=>j.family));
+  const q=e('q').value.toLowerCase(),loc=e('loc').value.toLowerCase(),level=e('level').value,tool=view==='jobs'?e('tool').value:'',family=e('family').value,tier=e('tier').value;
+  const visible=current.filter(j=>(!q||[j.title,j.company].join(' ').toLowerCase().includes(q))&&(!loc||[j.location,j.title].join(' ').toLowerCase().includes(loc))&&(!level||j.level===level)&&(!tool||(j.tools||[]).includes(tool))&&(!family||(family[0]==='!'?j.family!==family.slice(1):j.family===family))&&(!tier||j.tier===tier));
+  e('count').textContent=visible.length===current.length?current.length+(current.length===1?' job':' jobs')+', best match first':visible.length+' of '+current.length+' jobs match your filters';
+  const cards=visible.map(card).filter(Boolean);
+  if(!cards.length)cards.push(n('p',!data.last_scan?'No scan has finished yet. Start one from the scan link above.':current.length?'No jobs match these filters. Clear one to see more.':'No jobs qualify right now. Listings drop off 48 hours after posting, so check again after the next scan.'));
+  e('jobs').replaceChildren(...cards)
+}
+function health(){
+  const box=e('health'),f=data.funnel||{},s=data.sources||{};box.replaceChildren();
+  const table=(head,rows)=>{const t=n('table'),h=n('tr');for(const c of head)h.append(n('th',c));t.append(h);for(const r of rows){const x=n('tr');for(const c of r)x.append(n('td',String(c)));t.append(x)}return t};
+  const names={linkedin:'LinkedIn',indeed:'Indeed'};const rows=Object.entries(s.boards||{}).map(([k,b])=>[names[k]||k,b.searches_done+' of '+b.searches+' searches finished',b.results]);
+  if(s.employers)rows.push(['Company career sites',s.employers.readable+' of '+s.employers.configured+' readable',s.employers.results]);
+  if(rows.length)box.append(n('h2','Sources'),table(['Source','Checked','Listings seen'],rows));
+  if('vp_director_jobs' in f)box.append(n('h2','Why VP/Director jobs were left out'),table(['Reason','Jobs'],[['No qualifying tool named, or not in India',f.no_tool_named_or_not_india],['Qualified, but posted more than 48 hours ago',f.passed_but_date_too_old],['Qualified, but the posting date was unclear',f.passed_but_date_unclear]]));
+  for(const [k,d] of Object.entries(data.deferred_sources||{}))box.append(n('p',(names[k]||k)+' paused partway: '+d.reason+'. The next scan continues from there.','muted'));
+  const more=n('p',undefined,'muted'),a=n('a','Full source-by-source report');a.href='coverage.json';more.append(a);box.append(more);if(data.note)box.append(n('p',data.note,'muted'))
+}
+async function load(){try{const r=await fetch('jobs.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();jobs=Array.isArray(data.jobs)?data.jobs:[];leads=Array.isArray(data.leads)?data.leads:[];
+  e('status').textContent=data.last_scan?'Last scan: '+new Date(data.last_scan).toLocaleString():'No scan has run yet';
+  const f=data.funnel||{};e('funnel').textContent='results_scanned' in f?f.results_scanned.toLocaleString()+' listings scanned → '+f.vp_director_jobs.toLocaleString()+' VP/Director level → '+f.passed_level_tool_india.toLocaleString()+' in India naming a tool → '+f.shortlisted.toLocaleString()+' posted within 48 hours':'';
+  health();render()}catch(x){e('status').textContent='Load error: '+x.message;e('jobs').replaceChildren()}}
+window.load=load;
+for(const k of ['q','loc','level','tool','family','tier'])e(k).oninput=render;
+for(const k of ['jobs','leads'])e('tab-'+k).onclick=()=>{view=k;render()};
+e('refresh').onclick=load;load();setInterval(()=>{if(!document.hidden)render()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});setInterval(load,300000);
+</script>
+<script src="github-scan.js"></script>
+</html>

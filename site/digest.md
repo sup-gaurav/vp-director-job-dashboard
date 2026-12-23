@@ -1,0 +1,45 @@
+# VP / Director jobs that name a data tool, posted in the last 48 hours
+
+- Wealth Lending - Data Governance - Assistant Vice President | Citi | Python, SQL, SAS | https://jobs.citi.com/job/gurgaon/wealth-lending-data-governance-assistant-vice-president/287/104920548192
+- Capital Markets Credit Risk Manager, SVP (Hybrid) | Citi | Power BI, Tableau, Dashboarding, Advanced Excel | https://jobs.citi.com/job/mumbai/capital-markets-credit-risk-manager-svp-hybrid/287/102849938912
+- Manager/AVP - Senior Data Engineer | Macquarie Group | Python, SQL, Power BI | https://in.indeed.com/viewjob?jk=50d9a1f992bef20b
+- Asset & Wealth Management- RE Valuations - Vice President- Bengaluru | Goldman Sachs | Power BI, Tableau, Advanced Excel | https://in.indeed.com/viewjob?jk=db44fb3715436e57
+- Data Analytics & Platform Strategy Lead, VP | Deutsche Bank | Dashboarding, Looker, Cloud warehouse | https://in.indeed.com/viewjob?jk=426118416406776a
+- Vice President - Credit Analytics | OakNorth | Advanced Excel | https://in.indeed.com/viewjob?jk=86bf3c4b3877274b
+- Assistant Vice President - Sustainability - Wholesale Non Financial Risk | HSBC | Power BI, Dashboarding, Advanced Excel, Qlik | https://in.indeed.com/viewjob?jk=e7f26abd5b93e034
+- Data Risk Management – AVP | Barclays | Dashboarding | https://search.jobs.barclays/job/noida/data-risk-management-avp/13015/94817767152
+- Data Risk Management – AVP | Barclays | Dashboarding | https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Noida-Candor-TechSpace/Data---Records-Business-Partner-AVP_JR-0000111706/apply
+- Vice President, Business & Change Manager – Wealth Regulatory Reporting Operations | Citi | SQL, Dashboarding | https://in.indeed.com/viewjob?jk=a9f3bab911882218
+- Assistant Vice President | EXL | Power BI, Advanced Excel | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/23997
+- Associate Director, Data & Analytics | Invesco | Snowflake, Databricks, Cloud warehouse | https://in.indeed.com/viewjob?jk=607ce31bfbf4c880
+- T&T | Engineering | Associate Director | Azure Databricks | Bengaluru | Deloitte | Power BI, Databricks, Cloud warehouse | https://southasiacareers.deloitte.com/job/Bengaluru-T&T-Engineering-Associate-Director-Azure-Databricks-Bengaluru/61793944
+- Vice President | Nomura | Advanced Excel, VBA | https://careers.nomura.com/Nomura/job/Mumbai-Vice-President-400076/1460606600
+- AVP, Business Analyst & Change Specialist – Wealth Regulatory Reporting Operations | Citi | SQL, Dashboarding | https://in.indeed.com/viewjob?jk=415a086b8a91316e
+- Director - Business Consulting PI - TMT - CNS - BC - FINANCE - Chennai | EY | Dashboarding | https://careers.ey.com/ey/job/Chennai-Director-Business-Consulting-PI-TMT-CNS-BC-FINANCE-Chennai-TN-600113/1460086833
+- Lead Systems Engineer (Sapience/Celnois)_Vice President_Software Engineering | Morgan Stanley | Python, SQL | https://in.indeed.com/viewjob?jk=2f5c2322be692096
+- Production Support- Director-Software Prod Management & Reliability Engineering | Morgan Stanley | Python, SQL | https://in.indeed.com/viewjob?jk=6d619c8dc31c570a
+- Senior Application Support Analyst - Production Support - Vice President | Citi | Python, SQL | https://in.indeed.com/viewjob?jk=d8dbed7a0aaaeeaf
+- Vice President, Full-Stack Engineer | BNY | SQL, Spark | https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/job/83066
+- The Core Engineering-L2-Bengaluru-Vice President-Software Engineering | Goldman Sachs | Python | https://in.indeed.com/viewjob?jk=feadd6e76a68420e
+- AVP, Internal Financial Controls Framework | Standard Chartered Bank | Dashboarding | https://in.indeed.com/viewjob?jk=a776d391eb70d6c5
+- Assistant Vice President, Forward Deployed Engineer | MUFG | Python, SQL | https://in.indeed.com/viewjob?jk=1962de37d374397a
+- Associate Director | DT Product Architect  | Bengaluru | Engineering | Platform Development & Int | Deloitte | Python | https://southasiacareers.deloitte.com/job/Bengaluru-Associate-Director-DT-Product-Architect-Bengaluru-Engineering-Platform-Development-&-Int/61784644
+- Forward Deployed Engineer- Assistant Vice President | MUFG | Python, SQL | https://in.indeed.com/viewjob?jk=186d2329dc7c23a8
+- Senior Application Support Analyst - Production Support - Assistant Vice President | Citi | Python, SQL | https://in.indeed.com/viewjob?jk=3bfed29207f91807
+- Finance Director | A.i.R Institute of Realization | Advanced Excel | https://in.indeed.com/viewjob?jk=0f4f515301b11c5d
+- Service Delivery Director | HCLTech | SQL | https://in.indeed.com/viewjob?jk=e881a41d4af1f619
+- Lead Business Analyst - Vice President | Citi | Dashboarding | https://in.indeed.com/viewjob?jk=44f3e0766632215f
+- AWS Cloud Engineer – Development, Automation & AI | Barclays | Python | https://in.indeed.com/viewjob?jk=4c48205fe134732f
+- Associate Director Software Engineering | Trimont Services India Pvt Ltd | SQL, Dashboarding | https://in.indeed.com/viewjob?jk=a05fe2e6dbb91572
+- Associate Director | ServiceNow Developer - ITOM / ITAM / GRC | Bengaluru | ServiceNow | Deloitte | Dashboarding | https://southasiacareers.deloitte.com/job/Bengaluru-Associate-Director-ServiceNow-Developer-ITOM-ITAM-GRC-Bengaluru-ServiceNow/62573144
+- Associate Vice President | CRISIL | Advanced Excel | https://in.indeed.com/viewjob?jk=bc95c4860529f667
+- Java React Senior Developer - Vice President | Citi | SQL | https://in.indeed.com/viewjob?jk=c879e6693942f2ed
+- VP Product & Growth – Co-Owner | Outsource Bigdata | Dashboarding | https://in.indeed.com/viewjob?jk=41335f29926302ba
+- CBS- BMC - Brand and Marketing-Assistant Director-Marketing Program Manager-Nordics | EY | Advanced Excel | https://careers.ey.com/ey/job/Kochi-CBS-BMC-Brand-and-Marketing-Assistant-Director-Marketing-Program-Manager-Nordics-KL-682313/1460080733
+- Vice President, Chief Information Security Officer, GIFT | HSBC | Dashboarding | https://apply.careers.hsbc.com/job/Gandhinagar-Vice-President%2C-Chief-Information-Security-Officer%2C-GIFT-GJ-382355/1380786257
+- Director Platform Diagnostic and Tooling | d-Matrix | Python | https://in.indeed.com/viewjob?jk=c75b6fd8afbc076a
+- VP Digital Marketing – Co-Owner | Outsource Bigdata | Dashboarding | https://in.indeed.com/viewjob?jk=d09362d0f9b3b40b
+- Associate Director, Client Services, India | WPP Media | Dashboarding, Advanced Excel | https://in.indeed.com/viewjob?jk=adac88d96396afa7
+- Head of People Experience, Operations and Transformation | Grab | Dashboarding | https://in.indeed.com/viewjob?jk=09ed7409f8cc7dd5
+- Director Legal | UPGRAD | Dashboarding | https://in.indeed.com/viewjob?jk=cb6a1eddf9cae8a9
+- Head of Human Resources | AK Freelanceing | Dashboarding | https://in.indeed.com/viewjob?jk=712eb1c12626c706
