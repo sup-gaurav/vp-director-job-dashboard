@@ -35,7 +35,12 @@ def diagnose(state, now):
 
 
 def main():
-    state = json.loads(Path('data/ordered-state.json').read_text(encoding='utf-8'))
+    checkpoint = Path('data/ordered-state.json')
+    if checkpoint.exists():
+        state = json.loads(checkpoint.read_text(encoding='utf-8'))
+    else:
+        print('No saved scan yet: writing an empty report.')
+        state = {}
     snapshot = json.loads(Path('site/jobs.json').read_text(encoding='utf-8'))
     reference = datetime.fromisoformat(snapshot['last_scan'].replace('Z', '+00:00'))
     rows, counts = diagnose(state, reference)
