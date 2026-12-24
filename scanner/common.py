@@ -10,6 +10,7 @@ import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 
@@ -199,6 +200,24 @@ def norm_title(title: str) -> str:
     text = re.sub(r"\bvice president\b", "vp", text)
     text = re.sub(r"\bassistant vp\b|\bassociate vp\b", "avp", text)
     return text
+
+
+_TRACKING = re.compile(r"^(?:utm_\w+|trk|refid|trackingid|position|pagenum|currentpage|source)$", re.I)
+
+
+def norm_url(url: str) -> str:
+    """The address of a listing without the parts that change from one search to the next."""
+    try:
+        parts = urlsplit(str(url or "").strip())
+    except ValueError:
+        return str(url or "")
+    query = parts.query
+    if parts.hostname and parts.hostname.endswith("linkedin.com") and "/jobs/view/" in parts.path:
+        query = ""
+    elif query:
+        # A long number is a vacancy number on some career sites (?position=128841), not a place in a result list.
+        query = urlencode([(k, v) for k, v in parse_qsl(query, keep_blank_values=True) if not _TRACKING.match(k) or (k.lower() == "position" and re.fullmatch(r"\d{5,}", v))])
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path, query, ""))
 
 
 def clean_text(value: str) -> str:

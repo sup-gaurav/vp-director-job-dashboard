@@ -25,7 +25,7 @@ function renderScanState() {
   const b = $('#btn-refresh'); b.classList.toggle('spin', !!running()); b.lastElementChild.textContent = running() ? 'Scanning' : 'Refresh';
 }
 function renderTabs() {
-  const ready = S.loaded && S.cfg, fresh = ready ? base().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded).length : null;
+  const ready = S.loaded && S.cfg, fresh = ready ? openRoles().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours).length : null;
   const tracked = Object.values(S.track).filter(t => t.s && t.s !== 'skip').length;
   $('#tabs').innerHTML = [['shortlist', 'Shortlist', fresh], ['tracker', 'Tracker', tracked || null], ['insights', 'Insights'], ['employers', 'Employers', ready ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']]
     .map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
@@ -61,11 +61,12 @@ function syncSelection() {
   const cmp = $('[data-act="compare"]'); if (cmp) { cmp.disabled = n < 2 || n > 4; cmp.title = 'Select two to four roles to compare them side by side'; }
 }
 function markMany(ids, value) {
-  const before = JSON.stringify(S.track);
-  ids.forEach(id => setMark(id, value));
+  syncMarks();
+  const before = JSON.stringify([S.track, S.fps]);
+  setMarks(ids, value);
   render();
   if ($('#drawer').open) openDrawer($('#drawer').dataset.id);
-  toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { S.track = JSON.parse(before); store.set('track', S.track); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
+  toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { [S.track, S.fps] = JSON.parse(before); saveMarks(); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
 }
 function bulkMark(value) {
   // Take a snapshot before "Hide applied and skipped" removes marked jobs from the current results.
@@ -135,7 +136,7 @@ function openCompare() {
   const line = (label, pick) => `<tr><th scope="row">${label}</th>${rows.map(x => `<td>${pick(x) || '<span class="muted">—</span>'}</td>`).join('')}</tr>`;
   openModal('Compare roles', 'A dash means the posting does not say.', `<div class="tablewrap"><table class="compare"><tbody>
     ${line('Role', x => `<b>${esc(x.j.title)}</b><div class="sub">${esc(x.j.company)}</div>`)}${line('Score', x => scoreBox(x.j, x.L))}${S.profile ? line('My fit', x => x.L.fit != null ? x.L.fit + '%' : '') : ''}
-    ${line('Level', x => esc(x.j.level))}${line('Function', x => esc(x.j.function))}${line('Tools', x => `<div class="tags">${toolTags(x.j)}</div>`)}${line('Experience', x => esc(x.j.exp_years?.text))}${line('City', x => esc((x.j.cities || []).join(', ') || x.j.city))}${line('Work mode', x => esc(x.j.work_mode))}
+    ${line('Level', x => esc(x.j.level))}${line('Function', x => esc(x.j.function))}${line('Tools', x => `<div class="tags">${toolTags(x.j)}</div>`)}${line('Experience', x => esc(x.j.exp_years?.text))}${line('City', x => esc(cityList(x.j).join(', ')))}${line('Work mode', x => esc(x.j.work_mode))}
     ${line('Pay', x => esc(x.j.salary))}${line('Posted', x => esc(fmtAge(x.L.age, x.j.precision)))}${line('Applicants', x => esc(x.j.applicants_text))}${line('Employer group', x => x.j.tier ? esc(S.cfg.tiers[x.j.tier]) : 'Outside the target list')}${line('Track', x => markSel(x.j.id, x.j.title))}${line('', x => ext(applyUrl(x.j), 'Apply ' + ico('out'), 'btn sm primary'))}
   </tbody></table></div>`, true);
 }
@@ -150,8 +151,8 @@ function download(name, type, text) {
 function csv() {
   // A leading = + - @ would run as a formula in Excel, so those cells are written as text.
   const q = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
-  const head = ['Score', 'Tier', 'My fit %', 'Title', 'Company', 'Level', 'Function', 'Tools', 'Experience', 'City', 'Work mode', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Pay', 'Employer tier', 'Platforms', 'Track', 'Notes', 'Apply URL', 'Filtered out'];
-  const rows = filtered().map(({j, L}) => [L.total, L.band, L.fit, j.title, j.company, j.level, j.function, j.tools.join(', '), j.exp_years?.text, j.city, j.work_mode, j.posted_at ? fmtIST(j.posted_at) : '', L.age?.toFixed(1), L.fs.label, j.applicants_text, j.salary, j.tier, j.platforms.map(pname).join(' '), markName(markOf(j.id)), S.track[j.id]?.note, applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(','));
+  const head = ['Score', 'Tier', 'My fit %', 'Title', 'Company', 'Level', 'Function', 'Tools', 'Experience', 'City', 'All cities', 'Work mode', 'Posted (IST)', 'Repost', 'First posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Pay', 'Employer tier', 'Platforms', 'Track', 'Notes', 'Apply URL', 'Filtered out'];
+  const rows = filtered().map(({j, L}) => [L.total, L.band, L.fit, j.title, j.company, j.level, j.function, j.tools.join(', '), j.exp_years?.text, j.city, cityList(j).join(', '), j.work_mode, j.posted_at ? fmtIST(j.posted_at) : '', j.reposted ? 'Yes' : '', j.original_posted_at ? fmtIST(j.original_posted_at) : '', L.age?.toFixed(1), L.fs.label, j.applicants_text, j.salary, j.tier, j.platforms.map(pname).join(' '), markName(markOf(j.id)), S.track[j.id]?.note, applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(','));
   download(`vp-director-roles-${today()}.csv`, 'text/csv', '\ufeff' + [head.map(q).join(','), ...rows].join('\r\n'));
   toast(`${plural(rows.length, 'role')} saved to CSV.`);
 }
@@ -160,7 +161,11 @@ async function restore(file) {
     const d = JSON.parse(await file.text()), ok = new Set(MARKS.map(m => m[0])), clean = {};
     if (d.kind !== 'vpdir-backup' || typeof d.track !== 'object') throw new Error();
     for (const [id, t] of Object.entries(d.track)) if (/^[\w-]{1,40}$/.test(id) && t && ok.has(t.s || '')) clean[id] = {...t, s: t.s || '', log: Array.isArray(t.log) ? t.log.filter(l => ok.has(l[0])) : []};
-    S.track = {...S.track, ...clean}; store.set('track', S.track);
+    syncMarks();
+    S.track = {...S.track, ...clean};
+    for (const [k, f] of Object.entries(d.mark_fps || {})) if (/^(id|role|url):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
+    for (const [id, t] of Object.entries(clean)) { forget(new Set(t.s ? [] : [id])); Object.values(S.fps).forEach(f => { if (f.id === id) Object.assign(f, {s: t.s, at: t.at}); }); }
+    saveMarks(); syncMarks({save: true});
     if (d.profile) { S.profile = d.profile; store.set('profile', S.profile); }
     if (Array.isArray(d.views)) { S.views = d.views.filter(v => typeof v.name === 'string' && typeof v.q === 'string'); store.set('views', S.views); }
     render(); toast(`${plural(Object.keys(clean).length, 'tracked role')} restored.`);
@@ -189,6 +194,7 @@ document.addEventListener('click', async e => {
   if (d.tab) return go(d.tab);
   if (d.goto) { e.preventDefault(); return go(d.goto); }
   if (d.save) return markMany([d.save], markOf(d.save) === 'saved' ? '' : 'saved');
+  if (d.skip) return markMany([d.skip], 'skip');
   if (d.open) return openDrawer(d.open);
   if (d.view != null) { decodeView(d.view); S.moreFilters = S.moreFilters || extraFilterCount() > 0; S.tab = 'shortlist'; render(); return $('#roles')?.scrollIntoView(); }
   if (d.window != null) { S.f.window = +d.window; return refilter(); }
@@ -201,11 +207,11 @@ document.addEventListener('click', async e => {
   if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
   if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
   if (d.delView != null) { S.views.splice(+d.delView, 1); store.set('views', S.views); return render(); }
-  if (d.copyJob) { const j = S.jobs.find(x => x.id === d.copyJob); return copy(`${j.title}, ${j.company} (${j.city})\n${applyUrl(j)}`, 'Role and link copied.'); }
+  if (d.copyJob) { const j = S.jobs.find(x => x.id === d.copyJob); return copy(`${j.title}, ${j.company} (${cityList(j).join(', ')})\n${applyUrl(j)}`, 'Role and link copied.'); }
   switch (d.act) {
     case 'refresh': return openRefresh();
     case 'profile': return openProfile();
-    case 'clear-profile': S.profile = null; store.del('profile'); $('#modal').close(); if (S.sort.key === 'fit') S.sort = {key: 'score', dir: -1}; return render();
+    case 'clear-profile': S.profile = null; store.del('profile'); $('#modal').close(); if (S.sort.key === 'fit') S.sort = NEWEST(); return render();
     case 'help': return openHelp();
     case 'compare': return openCompare();
     case 'more': S.limit += 50; return render();
@@ -216,7 +222,7 @@ document.addEventListener('click', async e => {
     case 'save-view': { const name = (prompt('Name this view', '') || '').trim().slice(0, 40); if (name) { S.views.push({name, q: encodeView()}); store.set('views', S.views); render(); toast(`View “${name}” saved.`); } return; }
     case 'copy-view': return copy(`${location.origin}${location.pathname}#shortlist?${encodeView()}`, 'Link to this view copied.');
     case 'csv': return csv();
-    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, profile: S.profile, views: S.views}, null, 1));
+    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, mark_fps: S.fps, profile: S.profile, views: S.views}, null, 1));
     case 'restore': return $('#restore-file').click();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();
@@ -276,6 +282,14 @@ document.addEventListener('drop', e => { const c = e.target.closest?.('[data-dro
 for (const id of ['drawer', 'modal']) $('#' + id).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 $('#skip-link').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 narrow.addEventListener('change', () => { if (!S.layout && S.tab === 'shortlist') render(); });
+/* A mark made in another tab shows here at once. Nothing is written back, so two tabs can never keep answering each other. */
+window.addEventListener('storage', e => {
+  if (!S.cfg || (e.key !== null && !['vpdir.track', 'vpdir.mark_fps'].includes(e.key))) return;
+  clearTimeout(S._sync); S._sync = setTimeout(() => {
+    syncMarks(); render(true);
+    if ($('#drawer').open && document.activeElement?.id !== 'note') openDrawer($('#drawer').dataset.id);
+  }, 60);
+});
 window.addEventListener('hashchange', () => { readHash(); render(); });
 
 /* ---------------------------------------------------------------- start */

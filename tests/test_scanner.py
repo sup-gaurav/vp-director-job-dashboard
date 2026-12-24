@@ -321,8 +321,10 @@ class PipelineTests(unittest.TestCase):
         jobs = self.published(scan(), listing("indeed", 2, location="Maharashtra, India"), listing("linkedin", 1))
         self.assertEqual([(j["city"], len(j["sources"])) for j in jobs], [("Pune", 2)])
 
-    def test_different_cities_stay_apart(self):
-        self.assertEqual(len(self.published(scan(), listing("linkedin", 1), listing("linkedin", 2, location="Mumbai, India"))), 2)
+    def test_one_role_in_several_cities_is_one_entry(self):
+        jobs = self.published(scan(), listing("linkedin", 1), listing("linkedin", 2, location="Mumbai, India"), listing("indeed", 3, location="Coimbatore, Tamil Nadu, India"))
+        self.assertEqual((len(jobs), sorted(jobs[0]["cities"])), (1, ["Coimbatore", "Mumbai", "Pune"]))
+        self.assertEqual((jobs[0]["role_key"], len(jobs[0]["sources"]), jobs[0]["reposted"]), (f"{SCORER.match_employer('Barclays')['id']}|vp data analytics", 3, False))
 
     def test_later_listing_without_text_keeps_the_tools(self):
         jobs = self.published(scan(), listing("indeed", 1), listing("linkedin", 2, text=""))
@@ -376,6 +378,156 @@ class PipelineTests(unittest.TestCase):
         self.published(s, listing("linkedin", 1))
         text = (common.DATA / "digest.md").read_text(encoding="utf-8")
         self.assertIn("1. **Vice President, Data Analytics** · Barclays · Pune", text)
+
+
+def stored(key, title="Vice President, Data Analytics", company_key="barclays", location="Pune, Maharashtra, India", first_seen="2026-12-01T00:00:00Z", excerpt="", tools=("SQL",), sources=(), **extra):
+    """An archive entry as earlier versions saved it: one per city, without role_key."""
+    facts = {"level": "VP", "level_source": "title", "tools": list(tools), "evidence": [], "penalized": [], "exp_years": None, "work_mode": None}
+    job = {"id": key, "company_key": company_key, "title": title, "company": "Barclays", "company_raw": "Barclays", "location": location, "city": "Pune", "exact": True, "first_seen": first_seen,
+           "last_seen": common.iso(NOW), "excerpt": excerpt, "desc_chars": len(excerpt), "sources": {f"{x['platform']}:{x['job_id']}": x for x in sources}, **extra}
+    return {**job, "facts": facts} if excerpt else job
+
+
+def source(platform, n, posted=None, url=None, **extra):
+    at = common.iso(posted) if posted else None
+    return {"platform": platform, "job_id": str(n), "url": url or f"https://{platform}.example/{n}", "first_seen": "2026-12-01T00:00:00Z", "last_seen": common.iso(NOW), "via": ["S01"],
+            **({"posted_at": at, "posted_earliest": at, "posted_latest": at, "precision": "hour", "posted_text": "x"} if at else {}), **extra}
+
+
+DATA_JOB = "The data analytics lead owns reporting for the retail bank, builds dashboards in Tableau, writes SQL and Python, and presents weekly findings to senior stakeholders across the business and to finance partners in London and Pune."
+AUDIT_JOB = "Runs internal audit reviews of treasury controls, tests samples in SAS, drafts issues for the audit committee, tracks remediation with process owners and coaches a small group of auditors on methodology, planning and evidence standards."
+
+
+class RoleTests(unittest.TestCase):
+    def dedup(self, *jobs, touched=()):
+        s = scan()
+        s.archive["jobs"] = {j["id"]: json.loads(json.dumps(j)) for j in jobs}
+        s.touched = set(touched)
+        s.dedup_archive()
+        return s
+
+    def publish(self, s):
+        s.publish()
+        return common.load_json(common.DATA / "jobs.json")["jobs"]
+
+    def test_listing_addresses(self):
+        for raw, clean in [("https://www.linkedin.com/jobs/view/123?refId=a&trackingId=b#x", "https://www.linkedin.com/jobs/view/123"), ("https://a.example/j?utm_source=x&id=7&source=li&pageNum=2&trk=z&position=3", "https://a.example/j?id=7"),
+                           ("https://in.indeed.com/viewjob?jk=9f&currentPage=1#top", "https://in.indeed.com/viewjob?jk=9f"), ("https://a.example/apply?position=128841", "https://a.example/apply?position=128841")]:
+            self.assertEqual(common.norm_url(raw), clean)
+
+    def test_grade_only_titles(self):
+        for title in ("Manager", "Senior Analyst", "Lead Expert", "Vice President", "Assistant Vice President - Mumbai", "Associate Director (Hybrid)"):
+            self.assertTrue(rules.generic_title(common.norm_title(title), scan().places), title)
+        for title in ("Vice President, Data Analytics", "Director Finance", "Head of Risk"):
+            self.assertFalse(rules.generic_title(common.norm_title(title), scan().places), title)
+
+    # (a) several cities and repeated addresses
+    def test_cities_join_and_every_id_is_kept(self):
+        s = self.dedup(stored("new", location="Mumbai, India", first_seen="2026-12-05T00:00:00Z", excerpt=DATA_JOB, tools=["SQL", "Python"], sources=[source("linkedin", 2)]),
+                       stored("old", excerpt=DATA_JOB[:210], tools=["SQL", "Tableau"], sources=[source("linkedin", 1)]),
+                       stored("mid", location="Chennai, India", first_seen="2026-12-03T00:00:00Z", sources=[source("indeed", 3)], alt_ids=["older"]), touched=["new"])
+        job, = s.archive["jobs"].values()
+        self.assertEqual((job["id"], sorted(job["alt_ids"]), s.touched), ("old", ["mid", "new", "older"], {"old"}))
+        self.assertEqual((job["first_seen"], job["excerpt"], len(job["sources"])), ("2026-12-01T00:00:00Z", DATA_JOB, 3))
+        self.assertEqual(sorted(job["facts"]["tools"]), ["Python", "SQL", "Tableau"])
+        out, = self.publish(s)
+        self.assertEqual((sorted(out["cities"]), len(out["locations"])), (["Chennai", "Mumbai", "Pune"], 3))
+        self.assertEqual((sorted(out["alt_ids"]), out["role_key"]), (["mid", "new", "older"], "barclays|vp data analytics"))
+        self.assertIn("original_posted_at", out)
+
+    def test_the_best_city_becomes_the_main_one(self):
+        s = self.dedup(stored("a", location="Indore, Madhya Pradesh, India", sources=[source("linkedin", 1)]), stored("b", location="Bengaluru, India", sources=[source("linkedin", 2)]))
+        self.assertEqual(next(iter(s.archive["jobs"].values()))["city"], "Bengaluru")
+
+    def test_same_address_or_number_joins(self):
+        url = "https://jobs.example.com/view/88421"
+        s = self.dedup(stored("a", sources=[source("workday", 1, url=url + "?utm_source=x")]), stored("b", title="VP Data Analytics and Reporting", sources=[source("career_site", 2, url=url + "#apply")]))
+        self.assertEqual([(j["id"], j["alt_ids"]) for j in s.archive["jobs"].values()], [("a", ["b"])])
+        s = self.dedup(stored("a", sources=[source("linkedin", 5)]), stored("b", title="Analytics VP", company_key="barclays bank", sources=[source("linkedin", 5, url="https://in.linkedin.example/5")]))
+        self.assertEqual(len(s.archive["jobs"]), 1)
+
+    def test_shared_address_or_number_does_not_join_other_jobs(self):
+        page = "https://barclays.example/careers"
+        s = self.dedup(stored("a", sources=[source("career_site", 1, url=page)]), stored("b", title="Director Audit", sources=[source("career_site", 2, url=page)]),
+                       stored("c", title="Head of Risk", company_key="hsbc", sources=[source("career_site", 1, url="https://hsbc.example/1")]))
+        self.assertEqual(len(s.archive["jobs"]), 3)
+
+    def test_a_second_pass_changes_nothing(self):
+        s = self.dedup(stored("a", sources=[source("linkedin", 1)]), stored("b", location="Mumbai, India", sources=[source("linkedin", 2)]))
+        before = json.dumps(s.archive["jobs"], sort_keys=True)
+        self.assertEqual((s.dedup_archive(), json.dumps(s.archive["jobs"], sort_keys=True)), (0, before))
+
+    def test_next_scan_finds_the_joined_entry(self):
+        s = self.dedup(stored("a", excerpt=DATA_JOB, sources=[source("linkedin", 1)]), stored("b", location="Mumbai, India", excerpt=DATA_JOB, sources=[source("linkedin", 2)]))
+        for n, city in ((2, "Mumbai, India"), (9, "Hyderabad, India")):
+            s.keep(listing("linkedin", n, location=city, text=""), s.started, None, "S01", assume_india=True)
+        s.merge()
+        job, = s.archive["jobs"].values()
+        self.assertEqual((job["id"], len(job["sources"]), len(job["locations"])), ("a", 3, 3))
+
+    # (b) titles that name only a grade
+    def test_grade_only_titles_need_the_same_description(self):
+        s = self.dedup(stored("a", title="Vice President", excerpt=DATA_JOB, sources=[source("linkedin", 1)]), stored("b", title="Vice President", location="Mumbai, India", excerpt=DATA_JOB, sources=[source("linkedin", 2)]),
+                       stored("c", title="Vice President", excerpt=AUDIT_JOB, sources=[source("linkedin", 3)]), stored("d", title="Vice President", sources=[source("linkedin", 4)]), stored("e", title="Vice President", sources=[source("linkedin", 5)]))
+        jobs = s.archive["jobs"]
+        self.assertEqual((sorted(jobs), jobs["a"]["alt_ids"], len({j["role_key"] for j in jobs.values()})), (["a", "c", "d", "e"], ["b"], 4))
+        self.assertTrue(jobs["a"]["role_key"].startswith("barclays|generic|"))
+
+    def test_standard_opening_paragraph_does_not_join_different_jobs(self):
+        opening = "Some careers open more doors than others. If you are looking for a career that will unlock new opportunities, join us and experience the possibilities, wherever you want to go next in your working life. "
+        s = self.dedup(stored("a", title="Vice President", excerpt=opening + DATA_JOB, sources=[source("linkedin", 1)]), stored("b", title="Vice President", excerpt=opening + AUDIT_JOB, sources=[source("linkedin", 2)]),
+                       stored("c", title="Head of Risk", excerpt=opening + "Leads risk.", sources=[source("linkedin", 3)]))
+        self.assertEqual(len(s.archive["jobs"]), 3)
+
+    def test_same_title_with_a_different_job_stays_apart(self):
+        s = self.dedup(stored("a", excerpt=DATA_JOB, sources=[source("linkedin", 1)]), stored("b", excerpt=AUDIT_JOB, sources=[source("linkedin", 2)]))
+        self.assertEqual(len({j["role_key"] for j in s.archive["jobs"].values()}), 2)
+        s.keep(listing("indeed", 7, text=AUDIT_JOB), s.started, None, "I01", assume_india=True)
+        s.merge()
+        self.assertEqual([len(j["sources"]) for j in s.archive["jobs"].values()], [1, 2])
+
+    # (c) LinkedIn reposts
+    def test_linkedin_repost_keeps_the_first_date(self):
+        first, again = NOW - timedelta(days=6), NOW - timedelta(hours=2)
+        s = self.dedup(stored("a", excerpt=DATA_JOB, sources=[source("linkedin", 1, first)]), stored("b", location="Mumbai, India", excerpt=DATA_JOB, sources=[source("linkedin", 2, again)]))
+        out, = self.publish(s)
+        self.assertEqual((out["reposted"], out["posted_at"], out["original_posted_at"]), (True, common.iso(first), common.iso(first)))
+
+    def test_one_listing_with_a_newer_date_keeps_the_first_date(self):
+        s = scan()
+        old, new = s.started - timedelta(days=5), s.started - timedelta(hours=1)
+        for at in (old, new):
+            s.keep(listing("linkedin", 1), s.started, (at, at, at, "hour"), "S01", assume_india=True)
+            s.merge()
+        out, = self.publish(s)
+        self.assertEqual((out["reposted"], out["posted_at"]), (True, common.iso(old)))
+
+    def test_listings_from_the_same_day_are_not_a_repost(self):
+        s = self.dedup(stored("a", sources=[source("linkedin", 1, NOW - timedelta(hours=20))]), stored("b", location="Mumbai, India", sources=[source("linkedin", 2, NOW - timedelta(hours=3))]))
+        self.assertFalse(pipeline.roles.is_repost(next(iter(s.archive["jobs"].values()))))
+        # "1 week ago" against "6 days ago": the possible dates overlap
+        vague = source("linkedin", 1, NOW - timedelta(days=10), posted_latest=common.iso(NOW - timedelta(days=6)))
+        self.assertFalse(pipeline.roles.linkedin_repost({"sources": {"1": vague, "2": source("linkedin", 2, NOW - timedelta(days=6, hours=2))}}))
+
+    # (d) an old role on the employer's own site
+    def test_old_ats_job_listed_again_is_a_repost(self):
+        first = NOW - timedelta(days=40)
+        s = self.dedup(stored("a", excerpt=DATA_JOB, sources=[source("workday", "R1", first), source("linkedin", 1, NOW - timedelta(hours=5))]))
+        out, = self.publish(s)
+        self.assertEqual((out["reposted"], out["original_posted_at"]), (True, common.iso(first)))
+        s = self.dedup(stored("a", excerpt=DATA_JOB, sources=[source("workday", "R1", NOW - timedelta(days=10)), source("linkedin", 1, NOW - timedelta(hours=5))]))
+        self.assertFalse(self.publish(s)[0]["reposted"])
+
+    def test_digest_puts_reposts_last_and_names_a_role_once(self):
+        s = self.dedup(stored("a", title="Vice President, Python Analytics", excerpt=DATA_JOB, tools=["Python", "SQL", "SAS", "Tableau"], sources=[source("workday", "R1", NOW - timedelta(days=40)), source("linkedin", 1, NOW - timedelta(hours=5))]),
+                       stored("b", title="Director Audit", company_key="x", excerpt=AUDIT_JOB, sources=[source("linkedin", 2, NOW - timedelta(hours=9))]))
+        jobs = self.publish(s)
+        self.assertEqual([j["id"] for j in jobs], ["a", "b"])                     # by score alone the repost would lead
+        self.assertEqual(common.load_json(common.DATA / "digest.json")["ids"], ["b", "a"])
+        from scanner.digest import write_digest
+        twin = {**jobs[1], "id": "c"}
+        write_digest([*jobs, twin], common.load_json(common.DATA / "status.json"), SCORING, NOW)
+        self.assertEqual(len(common.load_json(common.DATA / "digest.json")["ids"]), 2)
 
 
 class SiteTests(unittest.TestCase):

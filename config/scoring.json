@@ -37,7 +37,7 @@
  "location": {
   "primary": {"points": 6, "cities": {
     "Delhi NCR": "gurugram|gurgaon|delhi|noida|\\bncr\\b|faridabad|ghaziabad",
-    "Mumbai": "mumbai|navi mumbai|thane|bombay|powai|\\bbkc\\b",
+    "Mumbai": "mumbai|navi mumbai|thane|bombay|powai|\\bbkc\\b|oberoi garden city",
     "Bengaluru": "bengaluru|bangalore",
     "Pune": "\\bpune\\b"}},
   "secondary": {"points": 5, "cities": {

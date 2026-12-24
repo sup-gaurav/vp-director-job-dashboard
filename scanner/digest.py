@@ -23,8 +23,12 @@ def write_digest(jobs, status, scoring, now):
     picks = primary
     if len(primary) < w["secondary_trigger_below"]:
         picks, window = [p for p in live if p[0] <= secondary_h], secondary_h
-    # The last 30 hours always come first; older roles only fill the remaining places.
-    picks = sorted(picks, key=lambda p: (p[0] > primary_h, -p[1]["score"]["total"], p[0]))[:10]
+    # New roles come before reposts. Within each, the last 30 hours come first and older roles only fill the remaining places.
+    ranked = sorted(picks, key=lambda p: (bool(p[1].get("reposted")), p[0] > primary_h, -p[1]["score"]["total"], p[0]))
+    best = {}
+    for pick in ranked:                 # one place per role
+        best.setdefault(pick[1].get("role_key") or pick[1]["id"], pick)
+    picks = list(best.values())[:10]
     lines = [f"# Top {len(picks)} VP and Director roles", "",
              f"Scan finished {now.astimezone(IST).strftime('%d %b %Y, %H:%M IST')}. {len(primary)} qualifying roles were posted in the last {primary_h} hours.", ""]
     if not picks:

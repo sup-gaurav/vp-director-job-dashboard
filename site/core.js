@@ -43,12 +43,13 @@ const store = (() => {
   };
 })();
 
-const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', target: false, verified: false, isNew: false, hideDone: false, excluded: false, q: ''});
+const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', target: false, verified: false, onlyNew: false, isNew: false, hideDone: true, hideReposts: true, excluded: false, q: ''});
+const NEWEST = () => ({key: 'posted', dir: -1});
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
-  f: {...blankFilters(), window: 30, hideDone: true}, sort: {key: 'score', dir: -1}, limit: 50, moreFilters: false,
+  f: {...blankFilters(), window: 30}, sort: NEWEST(), limit: 50, moreFilters: false,
   layout: store.get('layout', null),
-  track: store.get('track', {}), checks: store.get('checks', {}), views: store.get('views', []), profile: store.get('profile', null),
+  track: store.get('track', {}), fps: store.get('mark_fps', {}), checks: store.get('checks', {}), views: store.get('views', []), profile: store.get('profile', null),
   selected: new Set(), empF: {category: '', hiring: false, feed: false, q: ''}, ins: {window: 72, table: false}, cursor: -1, since: null,
 };
 
@@ -76,13 +77,14 @@ function live(j) {
   let fs;
   if (age == null) fs = {k: 'unknown', label: 'Date unknown', cls: 'warn', icon: 'alert', why: 'No source gave a usable posting time.'};
   else if (age <= w.primary_hours) {
-    if (j.portal_only) fs = {k: 'portal', label: 'Portal date · verify', cls: 'warn', icon: 'alert', why: 'Seen on the employer’s own site only. Those dates can be stale; confirm before relying on them.'};
+    if (j.reposted) fs = {k: 'relisted', label: 'Listed again', cls: 'warn', icon: 'alert', why: 'The listing is recent, but the role was first posted earlier.'};
+    else if (j.portal_only) fs = {k: 'portal', label: 'Portal date · verify', cls: 'warn', icon: 'alert', why: 'Seen on the employer’s own site only. Those dates can be stale; confirm before relying on them.'};
     else if (j.platforms.length >= 2) fs = {k: 'verified', label: 'Verified fresh', cls: 'good', icon: 'check', why: `Posted within ${w.primary_hours}h and found on ${j.platforms.length} platforms.`};
     else if (age < w.verified_single_platform_hours && j.precision === 'hour') fs = {k: 'verified', label: 'Verified fresh', cls: 'good', icon: 'check', why: `One platform, with a timestamp under ${w.verified_single_platform_hours}h.`};
     else fs = {k: 'fresh', label: 'Fresh · one source', cls: 'info', icon: 'clock', why: `Within ${w.primary_hours}h on one platform only; not independently confirmed.`};
   } else if (age <= w.secondary_hours) fs = {k: 'recent', label: 'Recent', cls: '', icon: 'clock', why: `Between ${w.primary_hours}h and ${w.secondary_hours}h old.`};
   else fs = {k: 'older', label: 'Older', cls: '', icon: 'clock', why: `More than ${w.secondary_hours}h old.`};
-  return {age, fresh, total, excluded: j.excluded, band, fs, isNew: !!(S.since && j.first_seen > S.since), fit: fitOf(j)};
+  return {age, fresh, total, excluded: j.excluded, band, fs, isNew: !!(S.since && j.first_seen > S.since), new24: !j.reposted && Date.now() - Date.parse(j.first_seen) < DAY, fit: fitOf(j)};
 }
 
 /* "My fit" compares a role with the profile saved in this browser. Only parts the user filled in, and the posting states, count. */
@@ -122,38 +124,114 @@ const viaText = via => {
   return names.length ? `found by ${names.slice(0, 4).join(', ')}${names.length > 4 ? ` and ${names.length - 4} more` : ''}` : '';
 };
 
-/* ---------------------------------------------------------------- tracking (kept in this browser only) */
+/* ---------------------------------------------------------------- tracking (kept in this browser only)
+   S.track holds the marks by job id. A job's id can change between scans, so each mark also leaves fingerprints in S.fps:
+   the id, the ids merged into it, the role (employer + title) and the listing addresses. Any of them brings the mark back. */
 const STAGES = [['saved', 'Saved'], ['applied', 'Applied'], ['interview', 'Interview'], ['offer', 'Offer'], ['rejected', 'Closed']];
 const MARKS = [['', 'New'], ...STAGES, ['skip', 'Skip']];
 const DONE = new Set(['applied', 'interview', 'offer', 'rejected', 'skip']);
 const markOf = id => S.track[id]?.s || '';
 const markName = v => (MARKS.find(m => m[0] === v) || MARKS[0])[1];
-function setMark(id, value) {
-  const now = new Date().toISOString(), old = S.track[id], j = S.jobs.find(x => x.id === id);
-  if (!value) { if (old?.note || old?.follow) S.track[id] = {...old, s: ''}; else delete S.track[id]; }
-  else {
-    // A short copy is kept, so a tracked role stays in the tracker after the listing disappears from the scan.
-    const snap = j ? {title: j.title, company: j.company, city: j.city, url: applyUrl(j), level: j.level, tools: j.tools, score: live(j).total} : old?.snap;
-    S.track[id] = {...old, s: value, at: old?.s === value ? old.at : now, log: [...(old?.log || []), [value, now]].slice(-12), snap};
-  }
-  store.set('track', S.track);
+
+const TRACKING = /^(utm_\w+|trk|refid|trackingid|position|pagenum|currentpage|source)$/i;
+function normUrl(url) {                                 // the same rules as norm_url() in scanner/common.py
+  let u; try { u = new URL(url); } catch (e) { return ''; }
+  u.hash = '';
+  if (/(^|\.)linkedin\.com$/.test(u.hostname) && u.pathname.includes('/jobs/view/')) u.search = '';
+  else for (const [k, v] of [...u.searchParams]) if (TRACKING.test(k) && !(k.toLowerCase() === 'position' && /^\d{5,}$/.test(v))) u.searchParams.delete(k);
+  return u.href;
 }
+const jobUrls = j => [...new Set([...(j.sources || []).map(s => s.url), j.apply_url].map(normUrl).filter(Boolean))];
+let sharedUrls = new Set();                             // addresses on more than one job, such as a general careers page
+function findSharedUrls(jobs) {
+  const seen = new Set(), shared = new Set();
+  jobs.forEach(j => jobUrls(j).forEach(u => (seen.has(u) ? shared : seen).add(u)));
+  return shared;
+}
+// A page address without any number names no particular job, even when only one job uses it today.
+const urlPrint = u => u && !sharedUrls.has(u) && /\d/.test(u.replace(/^\w+:\/\/[^/]*/, '')) ? ['url:' + u] : [];
+const jobIds = j => [j.id, ...(j.alt_ids || [])];
+const prints = j => [...jobIds(j).map(i => 'id:' + i), ...(j.role_key ? ['role:' + j.role_key] : []), ...jobUrls(j).flatMap(urlPrint)];
+const snapOf = j => ({title: j.title, company: j.company, city: j.city, url: applyUrl(j), level: j.level, tools: j.tools, score: live(j).total});
+const saveMarks = () => { store.set('track', S.track); store.set('mark_fps', S.fps); };
+
+function joinMarks(a, b) {                              // two records of one role: the latest stage wins, notes are kept
+  if (!a || !b) return a || b;
+  const [top, low] = (b.s && (!a.s || (b.at || '') > (a.at || ''))) ? [b, a] : [a, b];
+  const note = [...new Set([top.note, low.note].filter(Boolean))].join('\n') || undefined, log = [...(low.log || []), ...(top.log || [])].sort((x, y) => x[1] < y[1] ? -1 : 1).slice(-12);
+  return {...low, ...top, note, follow: top.follow || low.follow, snap: top.snap || low.snap, log: log.length ? log : undefined};
+}
+const remember = (j, id = j.id) => { const t = S.track[id]; prints(j).forEach(k => { S.fps[k] = {s: t.s, id, at: t.at}; }); };
+function forget(ids) { for (const [k, f] of Object.entries(S.fps)) if (ids.has(f.id) || ids.has(k.slice(3)) && k.startsWith('id:')) delete S.fps[k]; }
+
+/* Read the stored marks and attach them to the jobs now loaded. Runs after every load, before every change, and when another tab changes them. */
+function syncMarks({save = false} = {}) {
+  S.track = store.get('track', {}) || {}; S.fps = store.get('mark_fps', {}) || {};
+  const track = S.track, fps = S.fps, before = JSON.stringify([track, fps]), here = new Set(S.jobs.map(j => j.id));
+  const adopt = (j, old) => {                           // the record kept under an earlier id moves to the job's present id
+    track[j.id] = joinMarks(track[j.id], track[old]);
+    if (!here.has(old)) { delete track[old]; Object.values(fps).forEach(f => { if (f.id === old) f.id = j.id; }); }
+  };
+  sharedUrls = findSharedUrls(S.jobs);
+  for (const [id, t] of Object.entries(track)) if (t.s && !here.has(id)) {      // roles no longer listed under this id
+    for (const k of ['id:' + id, ...urlPrint(normUrl(t.snap?.url))]) fps[k] ||= {s: t.s, id, at: t.at};
+  }
+  for (const j of S.jobs) {
+    (j.alt_ids || []).forEach(a => { if (track[a] && !here.has(a)) adopt(j, a); });
+    if (!markOf(j.id)) {
+      const hit = prints(j).map(k => fps[k]).find(f => f?.s);
+      if (hit && track[hit.id]?.s && hit.id !== j.id) adopt(j, hit.id);
+      else if (hit) track[j.id] = joinMarks({s: hit.s, at: hit.at, log: [[hit.s, hit.at]], snap: snapOf(j)}, track[j.id]);
+    }
+    if (markOf(j.id)) remember(j);
+  }
+  if (save && JSON.stringify([track, fps]) !== before) saveMarks();
+}
+function setMarks(ids, value) {
+  syncMarks();
+  const now = new Date().toISOString();
+  for (const id of ids) {
+    const old = S.track[id], j = S.jobs.find(x => x.id === id);
+    if (!value) {                                       // back to New: nothing may bring the old mark back
+      const all = new Set(j ? jobIds(j) : [id]);
+      forget(all); if (j) prints(j).forEach(k => delete S.fps[k]);
+      all.forEach(i => delete S.track[i]);
+      if (old?.note || old?.follow) S.track[id] = {...old, s: ''};
+      continue;
+    }
+    // A short copy is kept, so a tracked role stays in the tracker after the listing disappears from the scan.
+    S.track[id] = {...old, s: value, at: old?.s === value ? old.at : now, log: [...(old?.log || []), [value, now]].slice(-12), snap: j ? snapOf(j) : old?.snap};
+    if (j) remember(j); else Object.values(S.fps).forEach(f => { if (f.id === id) Object.assign(f, {s: value, at: S.track[id].at}); });
+  }
+  saveMarks();
+}
+const setMark = (id, value) => setMarks([id], value);
 function setTrackField(id, field, value) {
+  syncMarks();
   const j = S.jobs.find(x => x.id === id), old = S.track[id] || {s: ''};
-  if (!old.snap && j) old.snap = {title: j.title, company: j.company, city: j.city, url: applyUrl(j), level: j.level, tools: j.tools, score: live(j).total};
+  if (!old.snap && j) old.snap = snapOf(j);
   S.track[id] = {...old, [field]: value || undefined};
   if (!S.track[id].s && !S.track[id].note && !S.track[id].follow) delete S.track[id];
-  store.set('track', S.track);
+  saveMarks();
 }
 const followDue = () => Object.entries(S.track).filter(([, t]) => t.follow && t.follow <= today() && !['rejected', 'skip'].includes(t.s));
 
+/* ---------------------------------------------------------------- cities */
+const cityList = j => { const all = [...new Set([j.city, ...(j.cities || [])])].filter(Boolean); return all.length > 1 ? all.filter(c => c !== 'Elsewhere in India') : all; };
+// Small towns share one entry in the city filter.
+const cityGroup = c => { const l = S.cfg.scoring.location; return l.primary.cities[c] || l.secondary.cities[c] || l.state_only.states.includes(c) || c === 'Remote' ? c : 'Elsewhere in India'; };
+const cityGroups = j => [...new Set(cityList(j).map(cityGroup))];
+const inCity = (j, c) => !c || cityList(j).includes(c) || cityGroups(j).includes(c);
+
 /* ---------------------------------------------------------------- filters */
+/* Roles still open to you: qualifying, not skipped or applied to, and not a repost while those are hidden. Every count uses this. */
+const openRoles = () => base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && !(S.f.hideReposts && j.reposted));
 function base() { return S.jobs.filter(j => !j.closed).map(j => ({j, L: live(j)})); }
 const SORTS = {
   score: r => r.L.total, posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9), fit: r => r.L.fit ?? -1, tools: r => r.j.tools.length,
 };
-function filtered() {
-  const f = S.f, words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+function filtered(f = S.f) {
+  const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const rows = base().filter(({j, L}) => {
     if (!f.excluded && L.excluded) return false;
     if (f.window && (L.age == null || L.age > f.window)) return false;
@@ -161,7 +239,7 @@ function filtered() {
     if (f.tools.size && ![...f.tools].every(t => j.tools.includes(t))) return false;
     if (f.category && j.category !== f.category) return false;
     if (f.company && j.company !== f.company) return false;
-    if (f.city && !(j.cities || []).includes(f.city) && j.city !== f.city) return false;
+    if (!inCity(j, f.city)) return false;
     if (f.platform && !j.platforms.includes(f.platform)) return false;
     if (f.level && j.level !== f.level) return false;
     if (f.func && j.function !== f.func) return false;
@@ -170,17 +248,20 @@ function filtered() {
     if (f.target && !j.employer_id) return false;
     if (f.verified && L.fs.k !== 'verified') return false;
     if (f.isNew && !L.isNew) return false;
+    if (f.onlyNew && !L.new24) return false;
+    if (f.hideReposts && j.reposted) return false;
     if (f.hideDone && DONE.has(markOf(j.id))) return false;
-    if (words.length) { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${j.location} ${j.city} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
+    if (words.length) { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${(j.locations || [j.location]).join(' ')} ${cityList(j).join(' ')} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
     return true;
   });
-  const {key, dir} = S.sort, val = SORTS[key] || SORTS.score;
+  const {key, dir} = S.sort, val = SORTS[key] || SORTS.posted;
   return rows.sort((a, b) => (a.L.excluded ? 1 : 0) - (b.L.excluded ? 1 : 0) || (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * dir || (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
 }
 const extraFilterCount = () => { const f = S.f; return f.tools.size + ['level', 'func', 'mode', 'years', 'company'].filter(k => f[k]).length; };
 
 /* Filters live in the address bar, so a view can be bookmarked, saved or sent to someone. */
-const FLAGS = ['target', 'verified', 'isNew', 'hideDone', 'excluded'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'q'];
+// hideDone and hideReposts are on unless a link says otherwise, so no link brings skipped jobs back by accident.
+const FLAGS = ['target', 'verified', 'onlyNew', 'isNew', 'excluded'], HIDES = ['hideDone', 'hideReposts'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'q'];
 function encodeView() {
   const f = S.f, p = new URLSearchParams();
   p.set('w', f.window);
@@ -188,7 +269,8 @@ function encodeView() {
   if (f.tools.size) p.set('tools', [...f.tools].join(','));
   TEXTS.forEach(k => f[k] && p.set(k, f[k]));
   const on = FLAGS.filter(k => f[k]); if (on.length) p.set('on', on.join(','));
-  if (S.sort.key !== 'score' || S.sort.dir !== -1) p.set('sort', (S.sort.dir < 0 ? '-' : '') + S.sort.key);
+  const off = HIDES.filter(k => !f[k]); if (off.length) p.set('off', off.join(','));
+  if (S.sort.key !== 'posted' || S.sort.dir !== -1) p.set('sort', (S.sort.dir < 0 ? '-' : '') + S.sort.key);
   return p.toString();
 }
 function decodeView(text) {
@@ -197,9 +279,10 @@ function decodeView(text) {
   f.bands = new Set(list('tier').filter(n => '123'.includes(n)).map(n => 'Tier ' + n)); f.tools = new Set(list('tools'));
   TEXTS.forEach(k => { f[k] = p.get(k) || ''; });
   list('on').forEach(k => { if (FLAGS.includes(k)) f[k] = true; });
+  list('off').forEach(k => { if (HIDES.includes(k)) f[k] = false; });
   S.f = f; S.limit = 50;
-  const sort = p.get('sort') || '-score', key = sort.replace('-', '');
-  S.sort = {key: SORTS[key] ? key : 'score', dir: sort[0] === '-' ? -1 : 1};
+  const sort = p.get('sort') || '-posted', key = sort.replace('-', '');
+  S.sort = {key: SORTS[key] ? key : 'posted', dir: sort[0] === '-' ? -1 : 1};
 }
 function syncHash() {
   const hash = '#' + S.tab + (S.tab === 'shortlist' ? '?' + encodeView() : '');
@@ -217,6 +300,7 @@ async function load() {
     const [cfg, status, jobs] = await Promise.all(['config.json', 'status.json', 'jobs.json'].map(getJSON));
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     Object.assign(S, {cfg, status, jobs: jobs.jobs || [], loadError: null, loaded: true});
+    syncMarks({save: true});
     return changed;
   } catch (e) { S.loadError = e.message; S.loaded = true; return false; }
 }

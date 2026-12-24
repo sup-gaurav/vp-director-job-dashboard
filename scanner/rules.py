@@ -117,6 +117,20 @@ def tool_evidence(text, limit=3, width=150) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- titles that name only a grade
+# "Vice President" or "Senior Manager, Mumbai" says nothing about the job, so it cannot tell two openings apart.
+GRADE_WORDS = set("""senior junior lead leader principal expert specialist manager analyst associate assistant deputy officer executive consultant advisor
+director vp avp svp evp dvp president head chief managing general group staff team member level grade band role position i ii iii iv v 1 2 3 4 5
+of the and for in at to hybrid remote onsite office full time permanent contract india""".split())
+
+
+def generic_title(normalized, places=()) -> bool:
+    """True for a title (already through norm_title) that holds nothing but a grade, and perhaps a place."""
+    for place in places:
+        normalized = re.sub(rf"\b{re.escape(place)}\b", " ", normalized)
+    return not set(normalized.split()) - GRADE_WORDS
+
+
 # ---------------------------------------------------------------- job function
 # Used for the filter and for points. It never removes a job.
 FUNCTIONS = [

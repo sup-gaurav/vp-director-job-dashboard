@@ -4,7 +4,9 @@
 /* ---------------------------------------------------------------- shared pieces */
 const scoreBox = (j, L) => `<span class="score ${bandCls(L.band)}" title="${esc(L.band || 'Filtered out')}">${L.total}<small>${L.band ? L.band.replace('Tier ', 'T') : 'OUT'}</small></span>`;
 const freshTag = L => `<span class="tag ${L.fs.cls}" title="${esc(L.fs.why)}">${ico(L.fs.icon)}${esc(L.fs.label)}</span>`;
-const newTag = L => L.isNew ? '<span class="tag new" title="First seen since your last visit">New</span>' : '';
+const newTag = L => L.new24 || L.isNew ? `<span class="tag new" title="${L.new24 ? 'First found by the scanner in the last 24 hours' : 'First seen since your last visit'}">New</span>` : '';
+const repostTag = j => j.reposted ? `<span class="tag warn" data-testid="tag-repost" title="${esc(j.original_posted_at ? `First posted ${fmtIST(j.original_posted_at)} or earlier` : 'Listed again after it was first posted')}">Repost</span>` : '';
+const cityTag = j => { const all = cityList(j); return `${esc(all[0] || '')}${all.length > 1 ? ` <span class="tag" data-testid="tag-cities" title="${esc(all.join(', '))}">+${all.length - 1}</span>` : ''}`; };
 const fitTag = L => L.fit != null ? `<span class="tag ${L.fit >= 75 ? 'good' : ''}" title="How well this role matches the profile you saved">Fit ${L.fit}%</span>` : '';
 const srcTags = j => j.platforms.map(p => `<span class="tag">${esc(pname(p))}</span>`).join('');
 const levelTags = j => `<span class="tag info"${j.level_source === 'description' ? ' title="The title gives no grade; the description states it"' : ''}>${esc(j.level)}</span>${j.exp_years ? `<span class="tag">${esc(j.exp_years.text)}</span>` : ''}${j.work_mode ? `<span class="tag">${esc(j.work_mode)}</span>` : ''}`;
@@ -21,8 +23,8 @@ function roleRow({j, L}) {
   return `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
     <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
     <td>${scoreBox(j, L)}</td>
-    <td class="role"><div class="t">${esc(j.title)} ${newTag(L)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div></td>
-    <td>${esc(j.city)}</td>
+    <td class="role"><div class="t">${esc(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div></td>
+    <td>${cityTag(j)}</td>
     <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
     <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
     <td><div class="tags">${srcTags(j)}</div></td>
@@ -32,15 +34,15 @@ function roleRow({j, L}) {
 function roleCard({j, L}) {
   return `<li class="rcard${L.excluded ? ' dim' : ''}" data-card="${esc(j.id)}">
     <div class="rtop"><input type="checkbox" data-select-job="${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}">${scoreBox(j, L)}
-      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
-    <div class="tags">${newTag(L)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div>
+      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
+    <div class="tags">${newTag(L)}${repostTag(j)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div>
     <div class="rfoot">${markSel(j.id, j.title)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary')}</div></li>`;
 }
 
 function viewShortlist() {
   const st = S.status, sc = S.cfg.scoring, w = sc.windows, f = S.f;
   if (never()) return `<section class="view"><div class="panel empty" data-testid="empty-never-run"><h3>No scan has run yet</h3><p>Scans run every four hours, or start one now. It usually takes one to three hours.</p><button class="btn primary" data-act="refresh" data-testid="button-first-scan">${ico('refresh')} Run first scan</button></div></section>`;
-  const all = base(), ok = all.filter(x => !x.L.excluded), li = st.sources?.linkedin || {}, po = st.sources?.portals || {}, ind = st.sources?.indeed || {};
+  const ok = openRoles(), li = st.sources?.linkedin || {}, po = st.sources?.portals || {}, ind = st.sources?.indeed || {};
   const in30 = ok.filter(x => x.L.age != null && x.L.age <= w.primary_hours), in72 = ok.filter(x => x.L.age != null && x.L.age <= w.secondary_hours);
   const band = n => sc.bands[n - 1];
   const kpis = [
@@ -51,28 +53,30 @@ function viewShortlist() {
     ['', new Set(in72.map(x => x.j.employer_id).filter(Boolean)).size, 'Target employers hiring', `of ${S.cfg.employers.length} tracked, ${w.secondary_hours}h`, 'w=72&on=target'],
     ['', `${li.ok ?? 0}/${li.queries ?? 0}`, 'LinkedIn queries answered', `${ind.ok ?? 0}/${ind.queries ?? 0} Indeed · ${po.ok ?? 0}/${po.configured ?? 0} portals`, 'coverage'],
   ];
+  const keep = f.hideReposts ? '' : '&off=hideReposts';          // a tile opens the same roles it counted
   const notes = [], fresh = ok.filter(x => x.L.isNew).length, due = followDue().length;
   if (st.secondary_window_used) notes.push(`<div class="note" data-testid="note-secondary">${ico('info')}<span>Fewer than ${w.secondary_trigger_below} roles qualified in ${w.primary_hours}h, so the scan also searched the last ${w.secondary_hours}h.</span></div>`);
   if (li.state && li.state !== 'ok') notes.push(`<div class="note warn" data-testid="note-coverage">${ico('alert')}<span>LinkedIn answered ${li.ok ?? 0} of ${li.queries ?? 0} queries${li.aborted ? ' before rate limiting stopped the scan' : ''}. Missing queries are gaps, not zero vacancies. <a href="#coverage" data-goto="coverage">See coverage</a></span></div>`);
   if (due) notes.push(`<div class="note">${ico('clock')}<span>${plural(due, 'follow-up')} due today or earlier. <a href="#tracker" data-goto="tracker">Open tracker</a></span></div>`);
-  if (fresh && !f.isNew) notes.push(`<div class="note">${ico('star')}<span>${plural(fresh, 'role')} new since your last visit ${esc(rel(S.since))}. <button class="linkish" data-view="w=0&on=isNew">Show them</button></span></div>`);
+  if (fresh && !f.isNew) notes.push(`<div class="note">${ico('star')}<span>${plural(fresh, 'role')} new since your last visit ${esc(rel(S.since))}. <button class="linkish" data-view="w=0&on=isNew${esc(keep)}">Show them</button></span></div>`);
   const win = f.window || 1e9;
-  const top = ok.filter(x => x.L.age != null && x.L.age <= win && !DONE.has(markOf(x.j.id))).sort((a, b) => b.L.total - a.L.total || a.L.age - b.L.age).slice(0, 10);
-  const rows = filtered(), shown = rows.slice(0, S.limit), extra = extraFilterCount();
+  const seen = new Set(), once = j => { const k = j.role_key || j.id; return !seen.has(k) && !!seen.add(k); };      // one place per role
+  const top = ok.filter(x => x.L.age != null && x.L.age <= win && inCity(x.j, f.city)).sort((a, b) => !!a.j.reposted - !!b.j.reposted || b.L.total - a.L.total || a.L.age - b.L.age).filter(x => once(x.j)).slice(0, 10);
+  const rows = filtered(), more = k => f[k] ? filtered({...f, [k]: false}).length - rows.length : 0, doneHidden = more('hideDone'), repostsHidden = more('hideReposts'), shown = rows.slice(0, S.limit), extra = extraFilterCount();
   const uniq = pick => [...new Set(S.jobs.flatMap(pick))].filter(Boolean).sort();
-  const cities = uniq(j => j.cities?.length ? j.cities : [j.city]), plats = uniq(j => j.platforms);
+  const cities = uniq(cityGroups), plats = uniq(j => j.platforms);
   const sortBtn = (k, label) => `<button data-sort="${k}" data-testid="sort-${k}">${label}${S.sort.key === k ? (S.sort.dir < 0 ? ' ↓' : ' ↑') : ''}</button>`;
   const check = (k, label, tid) => `<label class="check"><input type="checkbox" data-t="${k}" data-testid="toggle-${tid}"${f[k] ? ' checked' : ''}>${label}</label>`;
   return `<section class="view">
-  <div class="kpis">${kpis.map(([c, v, l, d, go], i) => `<button class="kpi ${c}" ${go === 'coverage' ? 'data-goto="coverage"' : `data-view="${esc(go)}"`} data-testid="kpi-${i}"><span class="v">${esc(v)}</span><span class="l">${esc(l)}</span><span class="d">${esc(d)}</span></button>`).join('')}</div>
+  <div class="kpis">${kpis.map(([c, v, l, d, go], i) => `<button class="kpi ${c}" ${go === 'coverage' ? 'data-goto="coverage"' : `data-view="${esc(go + keep)}"`} data-testid="kpi-${i}"><span class="v">${esc(v)}</span><span class="l">${esc(l)}</span><span class="d">${esc(d)}</span></button>`).join('')}</div>
   ${notes.join('')}
-  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness${S.profile ? '' : ' · <button class="linkish" data-act="profile">Set your profile to see your fit</button>'}</span></div>
+  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}${f.city ? ` in ${esc(f.city)}` : ''}, ranked by score then freshness${S.profile ? '' : ' · <button class="linkish" data-act="profile">Set your profile to see your fit</button>'}</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
-      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(L)}${freshTag(L)}${j.tier ? `<span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${fitTag(L)}${levelTags(j)}${toolTags(j, 5)}</div></div>
-      <div class="side">${scoreBox(j, L)}<span class="acts">${saveBtn(j)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</span></div></li>`).join('')}</ol>`
+      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityTag(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(L)}${repostTag(j)}${freshTag(L)}${j.tier ? `<span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${fitTag(L)}${levelTags(j)}${toolTags(j, 5)}</div></div>
+      <div class="side">${scoreBox(j, L)}<span class="acts">${saveBtn(j)}<button class="btn sm" data-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" aria-label="Skip ${esc(j.title)} at ${esc(j.company)}" title="Hide this role, now and in later scans">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</span></div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>No role left to apply to in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head" id="roles"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown</span>
+  <div class="head" id="roles"><h2 class="h2">All roles</h2><div class="links"><span class="sub"><span data-testid="text-count">${rows.length} shown</span>${doneHidden ? `<span data-testid="text-hidden-done"> · ${doneHidden} skipped or applied hidden</span>` : ''}${repostsHidden ? `<span data-testid="text-hidden-reposts"> · ${plural(repostsHidden, 'repost')} hidden</span>` : ''}</span>
     <div class="seg small" role="group" aria-label="Layout">${[['table', 'Table'], ['cards', 'Cards']].map(([v, l]) => `<button data-layout="${v}" aria-pressed="${layoutNow() === v}">${l}</button>`).join('')}</div>
     <button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   <div class="filters" role="group" aria-label="Filters">
@@ -82,7 +86,7 @@ function viewShortlist() {
     <select data-f="city" data-testid="filter-city" aria-label="City">${options(cities, f.city, 'All cities')}</select>
     <select data-f="platform" data-testid="filter-platform" aria-label="Platform">${options(plats.map(p => [p, pname(p)]), f.platform, 'All platforms')}</select>
     <div class="grow"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill" value="${esc(f.q)}"></div>
-    ${check('target', 'Target employers', 'target')}${check('verified', 'Verified fresh', 'verified')}${check('isNew', 'New since last visit', 'new')}${check('hideDone', 'Hide applied and skipped', 'hide-done')}${check('excluded', 'Show filtered-out', 'excluded')}
+    ${check('target', 'Target employers', 'target')}${check('verified', 'Verified fresh', 'verified')}${check('onlyNew', 'New in 24h', 'only-new')}${check('isNew', 'New since last visit', 'new')}${check('hideReposts', 'Hide reposts', 'hide-reposts')}${check('hideDone', 'Hide applied and skipped', 'hide-done')}${check('excluded', 'Show filtered-out', 'excluded')}
     <button class="btn sm" data-act="more-filters" aria-expanded="${S.moreFilters}" data-testid="button-more-filters">More filters${extra ? ` (${extra})` : ''}</button>
     <button class="btn sm ghost" data-act="clear" data-testid="button-clear-filters">Clear filters</button>
   </div>
@@ -109,7 +113,7 @@ function viewShortlist() {
     <span class="sub bulk-scope">Select all includes matching jobs behind “Show more”, not jobs outside your filters.</span>
   </div>
   ${!rows.length ? `<div class="panel empty" data-testid="empty-roles"><h3>No roles match these filters</h3><p>Try a wider window or clear a filter.</p><button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button></div>`
-    : layoutNow() === 'cards' ? `<div class="filters"><span class="sub">Sort by</span><select id="sort-cards" aria-label="Sort by">${[['score', 'Score'], ['posted', 'Newest'], ['applicants', 'Fewest applicants'], ['tools', 'Most tools'], ...(S.profile ? [['fit', 'My fit']] : [])].map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><ul class="rcards" data-testid="cards-roles">${shown.map(roleCard).join('')}</ul>`
+    : layoutNow() === 'cards' ? `<div class="filters"><span class="sub">Sort by</span><select id="sort-cards" aria-label="Sort by">${[['posted', 'Newest'], ['score', 'Score'], ['applicants', 'Fewest applicants'], ['tools', 'Most tools'], ...(S.profile ? [['fit', 'My fit']] : [])].map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><ul class="rcards" data-testid="cards-roles">${shown.map(roleCard).join('')}</ul>`
     : `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role${S.profile ? ` · ${sortBtn('fit', 'Fit')}` : ''}</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>${shown.map(roleRow).join('')}</tbody></table></div>`}
   ${rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : ''}
   </section>`;
@@ -135,13 +139,13 @@ function drawerHtml(id) {
   }
   const L = live(j), w = S.cfg.scoring.weights, s = j.score, e = j.employer_id && emp(j.employer_id), fit = fitParts(j);
   const parts = [['Tools', s.tools, w.tools, j.tools.join(', ') || 'None named'], ['Function', s.function, w.function, j.function], ['Seniority', s.seniority, w.seniority, j.level + (j.level_source === 'description' ? ', stated in the description' : '')], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : 'Outside the target list'],
-    ['Location', s.location, w.location, (j.cities || []).join(', ') || j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
+    ['Location', s.location, w.location, cityList(j).join(', ')], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
   const bars = list => `<div class="bars" style="margin-top:12px">${list.map(([n, v, m, note]) => `<span>${n}</span><div><div class="bar"><i style="width:${Math.round(100 * v / m)}%"></i></div>${note ? `<div class="sub" style="font-size:12px;margin-top:2px">${esc(note)}</div>` : ''}</div><span class="nowrap"><b>${Math.round(v)}</b> / ${m}</span>`).join('')}</div>`;
   const similar = base().filter(x => x.j.id !== j.id && !x.L.excluded && !DONE.has(markOf(x.j.id))).map(x => ({...x, n: x.j.tools.filter(t => j.tools.includes(t)).length * 2 + (x.j.function === j.function ? 3 : 0) + (x.j.company === j.company ? 2 : 0) + (x.j.city === j.city ? 1 : 0)})).sort((a, b) => b.n - a.n || b.L.total - a.L.total).slice(0, 4);
   const ids = filtered().map(x => x.j.id), at = ids.indexOf(id), step = (n, name, icon) => at >= 0 && ids[at + n] ? `<button class="btn ghost icon" data-open="${esc(ids[at + n])}" aria-label="${name} role">${ico(icon)}</button>` : '';
   return `<div class="in" data-testid="drawer-role">
-    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
-    <div class="tags">${newTag(L)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}</div>
+    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
+    <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}</div>
     <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button></div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span><b>${esc(exLabel(L.excluded))}.</b> ${esc((S.cfg.scoring.exclusions.find(x => x.id === L.excluded) || {}).detail || '')}</span></div>` : ''}
     ${j.evidence?.length ? `<div><h3 class="h3">Where the tools are named</h3>${j.evidence.map(q => `<p class="quote">${q.tools.map(t => `<span class="tag good">${esc(t)}</span> `).join('')}${esc(q.text)}</p>`).join('')}</div>` : ''}
@@ -152,7 +156,8 @@ function drawerHtml(id) {
       <dt>Status</dt><dd>${freshTag(L)} <span class="sub">${esc(L.fs.why)}</span></dd>
       <dt>Posted</dt><dd>${j.posted_at ? `${esc(fmtIST(j.posted_at))} <span class="sub">(${j.precision === 'hour' ? 'to the hour' : j.precision === 'day' ? 'day-level estimate' : 'coarse estimate'}, from ${esc(pname(j.posted_source))}: “${esc(j.posted_text || '')}”)</span>` : 'Unknown'}</dd>
       <dt>First seen</dt><dd>${esc(fmtIST(j.first_seen))} by this scanner${j.in_latest_scan ? '' : ' · not returned by the latest scan'}</dd>
-      ${j.reposted ? '<dt>Repost</dt><dd>The listing shows a repost or a newer date than first recorded.</dd>' : ''}
+      ${j.reposted ? `<dt>Repost</dt><dd>This role was listed again. Earliest date found: ${esc(fmtIST(j.original_posted_at))}.</dd>` : ''}
+      ${cityList(j).length > 1 ? `<dt>Cities</dt><dd data-testid="drawer-cities">${esc(cityList(j).join(', '))}<br><span class="sub">${(j.locations || []).map(esc).join(' · ')}</span></dd>` : ''}
       <dt>Sources</dt><dd>${j.sources.map(x => `${esc(pname(x.platform))} “${esc(x.posted_text || '—')}” <span class="sub">${esc(viaText(x.via))}</span>`).join('<br>')}</dd>
       ${j.seniority_level && j.seniority_level !== 'Not Applicable' ? `<dt>LinkedIn level</dt><dd>${esc(j.seniority_level)}${j.employment_type ? ' · ' + esc(j.employment_type) : ''}</dd>` : ''}
     </dl></div>
@@ -205,12 +210,12 @@ function viewInsights() {
   return `<section class="view">
     <div class="head"><h2 class="h2">What the market is asking for</h2><div class="links"><div class="seg small" role="group" aria-label="Window">${[[30, '30h'], [72, '72h'], [168, '7d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${win === v}" data-ins="${v}">${l}</button>`).join('')}</div><button class="btn sm" data-act="ins-table" aria-pressed="${S.ins.table}">${S.ins.table ? 'Show charts' : 'Show as tables'}</button></div></div>
     <div class="kpis five">${stat(n, 'Qualifying roles', win ? `Posted in the last ${win === 168 ? '7 days' : win + 'h'}` : 'All dates')}${stat(tools[0]?.[0] || '—', 'Most requested tool', tools[0] ? `${pct(tools[0][1])} of roles` : '')}${stat(years.length ? `${years[Math.floor(years.length / 2)]}+` : '—', 'Typical years asked', `Median of ${plural(years.length, 'role')} stating it`)}${stat(pct(flex) || '—', 'Hybrid or remote', 'Of roles, where stated')}${stat(new Set(rows.map(x => x.j.company)).size, 'Employers', 'With a qualifying role')}</div>
-    <p class="sub">Select a bar to see those roles in the shortlist.</p>
+    <p class="sub">Select a bar to see those roles in the shortlist. Charts count every qualifying role; the shortlist leaves out reposts and roles you skipped or applied to.</p>
     <div class="charts">
       ${chart('Tools named', 'Roles naming each tool. A role can name several.', bars(tools, 12), {jump: 'tools'})}
       ${chart('Employers with the most roles', 'Qualifying roles by employer', bars(tally(j => j.company), 12), {jump: 'company'})}
       ${chart('Function', 'Read from the job title', bars(tally(j => j.function)), {jump: 'func'})}
-      ${chart('City', 'A role open in several cities counts in each', bars(tally(j => j.cities?.length ? j.cities : [j.city])), {jump: 'city'})}
+      ${chart('City', 'A role open in several cities counts in each', bars(tally(cityGroups)), {jump: 'city'})}
       ${chart('Level', 'Grade in the title, or stated in the description', bars(tally(j => j.level)), {jump: 'level'})}
       ${chart('Where they were found', 'A role seen in several places counts in each', bars(tally(j => j.platforms)).map(([k, v, , e]) => [pname(k), v, k, e]), {jump: 'platform'})}
       ${chart('Years of experience asked', `${plural(n - years.length, 'role')} did not state a number`, buckets, {columns: true})}
@@ -221,7 +226,7 @@ function viewInsights() {
 
 /* ---------------------------------------------------------------- employers */
 function viewEmployers() {
-  const w = S.cfg.scoring.windows, rows = base().filter(x => !x.L.excluded && x.L.age != null), sites = S.status.portals || {}, f = S.empF, q = f.q.trim().toLowerCase();
+  const w = S.cfg.scoring.windows, rows = openRoles().filter(x => x.L.age != null), sites = S.status.portals || {}, f = S.empF, q = f.q.trim().toLowerCase();
   const counts = {};
   rows.forEach(({j, L}) => { if (j.employer_id) { const c = counts[j.employer_id] ||= [0, 0]; if (L.age <= w.primary_hours) c[0]++; if (L.age <= w.secondary_hours) c[1]++; } });
   const portal = e => {
@@ -319,7 +324,7 @@ function viewLogic() {
       <li><b>Indeed.</b> ${se.indeed.queries.length} searches over the last ${win.secondary_hours} hours, with full descriptions.</li>
       <li><b>Naukri.com.</b> One probe per scan. Naukri requires an interactive check, so its searches open from the Search launcher instead.</li>
       <li><b>Career portals.</b> Public job feeds on Workday, Oracle, SuccessFactors, Greenhouse, Lever and Ashby, for employers that have one. Sites that refuse automated reading are left alone and listed as gaps.</li>
-      <li><b>Merging and reading.</b> The same role on several sites becomes one entry. LinkedIn job pages are opened to check the tools, applicants and apply link.</li>
+      <li><b>Merging and reading.</b> The same role on several sites, or in several cities, becomes one entry. Titles that name only a grade, such as “Vice President”, are joined only when their descriptions match. LinkedIn job pages are opened to check the tools, applicants and apply link.</li>
       <li><b>Scoring and digest.</b> Every role is scored, the top 10 go into a daily digest, and this page is republished.</li>
     </ol>
     <h3>Time windows</h3>
@@ -328,6 +333,11 @@ function viewLogic() {
       <li><b>Verified fresh</b> means inside ${win.primary_hours}h and either found on two or more platforms, or on one platform with an hourly timestamp under ${win.verified_single_platform_hours}h.</li>
       <li><b>Portal dates are not trusted alone.</b> A role seen only on an employer’s site is marked “Portal date · verify”.</li>
       <li>Freshness is recalculated each time the page opens, so scores drift down as a listing ages. Roles stay for ${win.retain_days} days after they were last seen.</li>
+    </ul>
+    <h3>Reposts and skipped roles</h3>
+    <ul>
+      <li><b>A repost is not new.</b> When LinkedIn lists a role again more than a day later, the first date counts. A role that has been on the employer’s own site for over two weeks longer than on a job board is marked too. “Hide reposts” is on by default.</li>
+      <li><b>Skip lasts.</b> A skipped or applied role is remembered by employer and title, and by its listing addresses, so it stays hidden when a later scan finds it again. To bring one back, set it to New in the Tracker.</li>
     </ul>
     <h3>My fit</h3>
     <p>Separate from the score, and only shown once you save a profile. It compares the role with your tools (50), experience (20), cities (15), functions (15) and levels (10), counting only what you filled in and the posting states.</p>

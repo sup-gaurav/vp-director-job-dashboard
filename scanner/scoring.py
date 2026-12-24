@@ -59,6 +59,16 @@ class Scorer:
             return {"city": town[1] if town else "Elsewhere in India", "cities": ["Elsewhere in India"], "points": loc["other_india"]["points"], "india": True, "exact": bool(town)}
         return {"city": "Outside India", "cities": [], "points": 0, "india": False, "exact": False}
 
+    def locate_all(self, locations, assume_india: bool = False):
+        """One role, every place it is open in. The best-scoring place is the main one; `cities` names them all."""
+        found = [p for p in (self.locate(text, assume_india) for text in locations) if p["india"]]
+        if len(found) < 2:
+            return found[0] if found else self.locate(locations[0] if locations else "", assume_india)
+        named = [p for p in found if p["exact"]] or found         # "Karnataka" or "India" adds nothing next to a city
+        best = max(named, key=lambda p: p["points"])
+        names = [best["city"]] + [c for p in named for c in (p["cities"] if p["cities"] != ["Elsewhere in India"] else [p["city"]])]
+        return {**best, "cities": list(dict.fromkeys(names)) if len(set(names)) > 1 else best["cities"]}
+
     # ------------------------------------------------------------ experience
     _RANGE = re.compile(r"\b(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|—|\bto\b)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?\.?)\b", re.I)
     _PLUS = re.compile(r"\b(\d{1,2})\s*(?:\+|plus)\s*(?:years?|yrs?\.?)\b", re.I)
@@ -125,7 +135,7 @@ class Scorer:
         title = job.get("title", "")
         known = facts or {"level": rules.level_of(title)[0], "level_source": "title", "tools": rules.tools_in(title), "evidence": [], "penalized": [], "exp_years": None, "work_mode": rules.work_mode(title)}
         emp = self.match_employer(job.get("company", ""))
-        place = self.locate(job.get("location", ""), job.get("assume_india", False))
+        place = self.locate_all(job.get("locations") or [job.get("location", "")], job.get("assume_india", False))
         function = rules.function_of(title)
         job = {**job, "employer_id": emp["id"] if emp else None, "category": emp["category"] if emp else None, "tier": emp["tier"] if emp else None,
                "city": place["city"], "cities": place["cities"], "function": function, "level": known["level"], "level_source": known["level_source"],

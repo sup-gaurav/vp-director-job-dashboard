@@ -110,16 +110,17 @@
  "funnel": {
   "observations": 12152,
   "qualified_before_extra_window": 91,
-  "roles_tracked": 841,
-  "qualified_total": 240,
-  "qualified_primary": 99,
-  "qualified_secondary": 217,
-  "no_tool": 565,
+  "roles_tracked": 790,
+  "qualified_total": 224,
+  "qualified_primary": 83,
+  "qualified_secondary": 190,
+  "no_tool": 530,
   "tool_unconfirmed": 2,
-  "new_this_scan": 7,
-  "tier1": 13,
-  "tier2": 31,
-  "tier3": 55
+  "new_this_scan": 5,
+  "tier1": 10,
+  "tier2": 25,
+  "tier3": 48,
+  "duplicates_joined": 51
  },
  "queries": [
   {
@@ -3231,5 +3232,6 @@
    "portals_ok": 69,
    "observations": 12152
   }
- ]
+ ],
+ "rescored_at": "2026-12-24T09:54:01Z"
 }

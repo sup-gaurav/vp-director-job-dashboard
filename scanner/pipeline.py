@@ -21,15 +21,14 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import indeed, linkedin, naukri, portals, rules
-from .common import (CONFIG, DATA, STATE, Budget, Http, age_hours, clean_text, iso, load_json, norm_company, norm_title,
-                     now_utc, parse_iso, posted_estimate, save_json, stable_id)
+from . import indeed, linkedin, naukri, portals, roles, rules
+from .common import (CONFIG, DATA, STATE, Budget, Http, age_hours, clean_text, iso, load_json, norm, norm_company, norm_title,
+                     norm_url, now_utc, parse_iso, posted_estimate, save_json, stable_id)
 from .scoring import Scorer
 
 ARCHIVE = STATE / "archive.json"
 PRECISION = {"hour": 3, "day": 2, "coarse": 1, None: -1}
 PLATFORM_OF = {"workday": "workday", "oracle": "oracle", "greenhouse": "greenhouse", "lever": "lever", "ashby": "ashby", "successfactors": "career_site", "own_site": "career_site"}
-BOARDS = {"linkedin", "indeed", "naukri"}
 MIN_DESCRIPTION = 200
 
 
@@ -41,6 +40,8 @@ class Scan:
         self.search = load_json(CONFIG / "search.json")
         self.scorer = Scorer(self.scoring, self.employers)
         self.archive = {"jobs": {}, "learned": {}, "checked": {}, "history": [], **(load_json(ARCHIVE, {}) or {})}
+        loc = self.scoring["location"]
+        self.places = [norm(p) for p in [*loc["primary"]["cities"], *loc["secondary"]["cities"], "gurugram", "gurgaon", "noida", "bangalore", "delhi", "ahmedabad", *loc["state_only"]["states"]]]
         self.by_id = {e["id"]: e for e in self.employers["employers"] + self.employers["extra_boards"]}
         self.started = now_utc()
         self.phases, self.queries, self.portal_status, self.observations = [], [], {}, []
@@ -160,11 +161,11 @@ class Scan:
             print(f"   {q['id']} {q['label'][:34]:34} -> {status['state']} {status['returned']} listings, {record['senior']} VP/Director {status.get('error', '')}", flush=True)
 
     def run_portals(self, minutes):
-        urls = {s["url"] for j in self.archive["jobs"].values() if j.get("facts") for s in j["sources"].values()} | set(self.archive["checked"])
+        urls = {norm_url(u) for u in [s["url"] for j in self.archive["jobs"].values() if j.get("facts") for s in j["sources"].values()] + list(self.archive["checked"])}
         employers = self.employers["employers"] + self.employers["extra_boards"]
         if self.args.max_queries:
             employers = [e for e in employers if e.get("portal_url")][: self.args.max_queries]
-        rows, self.portal_status = portals.scan(employers, minutes, urls.__contains__)
+        rows, self.portal_status = portals.scan(employers, minutes, lambda url: norm_url(url) in urls)
         for row in rows:
             seen_at, emp = row.pop("seen_at"), self.by_id[row["employer_id"]]
             place = str(row.get("location") or "")
@@ -177,60 +178,140 @@ class Scan:
             self.keep(row, seen_at, None if row.get("seen_only") else portals.posted(row, seen_at), "site:" + emp["id"])
 
     # ------------------------------------------------------------ 6 merging
-    def merge(self):
-        """One entry per role: same employer, same title, same city, wherever it was seen."""
-        jobs, now = self.archive["jobs"], iso(self.started)
-        by_url = {s["url"]: key for key, job in jobs.items() for s in job["sources"].values()}
-        loose = {}
+    def dedup_archive(self):
+        """Join stored entries that are the same role: same listing number, same address, or same role_key (see roles.py).
+
+        The entry seen first keeps its id and the others are listed in `alt_ids`, so a mark made on any of them still applies.
+        """
+        jobs, joined = self.archive["jobs"], 0
+        while True:
+            keys = roles.role_keys(jobs.values(), self.places)
+            shared = roles.placeholder_urls((j["company_key"], s["url"], j["title"]) for j in jobs.values() for s in j["sources"].values())
+            leader = {key: key for key in jobs}
+
+            def find(key):
+                while leader[key] != key:
+                    key = leader[key]
+                return key
+
+            seen = {}
+            for key in sorted(jobs, key=lambda k: (jobs[k]["first_seen"], k)):
+                job = jobs[key]
+                marks = [("id", roles.source_ref(job["company_key"], s["platform"], s["job_id"])) for s in job["sources"].values()]
+                marks += [("url", u) for u in {(job["company_key"], norm_url(s["url"])) for s in job["sources"].values()} - shared]
+                marks += [("role", keys[key][0])] if keys[key][1] else []
+                for mark in marks:
+                    a, b = sorted((find(seen.setdefault(mark, key)), find(key)), key=lambda k: (jobs[k]["first_seen"], k))
+                    leader[b] = a
+            extra = [key for key in jobs if find(key) != key]
+            for key in sorted(extra, key=lambda k: (jobs[k]["first_seen"], k)):
+                main = jobs[find(key)]
+                roles.absorb(main, jobs[key])
+                if key in self.touched:
+                    self.touched.add(main["id"])
+            for key in extra:
+                del jobs[key]
+                self.touched.discard(key)
+            joined += len(extra)
+            if not extra:
+                break
         for key, job in jobs.items():
-            loose.setdefault((job["company_key"], norm_title(job["title"])), []).append(key)
+            job["role_key"] = keys[key][0]
+            job.setdefault("alt_ids", [])
+            job.setdefault("locations", roles.unique([job["location"]]))
+            if len(job["locations"]) > 1:
+                self.main_place(job)
+        return joined
+
+    def main_place(self, job):
+        """The best-scoring city becomes the main one; the rest stay in `locations`."""
+        spots = [(self.scorer.locate(text, job.get("assume_india", False)), text) for text in job["locations"]]
+        place, text = max(spots, key=lambda s: (s[0]["india"], s[0]["exact"], s[0]["points"]))
+        job.update(location=text, city=place["city"], exact=place["exact"])
+
+    def merge(self):
+        """One entry per role: same employer and same title, wherever and in however many cities it was seen."""
+        self.funnel["duplicates_joined"] = self.funnel.get("duplicates_joined", 0) + self.dedup_archive()
+        jobs, now = self.archive["jobs"], iso(self.started)
+        rows = [o for o in self.observations if not o.get("seen_only")]
+        for obs in rows:
+            obs["url"] = norm_url(obs["url"])
+            obs["employer"] = self.scorer.match_employer(obs["company"])
+            obs["company_key"] = obs["employer"]["id"] if obs["employer"] else norm_company(obs["company"])
+        shared = roles.placeholder_urls([(o["company_key"], o["url"], o["title"]) for o in rows] + [(j["company_key"], s["url"], j["title"]) for j in jobs.values() for s in j["sources"].values()])
+        by_ref, by_url, by_role, any_url, taken = {}, {}, {}, {}, {a for j in jobs.values() for a in j["alt_ids"]}
+
+        def index(key, job, src):
+            by_ref[roles.source_ref(job["company_key"], src["platform"], src["job_id"])] = key
+            any_url[norm_url(src["url"])] = key
+            if (job["company_key"], norm_url(src["url"])) not in shared:
+                by_url[job["company_key"], norm_url(src["url"])] = key
+
+        for key, job in jobs.items():
+            by_role.setdefault((job["company_key"], norm_title(job["title"])), []).append(key)
+            for src in job["sources"].values():
+                index(key, job, src)
         for obs in self.observations:
             if obs.get("seen_only"):
-                key = by_url.get(obs["url"])
+                url = norm_url(obs["url"])
+                key = any_url.get(url)
                 if key:
                     jobs[key]["last_seen"] = now
                     self.touched.add(key)
                     for src in jobs[key]["sources"].values():
-                        if src["url"] == obs["url"]:
+                        if norm_url(src["url"]) == url:
                             src["last_seen"] = now
                 continue
-            emp = self.scorer.match_employer(obs["company"])
-            company_key = emp["id"] if emp else norm_company(obs["company"])
-            place = self.scorer.locate(obs["location"], obs.get("assume_india", False))
-            city, exact, title_key = place["city"], place["exact"], (company_key, norm_title(obs["title"]))
-            key = by_url.get(obs["url"]) or stable_id(company_key, title_key[1], city)
-            if key not in jobs:
-                # Indeed often gives only the state. Join it to the same role seen elsewhere with a city, and the other way round.
-                twins = [k for k in loose.get(title_key, []) if not exact or not jobs[k].get("exact")]
-                if len(twins) == 1 and (not exact or obs["platform"] not in {s["platform"] for s in jobs[twins[0]]["sources"].values()}):
-                    key = twins[0]
+            emp, company_key, title = obs["employer"], obs["company_key"], norm_title(obs["title"])
+            ref, text = roles.source_ref(company_key, obs["platform"], obs["job_id"]), clean_text(obs.get("description") or "")
+            key = by_ref.get(ref) or by_url.get((company_key, obs["url"]))
+            if not key and not rules.generic_title(title, self.places):
+                # Same employer and title. Where that already covers different jobs, only the description can say which one this is.
+                same = [k for k in by_role.get((company_key, title), []) if not roles.different(jobs[k], {"excerpt": text[:900]})]
+                if len(same) == 1 and (len(by_role[company_key, title]) == 1 or len(roles.norm(text[:900])) >= roles.COMPARE_FROM):
+                    key = same[0]
             job = jobs.get(key)
             if not job:
+                key = stable_id(company_key, title)
+                if key in jobs or key in taken or rules.generic_title(title, self.places):
+                    key = stable_id(key, *ref)              # the title alone does not identify this one
                 job = jobs[key] = {"id": key, "company_key": company_key, "title": obs["title"], "company": emp["name"] if emp else obs["company"], "company_raw": obs["company"],
-                                   "location": obs["location"], "city": city, "exact": exact, "first_seen": now, "sources": {}}
-                loose.setdefault(title_key, []).append(key)
+                                   "location": obs["location"], "locations": [], "alt_ids": [], "first_seen": now, "sources": {}}
+                by_role.setdefault((company_key, title), []).append(key)
             self.touched.add(key)
-            by_url[obs["url"]] = key
-            if exact and not job.get("exact"):
-                job.update(city=city, location=obs["location"], exact=True)
+            job["assume_india"] = job.get("assume_india") or obs.get("assume_india", False)
+            if obs["location"] not in job["locations"]:
+                job["locations"].append(obs["location"])
+            self.main_place(job)
             if obs.get("grade_unknown") and not rules.level_of(job["title"])[0]:
                 job["grade_unknown"] = True
             job["last_seen"] = now
-            job["assume_india"] = job.get("assume_india") or obs.get("assume_india", False)
-            src = job["sources"].setdefault(f"{obs['platform']}:{obs['job_id']}", {"platform": obs["platform"], "job_id": obs["job_id"], "url": obs["url"], "first_seen": now, "via": []})
+            slot = next((k for k, s in job["sources"].items() if roles.source_ref(company_key, s["platform"], s["job_id"]) == ref and (obs["platform"] in roles.BOARDS or norm_url(s["url"]) == obs["url"])), None)
+            if slot is None:
+                if obs["platform"] == "linkedin":
+                    job.pop("closed", None)                  # listed again, so it is open again
+                slot = f"{obs['platform']}:{obs['job_id']}"
+                if slot in job["sources"]:
+                    slot += "@" + stable_id(obs["url"])[:6]      # one vacancy number, advertised on two pages
+                job["sources"][slot] = {"platform": obs["platform"], "job_id": obs["job_id"], "url": obs["url"], "first_seen": now, "via": []}
+            src = job["sources"][slot]
             if src.get("via_run") != now:
                 src["via"], src["via_run"] = [], now
-            src.update(last_seen=now, url=obs["url"], posted_text=str(obs.get("posted_text") or obs.get("posted_date") or obs.get("date_posted") or "")[:40])
-            if obs["via"] not in src["via"]:
-                src["via"].append(obs["via"])
             if obs.get("estimate"):
                 self.update_posted(src, obs["estimate"])
+            src.update(last_seen=now, url=obs["url"], posted_text=str(obs.get("posted_text") or obs.get("posted_date") or obs.get("date_posted") or "")[:40])
+            index(key, job, src)
+            if obs["via"] not in src["via"]:
+                src["via"].append(obs["via"])
             for field in ("apply_url", "salary", "badge"):
                 if obs.get(field):
                     job[field] = obs[field]
-            text = clean_text(obs.get("description") or "")
             if len(text) >= MIN_DESCRIPTION and len(text) > job.get("desc_chars", 0):
+                before = job.get("facts")
                 self.read(job, text)
+                job["facts"] = roles.join_facts(job["facts"], before)
+            elif len(text) >= roles.MIN_OPENING and not job.get("excerpt"):
+                job["excerpt"] = text[:900]
         self.observations = []
 
     def read(self, job, text):
@@ -246,14 +327,31 @@ class Scan:
             if inside and PRECISION.get(src.get("precision"), -1) >= PRECISION.get(precision, -1):
                 return  # the earlier, finer reading still agrees with what the source shows now
             if not inside and latest > old + timedelta(hours=12):
-                src["reposted"] = True
+                src["reposted"] = True               # same listing, newer date: keep the first one
+                src.setdefault("first_posted_at", src["posted_at"])
+                src.setdefault("first_posted_text", src.get("posted_text"))
         src.update(posted_at=iso(posted), posted_earliest=iso(earliest), posted_latest=iso(latest), precision=precision)
 
     @staticmethod
     def best_posted(job):
-        """The most exact posting time any source gave; LinkedIn wins ties because it states hours."""
+        """The most exact posting time any source gave; LinkedIn wins ties because it states hours.
+
+        A repost does not make a role new: when LinkedIn lists it again, the first listing's date counts.
+        """
         dated = [s for s in job["sources"].values() if s.get("posted_at")]
-        return max(dated, key=lambda s: (PRECISION.get(s.get("precision"), -1), s["platform"] == "linkedin", s["posted_at"]), default=None)
+        listed = [s for s in dated if s["platform"] == "linkedin"]
+        if roles.linkedin_repost(job) or any(s.get("reposted") for s in listed):
+            best = min(listed, key=roles.origin)
+        else:
+            best = max(dated, key=lambda s: (PRECISION.get(s.get("precision"), -1), s["platform"] == "linkedin", s["posted_at"]), default=None)
+        if not best or not best.get("reposted"):
+            return best
+        return {**best, "posted_at": roles.origin(best), "posted_text": best.get("first_posted_text") or best.get("posted_text"), "precision": "day"}
+
+    def listed_age(self, job):
+        """Hours since the newest listing, which is what decides whether its page is still worth opening."""
+        dates = [s["posted_at"] for s in job["sources"].values() if s.get("posted_at")]
+        return age_hours(parse_iso(max(dates)), self.started) if dates else None
 
     def age(self, job, ref=None):
         best = self.best_posted(job)
@@ -268,7 +366,7 @@ class Scan:
         waiting = []
         for key, job in self.archive["jobs"].items():
             source = next((s for s in job["sources"].values() if s["platform"] == "linkedin"), None)
-            age = self.age(job)
+            age = self.listed_age(job)
             if job.get("facts") or not source or job.get("closed") or (age is not None and age > self.windows["secondary_hours"]):
                 continue
             probe = self.scored(job)
@@ -313,8 +411,9 @@ class Scan:
 
     # ------------------------------------------------------------ 7 publishing
     def publish(self, finished=True):
-        now, jobs = now_utc(), self.archive["jobs"]
         self.tidy()
+        self.funnel["duplicates_joined"] = self.funnel.get("duplicates_joined", 0) + self.dedup_archive()
+        now, jobs = now_utc(), self.archive["jobs"]
         out, dropped = [], Counter()
         for job in jobs.values():
             s, best = self.scored(job, now), self.best_posted(job)
@@ -324,13 +423,13 @@ class Scan:
                 continue
             platforms = sorted({x["platform"] for x in job["sources"].values()})
             out.append({
-                "id": job["id"], "title": job["title"], "company": job["company"], "company_raw": job["company_raw"] if job["company_raw"] != job["company"] else None,
+                "id": job["id"], "role_key": job["role_key"], "alt_ids": job["alt_ids"], "title": job["title"], "company": job["company"], "company_raw": job["company_raw"] if job["company_raw"] != job["company"] else None,
                 **{k: s[k] for k in ("employer_id", "category", "tier", "city", "cities", "function", "level", "level_source", "tools", "evidence", "penalized", "exp_years", "work_mode", "read", "score", "excluded", "band")},
-                "location": job["location"], "posted_at": best["posted_at"] if best else None, "precision": best.get("precision") if best else None,
+                "location": job["location"], "locations": job["locations"], "original_posted_at": roles.original_posted_at(job), "posted_at": best["posted_at"] if best else None, "precision": best.get("precision") if best else None,
                 "posted_source": best["platform"] if best else None, "posted_text": best.get("posted_text") if best else None,
                 "first_seen": job["first_seen"], "last_seen": job["last_seen"], "in_latest_scan": job["id"] in self.touched,
-                "platforms": platforms, "portal_only": not BOARDS & set(platforms),
-                "reposted": bool(job.get("reposted") or any(x.get("reposted") for x in job["sources"].values())),
+                "platforms": platforms, "portal_only": not roles.BOARDS & set(platforms),
+                "reposted": roles.is_repost(job),
                 "sources": [{"platform": x["platform"], "url": x["url"], "posted_text": x.get("posted_text"), "via": x["via"]} for x in job["sources"].values()],
                 **{k: job.get(k) for k in ("apply_url", "salary", "applicants_text", "applicants_n", "badge", "seniority_level", "employment_type", "excerpt")},
                 "desc_chars": job.get("desc_chars", 0), "closed": bool(job.get("closed")),
