@@ -267,6 +267,7 @@ function viewInsights() {
       ${chart('Years of experience asked', `${plural(n - years.length, 'role')} did not state a number`, buckets, {columns: true})}
       ${chart('Posted each day', 'Qualifying roles by posting day, last 7 days', days, {columns: true})}
       ${chart('Fresh roles at each scan', `Roles under ${S.cfg.scoring.windows.primary_hours}h old when each scan finished (time of scan, IST)`, hist, {columns: true})}
+      ${window.VP?.analytics ? VP.analytics.renderInsightsExtras(rows, win) : ''}
     </div></section>`;
 }
 
@@ -407,5 +408,5 @@ function viewLogic() {
     <h3>Seniority, up to ${w.seniority}</h3>${table(['Level', 'Points'], pts(sc.seniority))}
     <h3>Employer, up to ${w.employer}</h3>${table(['Tier', 'Group', 'Points'], Object.entries(sc.employer.tier_points).map(([t, p]) => `<tr><td><b>${t}</b></td><td>${esc(S.cfg.tiers[t])}</td><td class="num">${p}</td></tr>`).concat([`<tr><td class="muted">—</td><td>Other financial, analytics or consulting employer</td><td class="num">${sc.employer.non_target_financial}</td></tr>`, `<tr><td class="muted">—</td><td>Any other employer</td><td class="num">${sc.employer.non_target_other}</td></tr>`]))}
     <h3>Location and freshness</h3>${table(['Rule', 'Points'], [[Object.keys(loc.primary.cities).join(', '), loc.primary.points], [Object.keys(loc.secondary.cities).join(', '), loc.secondary.points], ['Remote in India', loc.remote.points], ['Only a state given, such as Karnataka', loc.state_only.points], ['Elsewhere in India', loc.other_india.points], ...sc.freshness.age_points.map(a => [`Posted within ${a.max_hours >= 168 ? '7 days' : a.max_hours + 'h'}`, a.points]), ...sc.freshness.applicant_points.map(a => [`Up to ${a.max} applicants`, '+' + a.points])].map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`))}
-  </div></div></section>`;
+  </div></div>${window.VP?.analytics ? VP.analytics.renderSimulatorInline() : ''}</section>`;
 }

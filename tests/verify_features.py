@@ -432,6 +432,49 @@ def run_batch_5(page, url, results):
     check_clean(page, "batch5-desktop")
 
 
+def run_batch_6(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+    page.click('[data-testid="tab-insights"]')
+    page.wait_for_selector('[data-testid="chart-score-histogram"]')
+
+    # #26 Score Distribution Histogram
+    hist_bars = page.locator('[data-testid="chart-score-histogram"] .hist-bar').count()
+    ok(26, "Score Distribution Histogram", hist_bars == 10, f"(bins={hist_bars})")
+
+    # #27 Tool Co-Occurrence Matrix
+    hm_cells = page.locator('[data-testid="chart-tool-matrix"] .hm-cell').count()
+    ok(27, "Tool Co-Occurrence Matrix", hm_cells >= 16, f"(cells={hm_cells})")
+
+    # #28 Multi-Scan Velocity SVG Trend
+    vel_ok = page.locator('[data-testid="chart-velocity"] svg polyline').count() == 3
+    ok(28, "Scan Velocity SVG Trend", vel_ok, f"(series=3:{vel_ok})")
+
+    # #29 Personal Profile Skill-Gap Analyzer
+    cta_ok = page.locator('[data-testid="skill-gap-cta"]').is_visible()
+    page.evaluate("() => { S.profile = {tools: ['SQL'], cities: [], levels: [], functions: [], years: '12'}; store.set('profile', S.profile); render(); }")
+    page.wait_for_selector('[data-testid="skill-gap-panel"]')
+    add_btn = page.locator('[data-add-profile-tool]').first
+    tool_name = add_btn.get_attribute('data-add-profile-tool')
+    add_btn.click()
+    added_ok = page.evaluate(f"() => S.profile.tools.includes({json.dumps(tool_name)})")
+    ok(29, "Profile Skill-Gap Analyzer", cta_ok and added_ok, f"(addedTool={tool_name}:{added_ok})")
+
+    # #30 Interactive What-If Score Weight Simulator
+    page.click('[data-testid="tab-logic"]')
+    page.wait_for_selector('[data-testid="what-if-simulator"]')
+    page.evaluate("() => { const s = document.querySelector('[data-sim-slider-tools]') || document.querySelector('[data-testid=\"sim-slider-tools\"]'); s.value = '50'; s.dispatchEvent(new Event('input', {bubbles: true})); }")
+    sim_saved = page.evaluate("() => VP.state.ext.prefs.customWeights?.tools === 50")
+    page.click('[data-testid="sim-reset"]')
+    sim_reset = page.evaluate("() => VP.state.ext.prefs.customWeights === null")
+    ok(30, "What-If Score Simulator", sim_saved and sim_reset, f"(saved={sim_saved}, reset={sim_reset})")
+
+    check_clean(page, "batch6-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -458,7 +501,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue
