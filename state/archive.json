@@ -107,7 +107,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -132,7 +132,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612899896",
 "facts":{
@@ -215,7 +215,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -231,7 +231,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-05",
 "posted_at":"2026-12-05T06:30:00Z",
 "posted_earliest":"2026-12-04T18:30:00Z",
@@ -239,7 +239,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.nomura.com/Nomura/job/Mumbai-Vice-President-400076/1460606600/",
 "facts":{
@@ -2022,7 +2022,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -2042,11 +2042,11 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612834835",
 "facts":{
@@ -2455,11 +2455,11 @@
 "posted_earliest":"2026-12-15T18:30:00Z",
 "posted_latest":"2026-12-16T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-16"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612807966",
 "facts":{
@@ -2918,11 +2918,11 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:51Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612899741",
 "facts":{
@@ -8417,12 +8417,12 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4504211800":{
@@ -8442,7 +8442,7 @@
 "posted_text":"1 day ago"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://grnh.se/n9enpetj8us",
 "facts":{
@@ -9055,7 +9055,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -9063,7 +9063,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612899607",
 "facts":{
@@ -10665,7 +10665,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -10695,7 +10695,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/mumbai/director-consumer-credit-loss-forecasting-and-risk-oversight-hybrid/287/104884660448",
 "facts":{
@@ -11498,22 +11498,11 @@
 "url":"https://www.linkedin.com/jobs/view/4503570554",
 "first_seen":"2026-12-23T06:20:47Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S21",
-"C243",
-"C319",
-"C297",
-"S06",
-"S30",
-"C321",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"4 hours ago",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"7 hours ago",
 "posted_at":"2026-12-26T05:05:21Z",
 "posted_earliest":"2026-12-26T04:35:21Z",
 "posted_latest":"2026-12-26T05:35:21Z",
@@ -11523,7 +11512,7 @@
 "first_posted_text":"1 day ago"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://search.jobs.barclays/job/pune/head-of-markets-controls-technology/13015/104932458480",
 "facts":{
@@ -12848,8 +12837,8 @@
 "via":[
 "site:sigmoid"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-07-07T02:28:44-04:00",
 "posted_at":"2026-07-07T06:28:44Z",
 "posted_earliest":"2026-07-07T06:28:44Z",
@@ -12857,7 +12846,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -12899,8 +12888,8 @@
 "via":[
 "site:sigmoid"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-10-22T02:09:00-04:00",
 "posted_at":"2026-10-22T06:09:00Z",
 "posted_earliest":"2026-10-22T06:09:00Z",
@@ -12908,7 +12897,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -12950,8 +12939,8 @@
 "via":[
 "site:sigmoid"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-10-12T05:04:26-04:00",
 "posted_at":"2026-10-12T09:04:26Z",
 "posted_earliest":"2026-10-12T09:04:26Z",
@@ -12959,7 +12948,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13001,8 +12990,8 @@
 "via":[
 "site:sigmoid"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2025-02-10T01:01:48-05:00",
 "posted_at":"2025-02-10T06:01:48Z",
 "posted_earliest":"2025-02-10T06:01:48Z",
@@ -13010,7 +12999,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13066,7 +13055,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14",
 "posted_at":"2026-12-14T06:30:00Z",
 "posted_earliest":"2026-12-13T18:30:00Z",
@@ -13082,7 +13071,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-02",
 "posted_at":"2026-12-02T06:30:00Z",
 "posted_earliest":"2026-12-01T18:30:00Z",
@@ -13098,7 +13087,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-02",
 "posted_at":"2026-12-02T06:30:00Z",
 "posted_earliest":"2026-12-01T18:30:00Z",
@@ -13106,7 +13095,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -13149,7 +13138,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-13",
 "posted_at":"2026-12-13T06:30:00Z",
 "posted_earliest":"2026-12-12T18:30:00Z",
@@ -13157,7 +13146,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -13220,7 +13209,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-06",
 "posted_at":"2026-12-06T06:30:00Z",
 "posted_earliest":"2026-12-05T18:30:00Z",
@@ -13236,7 +13225,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-11-29",
 "posted_at":"2026-11-29T06:30:00Z",
 "posted_earliest":"2026-11-28T18:30:00Z",
@@ -13244,7 +13233,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -13362,8 +13351,8 @@
 "via":[
 "site:paytm"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-10T13:42:40.012000+00:00",
 "posted_at":"2026-12-10T13:42:40Z",
 "posted_earliest":"2026-12-10T13:42:40Z",
@@ -13371,7 +13360,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13413,8 +13402,8 @@
 "via":[
 "site:zscaler"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-11-27T01:05:24-05:00",
 "posted_at":"2026-11-27T06:05:24Z",
 "posted_earliest":"2026-11-27T06:05:24Z",
@@ -13422,7 +13411,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13583,8 +13572,8 @@
 "via":[
 "site:mongodb"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-08T11:50:16-05:00",
 "posted_at":"2026-12-08T16:50:16Z",
 "posted_earliest":"2026-12-08T16:50:16Z",
@@ -13599,8 +13588,8 @@
 "via":[
 "site:mongodb"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-08T23:26:22-05:00",
 "posted_at":"2026-12-09T04:26:22Z",
 "posted_earliest":"2026-12-09T04:26:22Z",
@@ -13608,7 +13597,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13668,8 +13657,8 @@
 "via":[
 "site:mongodb"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-10-16T10:18:15-04:00",
 "posted_at":"2026-10-16T14:18:15Z",
 "posted_earliest":"2026-10-16T14:18:15Z",
@@ -13677,7 +13666,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13719,8 +13708,8 @@
 "via":[
 "site:mongodb"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-07-16T06:01:18-04:00",
 "posted_at":"2026-07-16T10:01:18Z",
 "posted_earliest":"2026-07-16T10:01:18Z",
@@ -13728,7 +13717,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13770,8 +13759,8 @@
 "via":[
 "site:mongodb"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-11-26T11:51:04-05:00",
 "posted_at":"2026-11-26T16:51:04Z",
 "posted_earliest":"2026-11-26T16:51:04Z",
@@ -13779,7 +13768,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -13817,8 +13806,8 @@
 "via":[
 "site:meesho"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2025-02-27T04:42:41.910000+00:00",
 "posted_at":"2025-02-27T04:42:41Z",
 "posted_earliest":"2025-02-27T04:42:41Z",
@@ -13845,7 +13834,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"Associate Director",
@@ -13888,8 +13877,8 @@
 "via":[
 "site:meesho"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-08-04T10:52:49.502000+00:00",
 "posted_at":"2026-08-04T10:52:49Z",
 "posted_earliest":"2026-08-04T10:52:49Z",
@@ -13902,20 +13891,18 @@
 "url":"https://www.linkedin.com/jobs/view/4464651213",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S29",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T12:56:46Z",
-"posted_earliest":"2026-12-25T12:26:46Z",
-"posted_latest":"2026-12-25T13:26:46Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T13:33:43Z",
+"posted_earliest":"2026-12-25T13:03:43Z",
+"posted_latest":"2026-12-25T14:03:43Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"20 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"23 hours ago"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"Director",
@@ -13979,8 +13966,8 @@
 "via":[
 "site:meesho"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-07-03T12:28:10.443000+00:00",
 "posted_at":"2026-07-03T12:28:10Z",
 "posted_earliest":"2026-07-03T12:28:10Z",
@@ -14006,7 +13993,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"Director",
@@ -14050,8 +14037,8 @@
 "via":[
 "site:rubrik"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-11-15T20:39:58-05:00",
 "posted_at":"2026-11-16T01:39:58Z",
 "posted_earliest":"2026-11-16T01:39:58Z",
@@ -14059,7 +14046,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -14119,8 +14106,8 @@
 "via":[
 "site:rubrik"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-06T22:27:20-05:00",
 "posted_at":"2026-12-07T03:27:20Z",
 "posted_earliest":"2026-12-07T03:27:20Z",
@@ -14128,7 +14115,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -14166,8 +14153,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-09-01T12:05:52.236000+00:00",
 "posted_at":"2026-09-01T12:05:52Z",
 "posted_earliest":"2026-09-01T12:05:52Z",
@@ -14175,7 +14162,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -14235,8 +14222,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-09-10T19:31:54.035000+00:00",
 "posted_at":"2026-09-10T19:31:54Z",
 "posted_earliest":"2026-09-10T19:31:54Z",
@@ -14244,7 +14231,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -14304,8 +14291,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-08-20T05:42:53.967000+00:00",
 "posted_at":"2026-08-20T05:42:53Z",
 "posted_earliest":"2026-08-20T05:42:53Z",
@@ -14313,7 +14300,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -14355,8 +14342,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-12T06:41:49.006000+00:00",
 "posted_at":"2026-12-12T06:41:49Z",
 "posted_earliest":"2026-12-12T06:41:49Z",
@@ -14364,7 +14351,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -14421,8 +14408,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-09-30T08:23:43.333000+00:00",
 "posted_at":"2026-09-30T08:23:43Z",
 "posted_earliest":"2026-09-30T08:23:43Z",
@@ -14437,8 +14424,8 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-09-30T08:24:56.107000+00:00",
 "posted_at":"2026-09-30T08:24:56Z",
 "posted_earliest":"2026-09-30T08:24:56Z",
@@ -14446,7 +14433,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Head",
@@ -14512,7 +14499,7 @@
 "site:anz"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-12",
 "posted_at":"2026-12-12T06:30:00Z",
 "posted_earliest":"2026-12-11T18:30:00Z",
@@ -14538,7 +14525,7 @@
 "posted_text":"1 day ago"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"AVP",
@@ -14583,7 +14570,7 @@
 "site:anz"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-12",
 "posted_at":"2026-12-12T06:30:00Z",
 "posted_earliest":"2026-12-11T18:30:00Z",
@@ -14591,7 +14578,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -14633,8 +14620,8 @@
 "via":[
 "site:highradius"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-01-30T06:53:03-05:00",
 "posted_at":"2026-01-30T11:53:03Z",
 "posted_earliest":"2026-01-30T11:53:03Z",
@@ -14642,7 +14629,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -14684,8 +14671,8 @@
 "via":[
 "site:inmobi"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-09-22T09:22:24-04:00",
 "posted_at":"2026-09-22T13:22:24Z",
 "posted_earliest":"2026-09-22T13:22:24Z",
@@ -14693,7 +14680,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -14805,7 +14792,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:34Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -14847,7 +14834,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"AVP",
@@ -14897,7 +14884,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -14905,7 +14892,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"SVP / EVP",
@@ -14948,7 +14935,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -14956,7 +14943,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -14999,7 +14986,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -15015,7 +15002,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -15039,7 +15026,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -15085,7 +15072,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-19",
 "posted_at":"2026-12-19T06:30:00Z",
 "posted_earliest":"2026-12-18T18:30:00Z",
@@ -15093,7 +15080,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -15513,8 +15500,8 @@
 "via":[
 "site:braze"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"",
 "posted_at":"2026-12-08T21:12:16Z",
 "posted_earliest":"2026-12-08T21:12:16Z",
@@ -15522,7 +15509,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -15564,8 +15551,8 @@
 "via":[
 "site:mixpanel"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-07-23T02:18:37-04:00",
 "posted_at":"2026-07-23T06:18:37Z",
 "posted_earliest":"2026-07-23T06:18:37Z",
@@ -15573,7 +15560,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Head",
@@ -15616,7 +15603,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -15642,7 +15629,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"AVP",
@@ -15699,7 +15686,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -15707,7 +15694,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"SVP / EVP",
@@ -15775,7 +15762,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -15806,7 +15793,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"Director",
@@ -15865,7 +15852,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -15873,7 +15860,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -15976,7 +15963,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:43Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -15984,7 +15971,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -16087,7 +16074,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:43Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -16095,7 +16082,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -16157,7 +16144,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:43Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -16165,7 +16152,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -16974,7 +16961,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -16990,7 +16977,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17006,7 +16993,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17022,7 +17009,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17038,7 +17025,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17054,7 +17041,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17070,7 +17057,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17086,7 +17073,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17102,7 +17089,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17118,7 +17105,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17126,7 +17113,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -17178,7 +17165,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-22T23:24:44Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -17186,7 +17173,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -17234,7 +17221,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -17242,7 +17229,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Managing / Executive Director",
@@ -17285,7 +17272,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-22",
 "posted_at":"2026-12-22T06:30:00Z",
 "posted_earliest":"2026-12-21T18:30:00Z",
@@ -17293,7 +17280,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -17387,7 +17374,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -17395,7 +17382,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -17438,7 +17425,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-20",
 "posted_at":"2026-12-20T06:30:00Z",
 "posted_earliest":"2026-12-19T18:30:00Z",
@@ -17446,7 +17433,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -17489,7 +17476,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-19",
 "posted_at":"2026-12-19T06:30:00Z",
 "posted_earliest":"2026-12-18T18:30:00Z",
@@ -17497,7 +17484,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -17540,7 +17527,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-19",
 "posted_at":"2026-12-19T06:30:00Z",
 "posted_earliest":"2026-12-18T18:30:00Z",
@@ -17548,7 +17535,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -17587,7 +17574,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-19",
 "posted_at":"2026-12-19T06:30:00Z",
 "posted_earliest":"2026-12-18T18:30:00Z",
@@ -17595,7 +17582,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -17858,7 +17845,7 @@
 "site:barclays"
 ],
 "via_run":"2026-12-23T04:38:30Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17",
 "posted_at":"2026-12-17T06:30:00Z",
 "posted_earliest":"2026-12-16T18:30:00Z",
@@ -17866,7 +17853,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -19618,26 +19605,20 @@
 "url":"https://www.linkedin.com/jobs/view/4506361303",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"S17",
-"C243",
-"S02",
-"S06",
-"C321",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T16:09:03Z",
-"posted_earliest":"2026-12-25T15:39:03Z",
-"posted_latest":"2026-12-25T16:39:03Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T15:33:43Z",
+"posted_earliest":"2026-12-25T15:03:43Z",
+"posted_latest":"2026-12-25T16:03:43Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"17 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"21 hours ago"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
-"badge":"Be an early applicant",
+"badge":"Actively Hiring",
 "seniority_level":"Associate",
 "employment_type":"Full-time",
 "industries":"Staffing and Recruiting",
@@ -22828,7 +22809,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-03",
 "posted_at":"2026-12-03T06:30:00Z",
 "posted_earliest":"2026-12-02T18:30:00Z",
@@ -22836,7 +22817,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -22875,7 +22856,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -22883,7 +22864,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -22922,7 +22903,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -22938,7 +22919,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17",
 "posted_at":"2026-12-17T06:30:00Z",
 "posted_earliest":"2026-12-16T18:30:00Z",
@@ -22958,11 +22939,11 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:51Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -23011,7 +22992,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -23019,7 +23000,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -23262,7 +23243,7 @@
 "site:blackrock"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-10-08",
 "posted_at":"2026-10-08T06:30:00Z",
 "posted_earliest":"2026-10-07T18:30:00Z",
@@ -23293,7 +23274,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"VP",
@@ -23338,7 +23319,7 @@
 "site:blackrock"
 ],
 "via_run":"2026-12-23T06:20:47Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -23346,7 +23327,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -26444,11 +26425,11 @@
 "posted_earliest":"2026-12-15T18:30:00Z",
 "posted_latest":"2026-12-16T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-16"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
@@ -26518,8 +26499,8 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:43Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -26535,7 +26516,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-21",
 "posted_at":"2026-12-21T06:30:00Z",
 "posted_earliest":"2026-12-20T18:30:00Z",
@@ -26559,7 +26540,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Be an early applicant",
 "seniority_level":"Not Applicable",
@@ -26923,7 +26904,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -26931,7 +26912,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Actively Hiring",
 "seniority_level":"Director",
@@ -30784,7 +30765,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T04:10:16Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -30800,7 +30781,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -30836,7 +30817,7 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 },
 "career_site:04b4178b84e15a":{
@@ -30852,11 +30833,11 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612934708",
 "facts":{
@@ -31003,7 +30984,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T04:10:16Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -31027,7 +31008,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612923983",
 "facts":{
@@ -31185,7 +31166,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -31209,7 +31190,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://portal.careers.hsbc.com/careers/job/563774612055622",
 "facts":{
@@ -31710,7 +31691,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T04:10:49Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -31739,7 +31720,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/mumbai/risk-management-reporting-analyst-avp-hybrid/287/104957473568",
 "facts":{
@@ -31929,11 +31910,27 @@
 "posted_earliest":"2026-12-22T18:30:00Z",
 "posted_latest":"2026-12-23T13:50:19Z",
 "precision":"day"
+},
+"indeed:in-6e1aed8e4ad5d8f1":{
+"platform":"indeed",
+"job_id":"in-6e1aed8e4ad5d8f1",
+"url":"https://in.indeed.com/viewjob?jk=6e1aed8e4ad5d8f1",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"I06"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T03:47:00Z",
+"posted_earliest":"2026-12-25T18:30:00Z",
+"posted_latest":"2026-12-26T13:04:00Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-26"
 }
 },
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
-"apply_url":"https://careers.marriott.com/director-of-operations/job/PDX_MI_9D56C006-89FD-4A8A-B0FE-8AA71FEBA12F_24438598?utm_medium=jobboard&utm_source=indeed",
+"apply_url":"https://careers.marriott.com/director-of-operations/job/PDX_MI_7E1B4727-77D7-43AF-962F-E5FFCB531CFB_22339912?utm_medium=jobboard&utm_source=indeed",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -31952,7 +31949,8 @@
 "role_key":"marriott international|director of operations",
 "alt_ids":[],
 "locations":[
-"Hyderabad, Telangana, India"
+"Hyderabad, Telangana, India",
+"Chennai, Tamil Nadu, India"
 ]
 },
 "ee843e30b5ddb6":{
@@ -33484,7 +33482,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -33492,7 +33490,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -33531,7 +33529,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -33539,7 +33537,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -33582,7 +33580,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -33590,7 +33588,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -33689,7 +33687,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T04:10:20Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -33709,11 +33707,11 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:54:02Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -33772,7 +33770,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-23T14:59:44Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T04:10:20Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -33797,7 +33795,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"AVP",
@@ -34126,8 +34124,8 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -34135,7 +34133,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"VP",
@@ -35386,8 +35384,8 @@
 "I09",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -35395,7 +35393,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -36614,7 +36612,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -36622,7 +36620,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
@@ -43699,16 +43697,16 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://weareeverise.wd1.myworkdayjobs.com/EveriseCareers/job/India/Vice-President---Legal_R0036142",
 "facts":{
@@ -43755,8 +43753,8 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -43780,7 +43778,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.bankofamerica.com/en-us/job-detail/26046986/assistant-vice-president-operations-manager-trade-finance-services-mumbai-india",
 "facts":{
@@ -43880,8 +43878,8 @@
 "I04",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -43889,7 +43887,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://www.hdfclife.com/hdfc-careers/find-your-fit.html?jobRole=%20&location=&reqId=120703",
 "facts":{
@@ -43942,8 +43940,8 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -43959,7 +43957,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -43967,7 +43965,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/mumbai/credit-risk-senior-analyst-assistant-vice-president/287/104967144336",
 "facts":{
@@ -44061,16 +44059,16 @@
 "I01",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
 "posted_latest":"2026-12-23T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/pune/lead-java-developer-vice-president/287/104961177488",
 "facts":{
@@ -44136,8 +44134,8 @@
 "I02",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44163,7 +44161,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.natwestgroup.com/jobs/18596663-site-reliability-engineer-vp",
 "facts":{
@@ -44228,8 +44226,8 @@
 "via":[
 "I02"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44245,7 +44243,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44274,7 +44272,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/mumbai/commercial-lending-management-credit-underwriting-svp/287/104967144192",
 "facts":{
@@ -44327,8 +44325,8 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44353,7 +44351,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.astrazeneca.com/job/bengaluru/associate-director-data-management/7684/104961447280",
 "facts":{
@@ -44404,8 +44402,8 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44430,7 +44428,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.cargill.com/en/job/-/-/23251/104959192608",
 "facts":{
@@ -44476,8 +44474,8 @@
 "I06",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44502,7 +44500,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.cargill.com/en/job/-/-/23251/104959192576",
 "facts":{
@@ -44556,8 +44554,8 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44581,7 +44579,7 @@
 "precision":"hour"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://click.appcast.io/t/l5r8HROPJFKx_0BZcey7tsFumB05N80DpXmDKInRY5Y=",
 "facts":{
@@ -44669,8 +44667,8 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T02:57:30Z",
-"last_seen":"2026-12-26T02:57:30Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44678,7 +44676,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "salary":"₹6–10 lakh a year",
 "facts":{
@@ -44721,8 +44719,8 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44730,7 +44728,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "salary":"₹11–18 lakh a year",
 "facts":{
@@ -44773,8 +44771,8 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -44782,7 +44780,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "salary":"₹5–7 lakh a year",
 "facts":{
@@ -44826,7 +44824,7 @@
 "site:nomura"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-11-28",
 "posted_at":"2026-11-28T06:30:00Z",
 "posted_earliest":"2026-11-27T18:30:00Z",
@@ -44834,7 +44832,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -44908,7 +44906,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -44916,7 +44914,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -44959,7 +44957,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -44967,7 +44965,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"VP",
@@ -45010,7 +45008,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-18",
 "posted_at":"2026-12-18T06:30:00Z",
 "posted_earliest":"2026-12-17T18:30:00Z",
@@ -45018,7 +45016,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -45112,7 +45110,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -45128,7 +45126,7 @@
 "site:citi"
 ],
 "via_run":"2026-12-23T21:24:02Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -45143,8 +45141,8 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -45200,7 +45198,7 @@
 "posted_text":"2026-12-23"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "facts":{
 "level":"VP",
@@ -46365,8 +46363,8 @@
 "I06",
 "I08"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:44Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -46374,7 +46372,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
@@ -50856,8 +50854,8 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -50865,7 +50863,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://jobs.citi.com/job/gurgaon/project-senior-analyst-assistant-vice-president/287/104972959280",
 "facts":{
@@ -50909,8 +50907,8 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:44Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -50918,7 +50916,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://www.careers.teva/careers/job/563602814049824?utm_source=JobBoard-Indeed&domain=tevapharm.com",
 "facts":{
@@ -50961,8 +50959,8 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -50970,7 +50968,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/26018495",
 "facts":{
@@ -51014,8 +51012,8 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -51023,7 +51021,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://careers.hyatt.com/en-US/careers/details/10880/JAI001137",
 "facts":{
@@ -51067,8 +51065,8 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-24T14:35:04Z",
-"last_seen":"2026-12-24T14:35:04Z",
+"via_run":"2026-12-26T13:30:12Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-23",
 "posted_at":"2026-12-23T06:30:00Z",
 "posted_earliest":"2026-12-22T18:30:00Z",
@@ -51076,7 +51074,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-24T14:35:04Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "apply_url":"https://www.novartis.com/careers/career-search/job/details/req-10095607-associate-director-scientific-project-program-management-associate-director-global-programs",
 "facts":{
@@ -51180,7 +51178,7 @@
 "site:hsbc"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17",
 "posted_at":"2026-12-17T06:30:00Z",
 "posted_earliest":"2026-12-16T18:30:00Z",
@@ -51188,7 +51186,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -51294,7 +51292,7 @@
 "site:fitch-group"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:59Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51302,7 +51300,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -51397,7 +51395,7 @@
 "site:fitch-group"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:59Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51405,7 +51403,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -51446,7 +51444,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51454,7 +51452,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -51506,7 +51504,7 @@
 "site:deloitte"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51514,7 +51512,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -51566,7 +51564,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51582,7 +51580,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51590,7 +51588,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Director",
@@ -51633,7 +51631,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51641,7 +51639,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"AVP",
@@ -51684,7 +51682,7 @@
 "site:ey"
 ],
 "via_run":"2026-12-24T04:03:18Z",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24",
 "posted_at":"2026-12-23T22:34:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
@@ -51692,7 +51690,7 @@
 "precision":"day"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":false,
 "facts":{
 "level":"Associate Director",
@@ -52118,16 +52116,16 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "assume_india":true,
 "badge":"Be an early applicant",
 "seniority_level":"Not Applicable",
@@ -52768,19 +52766,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:53Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:46Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Jaipur-India/Assistant-Director-of-Sales---Delhi-Based_JR118431",
 "facts":{
 "level":"Associate Director",
@@ -52816,19 +52814,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:53Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:46Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://tap.p99soft.com/careers/jobdetails/490b4423-7f94-4507-ad74-ce233e9ee7a2/",
 "facts":{
 "level":"Director",
@@ -52880,19 +52878,19 @@
 "I06",
 "I08"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:53Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:46Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Gujarat",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹2–4 lakh a year",
 "facts":{
 "level":"Managing / Executive Director",
@@ -52933,19 +52931,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:54Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:49Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Jaipur-India/Assistant-Director-of-Sales---Delhi-Based_JR118431",
 "facts":{
 "level":"Associate Director",
@@ -52981,19 +52979,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹8–12 lakh a year",
 "facts":{
 "level":"Head",
@@ -53033,19 +53031,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹4–5 lakh a year",
 "facts":{
 "level":"Head",
@@ -53081,19 +53079,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹12–16 lakh a year",
 "facts":{
 "level":"Head",
@@ -53129,19 +53127,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹1–4 lakh a year",
 "facts":{
 "level":"Head",
@@ -53177,19 +53175,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Remote",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Head",
 "level_source":"title",
@@ -53224,19 +53222,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T01:37:55Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Remote",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Head",
 "level_source":"title",
@@ -53282,7 +53280,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:45:58Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-1ad31bbc60f767f3":{
@@ -53294,12 +53292,12 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506175388":{
@@ -53322,7 +53320,7 @@
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -53368,14 +53366,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -53419,14 +53417,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -53470,14 +53468,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -53672,7 +53670,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:46:08Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-5dd260c13f7f18d1":{
@@ -53685,12 +53683,12 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4504966729":{
@@ -53713,7 +53711,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -53769,7 +53767,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T08:46:08Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-893910f59c211297":{
@@ -53782,19 +53780,19 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -53849,7 +53847,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T09:01:33Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"Posted Today"
 },
 "indeed:in-7d990c2496bdb0d2":{
@@ -53860,19 +53858,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Program-Director--Technology-Delivery-3_JR10042908",
 "facts":{
 "level":"Director",
@@ -53930,14 +53928,14 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T14:14:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Mumbai-India/Data-Engineer--Aladdin-Data--Vice-President_R267167",
 "facts":{
 "level":"VP",
@@ -54936,19 +54934,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Be an early applicant",
 "seniority_level":"Director",
 "employment_type":"Full-time",
@@ -56953,19 +56951,19 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Be an early applicant",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -57365,19 +57363,19 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/22274",
 "facts":{
 "level":"AVP",
@@ -57421,12 +57419,12 @@
 "I04",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506173375":{
@@ -57476,7 +57474,7 @@
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/HINJEWADI-PUNE/Data-Analysis---Assistant-Vice-President_R-796696-1",
 "facts":{
 "level":"AVP",
@@ -57528,12 +57526,12 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506170077":{
@@ -57560,7 +57558,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://JPMorganChase.contacthr.com/154612723",
 "facts":{
 "level":"VP",
@@ -57603,12 +57601,12 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "career_site:7967ce6f1287e6":{
@@ -57624,14 +57622,14 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:54:02Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://southasiacareers.deloitte.com/job/Mumbai-Associate-Vice-President-Delivery-ITSM-Mumbai-Technology-Strategy-&-Transformation/62662744/",
 "facts":{
 "level":"AVP",
@@ -57672,12 +57670,12 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:38Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "career_site:5f3b818e6b5ce4":{
@@ -57693,14 +57691,14 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:54:02Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://southasiacareers.deloitte.com/job/Bengaluru-Vice-President-Delivery-ITSM-Bengaluru-Technology-Strategy-&-Transformation/62656944/",
 "facts":{
 "level":"VP",
@@ -57741,12 +57739,12 @@
 "via":[
 "I02"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:39Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506194428":{
@@ -57799,7 +57797,7 @@
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.natwestgroup.com/jobs/18597551-market-operations-lead-global-collateral-and-funding-operations-vp",
 "facts":{
 "level":"VP",
@@ -57838,19 +57836,19 @@
 "I03",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:49Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:39Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://factspan.oorwin.ai/#/careers/index.html/job/details/b70158055ed1d6180d8028abe679b0c239c372c5",
 "facts":{
 "level":"AVP",
@@ -57908,12 +57906,12 @@
 "via":[
 "I03"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506184884":{
@@ -57936,7 +57934,7 @@
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.natwestgroup.com/jobs/18599886-performance-and-business-management-analyst-avp",
 "facts":{
 "level":"AVP",
@@ -57973,19 +57971,19 @@
 "via":[
 "I03"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://revantage.wd1.myworkdayjobs.com/Revantage/job/Bengaluru/AVP-I--Resident-Accounting_JR104735",
 "facts":{
 "level":"AVP",
@@ -58021,19 +58019,19 @@
 "via":[
 "I03"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹20–28 lakh a year",
 "facts":{
 "level":"AVP",
@@ -58074,19 +58072,19 @@
 "I03",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Hyderabad",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://lplfinancial.wd1.myworkdayjobs.com/India_Ext/job/Hyderabad/AVP--Software-Engineering-NET-C--Python-AWS-Cloud_R-050345",
 "facts":{
 "level":"AVP",
@@ -58149,19 +58147,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Gujarat",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹6–24 lakh a year",
 "facts":{
 "level":"Director",
@@ -58202,19 +58200,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://hr.keka.com/careers/jobdetails/143610?source=indeed%20job%20posts",
 "facts":{
 "level":"Associate Director",
@@ -58256,12 +58254,12 @@
 "I06",
 "I08"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506163373":{
@@ -58307,7 +58305,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://JPMorganChase.contacthr.com/154613018",
 "facts":{
 "level":"Managing / Executive Director",
@@ -58349,19 +58347,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://tap.keka.com/careers/jobdetails/167975?source=indeed%20job%20posts",
 "salary":"₹22 lakh a year",
 "facts":{
@@ -58402,19 +58400,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.fourseasons.com/us/en/job/REQ10402098",
 "facts":{
 "level":"Director",
@@ -58453,12 +58451,12 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "career_site:a40524e0649a98":{
@@ -58474,14 +58472,14 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:54:02Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Ahmedabad / GIFT City",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://southasiacareers.deloitte.com/job/Ahmedabad-Associate-Director-Adobe-General-Program-Manager-Across-Locations-Marketing-&-Commerce/62662444/",
 "facts":{
 "level":"Associate Director",
@@ -58531,12 +58529,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T02:57:30Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-e0b7380058e83a42":{
@@ -58559,7 +58557,7 @@
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://grnh.se/t5cvswxm9us",
 "facts":{
 "level":"Director",
@@ -58665,19 +58663,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://grnh.se/i9e3tkb74us",
 "facts":{
 "level":"Director",
@@ -58718,12 +58716,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4505231356":{
@@ -58746,7 +58744,7 @@
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://aivarinnovations.keka.com/careers/jobdetails/151093?source=indeed%20job%20posts",
 "facts":{
 "level":"Director",
@@ -58864,19 +58862,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:50Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:40Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.nttdata.com/global/en/job/NTT1GLOBAL3382EXTERNALENGLOBAL/Infra-Cloud-Service-Delivery-Director?utm_source=indeed&utm_medium=phenom-feeds",
 "facts":{
 "level":"Director",
@@ -58917,19 +58915,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:51Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:43Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.fourseasons.com/us/en/job/REQ10401339",
 "facts":{
 "level":"Associate Director",
@@ -58965,19 +58963,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Ahmedabad / GIFT City",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹6–12 lakh a year",
 "facts":{
 "level":"Head",
@@ -59017,19 +59015,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹24–120 lakh a year",
 "facts":{
 "level":"Head",
@@ -59069,19 +59067,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Gujarat",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Head",
 "level_source":"title",
@@ -59120,19 +59118,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.lever.co/weekdayworks/172e849c-2409-4b0c-9f72-44ae4fd18d6a?lever-source=Indeed",
 "salary":"₹18–24 lakh a year",
 "facts":{
@@ -59173,19 +59171,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Tamil Nadu",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹7–9 lakh a year",
 "facts":{
 "level":"Head",
@@ -59226,19 +59224,19 @@
 "I09",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹2–5 lakh a year",
 "facts":{
 "level":"Head",
@@ -59284,19 +59282,19 @@
 "I09",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹36–48 lakh a year",
 "facts":{
 "level":"Head",
@@ -59345,19 +59343,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T04:11:52Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:44Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Chennai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹18–24 lakh a year",
 "facts":{
 "level":"Head",
@@ -59405,7 +59403,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:53:51Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-dd492f245f81d6cb":{
@@ -59417,12 +59415,12 @@
 "I06",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506198727":{
@@ -59465,7 +59463,7 @@
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -59521,14 +59519,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -59572,14 +59570,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -59623,14 +59621,14 @@
 "posted_earliest":"2026-12-16T18:30:00Z",
 "posted_latest":"2026-12-17T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-17"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -59675,7 +59673,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:54:02Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-cd03603dda584632":{
@@ -59686,12 +59684,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4503896734":{
@@ -59714,7 +59712,7 @@
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -59761,7 +59759,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T13:55:37Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4504215725":{
@@ -59784,7 +59782,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -60021,7 +60019,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T14:08:22Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"Posted Today"
 },
 "indeed:in-100a759d7929a421":{
@@ -60033,19 +60031,19 @@
 "I06",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-7th-fl-Raiaskaran-Tech-Park-Sakinaka-Mumbai/Delivery-Excellence-Director-3_JR10041804",
 "facts":{
 "level":"Director",
@@ -60186,19 +60184,19 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Director",
 "employment_type":"Full-time",
@@ -62868,19 +62866,19 @@
 "via":[
 "I01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/13333",
 "facts":{
 "level":"VP",
@@ -62922,12 +62920,12 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506194458":{
@@ -62951,7 +62949,7 @@
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.bankofamerica.com/en-us/job-detail/26047192/assistant-vice-president-operations-team-lead-gco-mumbai-india",
 "facts":{
 "level":"AVP",
@@ -62993,19 +62991,19 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://mgpru.wd3.myworkdayjobs.com/en-US/mandgprudential/job/Mumbai/RFP-Fixed-Income-Writer--R17932_R20105",
 "facts":{
 "level":"AVP",
@@ -63048,12 +63046,12 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506157808":{
@@ -63092,7 +63090,7 @@
 "assume_india":true,
 "city":"Hyderabad",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://dbs.wd3.myworkdayjobs.com/en-US/DBS_Careers/job/Hyderabad---DTI-Waverock-SEZ/Assistant-Vice-President--Team-Head---Employee-Relations---Human-Resources_WD91214",
 "facts":{
 "level":"AVP",
@@ -63130,19 +63128,19 @@
 "I01",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/21690",
 "facts":{
 "level":"VP",
@@ -63188,19 +63186,19 @@
 "I01",
 "I04"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.citi.com/job/pune/senior-java-react-html-full-stack-developer-assistant-vice-president/287/105009409632",
 "facts":{
 "level":"AVP",
@@ -63243,19 +63241,19 @@
 "I01",
 "I10"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://apply.workable.com/j/AB55CE1E0C",
 "facts":{
 "level":"VP",
@@ -63304,19 +63302,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-25T15:26:47Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-25T15:26:47Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Remote",
 "exact":true,
-"last_seen":"2026-12-25T15:26:47Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -63355,19 +63353,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.smartrecruiters.com/RHG/744000168887624-food-beverage-head-director-",
 "facts":{
 "level":"Director",
@@ -63455,12 +63453,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506301270":{
@@ -63485,7 +63483,7 @@
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.marriott.com/director-of-finance/job/PDX_MI_D2396C3E-2269-4E9C-B677-C32821937364_22322343?utm_medium=jobboard&utm_source=indeed",
 "facts":{
 "level":"Director",
@@ -63527,19 +63525,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.marriott.com/assistant-director-of-food-beverage/job/PDX_MI_0AEC0914-73F2-4944-9A4D-20155A263130_22326566?utm_medium=jobboard&utm_source=indeed",
 "facts":{
 "level":"Associate Director",
@@ -63579,12 +63577,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506301271":{
@@ -63613,7 +63611,7 @@
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.marriott.com/market-director-of-revenue-management/job/PDX_MI_7B4705CF-5CF9-46B4-A5E1-8616BE999111_22322343?utm_medium=jobboard&utm_source=indeed",
 "facts":{
 "level":"Director",
@@ -63655,12 +63653,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4504211907":{
@@ -63699,7 +63697,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Office---India---Bangalore-Bagmane-Tech-Park/Director--Software-Engineering--Platform--NGFW----NetSec_JR-025674",
 "facts":{
 "level":"Director",
@@ -63741,12 +63739,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T02:57:30Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4506183359":{
@@ -63770,7 +63768,7 @@
 "assume_india":true,
 "city":"Kolkata",
 "exact":true,
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Kolkata-DN-57/Business-Application-Consulting---SAP-Finance---Director---CS---G_DB_006920-1",
 "facts":{
 "level":"Director",
@@ -63807,19 +63805,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T02:57:30Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T02:57:30Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹2–4 lakh a year",
 "facts":{
 "level":"Director",
@@ -63860,19 +63858,19 @@
 "I09",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.smartrecruiters.com/BoschGroup/744000168905063-head-of-global-marketing-mpin",
 "facts":{
 "level":"Head",
@@ -63922,12 +63920,12 @@
 "via":[
 "site:hevo"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T17:26:39Z",
 "posted_earliest":"2026-12-24T17:26:39Z",
 "posted_latest":"2026-12-24T17:26:39Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24T17:26:39.436000+00:00"
 },
 "linkedin:4504219709":{
@@ -63950,7 +63948,7 @@
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -64018,14 +64016,14 @@
 "posted_earliest":"2026-12-15T18:30:00Z",
 "posted_latest":"2026-12-16T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-16"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -64065,14 +64063,14 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":false,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -67319,19 +67317,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -70344,19 +70342,19 @@
 "I06",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://jobs.lever.co/hevodata/e240798e-60ac-46f8-a8cf-6f443c61eb07",
 "facts":{
 "level":"Director",
@@ -70419,19 +70417,19 @@
 "via":[
 "I12"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://search.jobs.barclays/job/gurugram/senior-ai-engineer-ai-platform-eng/13015/105014422448",
 "facts":{
 "level":"AVP",
@@ -70476,12 +70474,12 @@
 "via":[
 "I12"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "linkedin:4504257169":{
@@ -70504,7 +70502,7 @@
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://search.jobs.barclays/job/gurugram/senior-data-scientist-ai-in-operations/13015/105014422480",
 "facts":{
 "level":"VP",
@@ -70556,14 +70554,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:51Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -70608,7 +70606,7 @@
 "posted_earliest":"2026-12-15T18:30:00Z",
 "posted_latest":"2026-12-16T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-16"
 },
 "career_site:0baaf4eff43726":{
@@ -70624,14 +70622,14 @@
 "posted_earliest":"2026-12-15T18:30:00Z",
 "posted_latest":"2026-12-16T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-16"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -70675,14 +70673,14 @@
 "posted_earliest":"2026-12-14T18:30:00Z",
 "posted_latest":"2026-12-15T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-15"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -70722,14 +70720,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:36:10Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Outside India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -70773,14 +70771,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:36:10Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Outside India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -70824,7 +70822,7 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 },
 "career_site:2a0d700d7b4d15":{
@@ -70840,14 +70838,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -70891,14 +70889,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Chennai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -70966,14 +70964,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -71013,14 +71011,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -71064,14 +71062,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:35:59Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -71140,14 +71138,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:36:01Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -71191,14 +71189,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T02:36:01Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -72371,19 +72369,19 @@
 "I06",
 "I07"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T01:43:15Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T08:56:30Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹18–24 lakh a year",
 "facts":{
 "level":"Associate Director",
@@ -72423,19 +72421,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T01:43:16Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T08:56:33Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹6–8 lakh a year",
 "facts":{
 "level":"Head",
@@ -72480,14 +72478,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Ahmedabad / GIFT City",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -72532,7 +72530,7 @@
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 },
 "indeed:in-8379e38de05de667":{
@@ -72545,19 +72543,19 @@
 "I07",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-24T06:30:00Z",
 "posted_earliest":"2026-12-23T18:30:00Z",
 "posted_latest":"2026-12-24T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-24"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -72617,7 +72615,7 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T08:56:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 },
 "career_site:75ca7e87a4add2":{
@@ -72633,7 +72631,7 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T08:56:50Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 },
 "linkedin:4504270062":{
@@ -72672,7 +72670,7 @@
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -72843,30 +72841,21 @@
 "url":"https://www.linkedin.com/jobs/view/4495280095",
 "first_seen":"2026-12-25T10:24:37Z",
 "via":[
-"S01",
-"S17",
-"S21",
-"S25",
-"S29",
-"S06",
-"S18",
-"S30",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T05:42:26Z",
-"posted_earliest":"2026-12-25T02:42:26Z",
-"posted_latest":"2026-12-25T08:42:26Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T10:03:43Z",
+"posted_earliest":"2026-12-25T07:03:43Z",
+"posted_latest":"2026-12-25T13:03:43Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Director",
 "employment_type":"Full-time",
@@ -74340,19 +74329,19 @@
 "I09",
 "I11"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T04:08:51Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T13:47:42Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹8–12 lakh a year",
 "facts":{
 "level":"Head",
@@ -74402,14 +74391,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -74574,34 +74563,21 @@
 "url":"https://www.linkedin.com/jobs/view/4490706264",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S25",
-"S29",
-"C243",
-"C319",
-"C317",
-"S02",
-"S06",
-"S18",
-"C321",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T12:28:04Z",
 "posted_earliest":"2026-12-25T11:58:04Z",
 "posted_latest":"2026-12-25T12:58:04Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"20 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -74671,35 +74647,21 @@
 "url":"https://www.linkedin.com/jobs/view/4506338789",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S21",
-"C319",
-"C297",
-"C305",
-"C317",
-"S02",
-"S18",
-"C321",
-"C308",
-"C322",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T11:59:27Z",
 "posted_earliest":"2026-12-25T11:29:27Z",
 "posted_latest":"2026-12-25T12:29:27Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"21 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Director",
 "employment_type":"Full-time",
@@ -75469,27 +75431,21 @@
 "url":"https://www.linkedin.com/jobs/view/4490709052",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S29",
-"C243",
-"C317",
-"S02",
-"S06",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T13:22:27Z",
-"posted_earliest":"2026-12-25T12:52:27Z",
-"posted_latest":"2026-12-25T13:52:27Z",
-"precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"20 hours ago"
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T10:03:43Z",
+"posted_earliest":"2026-12-25T07:03:43Z",
+"posted_latest":"2026-12-25T13:03:43Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -76017,34 +75973,21 @@
 "url":"https://www.linkedin.com/jobs/view/4495775568",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S21",
-"S25",
-"S29",
-"C243",
-"C297",
-"S02",
-"S06",
-"S18",
-"S30",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T13:50:42Z",
-"posted_earliest":"2026-12-25T13:20:42Z",
-"posted_latest":"2026-12-25T14:20:42Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T14:33:43Z",
+"posted_earliest":"2026-12-25T14:03:43Z",
+"posted_latest":"2026-12-25T15:03:43Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"19 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"22 hours ago"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -76579,22 +76522,21 @@
 "url":"https://www.linkedin.com/jobs/view/4498504967",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T13:05:25Z",
 "posted_earliest":"2026-12-25T12:35:25Z",
 "posted_latest":"2026-12-25T13:35:25Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"20 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"23 hours ago"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "seniority_level":"Mid-Senior level",
 "employment_type":"Full-time",
 "industries":"Construction, Software Development, and IT Services and IT Consulting",
@@ -76656,27 +76598,21 @@
 "url":"https://www.linkedin.com/jobs/view/4488502994",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"C243",
-"C319",
-"C317",
-"C086",
-"C322",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T13:17:35Z",
 "posted_earliest":"2026-12-25T12:47:35Z",
 "posted_latest":"2026-12-25T13:47:35Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"19 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"23 hours ago"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -77151,28 +77087,21 @@
 "url":"https://www.linkedin.com/jobs/view/4498211648",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S21",
-"S29",
-"S02",
-"S18",
-"S30",
-"C094",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T12:28:04Z",
 "posted_earliest":"2026-12-25T11:58:04Z",
 "posted_latest":"2026-12-25T12:58:04Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"21 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -77329,26 +77258,21 @@
 "url":"https://www.linkedin.com/jobs/view/4489565561",
 "first_seen":"2026-12-25T15:26:47Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S02",
-"S06",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T15:23:01Z",
 "posted_earliest":"2026-12-25T14:53:01Z",
 "posted_latest":"2026-12-25T15:53:01Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"18 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"21 hours ago"
 }
 },
 "assume_india":true,
 "city":"Hyderabad",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Mid-Senior level",
 "employment_type":"Full-time",
@@ -77478,19 +77402,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://growndiamondcorp.keka.com/careers/jobdetails/151140?source=indeed%20job%20posts",
 "salary":"₹20–30 lakh a year",
 "facts":{
@@ -77531,19 +77455,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹24–36 lakh a year",
 "facts":{
 "level":"Head",
@@ -77584,12 +77508,12 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 },
 "linkedin:4505281097":{
@@ -77613,7 +77537,7 @@
 "assume_india":true,
 "city":"Jaipur",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://growndiamondcorp.keka.com/careers/jobdetails/151136?source=indeed%20job%20posts",
 "salary":"₹20–28 lakh a year",
 "facts":{
@@ -77660,14 +77584,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -77711,14 +77635,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -77762,7 +77686,7 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 },
 "career_site:dcb54eed5a660b":{
@@ -77778,7 +77702,7 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 },
 "career_site:49b124704ab801":{
@@ -77794,14 +77718,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Hyderabad",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -77845,14 +77769,14 @@
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":false,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -78038,30 +77962,21 @@
 "url":"https://www.linkedin.com/jobs/view/4489294988",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S21",
-"S25",
-"S29",
-"S18",
-"S30",
-"S07",
-"S23"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T18:26:17Z",
 "posted_earliest":"2026-12-25T17:56:17Z",
 "posted_latest":"2026-12-25T18:56:17Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"15 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"18 hours ago"
 }
 },
 "assume_india":true,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -78234,25 +78149,21 @@
 "url":"https://www.linkedin.com/jobs/view/4497512684",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"S29",
-"C243",
-"S02",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T17:19:44Z",
-"posted_earliest":"2026-12-25T16:49:44Z",
-"posted_latest":"2026-12-25T17:49:44Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T16:33:43Z",
+"posted_earliest":"2026-12-25T16:03:43Z",
+"posted_latest":"2026-12-25T17:03:43Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"16 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"20 hours ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -78894,26 +78805,21 @@
 "url":"https://www.linkedin.com/jobs/view/4480480656",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"S09",
-"S29",
-"S02",
-"S06",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T18:50:42Z",
 "posted_earliest":"2026-12-25T18:20:42Z",
 "posted_latest":"2026-12-25T19:20:42Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"14 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"18 hours ago"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -78966,22 +78872,21 @@
 "url":"https://www.linkedin.com/jobs/view/4473929334",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"S02"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
-"posted_at":"2026-12-25T14:50:29Z",
-"posted_earliest":"2026-12-25T14:20:29Z",
-"posted_latest":"2026-12-25T15:20:29Z",
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-25T15:33:43Z",
+"posted_earliest":"2026-12-25T15:03:43Z",
+"posted_latest":"2026-12-25T16:03:43Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"17 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"21 hours ago"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -79620,22 +79525,21 @@
 "url":"https://www.linkedin.com/jobs/view/4490320883",
 "first_seen":"2026-12-25T21:39:58Z",
 "via":[
-"S01",
-"C094"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T12:28:25Z",
 "posted_earliest":"2026-12-25T11:58:25Z",
 "posted_latest":"2026-12-25T12:58:25Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"20 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"1 day ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Actively Hiring",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -80195,12 +80099,12 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 },
 "linkedin:4506377332":{
@@ -80223,7 +80127,7 @@
 "assume_india":true,
 "city":"Karnataka",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.nike.com/director-manufacturing-modernization/job/R-99300",
 "facts":{
 "level":"Director",
@@ -80251,7 +80155,8 @@
 "company_raw":"HSBC",
 "location":"Chennai, TN, IN",
 "locations":[
-"Chennai, TN, IN"
+"Chennai, TN, IN",
+"Lucknow, UP, IN"
 ],
 "alt_ids":[],
 "first_seen":"2026-12-26T02:57:30Z",
@@ -80269,14 +80174,30 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
+},
+"career_site:741c44ad2daf73":{
+"platform":"career_site",
+"job_id":"741c44ad2daf73",
+"url":"https://apply.careers.hsbc.com/job/Lucknow-AVP-Premier-Relationship-Manager-UP-226010/1373651357/",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"site:hsbc"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-13T06:30:00Z",
+"posted_earliest":"2026-12-12T18:30:00Z",
+"posted_latest":"2026-12-13T18:30:00Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-13"
 }
 },
 "assume_india":false,
 "city":"Chennai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"AVP",
 "level_source":"title",
@@ -80285,14 +80206,14 @@
 "penalized":[],
 "exp_years":{
 "min":5,
-"max":null,
-"text":"5+ yrs"
+"max":8,
+"text":"5–8 yrs"
 },
 "work_mode":""
 },
-"desc_chars":6254,
-"excerpt":"Some careers open more doors than others. If you’re looking for a career that will unlock new opportunities, join HSBC and experience the possibilities. Whether you want a career that could take you to the top, or simply take you in an exciting new direction, HSBC offers opportunities, support and rewards that will take you further. Business Description Within International Wealth and Premier Banking (IWPB), we serve 41 million customers globally, including 6.7 million who are international, from retail customers to ultra-high net worth individuals and their families. We help our customers to take care of their day-to-day finances and to manage, protect and grow their wealth. Our international network and breadth of expertise enable us to deliver on HSBC’s purpose of opening up a world of opportunity by providing our customers with borderless banking and world-class wealth management thr",
-"role_key":"hsbc|avp premier relationship manager|74044b50a59d79"
+"desc_chars":14493,
+"excerpt":"Some careers open more doors than others. If you’re looking for a career that will unlock new opportunities, join HSBC and experience the possibilities. Whether you want a career that could take you to the top, or simply take you in an exciting new direction, HSBC offers opportunities, support and rewards that will take you further. Business Descriptor International Wealth and Premier Banking (IWPB) helps deliver on HSBC’s purpose of opening up a world of opportunity by providing our customers with borderless banking and world-class wealth management through best-in-class, mobile-first capabilities, and exceptional people. Our international network and breadth of expertise enable us to support individuals, families, business owners, investors, and entrepreneurs.  International Wealth and Premier Banking provides a leading premium proposition through Premier Banking and, together with our",
+"role_key":"hsbc|avp premier relationship manager|a58c7c518a5797"
 },
 "3b58c85c1ac6d4":{
 "id":"3b58c85c1ac6d4",
@@ -80320,14 +80241,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:31Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80371,14 +80292,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:31Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80431,14 +80352,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:31Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80482,14 +80403,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:31Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -80533,14 +80454,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:32Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Director",
 "level_source":"title",
@@ -80584,14 +80505,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:32Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Elsewhere in India",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -80635,14 +80556,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:32Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80702,14 +80623,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:32Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80753,14 +80674,14 @@
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T02:21:32Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":false,
 "city":"Kolkata",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"Associate Director",
 "level_source":"title",
@@ -80912,19 +80833,19 @@
 "via":[
 "I02"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T01:32:41Z",
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T08:35:22Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":true,
 "city":"Maharashtra",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹18–24 lakh a year",
 "facts":{
 "level":"VP",
@@ -80960,19 +80881,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-25T06:30:00Z",
 "posted_earliest":"2026-12-24T18:30:00Z",
 "posted_latest":"2026-12-25T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-25"
 }
 },
 "assume_india":true,
 "city":"Uttar Pradesh",
 "exact":false,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "apply_url":"https://careers.hyatt.com/en-US/careers/details/10880/LUC000782",
 "facts":{
 "level":"Director",
@@ -81012,19 +80933,19 @@
 "via":[
 "I06"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T01:32:41Z",
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T08:35:23Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":true,
 "city":"Mumbai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹2–3 lakh a year",
 "facts":{
 "level":"Director",
@@ -81064,19 +80985,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T01:32:43Z",
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T08:35:26Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹3–24 lakh a year",
 "facts":{
 "level":"Head",
@@ -81116,19 +81037,19 @@
 "via":[
 "I09"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T01:32:43Z",
 "posted_earliest":"2026-12-25T18:30:00Z",
 "posted_latest":"2026-12-26T08:35:26Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-26"
 }
 },
 "assume_india":true,
 "city":"Thiruvananthapuram",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "salary":"₹7–18 lakh a year",
 "facts":{
 "level":"Head",
@@ -81173,14 +81094,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -81220,14 +81141,14 @@
 "posted_earliest":"2026-12-13T18:30:00Z",
 "posted_latest":"2026-12-14T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-14"
 }
 },
 "assume_india":false,
 "city":"Chennai",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -81271,14 +81192,14 @@
 "posted_earliest":"2026-12-12T18:30:00Z",
 "posted_latest":"2026-12-13T18:30:00Z",
 "precision":"day",
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "posted_text":"2026-12-13"
 }
 },
 "assume_india":false,
 "city":"Bengaluru",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "facts":{
 "level":"VP",
 "level_source":"title",
@@ -81311,29 +81232,21 @@
 "url":"https://www.linkedin.com/jobs/view/4505287126",
 "first_seen":"2026-12-26T09:36:34Z",
 "via":[
-"S01",
-"S09",
-"S17",
-"S21",
-"S29",
-"C243",
-"S02",
-"S06",
-"S18"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T06:12:26Z",
 "posted_earliest":"2026-12-26T05:42:26Z",
 "posted_latest":"2026-12-26T06:42:26Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"2 hours ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"6 hours ago"
 }
 },
 "assume_india":true,
 "city":"Pune",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
+"last_seen":"2026-12-26T13:30:12Z",
 "badge":"Be an early applicant",
 "seniority_level":"Not Applicable",
 "employment_type":"Full-time",
@@ -81450,31 +81363,22 @@
 "url":"https://www.linkedin.com/jobs/view/4505273767",
 "first_seen":"2026-12-26T09:36:34Z",
 "via":[
-"S01",
-"S29",
-"C243",
-"C319",
-"C305",
-"S02",
-"S06",
-"C308",
-"C322",
-"S07"
+"S01"
 ],
-"via_run":"2026-12-26T09:36:34Z",
+"via_run":"2026-12-26T13:30:12Z",
 "posted_at":"2026-12-26T08:05:21Z",
 "posted_earliest":"2026-12-26T07:35:21Z",
 "posted_latest":"2026-12-26T08:35:21Z",
 "precision":"hour",
-"last_seen":"2026-12-26T09:36:34Z",
-"posted_text":"1 hour ago"
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"4 hours ago"
 }
 },
 "assume_india":true,
 "city":"Delhi NCR",
 "exact":true,
-"last_seen":"2026-12-26T09:36:34Z",
-"badge":"Be an early applicant",
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Actively Hiring",
 "seniority_level":"Mid-Senior level",
 "employment_type":"Full-time",
 "industries":"Technology, Information and Internet",
@@ -82201,6 +82105,684 @@
 "desc_chars":4259,
 "excerpt":"About YesMadam: \n Founded in 2016 and headquartered in Noida, YES MADAM is an at-home beauty and wellness platform bringing salon, spa, skincare and grooming services to customers’ doorsteps. Today, we operate across 55+ cities and work with 12,000+ trained beauty professionals, helping them build independent, sustainable livelihoods.\n Director of Product \n At YesMadam, product is central to how we create customer value, enable our service professionals and build a scalable, technology-driven business. As Director of Product, you will define and lead the product vision, strategy and execution across the customer app, website, partner app and internal business platforms. You will work as a strategic partner to the CPTO, Founders, Head of Engineering and Business Heads. Product owns product strategy and product outcomes; category P&L and commercial decisions sit with the Business Heads\n Wh",
 "role_key":"yesmadam|director of product"
+},
+"4b6422a2bf5744":{
+"id":"4b6422a2bf5744",
+"company_key":"raja bahadur international",
+"title":"Vice President - Projects",
+"company":"Raja Bahadur International Ltd",
+"company_raw":"Raja Bahadur International Ltd",
+"location":"Pune, Maharashtra, India",
+"locations":[
+"Pune, Maharashtra, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"indeed:in-95471b7ddf931392":{
+"platform":"indeed",
+"job_id":"in-95471b7ddf931392",
+"url":"https://in.indeed.com/viewjob?jk=95471b7ddf931392",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"I01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T03:46:59Z",
+"posted_earliest":"2026-12-25T18:30:00Z",
+"posted_latest":"2026-12-26T13:03:58Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-26"
+}
+},
+"assume_india":true,
+"city":"Pune",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"facts":{
+"level":"VP",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":null,
+"work_mode":""
+},
+"desc_chars":3575,
+"excerpt":"About the role\nA BSE-listed commercial real estate developer in Pune is building out its senior projects function to deliver its next phase of Grade A office and mixed-use developments. We are looking for a Vice President - Projects to own the end-to-end delivery of these assets, from feasibility and design through procurement, construction and handover, as the owner's principal point of accountability for cost, schedule, quality and safety.\nWhat you will do\n* Own delivery of Grade A commercial developments end-to-end: feasibility, design management, procurement, construction and handover.\n* Manage architects, MEP, structural and specialist consultants; brief, review and sign off design against Grade A benchmarks and green-building targets (IGBC/LEED/WELL).\n* Run appointment of cost managers (QS), PMCs and contractors: scope, tendering, fee negotiation and contract administration across ",
+"role_key":"raja bahadur international|vp projects"
+},
+"a62cd2377aeddf":{
+"id":"a62cd2377aeddf",
+"company_key":"mr kirana",
+"title":"Head of Marketing",
+"company":"Mr Kirana",
+"company_raw":"Mr Kirana",
+"location":"Lucknow, Uttar Pradesh, India",
+"locations":[
+"Lucknow, Uttar Pradesh, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"indeed:in-571c68c99b5667b0":{
+"platform":"indeed",
+"job_id":"in-571c68c99b5667b0",
+"url":"https://in.indeed.com/viewjob?jk=571c68c99b5667b0",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"I09"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T03:47:01Z",
+"posted_earliest":"2026-12-25T18:30:00Z",
+"posted_latest":"2026-12-26T13:04:02Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-26"
+}
+},
+"assume_india":true,
+"city":"Lucknow",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"facts":{
+"level":"Head",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":6,
+"max":10,
+"text":"6–10 yrs"
+},
+"work_mode":""
+},
+"desc_chars":1968,
+"excerpt":"Mr Kirana is hiring a Head of Marketing to lead brand development, consumer marketing and B2B marketing. This is a full-time position based in Lucknow, Uttar Pradesh, combining office-based work with field visits across India (approximately 40–50% travel). The role works closely with the Founder, Sales and Product Development teams.\nKey responsibilities\n* Develop the brand strategy, positioning, packaging and marketing materials.\n* Plan retail marketing campaigns, product sampling, promotions and customer acquisition initiatives.\n* Manage digital marketing, social media and marketing activities across general trade, modern trade, e-commerce and quick commerce.\n* Develop B2B marketing opportunities and relationships with distributors, wholesalers, retailers, hotels, restaurants and institutional buyers.\n* Coordinate with the sales team to support customer acquisition and repeat business.\n",
+"role_key":"mr kirana|head of marketing"
+},
+"21e9240109701d":{
+"id":"21e9240109701d",
+"company_key":"suraka educational society",
+"title":"English HOD (Head of Department)",
+"company":"Suraka educational society",
+"company_raw":"Suraka educational society",
+"location":"Telangana, India",
+"locations":[
+"Telangana, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"indeed:in-023ee3ebd1c5add6":{
+"platform":"indeed",
+"job_id":"in-023ee3ebd1c5add6",
+"url":"https://in.indeed.com/viewjob?jk=023ee3ebd1c5add6",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"I09"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T03:47:01Z",
+"posted_earliest":"2026-12-25T18:30:00Z",
+"posted_latest":"2026-12-26T13:04:02Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-26"
+}
+},
+"assume_india":true,
+"city":"Hyderabad",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"salary":"₹3–4 lakh a year",
+"facts":{
+"level":"Head",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":5,
+"max":8,
+"text":"5–8 yrs"
+},
+"work_mode":""
+},
+"desc_chars":2062,
+"excerpt":"Job Description – English HOD (Head of Department)\n**Location:** Kollur Branch \n**Position:** English HOD \n**Employment Type:** Full-Time\nJob Summary\nWe are looking for an experienced and dynamic English HOD to lead the English Department, ensure academic excellence, mentor teachers, and improve students' English language and communication skills.\nRoles & Responsibilities\n* Lead and manage the English Department effectively.\n* Plan, implement, and monitor the English curriculum as per CBSE guidelines.\n* Guide and supervise English teachers in lesson planning and classroom delivery.\n* Conduct regular classroom observations and provide feedback to teachers.\n* Develop innovative teaching strategies to improve students' language skills.\n* Ensure effective teaching of English grammar, literature, reading, writing, and communication.\n* Monitor students' academic performance and take corrective",
+"role_key":"suraka educational society|english hod head of department"
+},
+"89d21bc717de4e":{
+"id":"89d21bc717de4e",
+"company_key":"lean ice cream",
+"title":"Head of R&D (Bakery)",
+"company":"Lean Ice Cream",
+"company_raw":"Lean Ice Cream",
+"location":"Delhi, India",
+"locations":[
+"Delhi, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"indeed:in-68edf15b3f69bae4":{
+"platform":"indeed",
+"job_id":"in-68edf15b3f69bae4",
+"url":"https://in.indeed.com/viewjob?jk=68edf15b3f69bae4",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"I09"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T03:47:01Z",
+"posted_earliest":"2026-12-25T18:30:00Z",
+"posted_latest":"2026-12-26T13:04:02Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-26"
+}
+},
+"assume_india":true,
+"city":"Delhi NCR",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"salary":"₹3 lakh a year",
+"facts":{
+"level":"Head",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":2,
+"max":null,
+"text":"2+ yrs"
+},
+"work_mode":""
+},
+"desc_chars":2249,
+"excerpt":"Job Title: Head of R&D (Bakery)\nLocation: Basai Darapur, Delhi (In-Office)\nEmployment Type: Full-Time\nExperience: 2+ years\nTeam Management: Supervising a team of 3 kitchen staff\nJob Summary\nWe're looking for a baker to own product development at Lean Ice Cream. You'll be the entire R&D function. You'll develop zero-sugar baked goods, the cookie for our ice cream sandwich, cakes, cookies and frozen desserts, and take them from the bench to the factory line.\nKey Responsibilities\n- Bakery product development: formulate, test and standardise zero-sugar recipes for the ice cream sandwich cookie, cookies, cakes, pastries and frozen baked treats.\n- The cookie sandwich: get a cookie that stays soft at -18°C, in a sugar-free formulation, and holds through freezing, storage and delivery.\n- Sweetener formulation: work with allulose and maltitol to get texture, sweetness, moisture retention, brownin",
+"role_key":"lean ice cream|head of r and d bakery"
+},
+"e4c50b339b7141":{
+"id":"e4c50b339b7141",
+"company_key":"hsbc",
+"title":"Assistant Vice President Premier Relationship Manager- Lajpat Nagar",
+"company":"HSBC",
+"company_raw":"HSBC",
+"location":"New Delhi, Nati, IN",
+"locations":[
+"New Delhi, Nati, IN"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"career_site:8b97efc4e4a825":{
+"platform":"career_site",
+"job_id":"8b97efc4e4a825",
+"url":"https://apply.careers.hsbc.com/job/New-Delhi-Assistant-Vice-President-Premier-Relationship-Manager-Lajpat-Nagar-Nati-110064/1365241457/",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"site:hsbc"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-12T06:30:00Z",
+"posted_earliest":"2026-12-11T18:30:00Z",
+"posted_latest":"2026-12-12T18:30:00Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-12"
+}
+},
+"assume_india":false,
+"city":"Delhi NCR",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"facts":{
+"level":"AVP",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":5,
+"max":null,
+"text":"5+ yrs"
+},
+"work_mode":""
+},
+"desc_chars":5537,
+"excerpt":"Some careers open more doors than others If you’re looking for a career where you can make a real impression, join HSBC and discover how valued you’ll be. Whether you want a career that could take you to the top, or simply take you in an exciting new direction, HSBC offers opportunities, support and rewards that will take you further. Business Description Within International Wealth and Premier Banking (IWPB), we serve 41 million customers globally, including 6.7 million who are international, from retail customers to ultra-high net worth individuals and their families. We help our customers to take care of their day-to-day finances and to manage, protect and grow their wealth. Our international network and breadth of expertise enable us to deliver on HSBC’s purpose of opening up a world of opportunity by providing our customers with borderless banking and world-class wealth management t",
+"role_key":"hsbc|avp premier relationship manager lajpat nagar"
+},
+"f8c15abecd4823":{
+"id":"f8c15abecd4823",
+"company_key":"hsbc",
+"title":"Assistant Vice President - SALES AND DISTRIBUTION - CHANNEL SALES • CHANNEL SALES",
+"company":"HSBC",
+"company_raw":"HSBC",
+"location":"Mumbai, MH, IN",
+"locations":[
+"Mumbai, MH, IN"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"career_site:02a5d272a38c16":{
+"platform":"career_site",
+"job_id":"02a5d272a38c16",
+"url":"https://apply.careers.hsbc.com/job/Mumbai-Assistant-Vice-President-SALES-AND-DISTRIBUTION-CHANNEL-SALES-%E2%80%A2-CHANNEL-SALES-MH-400001/1377446457/",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"site:hsbc"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-12T06:30:00Z",
+"posted_earliest":"2026-12-11T18:30:00Z",
+"posted_latest":"2026-12-12T18:30:00Z",
+"precision":"day",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2026-12-12"
+}
+},
+"assume_india":false,
+"city":"Mumbai",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"facts":{
+"level":"AVP",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":null,
+"work_mode":""
+},
+"desc_chars":4796,
+"excerpt":"Some careers open more doors than others. If you’re looking for a career that will unlock new opportunities, join HSBC and experience the possibilities. Whether you want a career that could take you to the top, or simply take you in an exciting new direction, HSBC offers opportunities, support and rewards that will take you further. Business Descriptor: International Wealth and Premier Banking (IWPB) provides a leading premium proposition through Premier Banking and, together with our Private Bank, are present across the world’s most important markets, booking centres, and corridors most valued by our clients. Our wealth offering is further enhanced through our best-in-class manufacturing capabilities in Asset Management and Insurance. HSBC Asset Management, the investment management business of the HSBC Group, invests on behalf of HSBC’s worldwide customer base of retail and private cli",
+"role_key":"hsbc|avp sales and distribution channel sales channel sales"
+},
+"62107bb2546d3c":{
+"id":"62107bb2546d3c",
+"company_key":"jpmorgan-chase",
+"title":"Securities Services - Data & AI Centre of Excellence - Vice President/Associate",
+"company":"JPMorgan Chase",
+"company_raw":"JPMorganChase",
+"location":"Bengaluru, Karnataka, India",
+"locations":[
+"Bengaluru, Karnataka, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4464404048":{
+"platform":"linkedin",
+"job_id":"4464404048",
+"url":"https://www.linkedin.com/jobs/view/4464404048",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T09:33:43Z",
+"posted_earliest":"2026-12-26T09:03:43Z",
+"posted_latest":"2026-12-26T10:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"3 hours ago"
+}
+},
+"assume_india":true,
+"city":"Bengaluru",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Actively Hiring",
+"seniority_level":"Mid-Senior level",
+"employment_type":"Full-time",
+"industries":"Financial Services",
+"applicants_text":"Over 200 applicants",
+"applicants_n":201,
+"reposted":false,
+"facts":{
+"level":"VP",
+"level_source":"title",
+"tools":[
+"Python",
+"Dashboarding",
+"Databricks",
+"Spark"
+],
+"evidence":[
+{
+"tools":[
+"Python",
+"Dashboarding"
+],
+"text":"…end-to-end software applications including analytics, dashboards, python applications using AI coding toolkits like github copilot. Communication…"
+},
+{
+"tools":[
+"Databricks",
+"Spark"
+],
+"text":"…related roles, with significant exposure to data lake technologies (e.g., Databricks, Hadoop, Spark, AWS, Azure) and AI/ML solutions on financial data. Real…"
+}
+],
+"penalized":[],
+"exp_years":{
+"min":4,
+"max":null,
+"text":"4+ yrs"
+},
+"work_mode":""
+},
+"desc_chars":4988,
+"excerpt":"Job Description\n Work as a Vice President/Associate in the Commercial & Investment Banking Securities Services Data and AI Centre of Excellence.\nAs the Data and AI Vice President/Associate within the Commercial and Investment Banking Securities Services Data and AI Centre of Excellence, you will lead the design and architecture of Agentic AI/ML and Data solutions to revolutionize the J.P. Morgan Core Securities Services business.\nJ.P. Morgan Securities Services provides comprehensive solutions spanning the full investment cycle to help institutional investors succeed now and in the future. Our world-class suite of services includes custody, fund accounting and administration, middle office services, foreign exchange, liquidity management, securities financing, collateral management, data solutions and regulatory insights.\nCome be a part of the newly formed Data & AI Centre of Excellence ",
+"role_key":"jpmorgan-chase|securities services data and ai centre of excellence vp associate"
+},
+"451277e1a92ecd":{
+"id":"451277e1a92ecd",
+"company_key":"ethics infotech",
+"title":"Head – Cybersecurity & Information Security",
+"company":"Ethics Infotech",
+"company_raw":"Ethics Infotech",
+"location":"Vadodara, Gujarat, India",
+"locations":[
+"Vadodara, Gujarat, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4504710110":{
+"platform":"linkedin",
+"job_id":"4504710110",
+"url":"https://www.linkedin.com/jobs/view/4504710110",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T12:33:43Z",
+"posted_earliest":"2026-12-26T12:03:43Z",
+"posted_latest":"2026-12-26T13:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"11 minutes ago"
+}
+},
+"assume_india":true,
+"city":"Vadodara",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Be an early applicant",
+"seniority_level":"Director",
+"employment_type":"Full-time",
+"industries":"IT Services and IT Consulting",
+"applicants_text":"Be among the first 25 applicants",
+"applicants_n":24,
+"reposted":false,
+"facts":{
+"level":"Head",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":10,
+"max":15,
+"text":"10–15 yrs"
+},
+"work_mode":""
+},
+"desc_chars":6813,
+"excerpt":"Company: Ethics Infotech\n Location: Vadodara, Gujarat\n Experience: 10–15+ Years\n Employment Type: Full-time\nAbout Ethics Infotech \n Ethics Infotech, part of the Ethics Group of Companies, is an IT and Business Automation company delivering technology solutions across government, public sector, pharmaceutical, logistics and other industries. Our portfolio includes ERP, custom software development, Warehouse Management Systems (WMS), supply chain and logistics automation, POS solutions, business automation platforms and IoT-based products.\n We are looking for an experienced cybersecurity leader to take ownership of our organization's cybersecurity strategy, strengthen information security practices and protect our technology ecosystem.\nRole Overview The Head of Cybersecurity & Information Security will lead the development and execution of the organization's security strategy, covering IT ",
+"role_key":"ethics infotech|head cybersecurity and information security"
+},
+"02d69e4ac21a56":{
+"id":"02d69e4ac21a56",
+"company_key":"axiom",
+"title":"Senior Director, Solution Architecture (GCP)",
+"company":"Axiom",
+"company_raw":"Axiom",
+"location":"Chennai, Tamil Nadu, India",
+"locations":[
+"Chennai, Tamil Nadu, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4498586470":{
+"platform":"linkedin",
+"job_id":"4498586470",
+"url":"https://www.linkedin.com/jobs/view/4498586470",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T12:33:43Z",
+"posted_earliest":"2026-12-26T12:03:43Z",
+"posted_latest":"2026-12-26T13:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"32 minutes ago"
+}
+},
+"assume_india":true,
+"city":"Chennai",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"seniority_level":"Not Applicable",
+"employment_type":"Full-time",
+"industries":"Appliances, Electrical, and Electronics Manufacturing",
+"applicants_text":"91 applicants",
+"applicants_n":91,
+"reposted":false,
+"facts":{
+"level":"Director",
+"level_source":"title",
+"tools":[
+"SQL",
+"Cloud warehouse"
+],
+"evidence":[
+{
+"tools":[
+"SQL",
+"Cloud warehouse"
+],
+"text":"…& Analytics - BigQuery, Cloud Storage, Pub/Sub, Dataflow, AlloyDB, Cloud SQL, Spanner AI / ML - Vertex AI, Gemini on Vertex AI, RAG patterns, Vector…"
+}
+],
+"penalized":[],
+"exp_years":{
+"min":20,
+"max":null,
+"text":"20+ yrs"
+},
+"work_mode":"Hybrid"
+},
+"desc_chars":9413,
+"excerpt":"Axiom builds the digital and electrical infrastructure powering the AI era. We design, build and deploy integrated power, thermal and compute solutions that help data centers, utilities and innovators scale faster, operate more efficiently and meet growing demand.\nBuilt on decades of manufacturing expertise, global operations and a proven ability to deliver complex systems at scale, Axiom combines innovation with real-world execution. We're helping close the gap between what the future demands and what the world can deliver.\nAt Axiom, you'll take on meaningful challenges, be trusted with real responsibility, and work alongside people who value candor, collaboration, and continuous learning.\nTo support our extraordinary teams who build great products and contribute to our growth, we’re looking to add a Senior Director, Solution Architecture located in Chennai location.\n Axiom Solutions In",
+"role_key":"axiom|senior director solution architecture gcp"
+},
+"24b8a24ea1dac0":{
+"id":"24b8a24ea1dac0",
+"company_key":"kasava",
+"title":"Head of Engineering",
+"company":"Kasava",
+"company_raw":"Kasava",
+"location":"Greater Kolkata Area",
+"locations":[
+"Greater Kolkata Area"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4506390774":{
+"platform":"linkedin",
+"job_id":"4506390774",
+"url":"https://www.linkedin.com/jobs/view/4506390774",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T12:33:43Z",
+"posted_earliest":"2026-12-26T12:03:43Z",
+"posted_latest":"2026-12-26T13:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"34 minutes ago"
+}
+},
+"assume_india":true,
+"city":"Kolkata",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Be an early applicant",
+"seniority_level":"Executive",
+"employment_type":"Full-time",
+"industries":"Wireless Services",
+"applicants_text":"Be among the first 25 applicants",
+"applicants_n":24,
+"reposted":false,
+"facts":{
+"level":"Head",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":8,
+"max":null,
+"text":"8+ yrs"
+},
+"work_mode":""
+},
+"desc_chars":3821,
+"excerpt":"Company: Kasava AI\nLocation: Kolkata, India\nEmployment: Full-time, Permanent\nReporting to: Founder & CEO, UK\nStart Date: As soon as possible\nAbout Kasava\nKasava is a rapidly growing UK technology company specialising in video telematics, IoT, connected vehicles, fleet management and insurance technology.\nWith thousands of connected vehicles, established international operations and patent-pending technology, we are building the next generation of intelligent vehicle safety, accident detection and fleet management solutions.\nOur India operation is the home of all Kasava engineering. We are looking for a technically strong, hands-on leader to take full ownership of it.\nThe Role\nWe sell dashcams and video telematics to UK fleets and are moving our whole estate from Android to Linux devices. You will lead our Kolkata engineering team (embedded Linux, backend, front end, mobile and Android) a",
+"role_key":"kasava|head of engineering"
+},
+"dd6d3a5bdf2ebc":{
+"id":"dd6d3a5bdf2ebc",
+"company_key":"eci",
+"title":"Director",
+"company":"ECI",
+"company_raw":"ECI",
+"location":"Indore, Madhya Pradesh, India",
+"locations":[
+"Indore, Madhya Pradesh, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4498578174":{
+"platform":"linkedin",
+"job_id":"4498578174",
+"url":"https://www.linkedin.com/jobs/view/4498578174",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T10:33:43Z",
+"posted_earliest":"2026-12-26T10:03:43Z",
+"posted_latest":"2026-12-26T11:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2 hours ago"
+}
+},
+"assume_india":true,
+"city":"Indore",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Actively Hiring",
+"seniority_level":"Not Applicable",
+"employment_type":"Full-time",
+"industries":"Information Technology & Services",
+"applicants_text":"Over 200 applicants",
+"applicants_n":201,
+"reposted":false,
+"facts":{
+"level":"Director",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":15,
+"max":null,
+"text":"15+ yrs"
+},
+"work_mode":"Hybrid"
+},
+"desc_chars":8891,
+"excerpt":"About ECI\n ECI is the leading global provider of managed services, cybersecurity, and business transformation for mid-market financial services organizations across the globe. From its unmatched range of services, ECI provides stability, security and improved business performance, freeing clients from technology concerns and enabling them to focus on running their businesses. More than 1,000 customers worldwide with over $3 trillion of assets under management put their trust in ECI.\nAt ECI, we believe success is driven by passion and purpose. Our passion for technology is only surpassed by our commitment to empowering our employees around the world .\n ECI is the leading global provider of managed services, cybersecurity, and business transformation for mid-market financial services organizations across the globe. From its unmatched range of services, ECI provides stability, security and ",
+"role_key":"eci|generic|128b60b4f25630"
+},
+"431313a8c9728e":{
+"id":"431313a8c9728e",
+"company_key":"randstad",
+"title":"VP - Finance (Global Capability Center)",
+"company":"Randstad",
+"company_raw":"Randstad",
+"location":"Hyderabad, Telangana, India",
+"locations":[
+"Hyderabad, Telangana, India"
+],
+"alt_ids":[],
+"first_seen":"2026-12-26T13:30:12Z",
+"sources":{
+"linkedin:4495468972":{
+"platform":"linkedin",
+"job_id":"4495468972",
+"url":"https://www.linkedin.com/jobs/view/4495468972",
+"first_seen":"2026-12-26T13:30:12Z",
+"via":[
+"S01"
+],
+"via_run":"2026-12-26T13:30:12Z",
+"posted_at":"2026-12-26T10:33:43Z",
+"posted_earliest":"2026-12-26T10:03:43Z",
+"posted_latest":"2026-12-26T11:03:43Z",
+"precision":"hour",
+"last_seen":"2026-12-26T13:30:12Z",
+"posted_text":"2 hours ago"
+}
+},
+"assume_india":true,
+"city":"Hyderabad",
+"exact":true,
+"last_seen":"2026-12-26T13:30:12Z",
+"badge":"Actively Hiring",
+"seniority_level":"Executive",
+"employment_type":"Full-time",
+"industries":"Human Resources Services",
+"applicants_text":"Over 200 applicants",
+"applicants_n":201,
+"reposted":false,
+"facts":{
+"level":"VP",
+"level_source":"title",
+"tools":[],
+"evidence":[],
+"penalized":[],
+"exp_years":{
+"min":15,
+"max":null,
+"text":"15+ yrs"
+},
+"work_mode":"Hybrid"
+},
+"desc_chars":4170,
+"excerpt":"VP Finance Operations & Global Capability Center (GCC) Hub Lead \n Location: Hyderabad, India (Hybrid / On-Site at Randstad’s Hyderabad Global Capability Center) \n Employment Type: Full-Time | Executive Grade\n The Opportunity: Lead Randstad’s Largest Global Finance Hub \n Established in 2007 and now home to over 1,500 professionals driving global finance, data engineering, AI/ML analytics, and digital enablement, Randstad’s Hyderabad Global Capability Center is the operational and strategic anchor for our worldwide shared-services network (including our expanding hubs in Budapest and Malaysia).\n Reporting directly to our GCC President, you will sit on the Hyderabad Site Leadership Team and own our 700+ member multi-tower finance organization (ramping toward 1,000+) supporting 30+ global markets. Backed by a €100M+ transformation mandate and a flagship 38-market Workday Financials rollout, ",
+"role_key":"randstad|vp finance global capability center"
 }
 },
 "learned":{
@@ -87316,7 +87898,24 @@
 "https://www.linkedin.com/jobs/view/4504255316":"2026-12-26T09:18:21Z",
 "https://www.linkedin.com/jobs/view/4505285063":"2026-12-26T09:18:21Z",
 "https://www.linkedin.com/jobs/view/4504282629":"2026-12-26T09:18:21Z",
-"https://www.linkedin.com/jobs/view/4505267795":"2026-12-26T09:18:21Z"
+"https://www.linkedin.com/jobs/view/4505267795":"2026-12-26T09:18:21Z",
+"https://in.indeed.com/viewjob?jk=58677b14e7d6e326":"2026-12-26T13:03:58Z",
+"https://in.indeed.com/viewjob?jk=ec00571499553ee2":"2026-12-26T13:03:58Z",
+"https://in.indeed.com/viewjob?jk=6b7134670a858475":"2026-12-26T13:03:58Z",
+"https://in.indeed.com/viewjob?jk=ac4fc0e343249ba2":"2026-12-26T13:03:58Z",
+"https://www.linkedin.com/jobs/view/4490745382":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4490343884":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4443238847":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4489803465":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4488393396":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4446725270":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4498516942":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4504705035":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4434482056":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4446747019":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4498805817":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4505291250":"2026-12-26T13:03:43Z",
+"https://www.linkedin.com/jobs/view/4463026262":"2026-12-26T13:03:43Z"
 },
 "history":[
 {
@@ -87528,6 +88127,21 @@
 "indeed":283,
 "portals_ok":70,
 "observations":10721
+},
+{
+"started":"2026-12-26T13:30:12Z",
+"duration_seconds":67,
+"trigger":"schedule",
+"qualified_primary":44,
+"qualified_secondary":154,
+"qualified_total":353,
+"tier1":8,
+"new":2,
+"linkedin_ok":1,
+"linkedin_queries":145,
+"indeed":250,
+"portals_ok":69,
+"observations":9839
 }
 ]
 }
