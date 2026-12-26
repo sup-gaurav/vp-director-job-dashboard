@@ -225,7 +225,7 @@ const inCity = (j, c) => !c || cityList(j).includes(c) || cityGroups(j).includes
 
 /* ---------------------------------------------------------------- filters */
 /* Roles still open to you: qualifying, not skipped or applied to, and not a repost while those are hidden. Every count uses this. */
-const openRoles = () => base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && !(S.f.hideReposts && j.reposted));
+const openRoles = () => base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && !(S.f.hideReposts && j.reposted) && !window.VP?.state?.isMuted(j.company) && !window.VP?.state?.isSnoozedActive(j.id));
 function base() { return S.jobs.filter(j => !j.closed).map(j => ({j, L: live(j)})); }
 const SORTS = {
   score: r => r.L.total, posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9), fit: r => r.L.fit ?? -1, tools: r => r.j.tools.length,
@@ -243,6 +243,8 @@ function filtered(f = S.f) {
     }
     if (f.category && j.category !== f.category) return false;
     if (f.company && j.company !== f.company) return false;
+    if (!f.company && window.VP?.state?.isMuted(j.company)) return false;
+    if (!f.showSnoozed && window.VP?.state?.isSnoozedActive(j.id)) return false;
     if (!inCity(j, f.city)) return false;
     if (f.platform && !j.platforms.includes(f.platform)) return false;
     if (f.level && j.level !== f.level) return false;

@@ -23,11 +23,13 @@ const never = () => S.status.state === 'never_run';
 function roleRow({j, L}) {
   const cOn = k => !window.VP?.ux || VP.ux.colOn(k);
   const tierHtml = cOn('tier') && j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : '';
+  const watchHtml = window.VP?.state?.isWatched(j.company) ? ` <span class="tag watched" title="Watched employer">${ico('star')}Watching</span>` : '';
+  const metaHtml = cOn('tags') && window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(j.id) : '';
   const toolsHtml = cOn('tools') ? toolTags(j, 6) : '';
   return `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
     <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
     <td>${scoreBox(j, L)}</td>
-    <td class="role"><div class="t">${hl(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${tierHtml}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolsHtml}</div></td>
+    <td class="role"><div class="t">${hl(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${tierHtml}${watchHtml}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${metaHtml}${levelTags(j)}${toolsHtml}</div></td>
     ${cOn('fit') ? `<td class="num nowrap">${L.fit != null ? L.fit + '%' : '—'}</td>` : ''}
     ${cOn('exp') ? `<td class="muted nowrap">${esc(j.exp_years?.text || '—')}</td>` : ''}
     ${cOn('mode') ? `<td class="muted nowrap">${esc(j.work_mode || '—')}</td>` : ''}
@@ -40,10 +42,12 @@ function roleRow({j, L}) {
     <td>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}</td></tr>`;
 }
 function roleCard({j, L}) {
+  const watchHtml = window.VP?.state?.isWatched(j.company) ? ` <span class="tag watched">${ico('star')}Watching</span>` : '';
+  const metaHtml = window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(j.id) : '';
   return `<li class="rcard${L.excluded ? ' dim' : ''}" data-card="${esc(j.id)}">
     <div class="rtop"><input type="checkbox" data-select-job="${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}">${scoreBox(j, L)}
-      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${hl(j.title)}</button><div class="m"><b>${hl(j.company)}</b> · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
-    <div class="tags">${newTag(L)}${repostTag(j)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div>
+      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${hl(j.title)}</button><div class="m"><b>${hl(j.company)}</b>${watchHtml} · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
+    <div class="tags">${newTag(L)}${repostTag(j)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${metaHtml}${levelTags(j)}${toolTags(j, 6)}</div>
     <div class="rfoot">${markSel(j.id, j.title)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary')}</div></li>`;
 }
 
@@ -67,6 +71,7 @@ function viewShortlist() {
   if (li.state && li.state !== 'ok') notes.push(`<div class="note warn" data-testid="note-coverage">${ico('alert')}<span>LinkedIn answered ${li.ok ?? 0} of ${li.queries ?? 0} queries${li.aborted ? ' before rate limiting stopped the scan' : ''}. Missing queries are gaps, not zero vacancies. <a href="#coverage" data-goto="coverage">See coverage</a></span></div>`);
   if (due) notes.push(`<div class="note">${ico('clock')}<span>${plural(due, 'follow-up')} due today or earlier. <a href="#tracker" data-goto="tracker">Open tracker</a></span></div>`);
   if (fresh && !f.isNew) notes.push(`<div class="note">${ico('star')}<span>${plural(fresh, 'role')} new since your last visit ${esc(rel(S.since))}. <button class="linkish" data-view="w=0&on=isNew${esc(keep)}">Show them</button></span></div>`);
+  if (window.VP?.workflow) { const wn = VP.workflow.renderShortlistNotes(); if (wn) notes.push(wn); }
   const win = f.window || 1e9;
   const seen = new Set(), once = j => { const k = j.role_key || j.id; return !seen.has(k) && !!seen.add(k); };      // one place per role
   const top = ok.filter(x => x.L.age != null && x.L.age <= win && inCity(x.j, f.city)).sort((a, b) => !!a.j.reposted - !!b.j.reposted || b.L.total - a.L.total || a.L.age - b.L.age).filter(x => once(x.j)).slice(0, 10);
@@ -91,6 +96,7 @@ function viewShortlist() {
     : `<div class="panel empty" data-testid="empty-top"><h3>No role left to apply to in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head" id="roles"><h2 class="h2">All roles</h2><div class="links"><span class="sub"><span data-testid="text-count">${rows.length} shown</span>${doneHidden ? `<span data-testid="text-hidden-done"> · ${doneHidden} skipped or applied hidden</span>` : ''}${repostsHidden ? `<span data-testid="text-hidden-reposts"> · ${plural(repostsHidden, 'repost')} hidden</span>` : ''}</span>
     <div class="seg small" role="group" aria-label="Layout">${[['table', 'Table'], ['cards', 'Cards']].map(([v, l]) => `<button data-layout="${v}" aria-pressed="${layoutNow() === v}">${l}</button>`).join('')}</div>
+    <button class="btn sm" data-act="triage" data-testid="button-triage" title="Keyboard-first rapid review">${ico('zap')} Triage</button>
     <button class="btn sm" data-act="view-options" data-testid="button-view-options" title="Columns & density">${ico('columns')} View</button>
     <button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   <div class="filters" role="group" aria-label="Filters">
@@ -125,6 +131,7 @@ function viewShortlist() {
     <button class="btn sm" data-bulk-mark="skip" data-testid="bulk-skip" disabled>Mark Skip</button>
     <button class="btn sm" data-bulk-mark="saved" data-testid="bulk-saved" disabled>Mark Saved</button>
     <button class="btn sm" data-bulk-mark="" data-testid="bulk-new" disabled>Reset to New</button>
+    <button class="btn sm" data-act="bulk-tag" data-testid="bulk-tag" disabled>${ico('tag')} Tag / Priority</button>
     <button class="btn sm" data-act="compare" data-testid="button-compare" disabled>Compare</button>
     <button class="btn sm ghost" data-act="clear-selection" disabled>Clear selection</button>
     <span class="sub bulk-scope">Select all includes matching jobs behind “Show more”, not jobs outside your filters.</span>
@@ -163,10 +170,11 @@ function drawerHtml(id) {
   return `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
     <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}</div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button></div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}</div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span><b>${esc(exLabel(L.excluded))}.</b> ${esc((S.cfg.scoring.exclusions.find(x => x.id === L.excluded) || {}).detail || '')}</span></div>` : ''}
     ${j.evidence?.length ? `<div><h3 class="h3">Where the tools are named</h3>${j.evidence.map(q => `<p class="quote">${q.tools.map(t => `<span class="tag good">${hl(t)}</span> `).join('')}${hl(q.text)}</p>`).join('')}</div>` : ''}
     ${trackerFields(id)}
+    ${window.VP?.workflow ? VP.workflow.renderMetaControls(id) : ''}
     <div><h3 class="h3">Score ${L.total} of 100</h3>${bars(parts)}${s.penalty ? `<p class="sub" style="margin-top:8px">Coding languages outside your list (${esc(j.penalized.join(', '))}): <b>−${s.penalty}</b> points.</p>` : ''}</div>
     ${fit.length ? `<div><h3 class="h3">My fit ${L.fit}%</h3>${bars(fit.map(([n, weight, share, note]) => [n, weight * share, weight, note]))}</div>` : ''}
     <div><h3 class="h3">Freshness evidence</h3><dl class="kv" style="margin-top:12px">
@@ -259,8 +267,8 @@ function viewEmployers() {
     const list = S.cfg.employers.filter(e => e.category === cat && (!f.hiring || counts[e.id]?.[1]) && (!f.feed || e.system) && (!q || `${e.name} ${S.cfg.tiers[e.tier]}`.toLowerCase().includes(q)));
     if (!list.length) continue;
     total += list.length;
-    body += `<tr class="grouphead"><td colspan="7">${cat} · ${esc(name)}<span>${plural(list.length, 'employer')}</span></td></tr>` + list.map(e => { const [a, b] = counts[e.id] || [0, 0], num = (v, h) => never() ? '—' : v ? `<button class="linkish" data-view="${esc(`w=${h}&company=${encodeURIComponent(e.name)}`)}"><b>${v}</b></button>` : '<span class="muted">0</span>'; return `<tr data-testid="row-employer-${esc(e.id)}"><td class="muted num">${e.n}</td>
-      <td class="role"><div class="t">${esc(e.name)}</div><div class="c">${esc(e.focus)}</div></td><td><span class="tag" title="${esc(S.cfg.tiers[e.tier])}">${esc(e.tier)}</span></td>
+    body += `<tr class="grouphead"><td colspan="7">${cat} · ${esc(name)}<span>${plural(list.length, 'employer')}</span></td></tr>` + list.map(e => { const [a, b] = counts[e.id] || [0, 0], num = (v, h) => never() ? '—' : v ? `<button class="linkish" data-view="${esc(`w=${h}&company=${encodeURIComponent(e.name)}`)}"><b>${v}</b></button>` : '<span class="muted">0</span>'; const watched = window.VP?.state?.isWatched(e.name), muted = window.VP?.state?.isMuted(e.name); return `<tr data-testid="row-employer-${esc(e.id)}"${muted ? ' class="dim"' : ''}><td class="muted num">${e.n}</td>
+      <td class="role"><div class="t" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(e.name)}${window.VP?.workflow ? `<button type="button" class="btn ghost icon star${watched ? ' on' : ''}" style="width:28px;height:28px;min-height:28px" data-watch-company="${esc(e.name)}" title="${watched ? 'Remove from Watchlist' : 'Watch employer'}" aria-label="${watched ? 'Unwatch' : 'Watch'} ${esc(e.name)}">${ico('star')}</button><button type="button" class="btn ghost icon" style="width:28px;height:28px;min-height:28px;opacity:${muted ? 1 : .55}" data-mute-company="${esc(e.name)}" title="${muted ? 'Unmute employer' : 'Mute employer'}" aria-label="${muted ? 'Unmute' : 'Mute'} ${esc(e.name)}">${ico('eyeOff')}</button>` : ''}</div><div class="c">${esc(e.focus)}</div></td><td><span class="tag" title="${esc(S.cfg.tiers[e.tier])}">${esc(e.tier)}</span></td>
       <td class="num">${num(a, w.primary_hours)}</td><td class="num">${num(b, w.secondary_hours)}</td><td>${portal(e)}<div class="sub" style="font-size:12px">LinkedIn ${e.searched_at ? 'searched ' + esc(rel(e.searched_at)) : 'not yet searched'}</div></td>
       <td><div class="links">${ext(liUrl(e.linkedin_keywords, 86400, '4,5,6', e.linkedin_ids), 'LinkedIn 24h', 'btn sm', `link-li-${esc(e.id)}`)}${ext(indeedUrl(`company:"${e.name}" title:(VP OR director OR "vice president")`, 3), 'Indeed 3d', 'btn sm')}${ext(nkUrl({k: `${e.query} vice president`}), 'Naukri today', 'btn sm', `link-nk-${esc(e.id)}`)}${ext(e.careers_url, 'Careers', 'btn sm')}</div></td></tr>`; }).join('');
   }

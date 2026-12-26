@@ -55,7 +55,13 @@ def check_clean(page, label, check_overflow=True):
         assert not ov, f"[{label}] Horizontal overflow detected: scrollWidth > innerWidth"
 
 
-def reset_to_clean(page, url):
+def reset_to_clean(page, url, clear_storage=False):
+    if clear_storage:
+        if page.url == "about:blank" or not page.url.startswith(url):
+            page.goto(url + "#shortlist?w=0", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-testid="text-count"]', timeout=15000)
+        page.evaluate("() => { localStorage.clear(); }")
+        page.goto("about:blank")
     page.goto(url + "#shortlist?w=0", wait_until="domcontentloaded")
     page.wait_for_selector('[data-testid="text-count"]', timeout=15000)
 
@@ -68,9 +74,7 @@ def run_batch_1(page, url, results):
         else:
             print(f"  PASS #{num} {name} {detail}")
 
-    reset_to_clean(page, url)
-    page.evaluate("localStorage.clear()")
-    reset_to_clean(page, url)
+    reset_to_clean(page, url, clear_storage=True)
     total = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
     assert total > 50, f"Expected real jobs data (>50), got {total}"
 
@@ -158,9 +162,7 @@ def run_batch_2(page, url, results):
         results.append((num, name, bool(cond), str(detail)))
         print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
 
-    reset_to_clean(page, url)
-    page.evaluate("localStorage.clear()")
-    reset_to_clean(page, url)
+    reset_to_clean(page, url, clear_storage=True)
 
     # #6 Global Command Palette (Ctrl+K)
     page.keyboard.press("Control+k")
@@ -242,6 +244,74 @@ def run_batch_2(page, url, results):
     check_clean(page, "batch2-desktop")
 
 
+def run_batch_3(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+
+    # #11 Custom Role Tags & Priority Matrix
+    first_id = page.evaluate("() => filtered()[0].j.id")
+    first_co = page.evaluate("() => filtered()[0].j.company")
+    page.locator(f'tbody tr[data-open="{first_id}"]').click()
+    page.wait_for_selector('[data-testid="role-meta-controls"]')
+    page.click('[data-testid="prio-high"]')
+    page.fill('#custom-tag-input', 'Exec Sponsor')
+    page.click('[data-testid="button-add-tag"]')
+    page.click('[data-testid="button-close-drawer"]')
+    badge_p1 = page.locator(f'[data-testid="badge-prio-{first_id}"]').is_visible()
+    track_untouched = page.evaluate(f"() => !S.track['{first_id}'] && VP.state.ext.meta['{first_id}'].tags.includes('Exec Sponsor')")
+    ok(11, "Custom Role Tags & Priority Matrix", badge_p1 and track_untouched, f"(p1Badge={badge_p1}, trackClean={track_untouched})")
+
+    # #12 Snooze / Remind Later Workflow
+    total_before = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.locator(f'tbody tr[data-open="{first_id}"]').click()
+    page.wait_for_selector('[data-testid="snooze-3d"]')
+    page.click('[data-testid="snooze-3d"]')
+    page.click('[data-testid="button-close-drawer"]')
+    total_after = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    # Simulate expired snooze
+    page.evaluate(f"() => {{ VP.state.ext.snooze['{first_id}'].until = '2020-01-01'; VP.state.saveExt('snooze'); render(); }}")
+    due_banner = page.locator('[data-testid="note-snooze-due"]').is_visible()
+    page.click('[data-dismiss-due-snoozes="1"]')
+    ok(12, "Snooze / Remind Later Workflow", total_after == total_before - 1 and due_banner, f"({total_before}->{total_after}, dueBanner={due_banner})")
+
+    # #13 Rapid Triage / Focus Review Mode
+    page.click('[data-testid="button-triage"]')
+    page.wait_for_selector('[data-testid="triage-card"]')
+    page.click('[data-testid="triage-save"]')
+    page.wait_for_timeout(100)
+    triage_stats = page.locator('[data-testid="triage-stats"]').inner_text()
+    page.click('[data-testid="button-close-modal"]')
+    ok(13, "Rapid Triage Mode", "Saved: 1" in triage_stats and "Reviewed: 1" in triage_stats, triage_stats.replace('\n', ' '))
+
+    # #14 Company Watchlist & Mute/Blocklist
+    page.evaluate("() => { S.track = {}; store.del('track'); render(); }")
+    before_mute = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.evaluate(f"() => {{ VP.workflow.toggleWatch({json.dumps(first_co)}); }}")
+    watch_badge = page.locator('.tag.watched').count() > 0
+    page.evaluate(f"() => {{ VP.workflow.toggleMute({json.dumps(first_co)}); }}")
+    after_mute = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    mute_note = page.locator('[data-testid="note-muted-hidden"]').is_visible()
+    page.evaluate(f"() => {{ VP.workflow.toggleMute({json.dumps(first_co)}); VP.workflow.toggleWatch({json.dumps(first_co)}); }}")
+    ok(14, "Company Watchlist & Mute List", watch_badge and after_mute < before_mute and mute_note, f"(before={before_mute}, afterMute={after_mute})")
+
+    # #15 Smart Role Comparison Upgrade
+    checks = page.locator('[data-select-job]').all()[:3]
+    for c in checks:
+        c.check()
+    page.click('[data-testid="button-compare"]')
+    page.wait_for_selector('.compare')
+    cmp_cols = page.locator('.compare tr:first-child td').count()
+    has_breakdown = page.evaluate("() => document.querySelector('.compare').textContent.includes('Score: Tools')")
+    has_md_btn = page.locator('[data-testid="button-copy-compare-md"]').is_visible()
+    page.click('[data-testid="button-close-modal"]')
+    ok(15, "Smart Role Comparison Upgrade", cmp_cols == 3 and has_breakdown and has_md_btn, f"(cols={cmp_cols}, breakdown={has_breakdown})")
+
+    check_clean(page, "batch3-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -268,7 +338,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue

@@ -58,7 +58,7 @@ function syncSelection() {
   if (all) { all.checked = ids.size > 0 && n === ids.size; all.indeterminate = n > 0 && n < ids.size; all.disabled = !ids.size; }
   const count = $('#selection-count'); if (count) count.textContent = `${n} of ${ids.size} matching jobs selected`;
   $$('[data-select-job]').forEach(i => { i.checked = S.selected.has(i.dataset.selectJob); i.closest('tr,li').classList.toggle('selected', i.checked); });
-  $$('[data-bulk-mark],[data-act="clear-selection"]').forEach(b => { b.disabled = !n; });
+  $$('[data-bulk-mark],[data-act="clear-selection"],[data-act="bulk-tag"]').forEach(b => { b.disabled = !n; });
   const cmp = $('[data-act="compare"]'); if (cmp) { cmp.disabled = n < 2 || n > 4; cmp.title = 'Select two to four roles to compare them side by side'; }
 }
 function markMany(ids, value) {
@@ -136,6 +136,7 @@ function openProfile() {
     <div class="row"><button class="btn primary" type="submit" data-testid="button-save-profile">Save profile</button>${S.profile ? '<button class="btn" type="button" data-act="clear-profile">Remove profile</button>' : ''}</div></form>`, true);
 }
 function openCompare() {
+  if (window.VP?.workflow?.renderCompare) return VP.workflow.renderCompare();
   const rows = [...S.selected].map(id => S.jobs.find(j => j.id === id)).filter(Boolean).slice(0, 4).map(j => ({j, L: live(j)}));
   if (rows.length < 2) return;
   const line = (label, pick) => `<tr><th scope="row">${label}</th>${rows.map(x => `<td>${pick(x) || '<span class="muted">—</span>'}</td>`).join('')}</tr>`;
