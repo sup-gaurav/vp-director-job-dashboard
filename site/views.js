@@ -167,10 +167,8 @@ function drawerHtml(id) {
   const bars = list => `<div class="bars" style="margin-top:12px">${list.map(([n, v, m, note]) => `<span>${n}</span><div><div class="bar"><i style="width:${Math.round(100 * v / m)}%"></i></div>${note ? `<div class="sub" style="font-size:12px;margin-top:2px">${esc(note)}</div>` : ''}</div><span class="nowrap"><b>${Math.round(v)}</b> / ${m}</span>`).join('')}</div>`;
   const similar = base().filter(x => x.j.id !== j.id && !x.L.excluded && !DONE.has(markOf(x.j.id))).map(x => ({...x, n: x.j.tools.filter(t => j.tools.includes(t)).length * 2 + (x.j.function === j.function ? 3 : 0) + (x.j.company === j.company ? 2 : 0) + (x.j.city === j.city ? 1 : 0)})).sort((a, b) => b.n - a.n || b.L.total - a.L.total).slice(0, 4);
   const ids = filtered().map(x => x.j.id), at = ids.indexOf(id), step = (n, name, icon) => at >= 0 && ids[at + n] ? `<button class="btn ghost icon" data-open="${esc(ids[at + n])}" aria-label="${name} role">${ico(icon)}</button>` : '';
-  return `<div class="in" data-testid="drawer-role">
-    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
-    <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}</div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}</div>
+  const dTab = window.VP?.state?.ext?.drawerTab || 'overview';
+  const overviewHtml = `
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span><b>${esc(exLabel(L.excluded))}.</b> ${esc((S.cfg.scoring.exclusions.find(x => x.id === L.excluded) || {}).detail || '')}</span></div>` : ''}
     ${j.evidence?.length ? `<div><h3 class="h3">Where the tools are named</h3>${j.evidence.map(q => `<p class="quote">${q.tools.map(t => `<span class="tag good">${hl(t)}</span> `).join('')}${hl(q.text)}</p>`).join('')}</div>` : ''}
     ${trackerFields(id)}
@@ -188,7 +186,17 @@ function drawerHtml(id) {
     </dl></div>
     <div><h3 class="h3">Research</h3><div class="links" style="margin-top:12px">${ext('https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: `${j.company} recruiter India`}), 'Recruiters', 'btn sm')}${ext(google(`${j.company} India employee reviews AmbitionBox Glassdoor`), 'Reviews', 'btn sm')}${ext(google(`${j.company} ${j.level} salary India`), 'Pay', 'btn sm')}${ext(google(`${j.company} India news`), 'News', 'btn sm')}${e ? ext(e.careers_url, 'Careers page', 'btn sm') : ''}</div></div>
     ${similar.length ? `<div><h3 class="h3">Similar roles</h3>${similar.map(x => `<button class="simrow" data-open="${esc(x.j.id)}">${scoreBox(x.j, x.L)}<span><b>${esc(x.j.title)}</b><br><span class="sub">${esc(x.j.company)} · ${esc(x.j.city)} · ${esc(fmtAge(x.L.age, x.j.precision))}</span></span></button>`).join('')}</div>` : ''}
-    ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${hl(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
+    ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${hl(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}`;
+  const tabBody = !window.VP?.workflow || dTab === 'overview' ? overviewHtml
+    : dTab === 'prep' ? VP.workflow.renderPrepTab(j)
+    : dTab === 'outreach' ? VP.workflow.renderOutreachTab(j)
+    : VP.workflow.renderScoreLabTab(j);
+  return `<div class="in" data-testid="drawer-role">
+    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
+    <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}${window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(id) : ''}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}</div>
+    ${window.VP?.workflow ? VP.workflow.renderDrawerTabs(id) : ''}
+    ${tabBody}
   </div>`;
 }
 

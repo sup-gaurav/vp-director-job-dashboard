@@ -260,7 +260,7 @@ def run_batch_3(page, url, results):
     page.fill('#custom-tag-input', 'Exec Sponsor')
     page.click('[data-testid="button-add-tag"]')
     page.click('[data-testid="button-close-drawer"]')
-    badge_p1 = page.locator(f'[data-testid="badge-prio-{first_id}"]').is_visible()
+    badge_p1 = page.locator(f'tbody [data-testid="badge-prio-{first_id}"]').is_visible()
     track_untouched = page.evaluate(f"() => !S.track['{first_id}'] && VP.state.ext.meta['{first_id}'].tags.includes('Exec Sponsor')")
     ok(11, "Custom Role Tags & Priority Matrix", badge_p1 and track_untouched, f"(p1Badge={badge_p1}, trackClean={track_untouched})")
 
@@ -312,6 +312,65 @@ def run_batch_3(page, url, results):
     check_clean(page, "batch3-desktop")
 
 
+def run_batch_4(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+    first_id = page.evaluate("() => filtered()[0].j.id")
+    page.locator(f'tbody tr[data-open="{first_id}"]').click()
+    page.wait_for_selector('[data-testid="drawer-tab-prep"]')
+    page.click('[data-testid="drawer-tab-prep"]')
+    page.wait_for_selector('[data-testid="drawer-prep-panel"]')
+
+    # #16 Structured Application Checklist & Prep Milestones
+    page.locator('[data-testid="chk-item-0"]').check()
+    page.locator('[data-testid="chk-item-1"]').check()
+    page.fill('#chk-new-input', 'Review annual report')
+    page.click('[data-testid="chk-add-btn"]')
+    prog = page.locator('[data-testid="checklist-progress"]').inner_text()
+    ok(16, "Application Prep Checklist", "2/7" in prog, prog)
+
+    # #17 Recruiter & Referral Contact Log per Role
+    page.fill('#contact-add-form [name="name"]', 'Priya Sharma')
+    page.fill('#contact-add-form [name="channel"]', 'https://linkedin.com/in/priya-test')
+    page.click('[data-testid="contact-add-btn"]')
+    ct_ok = page.evaluate(f"() => (VP.state.getMeta('{first_id}').contacts || []).some(c => c.name === 'Priya Sharma')")
+    ok(17, "Recruiter & Referral Contact Log", ct_ok, f"(saved={ct_ok})")
+
+    # #18 Compensation & Offer Comparison Worksheet
+    page.fill('[data-testid="comp-fixed"]', '80')
+    page.locator('[data-testid="comp-fixed"]').dispatch_event('change')
+    page.fill('[data-testid="comp-variable"]', '20')
+    page.locator('[data-testid="comp-variable"]').dispatch_event('change')
+    ctc_txt = page.locator('#ctc-total-val').inner_text()
+    ok(18, "Compensation Worksheet", "100.0" in ctc_txt, ctc_txt)
+
+    # #19 Interview Rounds & Feedback Timeline
+    page.fill('#interview-add-form [name="interviewer"]', 'VP Analytics')
+    page.click('[data-testid="interview-add-btn"]')
+    iv_ok = page.evaluate(f"() => (VP.state.getMeta('{first_id}').interviews || []).length === 1")
+    ok(19, "Interview Rounds Timeline", iv_ok, f"(rounds={1 if iv_ok else 0})")
+
+    # #20 Contextual Outreach & Cover-Note Generator
+    page.click('[data-testid="drawer-tab-outreach"]')
+    page.wait_for_selector('[data-testid="drawer-outreach-panel"]')
+    body_txt = page.locator('[data-testid="outreach-body"]').input_value()
+    first_co = page.evaluate(f"() => S.jobs.find(j => j.id === '{first_id}').company")
+    cnt_txt = page.locator('#outreach-char-count').inner_text()
+    ok(20, "Outreach Message Generator", first_co in body_txt and "chars" in cnt_txt, f"(companyInterpolated={first_co in body_txt})")
+
+    # Verify opening a DIFFERENT role resets inner tab to Overview
+    page.click('[data-testid="button-close-drawer"]')
+    second_id = page.evaluate("() => filtered()[1].j.id")
+    page.locator(f'tbody tr[data-open="{second_id}"]').click()
+    assert page.locator('#note').is_visible(), "Expected drawerTab to reset to overview for a different role"
+    page.click('[data-testid="button-close-drawer"]')
+
+    check_clean(page, "batch4-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -338,7 +397,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue

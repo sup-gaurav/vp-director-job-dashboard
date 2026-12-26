@@ -81,8 +81,10 @@ function bulkMark(value) {
 /* ---------------------------------------------------------------- dialogs */
 function openDrawer(id) {
   window.VP?.ux?.recordRecent(id);
-  const d = $('#drawer'), html = drawerHtml(id); if (!html) return;
+  const d = $('#drawer');
   const same = d.open && d.dataset.id === id, top = d.scrollTop;
+  if (!same && window.VP?.state) VP.state.ext.drawerTab = 'overview';
+  const html = drawerHtml(id); if (!html) return;
   d.innerHTML = html; d.dataset.id = id;
   if (!d.open) d.showModal();
   d.scrollTop = same ? top : 0;

@@ -365,6 +365,139 @@
       [...S.selected].map(id => S.jobs.find(j => j.id === id)).filter(Boolean).slice(0, 4).forEach(j => { const u = applyUrl(j); if (u) window.open(u, '_blank', 'noopener'); });
       return;
     }
+    // Drawer inner tab switching
+    if (d.drawerTab) {
+      st().ext.drawerTab = d.drawerTab;
+      if ($('#drawer').open && $('#drawer').dataset.id) openDrawer($('#drawer').dataset.id);
+      return;
+    }
+    // #16 Checklist actions
+    if (d.chkAdd) {
+      const inp = $('#chk-new-input');
+      const text = (inp?.value || '').trim().slice(0, 80);
+      if (text) {
+        const list = ensureChecklist(d.chkAdd);
+        list.push({text, done: false});
+        st().setMeta(d.chkAdd, {checklist: list});
+        openDrawer(d.chkAdd);
+      }
+      return;
+    }
+    if (d.chkDel) {
+      const [id, idx] = d.chkDel.split(':');
+      const list = ensureChecklist(id);
+      list.splice(+idx, 1);
+      st().setMeta(id, {checklist: list});
+      openDrawer(id);
+      return;
+    }
+    // #17 Contact delete
+    if (d.ctDel) {
+      const [id, idx] = d.ctDel.split(':');
+      const list = [...(st().getMeta(id).contacts || [])];
+      list.splice(+idx, 1);
+      st().setMeta(id, {contacts: list});
+      openDrawer(id);
+      return;
+    }
+    // #19 Interview delete
+    if (d.ivDel) {
+      const [id, idx] = d.ivDel.split(':');
+      const list = [...(st().getMeta(id).interviews || [])];
+      list.splice(+idx, 1);
+      st().setMeta(id, {interviews: list});
+      openDrawer(id);
+      render();
+      return;
+    }
+    // #20 Outreach actions
+    if (d.tplPick) {
+      const [id, tplId] = d.tplPick.split(':');
+      const j = S.jobs.find(x => x.id === id);
+      const all = allTemplates();
+      const tpl = all.find(t => t.id === tplId) || all[0];
+      const ta = $('#outreach-body');
+      if (ta && j && tpl) {
+        ta.value = interpolate(tpl.body, j);
+        updateOutreachCount();
+        $$('[data-tpl-pick]').forEach(b => b.setAttribute('aria-pressed', b === t ? 'true' : 'false'));
+      }
+      return;
+    }
+    if (d.outreachCopy) {
+      const ta = $('#outreach-body');
+      if (ta) copy(ta.value, 'Outreach message copied.');
+      return;
+    }
+    if (d.outreachSaveTpl) {
+      const name = ($('#tpl-save-name')?.value || '').trim().slice(0, 40);
+      const body = ($('#outreach-body')?.value || '').trim();
+      if (!name || !body) return toast('Enter a template name and message body.');
+      st().ext.templates.push({id: 'custom-' + Date.now(), label: name, body});
+      st().saveExt('templates');
+      openDrawer(d.outreachSaveTpl);
+      toast(`Saved template “${name}”.`);
+      return;
+    }
+    if (d.tplDel) {
+      st().ext.templates = st().ext.templates.filter(t => t.id !== d.tplDel);
+      st().saveExt('templates');
+      if ($('#drawer').open && $('#drawer').dataset.id) openDrawer($('#drawer').dataset.id);
+      return;
+    }
+    if (d.act === 'comp-compare') { openCompCompare(); return; }
+  });
+
+  document.addEventListener('change', e => {
+    const t = e.target, d = t.dataset;
+    if (d.chkToggle) {
+      const [id, idx] = d.chkToggle.split(':');
+      const list = ensureChecklist(id);
+      if (list[+idx]) list[+idx].done = t.checked;
+      st().setMeta(id, {checklist: list});
+      openDrawer(id);
+      render();
+      return;
+    }
+    if (d.compField) {
+      const [id, field] = d.compField.split(':');
+      const comp = {...(st().getMeta(id).comp || {}), [field]: t.value.trim()};
+      st().setMeta(id, {comp});
+      const total = totalCTC(comp);
+      const out = $('#ctc-total-val');
+      if (out) out.textContent = total > 0 ? `₹ ${total.toFixed(1)} L` : '—';
+      return;
+    }
+    if (d.subStatus) {
+      st().setMeta(d.subStatus, {subStatus: t.value});
+      render();
+      return;
+    }
+    if (d.closeReason) {
+      st().setMeta(d.closeReason, {closeReason: t.value});
+      render();
+      return;
+    }
+    if (d.ivOutcome) {
+      const [id, idx] = d.ivOutcome.split(':');
+      const list = [...(st().getMeta(id).interviews || [])];
+      if (list[+idx]) list[+idx].outcome = t.value;
+      st().setMeta(id, {interviews: list});
+      openDrawer(id);
+      return;
+    }
+    if (d.ctStatus) {
+      const [id, idx] = d.ctStatus.split(':');
+      const list = [...(st().getMeta(id).contacts || [])];
+      if (list[+idx]) list[+idx].status = t.value;
+      st().setMeta(id, {contacts: list});
+      openDrawer(id);
+      return;
+    }
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'outreach-body') updateOutreachCount();
   });
 
   document.addEventListener('submit', e => {
@@ -387,8 +520,238 @@
       $('#modal').close();
       render();
       toast(`Updated tags/priority on ${plural(ids.length, 'role')}.`);
+      return;
+    }
+    if (e.target.id === 'contact-add-form') {
+      e.preventDefault();
+      const id = e.target.dataset.roleId;
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      if (!name) return;
+      const list = [...(st().getMeta(id).contacts || [])];
+      list.push({name, role: fd.get('role'), channel: String(fd.get('channel') || '').trim(), status: fd.get('status') || 'To Reach', lastContact: today()});
+      st().setMeta(id, {contacts: list});
+      openDrawer(id);
+      toast(`Added contact ${name}.`);
+      return;
+    }
+    if (e.target.id === 'interview-add-form') {
+      e.preventDefault();
+      const id = e.target.dataset.roleId;
+      const fd = new FormData(e.target);
+      const list = [...(st().getMeta(id).interviews || [])];
+      list.push({stage: fd.get('stage'), date: fd.get('date') || today(), interviewer: String(fd.get('interviewer') || '').trim(), outcome: fd.get('outcome') || 'Scheduled', notes: String(fd.get('notes') || '').trim()});
+      list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      st().setMeta(id, {interviews: list});
+      openDrawer(id);
+      render();
+      toast('Interview round added.');
+      return;
     }
   });
+
+  /* ---------------------------------------------------------------- #16 Prep Checklist */
+  const DEFAULT_CHECKLIST = [
+    'Tailored resume for role',
+    'Checked referral / warm intro',
+    'Submitted application',
+    'Messaged recruiter on LinkedIn',
+    'Researched hiring manager',
+    'Prepared case study / narrative',
+  ];
+
+  function ensureChecklist(id) {
+    const existing = st().getMeta(id).checklist;
+    if (Array.isArray(existing) && existing.length) return existing.map(c => ({...c}));
+    return DEFAULT_CHECKLIST.map(text => ({text, done: false}));
+  }
+
+  /* ---------------------------------------------------------------- #18 Compensation Helpers */
+  const totalCTC = c => !c ? 0 : (+c.fixed || 0) + (+c.variable || 0) + (+c.equity || 0);
+
+  function openCompCompare() {
+    const items = Object.entries(st().ext.meta).filter(([, m]) => m.comp && totalCTC(m.comp) > 0).map(([id, m]) => {
+      const j = S.jobs.find(x => x.id === id);
+      const snap = S.track[id]?.snap;
+      return {id, title: j?.title || snap?.title || 'Role', company: j?.company || snap?.company || '', comp: m.comp, total: totalCTC(m.comp)};
+    }).sort((a, b) => b.total - a.total);
+    openModal('Compensation & offer comparison', 'All amounts in ₹ Lakhs per annum (LPA).', items.length ? `
+      <div class="tablewrap"><table><thead><tr><th>Role</th><th class="num">Fixed</th><th class="num">Variable</th><th class="num">Equity/yr</th><th class="num">Total CTC</th><th>Buyout / Notes</th></tr></thead><tbody>
+        ${items.map(x => `<tr><td><button type="button" class="linkish" data-open="${esc(x.id)}">${esc(x.title)}</button><div class="sub">${esc(x.company)}</div></td><td class="num">${esc(x.comp.fixed || 0)}L</td><td class="num">${esc(x.comp.variable || 0)}L</td><td class="num">${esc(x.comp.equity || 0)}L</td><td class="num"><b>₹ ${x.total.toFixed(1)}L</b></td><td class="sub">${esc([x.comp.buyout, x.comp.notes].filter(Boolean).join(' · ') || '—')}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="sub">No compensation estimates entered yet. Open any role → Prep & Pipeline tab to enter numbers.</p>', true);
+  }
+
+  /* ---------------------------------------------------------------- #19 Next Interview Helper */
+  function nextInterview(id) {
+    const list = st().getMeta(id).interviews || [];
+    return list.filter(r => r.date && r.date >= today() && r.outcome !== 'Rejected').sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+  }
+
+  /* ---------------------------------------------------------------- #20 Outreach Generator */
+  const BUILTIN_TEMPLATES = [
+    {
+      id: 'recruiter-inmail',
+      label: 'Recruiter InMail',
+      body: 'Hi, I noticed the {{title}} opening at {{company}} ({{city}}). I bring {{years}} years of senior analytics leadership with hands-on strength in {{matchingTools}}. Would welcome a brief chat on how I can support your {{function}} agenda.',
+    },
+    {
+      id: 'warm-referral',
+      label: 'Warm Referral Ask',
+      body: 'Hi — hope you are doing well. I saw {{company}} is hiring a {{title}} in {{city}}. Given my experience across {{tools}} and {{function}}, I believe it is a strong match. Would you be comfortable sharing a referral or pointing me to the hiring team?',
+    },
+    {
+      id: 'hm-pitch',
+      label: 'Hiring Manager Pitch',
+      body: 'Hi, I am reaching out regarding the {{level}} role — {{title}} at {{company}}. My background combines {{function}} delivery with {{tools}} at scale. Happy to share a short 2-bullet summary of comparable transformations I have led.',
+    },
+    {
+      id: 'follow-up',
+      label: 'Follow-Up Nudge',
+      body: 'Hi, following up on my application for {{title}} at {{company}} ({{city}}). I remain very interested in the scope around {{tools}} and would be glad to connect at your convenience.',
+    },
+  ];
+  const allTemplates = () => [...BUILTIN_TEMPLATES, ...(st().ext.templates || [])];
+
+  function interpolate(tpl, j) {
+    const p = S.profile || {};
+    const match = (p.tools || []).filter(t => j.tools.includes(t));
+    const map = {
+      title: j.title,
+      company: j.company,
+      city: cityList(j).join(', ') || j.city || 'India',
+      level: j.level || 'senior',
+      function: j.function || 'Analytics',
+      tools: (j.tools || []).join(', ') || 'analytics tools',
+      matchingTools: match.length ? match.join(', ') : (j.tools || []).slice(0, 3).join(', ') || 'Python, SQL',
+      years: p.years || '12+',
+    };
+    return String(tpl || '').replace(/\{\{(\w+)\}\}/g, (_, k) => map[k] ?? '');
+  }
+
+  function updateOutreachCount() {
+    const ta = $('#outreach-body'), el = $('#outreach-char-count');
+    if (!ta || !el) return;
+    const len = ta.value.length;
+    el.innerHTML = `${len} chars · ${len <= 300 ? '<span class="tag good">Fits 300-char LinkedIn note</span>' : '<span class="tag warn">Over 300-char invite note (use InMail / email)</span>'}`;
+  }
+
+  /* ---------------------------------------------------------------- Drawer Inner Tabs & Views */
+  const SUB_STATUSES = ['', 'Resume Sent', 'Recruiter Screen', 'Phone Screen', 'Case Round', 'Final Panel', 'Verbal Offer'];
+  const CLOSE_REASONS = ['', 'No Response', 'Role Closed', 'Comp Mismatch', 'Rejected - Screen', 'Rejected - Panel', 'Withdrew', 'Accepted Elsewhere'];
+
+  function renderDrawerTabs(id) {
+    const cur = st().ext.drawerTab || 'overview';
+    const m = st().getMeta(id);
+    const prepCount = (m.contacts?.length || 0) + (m.interviews?.length || 0) + (m.checklist?.filter(c => c.done).length || 0);
+    const tabs = [
+      ['overview', 'Overview'],
+      ['prep', `Prep & Pipeline${prepCount ? ` (${prepCount})` : ''}`],
+      ['outreach', 'Outreach'],
+      ['scorelab', 'Score Lab'],
+    ];
+    return `<nav class="d-tabs" role="tablist" aria-label="Role sections">${tabs.map(([k, l]) => `<button type="button" class="d-tab" role="tab" aria-selected="${cur === k}" data-drawer-tab="${esc(k)}" data-testid="drawer-tab-${esc(k)}">${esc(l)}</button>`).join('')}</nav>`;
+  }
+
+  function renderPrepTab(j) {
+    const id = j.id, m = st().getMeta(id);
+    const chk = ensureChecklist(id);
+    const done = chk.filter(c => c.done).length;
+    const pct = chk.length ? Math.round(100 * done / chk.length) : 0;
+    const contacts = m.contacts || [];
+    const comp = m.comp || {};
+    const ctc = totalCTC(comp);
+    const interviews = m.interviews || [];
+    const stage = markOf(id);
+
+    return `<div style="display:grid;gap:16px" data-testid="drawer-prep-panel">
+      <div class="panel pad">
+        <div class="head"><h3 class="h3">Pipeline stage details</h3></div>
+        <div class="form-grid" style="margin-top:8px">
+          <label>Sub-status<select data-sub-status="${esc(id)}" data-testid="select-sub-status">${SUB_STATUSES.map(s => `<option value="${esc(s)}"${(m.subStatus || '') === s ? ' selected' : ''}>${s || 'None'}</option>`).join('')}</select></label>
+          <label>Closure reason${stage === 'rejected' ? '' : ' (if closed)'}<select data-close-reason="${esc(id)}" data-testid="select-close-reason">${CLOSE_REASONS.map(r => `<option value="${esc(r)}"${(m.closeReason || '') === r ? ' selected' : ''}>${r || '—'}</option>`).join('')}</select></label>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head"><h3 class="h3">Application prep checklist</h3><span class="sub" data-testid="checklist-progress">${done}/${chk.length} (${pct}%)</span></div>
+        <div class="progress-bar"><i style="width:${pct}%"></i></div>
+        <div class="check-list" style="margin-top:10px">
+          ${chk.map((c, i) => `<div class="check-item${c.done ? ' done' : ''}"><input type="checkbox" data-chk-toggle="${esc(id)}:${i}" data-testid="chk-item-${i}"${c.done ? ' checked' : ''}><span style="flex:1">${esc(c.text)}</span><button type="button" class="btn ghost sm" data-chk-del="${esc(id)}:${i}" aria-label="Remove item">${ico('x')}</button></div>`).join('')}
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <input type="text" id="chk-new-input" placeholder="Add prep step…" maxlength="80" style="flex:1;min-height:32px">
+          <button type="button" class="btn sm" data-chk-add="${esc(id)}" data-testid="chk-add-btn">Add</button>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head"><h3 class="h3">Contacts &amp; referrals (${contacts.length})</h3>
+          <div class="links">
+            ${ext('https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: `"${j.company}" "${j.function}" ("VP" OR "Director" OR "Head") India`}), 'Find HM ' + ico('out'), 'btn sm')}
+            ${ext('https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: `${j.company} recruiter India`}), 'Recruiters ' + ico('out'), 'btn sm')}
+          </div>
+        </div>
+        ${contacts.length ? `<div class="tablewrap" style="margin:10px 0"><table class="mini"><tbody>${contacts.map((c, i) => `<tr><td><b>${esc(c.name)}</b><div class="sub">${esc(c.role)}${c.channel ? ' · ' + (safeUrl(c.channel) ? ext(c.channel, 'Link') : esc(c.channel)) : ''}</div></td><td><select data-ct-status="${esc(id)}:${i}" style="min-height:28px;font-size:12px">${['To Reach', 'Messaged', 'Replied', 'Intro Made'].map(s => `<option${c.status === s ? ' selected' : ''}>${s}</option>`).join('')}</select></td><td><button type="button" class="btn ghost sm" data-ct-del="${esc(id)}:${i}">${ico('trash')}</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+        <form id="contact-add-form" data-role-id="${esc(id)}" class="form-grid" style="margin-top:10px">
+          <label>Name<input type="text" name="name" required placeholder="Recruiter / referral name"></label>
+          <label>Role<select name="role"><option>Recruiter</option><option>Hiring Manager</option><option>Referral</option><option>Executive Search</option></select></label>
+          <label>LinkedIn URL or email<input type="text" name="channel" placeholder="https://linkedin.com/in/…"></label>
+          <label>Status<select name="status"><option>To Reach</option><option>Messaged</option><option>Replied</option><option>Intro Made</option></select></label>
+          <div class="full"><button type="submit" class="btn sm" data-testid="contact-add-btn">${ico('plus')} Add contact</button></div>
+        </form>
+      </div>
+
+      <div class="panel pad">
+        <div class="head"><h3 class="h3">Compensation worksheet (₹ LPA)</h3><span class="ctc-total" id="ctc-total-val">${ctc > 0 ? `₹ ${ctc.toFixed(1)} L` : '—'}</span></div>
+        <div class="comp-grid" style="margin-top:10px">
+          <label>Fixed (LPA)<input type="number" step="0.5" data-comp-field="${esc(id)}:fixed" data-testid="comp-fixed" value="${esc(comp.fixed || '')}"></label>
+          <label>Variable / Bonus (LPA)<input type="number" step="0.5" data-comp-field="${esc(id)}:variable" data-testid="comp-variable" value="${esc(comp.variable || '')}"></label>
+          <label>Annualized Equity (LPA)<input type="number" step="0.5" data-comp-field="${esc(id)}:equity" value="${esc(comp.equity || '')}"></label>
+          <label>Notice buyout / Sign-on<input type="text" data-comp-field="${esc(id)}:buyout" value="${esc(comp.buyout || '')}" placeholder="e.g. 2 months"></label>
+          <label class="full" style="grid-column:1/-1">Notes<input type="text" data-comp-field="${esc(id)}:notes" value="${esc(comp.notes || '')}" placeholder="Band, relocation, ESOP cliff…"></label>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head"><h3 class="h3">Interview rounds (${interviews.length})</h3>${interviews.length && window.VP?.data?.exportICS ? `<button type="button" class="btn sm" data-export-ics="${esc(id)}">${ico('calendar')} .ics</button>` : ''}</div>
+        ${interviews.length ? `<div class="timeline" style="margin:12px 0">${interviews.map((iv, i) => `<div class="tl-item"><div class="head"><b>${esc(iv.stage)}</b><span class="sub">${esc(iv.date)}${iv.interviewer ? ' · ' + esc(iv.interviewer) : ''}</span></div>${iv.notes ? `<p class="sub" style="margin-top:4px">${esc(iv.notes)}</p>` : ''}<div class="links" style="margin-top:6px"><select data-iv-outcome="${esc(id)}:${i}" style="min-height:28px;font-size:12px">${['Scheduled', 'Passed', 'Waiting', 'Rejected'].map(o => `<option${iv.outcome === o ? ' selected' : ''}>${o}</option>`).join('')}</select><button type="button" class="btn ghost sm" data-iv-del="${esc(id)}:${i}">${ico('trash')}</button></div></div>`).join('')}</div>` : ''}
+        <form id="interview-add-form" data-role-id="${esc(id)}" class="form-grid" style="margin-top:10px">
+          <label>Stage<select name="stage"><option>Screening</option><option>HM Technical</option><option>Case Study</option><option>Panel</option><option>Executive</option><option>HR / Offer</option></select></label>
+          <label>Date<input type="date" name="date" value="${esc(today())}"></label>
+          <label>Interviewer<input type="text" name="interviewer" placeholder="Name / title"></label>
+          <label>Outcome<select name="outcome"><option>Scheduled</option><option>Passed</option><option>Waiting</option><option>Rejected</option></select></label>
+          <label class="full">Notes<input type="text" name="notes" placeholder="Topics, questions, feedback…"></label>
+          <div class="full"><button type="submit" class="btn sm" data-testid="interview-add-btn">${ico('plus')} Add round</button></div>
+        </form>
+      </div>
+    </div>`;
+  }
+
+  function renderOutreachTab(j) {
+    const tpls = allTemplates();
+    const initial = interpolate(tpls[0].body, j);
+    const len = initial.length;
+    return `<div class="panel pad" style="display:grid;gap:12px" data-testid="drawer-outreach-panel">
+      <div class="head"><h3 class="h3">Outreach &amp; cover-note generator</h3></div>
+      <div class="chips">${tpls.map((t, i) => `<button type="button" class="chip" data-tpl-pick="${esc(j.id)}:${esc(t.id)}" aria-pressed="${i === 0}">${esc(t.label)}</button>`).join('')}</div>
+      <textarea id="outreach-body" data-testid="outreach-body" rows="6">${esc(initial)}</textarea>
+      <div id="outreach-char-count" class="sub">${len} chars · ${len <= 300 ? '<span class="tag good">Fits 300-char LinkedIn note</span>' : '<span class="tag warn">Over 300-char invite note (use InMail / email)</span>'}</div>
+      <div class="links">
+        <button type="button" class="btn sm primary" data-outreach-copy="1" data-testid="outreach-copy">${ico('copy')} Copy message</button>
+        ${ext('https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: `${j.company} recruiter India`}), 'Open recruiter search ' + ico('out'), 'btn sm')}
+      </div>
+      <div style="display:flex;gap:6px;padding-top:8px;border-top:1px solid var(--border)">
+        <input type="text" id="tpl-save-name" placeholder="Save edited draft as template…" maxlength="40" style="flex:1;min-height:32px">
+        <button type="button" class="btn sm" data-outreach-save-tpl="${esc(j.id)}">Save template</button>
+      </div>
+      ${st().ext.templates.length ? `<div class="chips">${st().ext.templates.map(t => `<span class="chip on">${esc(t.label)} <button type="button" data-tpl-del="${esc(t.id)}" aria-label="Delete template">${ico('x')}</button></span>`).join('')}</div>` : ''}
+    </div>`;
+  }
+
+  function renderScoreLabTab(j) {
+    if (window.VP?.analytics?.renderSimulatorInline) return VP.analytics.renderSimulatorInline(j.id);
+    return '<div class="panel pad"><p class="sub">Score simulator loads with the Analytics module.</p></div>';
+  }
 
   document.addEventListener('keydown', e => {
     if (!_triage || !$('#modal')?.open || e.target.closest?.('input,textarea,select')) return;
@@ -409,6 +772,10 @@
     renderRoleMetaBadges,
     renderMetaControls,
     renderShortlistNotes,
+    renderDrawerTabs,
+    renderPrepTab,
+    renderOutreachTab,
+    renderScoreLabTab,
     setPriority,
     toggleTag,
     snoozeRole,
@@ -418,8 +785,14 @@
     openMutedManager,
     openTriage,
     openBulkTagModal,
+    openCompCompare,
     renderCompare,
+    ensureChecklist,
+    totalCTC,
+    nextInterview,
     getSnoozeDueList,
     getActiveSnoozeCount,
+    SUB_STATUSES,
+    CLOSE_REASONS,
   };
 })();
