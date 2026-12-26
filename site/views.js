@@ -21,14 +21,21 @@ const never = () => S.status.state === 'never_run';
 
 /* ---------------------------------------------------------------- shortlist */
 function roleRow({j, L}) {
+  const cOn = k => !window.VP?.ux || VP.ux.colOn(k);
+  const tierHtml = cOn('tier') && j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : '';
+  const toolsHtml = cOn('tools') ? toolTags(j, 6) : '';
   return `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
     <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
     <td>${scoreBox(j, L)}</td>
-    <td class="role"><div class="t">${hl(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div></td>
+    <td class="role"><div class="t">${hl(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${tierHtml}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolsHtml}</div></td>
+    ${cOn('fit') ? `<td class="num nowrap">${L.fit != null ? L.fit + '%' : '—'}</td>` : ''}
+    ${cOn('exp') ? `<td class="muted nowrap">${esc(j.exp_years?.text || '—')}</td>` : ''}
+    ${cOn('mode') ? `<td class="muted nowrap">${esc(j.work_mode || '—')}</td>` : ''}
+    ${cOn('salary') ? `<td class="muted nowrap">${esc(j.salary || '—')}</td>` : ''}
     <td>${cityTag(j)}</td>
     <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
-    <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
-    <td><div class="tags">${srcTags(j)}</div></td>
+    ${cOn('applicants') ? `<td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>` : ''}
+    ${cOn('platforms') ? `<td><div class="tags">${srcTags(j)}</div></td>` : ''}
     <td>${markSel(j.id, j.title)}</td>
     <td>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}</td></tr>`;
 }
@@ -63,7 +70,12 @@ function viewShortlist() {
   const win = f.window || 1e9;
   const seen = new Set(), once = j => { const k = j.role_key || j.id; return !seen.has(k) && !!seen.add(k); };      // one place per role
   const top = ok.filter(x => x.L.age != null && x.L.age <= win && inCity(x.j, f.city)).sort((a, b) => !!a.j.reposted - !!b.j.reposted || b.L.total - a.L.total || a.L.age - b.L.age).filter(x => once(x.j)).slice(0, 10);
-  const rows = filtered(), more = k => f[k] ? filtered({...f, [k]: false}).length - rows.length : 0, doneHidden = more('hideDone'), repostsHidden = more('hideReposts'), shown = rows.slice(0, S.limit), extra = extraFilterCount();
+  const rows = filtered(), more = k => f[k] ? filtered({...f, [k]: false}).length - rows.length : 0, doneHidden = more('hideDone'), repostsHidden = more('hideReposts');
+  const slice = window.VP?.ux ? VP.ux.getPagedSlice(rows) : {shown: rows.slice(0, S.limit), mode: 'inc', start: 0, end: Math.min(rows.length, S.limit), total: rows.length};
+  const shown = slice.shown, extra = extraFilterCount();
+  const cOn = k => !window.VP?.ux || VP.ux.colOn(k);
+  const colCount = 7 + ['fit', 'exp', 'mode', 'salary', 'applicants', 'platforms'].filter(cOn).length;
+  const virt = window.VP?.ux ? VP.ux.renderVirtualSpacers(slice, colCount) : {top: '', bottom: ''};
   const uniq = pick => [...new Set(S.jobs.flatMap(pick))].filter(Boolean).sort();
   const cities = uniq(cityGroups), plats = uniq(j => j.platforms);
   const sortBtn = (k, label) => `<button data-sort="${k}" data-testid="sort-${k}">${label}${S.sort.key === k ? (S.sort.dir < 0 ? ' ↓' : ' ↑') : ''}</button>`;
@@ -79,6 +91,7 @@ function viewShortlist() {
     : `<div class="panel empty" data-testid="empty-top"><h3>No role left to apply to in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head" id="roles"><h2 class="h2">All roles</h2><div class="links"><span class="sub"><span data-testid="text-count">${rows.length} shown</span>${doneHidden ? `<span data-testid="text-hidden-done"> · ${doneHidden} skipped or applied hidden</span>` : ''}${repostsHidden ? `<span data-testid="text-hidden-reposts"> · ${plural(repostsHidden, 'repost')} hidden</span>` : ''}</span>
     <div class="seg small" role="group" aria-label="Layout">${[['table', 'Table'], ['cards', 'Cards']].map(([v, l]) => `<button data-layout="${v}" aria-pressed="${layoutNow() === v}">${l}</button>`).join('')}</div>
+    <button class="btn sm" data-act="view-options" data-testid="button-view-options" title="Columns & density">${ico('columns')} View</button>
     <button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[30, '30h'], [72, '72h'], [168, '7d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
@@ -103,6 +116,7 @@ function viewShortlist() {
     <div><h3 class="h3">Saved views</h3><div class="chips">${S.views.map((v, i) => `<span class="chip on"><button data-view="${esc(v.q)}">${esc(v.name)}</button> <button data-del-view="${i}" aria-label="Delete view ${esc(v.name)}">${ico('x')}</button></span>`).join('') || '<span class="sub">None yet. Set the filters you like, then save them.</span>'}
       <button class="btn sm" data-act="save-view">Save this view</button><button class="btn sm" data-act="manage-views" data-testid="button-manage-views">Manage views</button><button class="btn sm" data-act="copy-view">${ico('link')} Copy link</button></div></div>
     ${window.VP?.search ? VP.search.renderMoreBoxExtras() : ''}</div>` : ''}
+  ${window.VP?.ux ? VP.ux.renderPinnedStrip() : ''}
   ${window.VP?.search ? VP.search.renderActivePills() : ''}
   <div class="bulk-actions" role="group" aria-label="Bulk job tracking">
     <label class="check"><input type="checkbox" id="select-all-jobs" data-testid="select-all-jobs">Select all matching jobs</label>
@@ -117,8 +131,8 @@ function viewShortlist() {
   </div>
   ${!rows.length ? `<div class="panel empty" data-testid="empty-roles"><h3>No roles match these filters</h3><p>Try a wider window or clear a filter.</p><button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button></div>`
     : layoutNow() === 'cards' ? `<div class="filters"><span class="sub">Sort by</span><select id="sort-cards" aria-label="Sort by">${[['posted', 'Newest'], ['score', 'Score'], ['applicants', 'Fewest applicants'], ['tools', 'Most tools'], ...(S.profile ? [['fit', 'My fit']] : [])].map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><ul class="rcards" data-testid="cards-roles">${shown.map(roleCard).join('')}</ul>`
-    : `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role${S.profile ? ` · ${sortBtn('fit', 'Fit')}` : ''}</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>${shown.map(roleRow).join('')}</tbody></table></div>`}
-  ${rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : ''}
+    : `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role${S.profile ? ` · ${sortBtn('fit', 'Fit')}` : ''}</th>${cOn('fit') ? `<th>${sortBtn('fit', 'Fit')}</th>` : ''}${cOn('exp') ? '<th>Exp</th>' : ''}${cOn('mode') ? '<th>Mode</th>' : ''}${cOn('salary') ? '<th>Salary</th>' : ''}<th>Location</th><th>${sortBtn('posted', 'Posted')}</th>${cOn('applicants') ? `<th>${sortBtn('applicants', 'Applicants')}</th>` : ''}${cOn('platforms') ? '<th>Found on</th>' : ''}<th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>${virt.top}${shown.map(roleRow).join('')}${virt.bottom}</tbody></table></div>`}
+  ${window.VP?.ux ? VP.ux.renderPagination(rows, slice) : (rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : '')}
   </section>`;
 }
 

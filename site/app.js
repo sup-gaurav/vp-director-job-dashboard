@@ -37,6 +37,7 @@ function render(keepFocus) {
   if (!S.loaded) { main.innerHTML = `<section class="view"><div class="kpis">${'<div class="kpi"><div class="skeleton" style="height:28px;width:60%"></div><div class="skeleton" style="height:14px;width:80%;margin-top:10px"></div></div>'.repeat(6)}</div><div class="skeleton" style="height:320px"></div></section>`; return; }
   if (S.loadError || !S.cfg) { main.innerHTML = `<section class="view"><div class="panel empty" data-testid="error-load"><h3>Could not load the published data</h3><p>${esc(S.loadError || 'Unknown error')}</p><button class="btn primary" data-act="reload">Try again</button></div></section>`; return; }
   const id = keepFocus && document.activeElement?.id, pos = ['q', 'eq'].includes(id) ? document.activeElement.selectionStart : null;
+  window.VP?.ux?.applyPrefsToDOM();
   main.innerHTML = VIEWS[S.tab]();
   if (S.tab === 'shortlist') { syncSelection(); showCursor(false); }
   if (pos != null) { const q = $('#' + id); q.focus(); q.setSelectionRange(pos, pos); }
@@ -63,7 +64,10 @@ function syncSelection() {
 function markMany(ids, value) {
   syncMarks();
   const before = JSON.stringify([S.track, S.fps]);
+  const fullBefore = window.VP?.ux?.snapAll();
   setMarks(ids, value);
+  const fullAfter = window.VP?.ux?.snapAll();
+  if (window.VP?.ux) VP.ux.pushUndo(`Mark ${plural(ids.length, 'job')} ${markName(value)}`, fullBefore, fullAfter);
   render();
   if ($('#drawer').open) openDrawer($('#drawer').dataset.id);
   toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { [S.track, S.fps] = JSON.parse(before); saveMarks(); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
@@ -76,6 +80,7 @@ function bulkMark(value) {
 
 /* ---------------------------------------------------------------- dialogs */
 function openDrawer(id) {
+  window.VP?.ux?.recordRecent(id);
   const d = $('#drawer'), html = drawerHtml(id); if (!html) return;
   const same = d.open && d.dataset.id === id, top = d.scrollTop;
   d.innerHTML = html; d.dataset.id = id;
@@ -180,7 +185,7 @@ function showCursor(scroll) {
   n.classList.add('cursor'); if (scroll) n.scrollIntoView({block: 'nearest'});
   return n.dataset.open || n.dataset.card;
 }
-const refilter = () => { S.limit = 50; S.cursor = -1; render(); };
+const refilter = () => { S.limit = window.VP?.state?.getPref('pageSize', 50); if (typeof S.limit !== 'number') S.limit = 50; if (window.VP?.state) VP.state.ext.page = 1; S.cursor = -1; render(); };
 const toggle = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); refilter(); };
 
 document.addEventListener('click', async e => {
@@ -195,7 +200,7 @@ document.addEventListener('click', async e => {
   if (d.goto) { e.preventDefault(); return go(d.goto); }
   if (d.save) return markMany([d.save], markOf(d.save) === 'saved' ? '' : 'saved');
   if (d.skip) return markMany([d.skip], 'skip');
-  if (d.open) return openDrawer(d.open);
+  if (d.open) { if ($('#modal').open && e.target.closest('#modal')) $('#modal').close(); return openDrawer(d.open); }
   if (d.view != null) { decodeView(d.view); S.moreFilters = S.moreFilters || extraFilterCount() > 0; S.tab = 'shortlist'; render(); return $('#roles')?.scrollIntoView(); }
   if (d.window != null) { S.f.window = +d.window; return refilter(); }
   if (d.ins != null) { S.ins.window = +d.ins; return render(); }

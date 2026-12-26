@@ -153,6 +153,95 @@ def run_batch_1(page, url, results):
     check_clean(page, "batch1-desktop")
 
 
+def run_batch_2(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url)
+    page.evaluate("localStorage.clear()")
+    reset_to_clean(page, url)
+
+    # #6 Global Command Palette (Ctrl+K)
+    page.keyboard.press("Control+k")
+    page.wait_for_selector('[data-testid="input-cmd-palette"]')
+    page.fill('[data-testid="input-cmd-palette"]', 'insight')
+    page.wait_for_timeout(100)
+    cmd_cnt = page.locator('[data-testid="cmd-palette-list"] .cmd-item').count()
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(150)
+    switched = page.evaluate("() => S.tab === 'insights'")
+    # Also test clicking button
+    page.click('[data-testid="button-cmd-palette"]')
+    page.wait_for_selector('[data-testid="input-cmd-palette"]')
+    page.fill('[data-testid="input-cmd-palette"]', 'Shortlist')
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(100)
+    ok(6, "Global Command Palette (Ctrl+K)", cmd_cnt >= 1 and switched and page.evaluate("() => S.tab === 'shortlist'"),
+       f"(matches={cmd_cnt}, navigated={switched})")
+
+    # #7 Multi-Step Global Undo / Redo History Stack
+    ids = page.evaluate("() => filtered().slice(0, 2).map(r => r.j.id)")
+    page.evaluate(f"() => {{ markMany(['{ids[0]}'], 'saved'); markMany(['{ids[1]}'], 'skip'); }}")
+    c_before = page.evaluate("() => Object.keys(S.track).length")
+    page.keyboard.press("Control+z")
+    page.wait_for_timeout(100)
+    c_u1 = page.evaluate("() => Object.keys(S.track).length")
+    page.keyboard.press("Control+z")
+    page.wait_for_timeout(100)
+    c_u2 = page.evaluate("() => Object.keys(S.track).length")
+    page.keyboard.press("Control+Shift+z")
+    page.wait_for_timeout(100)
+    c_r1 = page.evaluate("() => Object.keys(S.track).length")
+    ok(7, "Multi-Step Undo/Redo Stack", c_before == 2 and c_u1 == 1 and c_u2 == 0 and c_r1 == 1,
+       f"(before={c_before}, u1={c_u1}, u2={c_u2}, redo={c_r1})")
+
+    # #8 Recently Viewed Roles & Pinned Quick Views Strip
+    page.locator('tbody tr[data-open]').first.click()
+    page.wait_for_selector('#drawer[open]')
+    page.click('[data-testid="button-close-drawer"]')
+    rec_cnt = page.evaluate("() => VP.state.ext.recent.length")
+    page.evaluate("() => { S.views = [{name: 'Pinned Test', q: 'w=30', pinned: true}]; store.set('views', S.views); render(); }")
+    pin_vis = page.locator('[data-testid="pinned-views"]').is_visible()
+    page.click('[data-testid="button-tools-menu"]')
+    page.wait_for_selector('[data-testid="tools-menu-grid"]')
+    page.click('[data-tools-run="recents"]')
+    page.wait_for_selector('#modal[open]')
+    rec_rows = page.locator('#modal tbody tr').count()
+    page.click('[data-testid="button-close-modal"]')
+    ok(8, "Recently Viewed & Pinned Strip", rec_cnt >= 1 and pin_vis and rec_rows >= 1,
+       f"(recent={rec_cnt}, pinnedVisible={pin_vis})")
+
+    # #9 Customizable Table Columns & Display Density
+    page.click('[data-testid="button-view-options"]')
+    page.wait_for_selector('[data-testid="density-compact"]')
+    page.click('[data-testid="density-compact"]')
+    page.locator('[data-testid="col-toggle-salary"]').check()
+    page.locator('[data-testid="col-toggle-fit"]').check()
+    page.click('[data-testid="button-close-modal"]')
+    has_sal_col = page.evaluate("() => document.querySelector('[data-testid=\"table-roles\"] thead').textContent.includes('Salary')")
+    density_ok = page.evaluate("() => document.querySelector('#main').dataset.density === 'compact'")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector('[data-testid="text-count"]', timeout=15000)
+    persisted_col = page.evaluate("() => VP.state.ext.prefs.density === 'compact' && VP.state.ext.prefs.cols.salary === true")
+    ok(9, "Customizable Columns & Density", has_sal_col and density_ok and persisted_col,
+       f"(salaryCol={has_sal_col}, persisted={persisted_col})")
+
+    # #10 Smart Pagination & Virtualized All Mode
+    page.select_option('[data-testid="select-page-size"]', '25')
+    page.wait_for_timeout(120)
+    rows_25 = page.locator('[data-testid="table-roles"] tbody tr:not(.virt-spacer)').count()
+    page.select_option('[data-testid="select-page-size"]', 'virtual')
+    page.wait_for_timeout(150)
+    virt_txt = page.locator('[data-testid="pagination-bar"]').inner_text()
+    virt_rows = page.locator('[data-testid="table-roles"] tbody tr:not(.virt-spacer)').count()
+    page.select_option('[data-testid="select-page-size"]', '50')
+    ok(10, "Smart Pagination & Virtualization", rows_25 == 25 and "Virtualized" in virt_txt and virt_rows > 0 and virt_rows < 80,
+       f"(page25={rows_25}, virtRendered={virt_rows})")
+
+    check_clean(page, "batch2-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -179,7 +268,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1)]
+            batches = [(1, run_batch_1), (2, run_batch_2)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue
