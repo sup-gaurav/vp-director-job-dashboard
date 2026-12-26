@@ -753,6 +753,233 @@
     return '<div class="panel pad"><p class="sub">Score simulator loads with the Analytics module.</p></div>';
   }
 
+  /* ---------------------------------------------------------------- #23 Stale Application Alerts */
+  const STALE_DAYS = {saved: 3, applied: 10, interview: 7};
+  function daysInStage(t) {
+    if (!t?.at) return 0;
+    return Math.max(0, Math.floor((Date.now() - Date.parse(t.at)) / DAY));
+  }
+  function isStaleItem(t) {
+    const lim = STALE_DAYS[t?.s];
+    return !!(lim && daysInStage(t) > lim);
+  }
+
+  function renderTrackerCardMeta(t) {
+    const m = st().getMeta(t.id);
+    const out = [];
+    if (m.priority && st().PRIO_LABEL[m.priority]) out.push(`<span class="tag ${st().PRIO_CLASS[m.priority]}">${st().PRIO_LABEL[m.priority]}</span>`);
+    if (m.subStatus) out.push(`<span class="tag info" data-testid="badge-substatus">${esc(m.subStatus)}</span>`);
+    if (t.s === 'rejected' && m.closeReason) out.push(`<span class="tag bad" data-testid="badge-closereason">${esc(m.closeReason)}</span>`);
+    const nextIv = nextInterview(t.id);
+    if (nextIv) out.push(`<span class="tag good">${ico('calendar')}${esc(nextIv.stage)} ${esc(nextIv.date.slice(5))}</span>`);
+    const d = daysInStage(t);
+    if (isStaleItem(t)) {
+      out.push(`<span class="tag warn" data-testid="badge-stale">Stale · ${d}d</span>`);
+    }
+    if (Array.isArray(m.checklist) && m.checklist.length) {
+      const done = m.checklist.filter(c => c.done).length;
+      if (done > 0) out.push(`<span class="tag">${done}/${m.checklist.length} prep</span>`);
+    }
+    (m.tags || []).slice(0, 2).forEach(tag => out.push(`<span class="tag">${esc(tag)}</span>`));
+    return out.join('');
+  }
+
+  /* ---------------------------------------------------------------- #25 Weekly Goals & Streak Bar */
+  function weekStartISO() {
+    const istNow = new Date(Date.now() + 5.5 * HOUR);
+    const day = istNow.getUTCDay() || 7; // Mon=1..Sun=7
+    const mon = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate() - (day - 1)));
+    return mon.toISOString().slice(0, 10);
+  }
+
+  function renderGoalsBar() {
+    const ws = weekStartISO();
+    const g = st().ext.goals || st().DEFAULT_GOALS;
+    let apps = 0, saved = 0, outreach = 0;
+    const activeDays = new Set();
+    Object.values(S.track).forEach(t => {
+      (t.log || []).forEach(([s, at]) => {
+        if (!at) return;
+        const d = new Date(Date.parse(at) + 5.5 * HOUR).toISOString().slice(0, 10);
+        if (d >= ws) {
+          activeDays.add(d);
+          if (s === 'applied') apps++;
+          if (s === 'saved') saved++;
+        }
+      });
+    });
+    Object.values(st().ext.meta).forEach(m => {
+      (m.contacts || []).forEach(c => {
+        if (c.lastContact && c.lastContact >= ws) { outreach++; activeDays.add(c.lastContact); }
+      });
+    });
+    const card = (label, cur, target, key) => {
+      const pct = target ? Math.min(100, Math.round(100 * cur / target)) : 0;
+      return `<div class="goal-card"><div class="gt"><span>${esc(label)}</span><b>${cur} / ${target}</b></div><div class="progress-bar"><i style="width:${pct}%"></i></div><div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center"><span class="sub" style="font-size:11px">${pct}% this week</span><input type="number" min="1" max="200" value="${target}" data-goal-key="${key}" aria-label="${esc(label)} target" style="width:58px;min-height:24px;padding:2px 6px;font-size:11px"></div></div>`;
+    };
+    return `<div class="panel pad" data-testid="tracker-goals">
+      <div class="head" style="margin-bottom:8px"><h3 class="h3">Weekly goals (since ${esc(ws)})</h3><span class="tag good">${activeDays.size} active day${activeDays.size === 1 ? '' : 's'} this week</span></div>
+      <div class="goals-bar">
+        ${card('Applications', apps, g.applications || 5, 'applications')}
+        ${card('Outreach / Contacts', outreach, g.outreach || 10, 'outreach')}
+        ${card('Roles Saved', saved, g.saved || 15, 'saved')}
+      </div>
+    </div>`;
+  }
+
+  /* ---------------------------------------------------------------- #21 & #22 Tracker Controls, Table & Agenda Views */
+  function filterTrackerItems(items) {
+    const f = st().ext.trackerF;
+    const q = (f.q || '').trim().toLowerCase();
+    return items.filter(t => {
+      if (!t.s || t.s === 'skip') return false;
+      const x = t.job || t.snap || {};
+      const m = st().getMeta(t.id);
+      if (f.priority && (m.priority || '') !== f.priority) return false;
+      if (f.tag && !(m.tags || []).includes(f.tag)) return false;
+      if (f.staleOnly && !isStaleItem(t)) return false;
+      if (q && !`${x.title || ''} ${x.company || ''} ${t.note || ''} ${m.subStatus || ''}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderTrackerFilterBar() {
+    const f = st().ext.trackerF;
+    const tv = st().ext.trackerView || 'board';
+    return `<div class="filters" data-testid="tracker-filters">
+      <div class="seg small" role="group" aria-label="Tracker layout">
+        ${[['board', 'Board'], ['table', 'Table'], ['agenda', 'Agenda']].map(([v, l]) => `<button type="button" data-tview="${v}" data-testid="tracker-view-${v}" aria-pressed="${tv === v}">${l}</button>`).join('')}
+      </div>
+      <input type="search" id="tr-q" placeholder="Filter tracked roles…" value="${esc(f.q || '')}" style="min-height:36px;flex:1 1 180px">
+      <select data-tf="priority" aria-label="Priority filter" style="min-height:36px">${options([['high', 'P1 · High'], ['med', 'P2 · Med'], ['low', 'P3 · Low']], f.priority || '', 'Any priority')}</select>
+      <select data-tf="tag" aria-label="Tag filter" style="min-height:36px">${options(st().getAllTags(), f.tag || '', 'Any tag')}</select>
+      <label class="check"><input type="checkbox" data-tf-chk="staleOnly"${f.staleOnly ? ' checked' : ''}>Stale only</label>
+    </div>`;
+  }
+
+  function renderTrackerTable(items) {
+    const sel = st().ext.trackerSelected;
+    const sort = st().ext.trackerSort;
+    const vals = {
+      stage: t => STAGES.findIndex(s => s[0] === t.s),
+      company: t => (t.job?.company || t.snap?.company || '').toLowerCase(),
+      score: t => t.job ? live(t.job).total : (t.snap?.score || 0),
+      days: t => daysInStage(t),
+      follow: t => t.follow || '9999-99-99',
+      ctc: t => totalCTC(st().getMeta(t.id).comp),
+    };
+    const fn = vals[sort.key] || vals.follow;
+    const sorted = [...items].sort((a, b) => (fn(a) < fn(b) ? -1 : fn(a) > fn(b) ? 1 : 0) * sort.dir);
+    const th = (k, l, num) => `<th${num ? ' class="num"' : ''}><button type="button" data-tsort="${k}">${l}${sort.key === k ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
+    return `<div class="bulk-actions" style="margin-bottom:8px">
+      <span class="sub">${sel.size} selected</span>
+      <button type="button" class="btn sm" data-tbulk="applied"${!sel.size ? ' disabled' : ''}>→ Applied</button>
+      <button type="button" class="btn sm" data-tbulk="interview"${!sel.size ? ' disabled' : ''}>→ Interview</button>
+      <button type="button" class="btn sm" data-tbulk="rejected"${!sel.size ? ' disabled' : ''}>→ Closed</button>
+      <button type="button" class="btn sm" data-tbulk-follow="+1"${!sel.size ? ' disabled' : ''}>Follow-up +1d</button>
+      <button type="button" class="btn sm ghost" data-tbulk="clear"${!sel.size ? ' disabled' : ''}>Clear</button>
+    </div>
+    <div class="tablewrap" data-testid="tracker-table"><table><thead><tr><th></th>${th('stage', 'Stage')}<th>Role</th>${th('company', 'Company')}${th('score', 'Score', true)}${th('days', 'Days', true)}${th('ctc', 'CTC', true)}${th('follow', 'Follow-up')}<th>Status / Tags</th></tr></thead><tbody>
+      ${sorted.length ? sorted.map(t => {
+        const x = t.job || t.snap || {}, m = st().getMeta(t.id), ctc = totalCTC(m.comp);
+        return `<tr>
+          <td><input type="checkbox" data-tsel="${esc(t.id)}"${sel.has(t.id) ? ' checked' : ''} aria-label="Select ${esc(x.title || '')}"></td>
+          <td>${markSel(t.id, x.title || '')}</td>
+          <td><button type="button" class="linkish" data-open="${esc(t.id)}">${esc(x.title || 'Untitled')}</button></td>
+          <td>${esc(x.company || '')}</td>
+          <td class="num">${t.job ? live(t.job).total : (x.score || '—')}</td>
+          <td class="num">${daysInStage(t)}d${isStaleItem(t) ? ' <span class="tag warn">Stale</span>' : ''}</td>
+          <td class="num">${ctc > 0 ? `₹${ctc.toFixed(1)}L` : '—'}</td>
+          <td class="nowrap">${t.follow ? esc(t.follow) : '<span class="muted">—</span>'} <button type="button" class="btn ghost sm" data-bump-follow="${esc(t.id)}" title="Set follow-up to tomorrow">+1d</button></td>
+          <td><div class="tags">${renderTrackerCardMeta(t)}</div></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="9" class="empty">No tracked roles match these filters.</td></tr>'}
+    </tbody></table></div>`;
+  }
+
+  function renderTrackerAgenda(items) {
+    const td = today(), week = addDays(7);
+    const groups = [
+      ['Overdue', items.filter(t => t.follow && t.follow < td), 'warn'],
+      ['Due Today', items.filter(t => t.follow === td), 'good'],
+      ['Next 7 Days', items.filter(t => t.follow && t.follow > td && t.follow <= week), 'info'],
+      ['Upcoming Later', items.filter(t => t.follow && t.follow > week), ''],
+      ['No Follow-Up Scheduled', items.filter(t => !t.follow), ''],
+    ];
+    return `<div style="display:grid;gap:14px" data-testid="tracker-agenda">
+      ${groups.map(([lbl, list, cls]) => `<div class="panel pad"><div class="head" style="margin-bottom:8px"><h3 class="h3">${esc(lbl)}</h3><span class="tag ${cls}">${list.length}</span></div>
+        ${list.length ? `<div class="agenda-group">${list.map(t => {
+          const x = t.job || t.snap || {};
+          return `<div class="agenda-row"><div><button type="button" class="linkish" data-open="${esc(t.id)}">${esc(x.title || 'Untitled')}</button><div class="sub">${esc(x.company || '')} · ${esc(markName(t.s))}${t.follow ? ' · Due ' + esc(t.follow) : ''}</div></div>
+            <div class="links">${renderTrackerCardMeta(t)}<button type="button" class="btn sm" data-bump-follow="${esc(t.id)}">+1d</button><button type="button" class="btn sm" data-snooze="${esc(t.id)}:3">Snooze 3d</button></div></div>`;
+        }).join('')}</div>` : '<p class="sub">Nothing here.</p>'}
+      </div>`).join('')}
+    </div>`;
+  }
+
+  function renderSnoozedTrackerSection() {
+    const entries = Object.entries(st().ext.snooze || {});
+    if (!entries.length) return '';
+    return `<details class="fold" data-testid="tracker-snoozed"><summary>Snoozed <span>${plural(entries.length, 'role')}</span></summary><div class="tablewrap"><table><tbody>${entries.map(([id, sn]) => `<tr><td><b>${esc(sn.title || id)}</b><div class="sub">${esc(sn.company || '')} · until ${esc(sn.until)}</div></td><td style="text-align:right"><button type="button" class="btn sm" data-unsnooze="${esc(id)}">Wake now</button></td></tr>`).join('')}</tbody></table></div></details>`;
+  }
+
+  /* ---------------------------------------------------------------- Tracker events */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    const d = t.dataset;
+    if (d.tview) { st().ext.trackerView = d.tview; render(); return; }
+    if (d.tsort) {
+      const cur = st().ext.trackerSort;
+      st().ext.trackerSort = cur.key === d.tsort ? {key: d.tsort, dir: -cur.dir} : {key: d.tsort, dir: 1};
+      render();
+      return;
+    }
+    if (d.bumpFollow) {
+      setTrackField(d.bumpFollow, 'follow', addDays(1));
+      render();
+      toast('Follow-up moved to tomorrow.');
+      return;
+    }
+    if (d.tbulk) {
+      const ids = [...st().ext.trackerSelected];
+      st().ext.trackerSelected.clear();
+      if (d.tbulk !== 'clear' && ids.length) markMany(ids, d.tbulk);
+      else render();
+      return;
+    }
+    if (d.tbulkFollow) {
+      const ids = [...st().ext.trackerSelected];
+      const dt = addDays(1);
+      ids.forEach(id => setTrackField(id, 'follow', dt));
+      st().ext.trackerSelected.clear();
+      render();
+      toast(`Set follow-up to ${dt} on ${plural(ids.length, 'role')}.`);
+      return;
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const t = e.target, d = t.dataset;
+    if (d.tf) { st().ext.trackerF[d.tf] = t.value; render(); return; }
+    if (d.tfChk) { st().ext.trackerF[d.tfChk] = t.checked; render(); return; }
+    if (d.tsel) { t.checked ? st().ext.trackerSelected.add(d.tsel) : st().ext.trackerSelected.delete(d.tsel); render(); return; }
+    if (d.goalKey) { st().ext.goals[d.goalKey] = Math.max(1, +t.value || 1); st().saveExt('goals'); setTimeout(() => render(), 0); return; }
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'tr-q') {
+      st().ext.trackerF.q = e.target.value;
+      clearTimeout(S._trq);
+      S._trq = setTimeout(() => {
+        const pos = e.target.selectionStart;
+        render();
+        const el = $('#tr-q');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      }, 150);
+    }
+  });
+
   document.addEventListener('keydown', e => {
     if (!_triage || !$('#modal')?.open || e.target.closest?.('input,textarea,select')) return;
     const k = e.key.toLowerCase();
@@ -776,6 +1003,15 @@
     renderPrepTab,
     renderOutreachTab,
     renderScoreLabTab,
+    renderTrackerCardMeta,
+    renderGoalsBar,
+    renderTrackerFilterBar,
+    filterTrackerItems,
+    renderTrackerTable,
+    renderTrackerAgenda,
+    renderSnoozedTrackerSection,
+    daysInStage,
+    isStaleItem,
     setPriority,
     toggleTag,
     snoozeRole,

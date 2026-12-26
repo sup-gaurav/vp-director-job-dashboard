@@ -371,6 +371,67 @@ def run_batch_4(page, url, results):
     check_clean(page, "batch4-desktop")
 
 
+def run_batch_5(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+    ids = page.evaluate("() => filtered().slice(0, 3).map(r => r.j.id)")
+    old_iso = "2025-01-01T00:00:00Z"
+    page.evaluate(f"""() => {{
+        markMany(['{ids[0]}'], 'saved');
+        markMany(['{ids[1]}'], 'applied');
+        markMany(['{ids[2]}'], 'rejected');
+        S.track['{ids[0]}'].at = '{old_iso}';
+        store.set('track', S.track);
+        VP.state.setMeta('{ids[1]}', {{priority: 'high', subStatus: 'Recruiter Screen', tags: ['Dream Role']}});
+        VP.state.setMeta('{ids[2]}', {{closeReason: 'Comp Mismatch'}});
+        go('tracker');
+    }}""")
+    page.wait_for_selector('[data-testid="tracker-filters"]')
+
+    # #21 Tracker Multi-View Switcher (Board / Table / Agenda)
+    board_ok = page.locator('.board .tcard').count() == 3
+    page.click('[data-testid="tracker-view-table"]')
+    table_ok = page.locator('[data-testid="tracker-table"] tbody tr').count() == 3
+    page.click('[data-testid="tracker-view-agenda"]')
+    agenda_ok = page.locator('[data-testid="tracker-agenda"]').is_visible()
+    page.click('[data-testid="tracker-view-board"]')
+    ok(21, "Tracker Multi-View (Board/Table/Agenda)", board_ok and table_ok and agenda_ok, f"(board={board_ok}, table={table_ok}, agenda={agenda_ok})")
+
+    # #22 Tracker Search, Filters & Bulk Pipeline Ops
+    page.select_option('[data-tf="priority"]', 'high')
+    page.wait_for_timeout(100)
+    f_cnt = page.locator('.tcard').count()
+    page.select_option('[data-tf="priority"]', '')
+    page.click('[data-testid="tracker-view-table"]')
+    page.locator(f'[data-tsel="{ids[0]}"]').check()
+    page.click('[data-tbulk="interview"]')
+    bulk_moved = page.evaluate(f"() => S.track['{ids[0]}'].s === 'interview'")
+    page.click('[data-testid="tracker-view-board"]')
+    ok(22, "Tracker Filters & Bulk Ops", f_cnt == 1 and bulk_moved, f"(prioFiltered={f_cnt}, bulkMoved={bulk_moved})")
+
+    # #23 Stale Application Alerts & Days-in-Stage Badges
+    page.evaluate(f"() => {{ S.track['{ids[1]}'].at = '{old_iso}'; store.set('track', S.track); render(); }}")
+    stale_ok = page.locator('[data-testid="badge-stale"]').count() >= 1
+    ok(23, "Stale Application Alerts", stale_ok, f"(staleBadges={page.locator('[data-testid=\"badge-stale\"]').count()})")
+
+    # #24 Custom Sub-Statuses & Closure Reason Capture
+    sub_ok = page.locator('[data-testid="badge-substatus"]').inner_text() == 'Recruiter Screen'
+    cr_ok = page.locator('[data-testid="badge-closereason"]').inner_text() == 'Comp Mismatch'
+    ok(24, "Sub-Statuses & Closure Reasons", sub_ok and cr_ok, f"(sub={sub_ok}, close={cr_ok})")
+
+    # #25 Weekly Application Goals & Activity Streak
+    goals_txt = page.locator('[data-testid="tracker-goals"]').inner_text()
+    page.locator('[data-goal-key="applications"]').fill('8')
+    page.locator('[data-goal-key="applications"]').dispatch_event('change')
+    g_saved = page.evaluate("() => VP.state.ext.goals.applications === 8")
+    ok(25, "Weekly Goals & Activity Streak", "active day" in goals_txt and g_saved, f"(savedTarget=8:{g_saved})")
+
+    check_clean(page, "batch5-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -397,7 +458,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue

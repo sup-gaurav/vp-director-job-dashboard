@@ -205,16 +205,29 @@ function viewTracker() {
   const items = Object.entries(S.track).map(([id, t]) => ({id, ...t, job: S.jobs.find(j => j.id === id)})), of = s => items.filter(t => t.s === s);
   const count = s => items.filter(t => (t.log || []).some(l => l[0] === s) || t.s === s).length, applied = count('applied'), talks = count('interview'), due = followDue();
   const stat = (v, l, d) => `<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span><span class="d">${d}</span></div>`;
+  const wf = window.VP?.workflow;
+  const tv = window.VP?.state?.ext?.trackerView || 'board';
+  const filteredItems = wf ? wf.filterTrackerItems(items) : items.filter(t => t.s && t.s !== 'skip');
+  const fOf = s => filteredItems.filter(t => t.s === s);
   const card = t => { const x = t.job || t.snap || {}; return `<li class="tcard" draggable="true" data-drag="${esc(t.id)}"><button class="t" data-open="${esc(t.id)}">${esc(x.title || 'Untitled')}</button><div class="m"><b>${esc(x.company || '')}</b> · ${esc(x.city || '')}</div>
-    <div class="tags">${t.at ? `<span class="tag">${esc(markName(t.s))} ${esc(rel(t.at))}</span>` : ''}${t.follow ? `<span class="tag ${t.follow <= today() ? 'warn' : ''}">Follow up ${esc(t.follow.slice(8) + '/' + t.follow.slice(5, 7))}</span>` : ''}${t.job && !t.job.closed ? '' : '<span class="tag" title="Not in the current scan results">Not in latest results</span>'}</div>
+    <div class="tags">${t.at ? `<span class="tag">${esc(markName(t.s))} ${esc(rel(t.at))}</span>` : ''}${t.follow ? `<span class="tag ${t.follow <= today() ? 'warn' : ''}">Follow up ${esc(t.follow.slice(8) + '/' + t.follow.slice(5, 7))}</span>` : ''}${wf ? wf.renderTrackerCardMeta(t) : ''}${t.job && !t.job.closed ? '' : '<span class="tag" title="Not in the current scan results">Not in latest results</span>'}</div>
     ${t.note ? `<p class="sub clamp">${esc(t.note)}</p>` : ''}<div class="rfoot">${markSel(t.id, x.title || '')}${ext(t.job ? applyUrl(t.job) : x.url, 'Open ' + ico('out'), 'btn sm')}</div></li>`; };
   const skipped = of('skip');
+  const hasActive = items.some(t => t.s && t.s !== 'skip');
+  const body = !hasActive
+    ? `<div class="panel empty"><h3>Nothing tracked yet</h3><p>Press the star on a role, or set its Track menu, and it appears here.</p><button class="btn primary" data-goto="shortlist">Go to shortlist</button></div>`
+    : tv === 'table' && wf ? wf.renderTrackerTable(filteredItems)
+    : tv === 'agenda' && wf ? wf.renderTrackerAgenda(filteredItems)
+    : `<div class="board">${STAGES.map(([k, l]) => `<div class="col" data-drop="${k}"><h3 class="h3">${l} <span class="n">${fOf(k).length}</span></h3><ul>${fOf(k).sort((a, b) => (a.follow || '9') < (b.follow || '9') ? -1 : 1).map(card).join('') || '<li class="sub drophint">Drag a role here</li>'}</ul></div>`).join('')}</div>`;
   return `<section class="view">
-    <div class="head"><h2 class="h2">Application tracker</h2><div class="links"><button class="btn sm" data-act="backup">${ico('down')} Back up</button><button class="btn sm" data-act="restore">${ico('up')} Restore</button><input type="file" id="restore-file" accept="application/json,.json" hidden></div></div>
+    <div class="head"><h2 class="h2">Application tracker</h2><div class="links">${wf ? `<button class="btn sm" data-act="comp-compare">${ico('sliders')} Offers / CTC</button>` : ''}${window.VP?.data ? `<button class="btn sm" data-export-ics="ALL" data-testid="button-export-ics">${ico('calendar')} .ics</button><button class="btn sm" data-act="restore-diff" data-testid="button-restore-diff">Smart restore</button>` : ''}<button class="btn sm" data-act="backup">${ico('down')} Back up</button><button class="btn sm" data-act="restore">${ico('up')} Restore</button><input type="file" id="restore-file" accept="application/json,.json" hidden></div></div>
     <div class="kpis five">${stat(of('saved').length, 'Saved', 'Waiting for you to apply')}${stat(applied, 'Applied', 'Ever marked applied')}${stat(talks, 'Interviews', applied ? `${Math.round(100 * talks / applied)}% of applications` : 'None yet')}${stat(count('offer'), 'Offers', 'Ever marked offer')}${stat(due.length, 'Follow-ups due', 'Today or earlier')}</div>
+    ${wf ? wf.renderGoalsBar() : ''}
+    ${hasActive && wf ? wf.renderTrackerFilterBar() : ''}
     <div class="note">${ico('info')}<span>Tracking is kept in this browser only${store.persistent ? '' : ' and resets when this page closes'}. Use Back up to move it to another device.</span></div>
-    ${items.some(t => t.s && t.s !== 'skip') ? `<div class="board">${STAGES.map(([k, l]) => `<div class="col" data-drop="${k}"><h3 class="h3">${l} <span class="n">${of(k).length}</span></h3><ul>${of(k).sort((a, b) => (a.follow || '9') < (b.follow || '9') ? -1 : 1).map(card).join('') || '<li class="sub drophint">Drag a role here</li>'}</ul></div>`).join('')}</div>`
-      : `<div class="panel empty"><h3>Nothing tracked yet</h3><p>Press the star on a role, or set its Track menu, and it appears here.</p><button class="btn primary" data-goto="shortlist">Go to shortlist</button></div>`}
+    ${body}
+    ${hasActive && window.VP?.analytics ? VP.analytics.renderTrackerFunnel(items) : ''}
+    ${wf ? wf.renderSnoozedTrackerSection() : ''}
     ${skipped.length ? `<details class="fold"><summary>Skipped <span>${plural(skipped.length, 'role')}</span></summary><div class="tablewrap"><table><tbody>${skipped.map(t => { const x = t.job || t.snap || {}; return `<tr><td><b>${esc(x.title || '')}</b><div class="sub">${esc(x.company || '')} · ${esc(x.city || '')}</div></td><td>${markSel(t.id, x.title || '')}</td></tr>`; }).join('')}</tbody></table></div></details>` : ''}
   </section>`;
 }
