@@ -43,7 +43,7 @@ const store = (() => {
   };
 })();
 
-const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', target: false, verified: false, onlyNew: false, isNew: false, hideDone: true, hideReposts: true, excluded: false, q: ''});
+const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), toolMode: 'all', excludeTools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', minScore: '', minFit: '', maxApplicants: '', freshState: '', tag: '', priority: '', target: false, verified: false, onlyNew: false, isNew: false, hasSalary: false, multiSource: false, watchedOnly: false, unviewedOnly: false, showSnoozed: false, hideDone: true, hideReposts: true, excluded: false, q: ''});
 const NEWEST = () => ({key: 'posted', dir: -1});
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -231,12 +231,16 @@ const SORTS = {
   score: r => r.L.total, posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9), fit: r => r.L.fit ?? -1, tools: r => r.j.tools.length,
 };
 function filtered(f = S.f) {
-  const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const qRaw = (f.q || '').trim();
+  const words = window.VP?.search ? null : qRaw.toLowerCase().split(/\s+/).filter(Boolean);
   const rows = base().filter(({j, L}) => {
     if (!f.excluded && L.excluded) return false;
     if (f.window && (L.age == null || L.age > f.window)) return false;
     if (f.bands.size && !f.bands.has(L.band)) return false;
-    if (f.tools.size && ![...f.tools].every(t => j.tools.includes(t))) return false;
+    if (f.tools.size) {
+      const ok = f.toolMode === 'any' ? [...f.tools].some(t => j.tools.includes(t)) : [...f.tools].every(t => j.tools.includes(t));
+      if (!ok) return false;
+    }
     if (f.category && j.category !== f.category) return false;
     if (f.company && j.company !== f.company) return false;
     if (!inCity(j, f.city)) return false;
@@ -251,22 +255,33 @@ function filtered(f = S.f) {
     if (f.onlyNew && !L.new24) return false;
     if (f.hideReposts && j.reposted) return false;
     if (f.hideDone && DONE.has(markOf(j.id))) return false;
-    if (words.length) { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${(j.locations || [j.location]).join(' ')} ${cityList(j).join(' ')} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
+    if (window.VP?.search && !VP.search.extraFacetMatch(j, L, f)) return false;
+    if (qRaw) {
+      if (window.VP?.search) { if (!VP.search.matchesQuery(j, L, qRaw)) return false; }
+      else { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${(j.locations || [j.location]).join(' ')} ${cityList(j).join(' ')} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
+    }
     return true;
   });
   const {key, dir} = S.sort, val = SORTS[key] || SORTS.posted;
   return rows.sort((a, b) => (a.L.excluded ? 1 : 0) - (b.L.excluded ? 1 : 0) || (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * dir || (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
 }
-const extraFilterCount = () => { const f = S.f; return f.tools.size + ['level', 'func', 'mode', 'years', 'company'].filter(k => f[k]).length; };
+const extraFilterCount = () => {
+  const f = S.f;
+  return f.tools.size + (f.excludeTools?.size || 0) + (f.toolMode === 'any' ? 1 : 0)
+    + ['level', 'func', 'mode', 'years', 'company', 'minScore', 'minFit', 'maxApplicants', 'freshState', 'tag', 'priority'].filter(k => f[k]).length
+    + ['hasSalary', 'multiSource', 'watchedOnly', 'unviewedOnly', 'showSnoozed'].filter(k => f[k]).length;
+};
 
 /* Filters live in the address bar, so a view can be bookmarked, saved or sent to someone. */
 // hideDone and hideReposts are on unless a link says otherwise, so no link brings skipped jobs back by accident.
-const FLAGS = ['target', 'verified', 'onlyNew', 'isNew', 'excluded'], HIDES = ['hideDone', 'hideReposts'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'q'];
+const FLAGS = ['target', 'verified', 'onlyNew', 'isNew', 'excluded', 'hasSalary', 'multiSource', 'watchedOnly', 'unviewedOnly', 'showSnoozed'], HIDES = ['hideDone', 'hideReposts'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'minScore', 'minFit', 'maxApplicants', 'freshState', 'tag', 'priority', 'q'];
 function encodeView() {
   const f = S.f, p = new URLSearchParams();
   p.set('w', f.window);
   if (f.bands.size) p.set('tier', [...f.bands].map(b => b.slice(5)).join(','));
   if (f.tools.size) p.set('tools', [...f.tools].join(','));
+  if (f.excludeTools?.size) p.set('xtools', [...f.excludeTools].join(','));
+  if (f.toolMode === 'any') p.set('tmode', 'any');
   TEXTS.forEach(k => f[k] && p.set(k, f[k]));
   const on = FLAGS.filter(k => f[k]); if (on.length) p.set('on', on.join(','));
   const off = HIDES.filter(k => !f[k]); if (off.length) p.set('off', off.join(','));
@@ -277,6 +292,8 @@ function decodeView(text) {
   const p = new URLSearchParams(text), f = blankFilters(), list = k => (p.get(k) || '').split(',').filter(Boolean);
   f.window = [30, 72, 168].includes(+p.get('w')) ? +p.get('w') : 0;
   f.bands = new Set(list('tier').filter(n => '123'.includes(n)).map(n => 'Tier ' + n)); f.tools = new Set(list('tools'));
+  f.excludeTools = new Set(list('xtools'));
+  f.toolMode = p.get('tmode') === 'any' ? 'any' : 'all';
   TEXTS.forEach(k => { f[k] = p.get(k) || ''; });
   list('on').forEach(k => { if (FLAGS.includes(k)) f[k] = true; });
   list('off').forEach(k => { if (HIDES.includes(k)) f[k] = false; });

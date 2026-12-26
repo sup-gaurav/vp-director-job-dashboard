@@ -10,7 +10,8 @@ const cityTag = j => { const all = cityList(j); return `${esc(all[0] || '')}${al
 const fitTag = L => L.fit != null ? `<span class="tag ${L.fit >= 75 ? 'good' : ''}" title="How well this role matches the profile you saved">Fit ${L.fit}%</span>` : '';
 const srcTags = j => j.platforms.map(p => `<span class="tag">${esc(pname(p))}</span>`).join('');
 const levelTags = j => `<span class="tag info"${j.level_source === 'description' ? ' title="The title gives no grade; the description states it"' : ''}>${esc(j.level)}</span>${j.exp_years ? `<span class="tag">${esc(j.exp_years.text)}</span>` : ''}${j.work_mode ? `<span class="tag">${esc(j.work_mode)}</span>` : ''}`;
-const toolTags = (j, max = 99) => j.tools.slice(0, max).map(t => `<span class="tag good">${esc(t)}</span>`).join('') + (j.tools.length > max ? `<span class="tag" title="${esc(j.tools.slice(max).join(', '))}">+${j.tools.length - max}</span>` : '')
+const hl = t => window.VP?.search ? VP.search.highlight(t) : esc(t);
+const toolTags = (j, max = 99) => j.tools.slice(0, max).map(t => `<span class="tag good">${hl(t)}</span>`).join('') + (j.tools.length > max ? `<span class="tag" title="${esc(j.tools.slice(max).join(', '))}">+${j.tools.length - max}</span>` : '')
   + (j.penalized || []).map(l => `<span class="tag bad" title="Asks for ${esc(l)}, a coding language outside your list. Costs points.">−${esc(l)}</span>`).join('');
 const markSel = (id, title) => `<select class="mark${markOf(id) ? ' on' : ''}" data-mark="${esc(id)}" data-testid="select-mark-${esc(id)}" aria-label="Tracking status for ${esc(title)}">${MARKS.map(([v, l]) => `<option value="${v}"${markOf(id) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 const saveBtn = j => { const on = markOf(j.id) === 'saved'; return `<button class="btn ghost icon star${on ? ' on' : ''}" data-save="${esc(j.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'}: ${esc(j.title)}" title="${on ? 'Saved' : 'Save'}">${ico('star')}</button>`; };
@@ -23,7 +24,7 @@ function roleRow({j, L}) {
   return `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
     <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
     <td>${scoreBox(j, L)}</td>
-    <td class="role"><div class="t">${esc(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div></td>
+    <td class="role"><div class="t">${hl(j.title)} ${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag" title="${esc(S.cfg.tiers[j.tier])}">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div></td>
     <td>${cityTag(j)}</td>
     <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
     <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
@@ -34,7 +35,7 @@ function roleRow({j, L}) {
 function roleCard({j, L}) {
   return `<li class="rcard${L.excluded ? ' dim' : ''}" data-card="${esc(j.id)}">
     <div class="rtop"><input type="checkbox" data-select-job="${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}">${scoreBox(j, L)}
-      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
+      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${hl(j.title)}</button><div class="m"><b>${hl(j.company)}</b> · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
     <div class="tags">${newTag(L)}${repostTag(j)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${levelTags(j)}${toolTags(j, 6)}</div>
     <div class="rfoot">${markSel(j.id, j.title)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary')}</div></li>`;
 }
@@ -85,7 +86,7 @@ function viewShortlist() {
     <select data-f="category" data-testid="filter-category" aria-label="Employer category">${options(Object.entries(S.cfg.categories).map(([k, v]) => [k, `${k} · ${v}`]), f.category, 'All categories')}</select>
     <select data-f="city" data-testid="filter-city" aria-label="City">${options(cities, f.city, 'All cities')}</select>
     <select data-f="platform" data-testid="filter-platform" aria-label="Platform">${options(plats.map(p => [p, pname(p)]), f.platform, 'All platforms')}</select>
-    <div class="grow"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill" value="${esc(f.q)}"></div>
+    <div class="grow search-wrap"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill, or field:value" value="${esc(f.q)}"><button type="button" class="search-help-btn" data-act="search-help" data-testid="button-search-help" aria-label="Search syntax help" title="Search syntax help">${ico('help')}</button></div>
     ${check('target', 'Target employers', 'target')}${check('verified', 'Verified fresh', 'verified')}${check('onlyNew', 'New in 24h', 'only-new')}${check('isNew', 'New since last visit', 'new')}${check('hideReposts', 'Hide reposts', 'hide-reposts')}${check('hideDone', 'Hide applied and skipped', 'hide-done')}${check('excluded', 'Show filtered-out', 'excluded')}
     <button class="btn sm" data-act="more-filters" aria-expanded="${S.moreFilters}" data-testid="button-more-filters">More filters${extra ? ` (${extra})` : ''}</button>
     <button class="btn sm ghost" data-act="clear" data-testid="button-clear-filters">Clear filters</button>
@@ -100,7 +101,9 @@ function viewShortlist() {
       ${f.company ? `<span class="chip on">${esc(f.company)} <button data-clear="company" aria-label="Remove employer filter">${ico('x')}</button></span>` : ''}
     </div>
     <div><h3 class="h3">Saved views</h3><div class="chips">${S.views.map((v, i) => `<span class="chip on"><button data-view="${esc(v.q)}">${esc(v.name)}</button> <button data-del-view="${i}" aria-label="Delete view ${esc(v.name)}">${ico('x')}</button></span>`).join('') || '<span class="sub">None yet. Set the filters you like, then save them.</span>'}
-      <button class="btn sm" data-act="save-view">Save this view</button><button class="btn sm" data-act="copy-view">${ico('link')} Copy link</button></div></div></div>` : ''}
+      <button class="btn sm" data-act="save-view">Save this view</button><button class="btn sm" data-act="manage-views" data-testid="button-manage-views">Manage views</button><button class="btn sm" data-act="copy-view">${ico('link')} Copy link</button></div></div>
+    ${window.VP?.search ? VP.search.renderMoreBoxExtras() : ''}</div>` : ''}
+  ${window.VP?.search ? VP.search.renderActivePills() : ''}
   <div class="bulk-actions" role="group" aria-label="Bulk job tracking">
     <label class="check"><input type="checkbox" id="select-all-jobs" data-testid="select-all-jobs">Select all matching jobs</label>
     <span id="selection-count" class="sub" role="status" aria-live="polite"></span>
@@ -148,7 +151,7 @@ function drawerHtml(id) {
     <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}</div>
     <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button></div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span><b>${esc(exLabel(L.excluded))}.</b> ${esc((S.cfg.scoring.exclusions.find(x => x.id === L.excluded) || {}).detail || '')}</span></div>` : ''}
-    ${j.evidence?.length ? `<div><h3 class="h3">Where the tools are named</h3>${j.evidence.map(q => `<p class="quote">${q.tools.map(t => `<span class="tag good">${esc(t)}</span> `).join('')}${esc(q.text)}</p>`).join('')}</div>` : ''}
+    ${j.evidence?.length ? `<div><h3 class="h3">Where the tools are named</h3>${j.evidence.map(q => `<p class="quote">${q.tools.map(t => `<span class="tag good">${hl(t)}</span> `).join('')}${hl(q.text)}</p>`).join('')}</div>` : ''}
     ${trackerFields(id)}
     <div><h3 class="h3">Score ${L.total} of 100</h3>${bars(parts)}${s.penalty ? `<p class="sub" style="margin-top:8px">Coding languages outside your list (${esc(j.penalized.join(', '))}): <b>−${s.penalty}</b> points.</p>` : ''}</div>
     ${fit.length ? `<div><h3 class="h3">My fit ${L.fit}%</h3>${bars(fit.map(([n, weight, share, note]) => [n, weight * share, weight, note]))}</div>` : ''}
@@ -163,7 +166,7 @@ function drawerHtml(id) {
     </dl></div>
     <div><h3 class="h3">Research</h3><div class="links" style="margin-top:12px">${ext('https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: `${j.company} recruiter India`}), 'Recruiters', 'btn sm')}${ext(google(`${j.company} India employee reviews AmbitionBox Glassdoor`), 'Reviews', 'btn sm')}${ext(google(`${j.company} ${j.level} salary India`), 'Pay', 'btn sm')}${ext(google(`${j.company} India news`), 'News', 'btn sm')}${e ? ext(e.careers_url, 'Careers page', 'btn sm') : ''}</div></div>
     ${similar.length ? `<div><h3 class="h3">Similar roles</h3>${similar.map(x => `<button class="simrow" data-open="${esc(x.j.id)}">${scoreBox(x.j, x.L)}<span><b>${esc(x.j.title)}</b><br><span class="sub">${esc(x.j.company)} · ${esc(x.j.city)} · ${esc(fmtAge(x.L.age, x.j.precision))}</span></span></button>`).join('')}</div>` : ''}
-    ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${esc(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
+    ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${hl(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
   </div>`;
 }
 

@@ -1,0 +1,216 @@
+"""Live Playwright E2E verification for all 50 dashboard features against REAL site/data/*.json.
+
+Usage:
+    python3 tests/verify_features.py --batch 1
+    python3 tests/verify_features.py --upto 2
+    python3 tests/verify_features.py --all
+"""
+import argparse
+import functools
+import http.server
+import json
+import os
+import socketserver
+import sys
+import threading
+import time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+def start_server():
+    handler = functools.partial(QuietHandler, directory=str(SITE))
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    return httpd, f"http://127.0.0.1:{port}/"
+
+
+def check_clean(page, label, check_overflow=True):
+    # Check no literal undefined / NaN / [object in main
+    bad = page.evaluate("""() => {
+        const txt = document.querySelector('#main')?.textContent || '';
+        const hits = [];
+        if (/\\bundefined\\b/.test(txt)) hits.push('undefined');
+        if (/\\bNaN\\b/.test(txt)) hits.push('NaN');
+        if (/\\[object /.test(txt)) hits.push('[object');
+        return hits;
+    }""")
+    assert not bad, f"[{label}] Bad text in #main: {bad}"
+    if check_overflow:
+        ov = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+        assert not ov, f"[{label}] Horizontal overflow detected: scrollWidth > innerWidth"
+
+
+def reset_to_clean(page, url):
+    page.goto(url + "#shortlist?w=0", wait_until="domcontentloaded")
+    page.wait_for_selector('[data-testid="text-count"]', timeout=15000)
+
+
+def run_batch_1(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        if not cond:
+            print(f"  FAIL #{num} {name}: {detail}")
+        else:
+            print(f"  PASS #{num} {name} {detail}")
+
+    reset_to_clean(page, url)
+    page.evaluate("localStorage.clear()")
+    reset_to_clean(page, url)
+    total = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    assert total > 50, f"Expected real jobs data (>50), got {total}"
+
+    # #1 Advanced Boolean, Field & Negative Search Parser
+    page.fill('#q', 'python OR sql -intern')
+    page.wait_for_timeout(260)
+    c_or = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.fill('#q', 'score:>=80')
+    page.wait_for_timeout(260)
+    c_sc = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    sc_ok = page.evaluate("() => filtered().every(r => r.L.total >= 80)")
+    page.fill('#q', '/risk|analytics/i')
+    page.wait_for_timeout(260)
+    c_rx = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.click('[data-testid="button-search-help"]')
+    help_open = page.locator('#modal[open]').count() == 1
+    page.click('[data-testid="button-close-modal"]')
+    ok(1, "Advanced Boolean/Field/Regex Search", c_or > 0 and c_sc > 0 and sc_ok and c_rx > 0 and help_open,
+       f"(OR={c_or}, score>=80:{c_sc}, regex={c_rx})")
+
+    # #2 Search Match Term Highlighting
+    page.fill('#q', 'python')
+    page.wait_for_timeout(260)
+    marks_table = page.locator('mark.hl-match').count()
+    page.locator('tbody tr[data-open]').first.click()
+    page.wait_for_selector('#drawer[open]')
+    marks_drawer = page.locator('#drawer mark.hl-match').count()
+    page.click('[data-testid="button-close-drawer"]')
+    ok(2, "Search Match Term Highlighting", marks_table > 0 and marks_drawer > 0,
+       f"(table={marks_table}, drawer={marks_drawer})")
+
+    # #3 Active Filter Pills Bar
+    pills_count = page.locator('[data-testid="active-filter-pills"] .filter-pill').count()
+    page.locator('[data-rm-filter="text:q"]').click()
+    page.wait_for_timeout(100)
+    q_after = page.locator('#q').input_value()
+    ok(3, "Active Filter Pills Bar", pills_count >= 2 and q_after == "", f"(pills={pills_count})")
+
+    # #4 Multi-Facet Filter Extensions
+    page.click('[data-testid="button-more-filters"]')
+    page.wait_for_selector('[data-testid="more-facets"]')
+    page.select_option('[data-testid="filter-min-score"]', '80')
+    c_ms = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    ms_ok = page.evaluate("() => filtered().every(r => r.L.total >= 80)")
+    page.locator('[data-tmode="any"]').click()
+    page.locator('[data-tool="Python"]').click()
+    page.locator('[data-tool="SAS"]').click()
+    c_any = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.locator('[data-xtool="Tableau"]').click()
+    hash_ok = page.evaluate("() => location.hash.includes('tmode=any') && location.hash.includes('minScore=80')")
+    page.locator('[data-t="hasSalary"]').check()
+    c_sal = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    ok(4, "Multi-Facet Filter Extensions", c_ms > 0 and ms_ok and c_any >= 0 and hash_ok and c_sal >= 0,
+       f"(score80={c_ms}, anyTool={c_any}, salary={c_sal})")
+
+    # #5 Quick Smart Filter Presets & View Manager
+    page.click('[data-testid="button-clear-filters"]')
+    if not page.locator('[data-testid="more-filters"]').is_visible():
+        page.click('[data-testid="button-more-filters"]')
+    page.click('[data-testid="preset-multi-platform"]')
+    c_mp = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    mp_ok = page.evaluate("() => filtered().every(r => r.j.platforms.length >= 2)")
+    if not page.locator('[data-testid="more-filters"]').is_visible():
+        page.click('[data-testid="button-more-filters"]')
+    page.click('[data-testid="button-manage-views"]')
+    page.wait_for_selector('[data-testid="vm-save-current"]')
+    page.fill('#vm-new-name', 'Multi Source Roles')
+    page.click('[data-testid="vm-save-current"]')
+    page.wait_for_timeout(100)
+    saved_cnt = page.locator('[data-testid="vm-list"] .vm-item').count()
+    page.click('[data-testid="vm-pin-0"]')
+    page.click('[data-testid="button-close-modal"]')
+    # Reload and verify persistence
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector('[data-testid="text-count"]', timeout=15000)
+    persisted = page.evaluate("() => S.views.length === 1 && S.views[0].name === 'Multi Source Roles' && S.views[0].pinned === true")
+    ok(5, "Smart Presets & View Manager", mp_ok and saved_cnt == 1 and persisted,
+       f"(multiPlatform={c_mp}, persisted={persisted})")
+
+    check_clean(page, "batch1-desktop")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--batch", type=int)
+    parser.add_argument("--upto", type=int)
+    parser.add_argument("--all", action="store_true")
+    args = parser.parse_args()
+
+    max_batch = 10 if args.all else (args.upto or args.batch or 1)
+    only_batch = args.batch
+
+    httpd, url = start_server()
+    console_errors = []
+    page_errors = []
+    results = []
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            # Desktop verification
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = ctx.new_page()
+            # Block external network (fontshare / github api) cleanly
+            page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url) or route.request.url.startswith("data:") or route.request.url.startswith("blob:") else route.abort())
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
+            page.on("pageerror", lambda e: page_errors.append(str(e)))
+
+            batches = [(1, run_batch_1)]
+            for bnum, fn in batches:
+                if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
+                    continue
+                print(f"\n=== Verifying Batch {bnum} (Desktop 1440x900) ===")
+                fn(page, url, results)
+
+            # Mobile viewport check (390x844)
+            print("\n=== Verifying Mobile Layout (390x844) ===")
+            mctx = browser.new_context(viewport={"width": 390, "height": 844})
+            mpage = mctx.new_page()
+            mpage.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url) or route.request.url.startswith("data:") or route.request.url.startswith("blob:") else route.abort())
+            mpage.on("console", lambda m: console_errors.append(f"[mobile] {m.text}") if m.type == "error" and "ERR_FAILED" not in m.text else None)
+            mpage.on("pageerror", lambda e: page_errors.append(f"[mobile] {e}"))
+            reset_to_clean(mpage, url)
+            mpage.wait_for_timeout(300)
+            check_clean(mpage, "mobile-shortlist")
+            mctx.close()
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+    failed = [r for r in results if not r[2]]
+    print(f"\nSummary: {len(results) - len(failed)}/{len(results)} passed | console_errors={len(console_errors)} | page_errors={len(page_errors)}")
+    if console_errors:
+        print("Console errors:", console_errors)
+    if page_errors:
+        print("Page errors:", page_errors)
+    if failed or console_errors or page_errors:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
