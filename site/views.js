@@ -71,6 +71,7 @@ function viewShortlist() {
   if (li.state && li.state !== 'ok') notes.push(`<div class="note warn" data-testid="note-coverage">${ico('alert')}<span>LinkedIn answered ${li.ok ?? 0} of ${li.queries ?? 0} queries${li.aborted ? ' before rate limiting stopped the scan' : ''}. Missing queries are gaps, not zero vacancies. <a href="#coverage" data-goto="coverage">See coverage</a></span></div>`);
   if (due) notes.push(`<div class="note">${ico('clock')}<span>${plural(due, 'follow-up')} due today or earlier. <a href="#tracker" data-goto="tracker">Open tracker</a></span></div>`);
   if (fresh && !f.isNew) notes.push(`<div class="note">${ico('star')}<span>${plural(fresh, 'role')} new since your last visit ${esc(rel(S.since))}. <button class="linkish" data-view="w=0&on=isNew${esc(keep)}">Show them</button></span></div>`);
+  if (window.VP?.state?.ext?.offlineSnapshot) notes.push(`<div class="note warn" data-testid="note-offline-snapshot">${ico('alert')}<span>Showing offline snapshot cached ${esc(rel(VP.state.ext.offlineSnapshot))}. <button type="button" class="linkish" data-act="reload">Retry live load</button></span></div>`);
   if (window.VP?.workflow) { const wn = VP.workflow.renderShortlistNotes(); if (wn) notes.push(wn); }
   const win = f.window || 1e9;
   const seen = new Set(), once = j => { const k = j.role_key || j.id; return !seen.has(k) && !!seen.add(k); };      // one place per role

@@ -320,8 +320,22 @@ async function load() {
     const [cfg, status, jobs] = await Promise.all(['config.json', 'status.json', 'jobs.json'].map(getJSON));
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     Object.assign(S, {cfg, status, jobs: jobs.jobs || [], loadError: null, loaded: true});
+    if (window.VP?.state) VP.state.ext.offlineSnapshot = null;
     window.VP?.data?.mergeCustomJobs?.();
     syncMarks({save: true});
+    if (window.VP?.data?.saveSnapshot) VP.data.saveSnapshot(cfg, status, jobs.jobs || []);
     return changed;
-  } catch (e) { S.loadError = e.message; S.loaded = true; return false; }
+  } catch (e) {
+    try {
+      const cached = await window.VP?.data?.idbGet?.('latest');
+      if (cached?.cfg && cached?.status && Array.isArray(cached?.jobs)) {
+        Object.assign(S, {cfg: cached.cfg, status: cached.status, jobs: cached.jobs, loadError: null, loaded: true});
+        if (window.VP?.state) VP.state.ext.offlineSnapshot = cached.savedAt || new Date().toISOString();
+        window.VP?.data?.mergeCustomJobs?.();
+        syncMarks({save: false});
+        return true;
+      }
+    } catch (ce) { /* fall through to loadError */ }
+    S.loadError = e.message; S.loaded = true; return false;
+  }
 }

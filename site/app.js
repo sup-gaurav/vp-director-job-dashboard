@@ -18,7 +18,7 @@ function renderScanState() {
   else {
     const failed = run?.conclusion === 'failure', nx = nextRun();
     cls = st.sources?.linkedin?.state !== 'ok' || failed ? 'warn' : 'ok';
-    html = `<span title="${esc(fmtIST(st.finished))}">Updated ${esc(rel(st.finished))}</span><span class="hide-sm"> · next ${esc(nx ? fmtIST(nx.toISOString()) : '—')}</span>${failed ? ' · ' + ext(run.html_url, 'last run failed') : ''}`;
+    html = `<span title="${esc(fmtIST(st.finished))}">Updated ${esc(rel(st.finished))}</span><span class="hide-sm"> · next ${esc(nx ? fmtIST(nx.toISOString()) : '—')}</span>${window.VP?.data ? ` · <button type="button" class="linkish" data-data-act="open-delta" data-testid="button-scan-delta" title="What changed since last scan">Delta</button>` : ''}${failed ? ' · ' + ext(run.html_url, 'last run failed') : ''}`;
   }
   el.className = 'scan-state ' + cls;
   el.innerHTML = `<span class="dot"></span><span>${html}</span>`;

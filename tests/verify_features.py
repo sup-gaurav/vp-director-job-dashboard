@@ -586,6 +586,60 @@ def run_batch_8(page, url, results):
     check_clean(page, "batch8-desktop")
 
 
+def run_batch_9(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+    page.wait_for_timeout(400)  # allow async IDB snapshot write
+
+    # #41 Offline Snapshot Cache in IndexedDB
+    cached_ok = page.evaluate("""async () => {
+        const s = await VP.data.idbGet('latest');
+        return !!(s && s.cfg && s.status && Array.isArray(s.jobs) && s.jobs.length > 50);
+    }""")
+    ok(41, "Offline IndexedDB Snapshot Cache", cached_ok, f"(cachedJobsPresent={cached_ok})")
+
+    # #42 Scan Diff & Market Change Tracker
+    page.click('[data-testid="button-scan-delta"]')
+    page.wait_for_selector('[data-testid="scan-delta-kpis"]')
+    delta_txt = page.locator('[data-testid="scan-delta-kpis"]').inner_text()
+    page.click('[data-testid="button-close-modal"]')
+    ok(42, "Scan Delta Change Tracker", "New roles" in delta_txt or "NEW ROLES" in delta_txt.upper(), "(deltaModalRendered=True)")
+
+    # #43 Cross-Tab Live Sync Broadcaster (conflict-safe _at merge)
+    sync_ok = page.evaluate("""() => {
+        VP.state.setMeta('sync-test-1', {priority: 'low', tags: ['A']});
+        const newer = JSON.stringify({'sync-test-1': {priority: 'high', tags: ['B'], _at: '2099-01-01T00:00:00Z'}});
+        window.dispatchEvent(new StorageEvent('storage', {key: 'vpdir.meta', newValue: newer}));
+        return VP.state.getMeta('sync-test-1').priority === 'high';
+    }""")
+    ok(43, "Cross-Tab Conflict-Safe Sync", sync_ok, f"(newerWins={sync_ok})")
+
+    # #44 System Health, Storage Quota & Diagnostics Panel
+    page.click('[data-testid="button-tools-menu"]')
+    page.wait_for_selector('[data-tools-run="diagnostics"]')
+    page.click('[data-tools-run="diagnostics"]')
+    page.wait_for_selector('[data-testid="diagnostics-panel"]')
+    diag_txt = page.locator('[data-testid="diagnostics-panel"]').inner_text()
+    page.click('[data-testid="button-close-modal"]')
+    ok(44, "Health & Diagnostics Panel", "KB" in diag_txt, "(storageQuotaVisible=True)")
+
+    # #45 Shareable Compact State Transfer Code
+    roundtrip = page.evaluate("""async () => {
+        const id = filtered()[0].j.id;
+        markMany([id], 'saved');
+        VP.workflow.toggleWatch('Citi');
+        const code = await VP.data.encodeTransferCode();
+        const dec = await VP.data.decodeTransferCode(code);
+        return {prefix: code.slice(0, 7), hasTrack: !!dec.track[id], hasWatch: (dec.watchlist || []).includes('citi')};
+    }""")
+    ok(45, "Compact State Transfer Code", roundtrip["prefix"] in ("VPDIR1:", "VPDIR0:") and roundtrip["hasTrack"] and roundtrip["hasWatch"], str(roundtrip))
+
+    check_clean(page, "batch9-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -612,7 +666,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7), (8, run_batch_8)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7), (8, run_batch_8), (9, run_batch_9)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue
