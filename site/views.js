@@ -194,7 +194,7 @@ function drawerHtml(id) {
   return `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
     <div class="tags">${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}${window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(id) : ''}</div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}${e && window.VP?.analytics ? `<button class="btn sm" data-open-emp="${esc(e.id)}" data-testid="button-company-intel">${ico('building')} Company intel</button>` : ''}</div>
     ${window.VP?.workflow ? VP.workflow.renderDrawerTabs(id) : ''}
     ${tabBody}
   </div>`;
@@ -274,6 +274,8 @@ function viewInsights() {
 /* ---------------------------------------------------------------- employers */
 function viewEmployers() {
   const w = S.cfg.scoring.windows, rows = openRoles().filter(x => x.L.age != null), sites = S.status.portals || {}, f = S.empF, q = f.q.trim().toLowerCase();
+  const ex = window.VP?.state?.ext?.empExtra || {tier: '', portal: '', watchedOnly: false, hideMuted: false};
+  const sort = window.VP?.state?.ext?.empSort || {key: 'category', dir: 1};
   const counts = {};
   rows.forEach(({j, L}) => { if (j.employer_id) { const c = counts[j.employer_id] ||= [0, 0]; if (L.age <= w.primary_hours) c[0]++; if (L.age <= w.secondary_hours) c[1]++; } });
   const portal = e => {
@@ -283,36 +285,79 @@ function viewEmployers() {
     const read = a.state === 'ok' || a.state === 'partial';
     return `<span class="tag ${a.state === 'ok' ? 'good' : 'warn'}" title="${esc(pname(e.system) + (a.error ? ': ' + a.error : ''))}">${ico(a.state === 'ok' ? 'check' : 'alert')}${read ? plural(a.returned, 'listing') + ' read' : a.state === 'blocked' ? 'Refused' : 'No answer'}</span>`;
   };
-  let body = '', total = 0;
-  for (const [cat, name] of Object.entries(S.cfg.categories)) {
-    if (f.category && f.category !== cat) continue;
-    const list = S.cfg.employers.filter(e => e.category === cat && (!f.hiring || counts[e.id]?.[1]) && (!f.feed || e.system) && (!q || `${e.name} ${S.cfg.tiers[e.tier]}`.toLowerCase().includes(q)));
-    if (!list.length) continue;
-    total += list.length;
-    body += `<tr class="grouphead"><td colspan="7">${cat} · ${esc(name)}<span>${plural(list.length, 'employer')}</span></td></tr>` + list.map(e => { const [a, b] = counts[e.id] || [0, 0], num = (v, h) => never() ? '—' : v ? `<button class="linkish" data-view="${esc(`w=${h}&company=${encodeURIComponent(e.name)}`)}"><b>${v}</b></button>` : '<span class="muted">0</span>'; const watched = window.VP?.state?.isWatched(e.name), muted = window.VP?.state?.isMuted(e.name); return `<tr data-testid="row-employer-${esc(e.id)}"${muted ? ' class="dim"' : ''}><td class="muted num">${e.n}</td>
-      <td class="role"><div class="t" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(e.name)}${window.VP?.workflow ? `<button type="button" class="btn ghost icon star${watched ? ' on' : ''}" style="width:28px;height:28px;min-height:28px" data-watch-company="${esc(e.name)}" title="${watched ? 'Remove from Watchlist' : 'Watch employer'}" aria-label="${watched ? 'Unwatch' : 'Watch'} ${esc(e.name)}">${ico('star')}</button><button type="button" class="btn ghost icon" style="width:28px;height:28px;min-height:28px;opacity:${muted ? 1 : .55}" data-mute-company="${esc(e.name)}" title="${muted ? 'Unmute employer' : 'Mute employer'}" aria-label="${muted ? 'Unmute' : 'Mute'} ${esc(e.name)}">${ico('eyeOff')}</button>` : ''}</div><div class="c">${esc(e.focus)}</div></td><td><span class="tag" title="${esc(S.cfg.tiers[e.tier])}">${esc(e.tier)}</span></td>
+  const matchEmp = e => {
+    if (f.hiring && !counts[e.id]?.[1]) return false;
+    if (f.feed && !e.system) return false;
+    if (q && !`${e.name} ${S.cfg.tiers[e.tier]}`.toLowerCase().includes(q)) return false;
+    if (ex.tier && e.tier !== ex.tier) return false;
+    if (ex.watchedOnly && !window.VP?.state?.isWatched(e.name)) return false;
+    if (ex.hideMuted && window.VP?.state?.isMuted(e.name)) return false;
+    if (ex.portal === 'ok') { const a = sites[e.id]; if (!a || !['ok', 'partial'].includes(a.state)) return false; }
+    if (ex.portal === 'gap') { const a = sites[e.id]; if (!e.system || (a && ['ok', 'partial'].includes(a.state))) return false; }
+    if (ex.portal === 'none' && e.system) return false;
+    return true;
+  };
+  const renderRow = e => {
+    const [a, b] = counts[e.id] || [0, 0], num = (v, h) => never() ? '—' : v ? `<button class="linkish" data-view="${esc(`w=${h}&company=${encodeURIComponent(e.name)}`)}"><b>${v}</b></button>` : '<span class="muted">0</span>';
+    const watched = window.VP?.state?.isWatched(e.name), muted = window.VP?.state?.isMuted(e.name);
+    const pulse = window.VP?.analytics ? VP.analytics.employerPulse(e.id) : null;
+    return `<tr data-testid="row-employer-${esc(e.id)}"${muted ? ' class="dim"' : ''}><td class="muted num">${e.n}</td>
+      <td class="role"><div class="t" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${window.VP?.analytics ? `<button type="button" class="linkish" data-open-emp="${esc(e.id)}" data-testid="open-emp-${esc(e.id)}">${esc(e.name)}</button>` : esc(e.name)}${pulse && pulse.k !== 'quiet' ? `<span class="tag ${pulse.cls}" style="font-size:10px">${pulse.label}</span>` : ''}${window.VP?.workflow ? `<button type="button" class="btn ghost icon star${watched ? ' on' : ''}" style="width:28px;height:28px;min-height:28px" data-watch-company="${esc(e.name)}" title="${watched ? 'Remove from Watchlist' : 'Watch employer'}" aria-label="${watched ? 'Unwatch' : 'Watch'} ${esc(e.name)}">${ico('star')}</button><button type="button" class="btn ghost icon" style="width:28px;height:28px;min-height:28px;opacity:${muted ? 1 : .55}" data-mute-company="${esc(e.name)}" title="${muted ? 'Unmute employer' : 'Mute employer'}" aria-label="${muted ? 'Unmute' : 'Mute'} ${esc(e.name)}">${ico('eyeOff')}</button>` : ''}</div><div class="c">${esc(e.focus)}</div></td><td><span class="tag" title="${esc(S.cfg.tiers[e.tier])}">${esc(e.tier)}</span></td>
       <td class="num">${num(a, w.primary_hours)}</td><td class="num">${num(b, w.secondary_hours)}</td><td>${portal(e)}<div class="sub" style="font-size:12px">LinkedIn ${e.searched_at ? 'searched ' + esc(rel(e.searched_at)) : 'not yet searched'}</div></td>
-      <td><div class="links">${ext(liUrl(e.linkedin_keywords, 86400, '4,5,6', e.linkedin_ids), 'LinkedIn 24h', 'btn sm', `link-li-${esc(e.id)}`)}${ext(indeedUrl(`company:"${e.name}" title:(VP OR director OR "vice president")`, 3), 'Indeed 3d', 'btn sm')}${ext(nkUrl({k: `${e.query} vice president`}), 'Naukri today', 'btn sm', `link-nk-${esc(e.id)}`)}${ext(e.careers_url, 'Careers', 'btn sm')}</div></td></tr>`; }).join('');
+      <td><div class="links">${ext(liUrl(e.linkedin_keywords, 86400, '4,5,6', e.linkedin_ids), 'LinkedIn 24h', 'btn sm', `link-li-${esc(e.id)}`)}${ext(indeedUrl(`company:"${e.name}" title:(VP OR director OR "vice president")`, 3), 'Indeed 3d', 'btn sm')}${ext(nkUrl({k: `${e.query} vice president`}), 'Naukri today', 'btn sm', `link-nk-${esc(e.id)}`)}${ext(e.careers_url, 'Careers', 'btn sm')}</div></td></tr>`;
+  };
+  let body = '', total = 0;
+  if (sort.key === 'category') {
+    for (const [cat, name] of Object.entries(S.cfg.categories)) {
+      if (f.category && f.category !== cat) continue;
+      const list = S.cfg.employers.filter(e => e.category === cat && matchEmp(e));
+      if (!list.length) continue;
+      total += list.length;
+      body += `<tr class="grouphead"><td colspan="7">${cat} · ${esc(name)}<span>${plural(list.length, 'employer')}</span></td></tr>` + list.map(renderRow).join('');
+    }
+  } else {
+    const val = {name: e => e.name.toLowerCase(), tier: e => e.tier, h30: e => counts[e.id]?.[0] || 0, h72: e => counts[e.id]?.[1] || 0}[sort.key] || (e => e.n);
+    const list = S.cfg.employers.filter(e => (!f.category || e.category === f.category) && matchEmp(e)).sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * sort.dir);
+    total = list.length;
+    body = list.map(renderRow).join('');
   }
+  const eth = (k, l, num) => `<th${num ? ' class="num"' : ''}><button type="button" data-esort="${k}">${l}${sort.key === k ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
+  const tiers = Object.entries(S.cfg.tiers || {}).map(([k, v]) => [k, `${k} · ${v}`]);
   return `<section class="view">
-    <div class="head"><h2 class="h2">Target employer universe</h2><span class="sub">${total} of ${S.cfg.employers.length} employers across ${Object.keys(S.cfg.categories).length} categories</span></div>
+    <div class="head"><h2 class="h2">Target employer universe</h2><span class="sub">${total} of ${S.cfg.employers.length} employers across ${Object.keys(S.cfg.categories).length} categories${sort.key !== 'category' ? ' · <button type="button" class="linkish" data-esort="category">Group by category</button>' : ''}</span></div>
+    ${window.VP?.analytics ? VP.analytics.renderEmployerKpis(counts, sites) : ''}
     <div class="filters"><div class="chips" role="group" aria-label="Category"><button class="chip" aria-pressed="${!f.category}" data-ecat="">All</button>${Object.entries(S.cfg.categories).map(([k, v]) => `<button class="chip" aria-pressed="${f.category === k}" data-ecat="${k}" data-testid="filter-ecat-${k}" title="${esc(v)}">${k}</button>`).join('')}</div>
       <div class="grow"><label class="sr" for="eq">Search employers</label><input type="search" id="eq" placeholder="Search employers" value="${esc(f.q)}"></div>
-      <label class="check"><input type="checkbox" data-et="hiring" data-testid="toggle-hiring"${f.hiring ? ' checked' : ''}>With roles in ${w.secondary_hours}h</label><label class="check"><input type="checkbox" data-et="feed"${f.feed ? ' checked' : ''}>With a job feed</label></div>
-    <div class="tablewrap"><table data-testid="table-employers"><thead><tr><th class="num">#</th><th>Employer</th><th>Tier</th><th class="num">${w.primary_hours}h</th><th class="num">${w.secondary_hours}h</th><th>Career portal</th><th>Open a fresh search</th></tr></thead><tbody>${body || '<tr><td colspan="7" class="empty">No employers match.</td></tr>'}</tbody></table></div>
+      <select data-emp-extra="tier" aria-label="Tier">${options(tiers, ex.tier, 'All tiers')}</select>
+      <select data-emp-extra="portal" aria-label="Portal status">${options([['ok', 'Working feed'], ['gap', 'Refused / No answer'], ['none', 'No feed']], ex.portal, 'Any portal')}</select>
+      <label class="check"><input type="checkbox" data-et="hiring" data-testid="toggle-hiring"${f.hiring ? ' checked' : ''}>With roles in ${w.secondary_hours}h</label><label class="check"><input type="checkbox" data-et="feed"${f.feed ? ' checked' : ''}>With a job feed</label>
+      <label class="check"><input type="checkbox" data-emp-extra="watchedOnly"${ex.watchedOnly ? ' checked' : ''}>Watched only</label>
+      <label class="check"><input type="checkbox" data-emp-extra="hideMuted"${ex.hideMuted ? ' checked' : ''}>Hide muted</label></div>
+    <div class="tablewrap"><table data-testid="table-employers"><thead><tr><th class="num">#</th>${eth('name', 'Employer')}${eth('tier', 'Tier')}${eth('h30', w.primary_hours + 'h', true)}${eth('h72', w.secondary_hours + 'h', true)}<th>Career portal</th><th>Open a fresh search</th></tr></thead><tbody>${body || '<tr><td colspan="7" class="empty">No employers match.</td></tr>'}</tbody></table></div>
   </section>`;
 }
 
 /* ---------------------------------------------------------------- launcher */
 function viewLauncher() {
   const se = S.cfg.search, byId = Object.fromEntries((S.status.queries || []).map(q => [q.id, q])), nk = S.status.sources?.naukri;
+  const gapsOnly = !!window.VP?.state?.ext?.launcherGapsOnly;
+  const isGap = id => { const q = byId[id]; return !q || q.state !== 'ok' || !!q.capped; };
+  const skillQs = gapsOnly ? se.linkedin.skill_queries.filter(q => isGap(q.id)) : se.linkedin.skill_queries;
+  const indeedQs = gapsOnly ? se.indeed.queries.filter(q => isGap(q.id)) : se.indeed.queries;
   const res = id => { const q = byId[id]; return !q ? '<span class="muted">—</span>' : q.state !== 'ok' ? `<span class="tag warn">${ico('alert')}Gap</span>` : `<b>${q.senior ?? 0}</b><div class="sub">of ${q.returned}${q.capped ? '+' : ''}</div>`; };
-  const due = p => { const last = S.checks[p.id]; if (!last) return '<span class="tag warn">Due</span>'; return (Date.now() - Date.parse(last)) / DAY >= p.cadence_days ? `<span class="tag warn">Due · last ${esc(rel(last))}</span>` : `<span class="tag good">${ico('check')}Checked ${esc(rel(last))}</span>`; };
+  const due = p => {
+    const last = S.checks[p.id];
+    const hist = window.VP?.state?.ext?.check_history?.[p.id] || [];
+    const tip = hist.length ? ` title="Recent checks: ${esc(hist.map(h => fmtIST(h)).join(', '))}"` : '';
+    if (!last) return `<span class="tag warn"${tip}>Due</span>`;
+    return (Date.now() - Date.parse(last)) / DAY >= p.cadence_days ? `<span class="tag warn"${tip}>Due · last ${esc(rel(last))}</span>` : `<span class="tag good"${tip}>${ico('check')}Checked ${esc(rel(last))}${hist.length > 1 ? ` (${hist.length}×)` : ''}</span>`;
+  };
   return `<section class="view">
-    <div class="head"><h2 class="h2">LinkedIn searches</h2><span class="sub">Run automatically each scan · open any of them yourself</span></div>
-    <div class="tablewrap"><table data-testid="table-skill-queries"><thead><tr><th>ID</th><th>Search</th><th class="hide-sm">Query</th><th class="num">VP/Director found</th><th>Open on LinkedIn</th></tr></thead><tbody>${se.linkedin.skill_queries.map(q => `<tr><td class="muted">${q.id}</td><td><b>${esc(q.label)}</b><div class="sub">${esc(q.set)}</div></td><td class="mono hide-sm">${esc(q.keywords)}</td><td class="num">${res(q.id)}</td><td><div class="links">${ext(liUrl(q.keywords), 'Past 24h', 'btn sm', `link-skill-${q.id}`)}${ext(liUrl(q.keywords, 604800), 'Past week', 'btn sm')}</div></td></tr>`).join('')}</tbody></table></div>
+    ${window.VP?.analytics ? VP.analytics.renderCustomSearchBuilder() : ''}
+    <div class="head"><h2 class="h2">LinkedIn searches</h2><div class="links"><span class="sub">Run automatically each scan · open any of them yourself</span><button type="button" class="btn sm${gapsOnly ? ' primary' : ''}" data-toggle-launcher-gaps="1" data-testid="button-launcher-gaps" aria-pressed="${gapsOnly}">${ico('alert')} ${gapsOnly ? 'Showing gaps & capped' : 'Gaps & capped only'}</button></div></div>
+    <div class="tablewrap"><table data-testid="table-skill-queries"><thead><tr><th>ID</th><th>Search</th><th class="hide-sm">Query</th><th class="num">VP/Director found</th><th>Open on LinkedIn</th></tr></thead><tbody>${skillQs.length ? skillQs.map(q => `<tr><td class="muted">${q.id}</td><td><b>${esc(q.label)}</b><div class="sub">${esc(q.set)}</div></td><td class="mono hide-sm">${esc(q.keywords)}</td><td class="num">${res(q.id)}</td><td><div class="links">${ext(liUrl(q.keywords), 'Past 24h', 'btn sm', `link-skill-${q.id}`)}${ext(liUrl(q.keywords, 604800), 'Past week', 'btn sm')}</div></td></tr>`).join('') : '<tr><td colspan="5" class="sub" style="padding:14px">No gaps or capped searches in LinkedIn skill queries.</td></tr>'}</tbody></table></div>
     <div class="head"><h2 class="h2">Indeed searches</h2><span class="sub">Run automatically each scan</span></div>
-    <div class="tablewrap"><table data-testid="table-indeed"><thead><tr><th>ID</th><th>Search</th><th class="hide-sm">Query</th><th class="num">VP/Director found</th><th>Open on Indeed</th></tr></thead><tbody>${se.indeed.queries.map(q => `<tr><td class="muted">${q.id}</td><td><b>${esc(q.label)}</b></td><td class="mono hide-sm">${esc(q.keywords)}</td><td class="num">${res(q.id)}</td><td><div class="links">${ext(indeedUrl(q.keywords), 'Past 24h', 'btn sm')}${ext(indeedUrl(q.keywords, 3), 'Past 3 days', 'btn sm')}</div></td></tr>`).join('')}</tbody></table></div>
+    <div class="tablewrap"><table data-testid="table-indeed"><thead><tr><th>ID</th><th>Search</th><th class="hide-sm">Query</th><th class="num">VP/Director found</th><th>Open on Indeed</th></tr></thead><tbody>${indeedQs.length ? indeedQs.map(q => `<tr><td class="muted">${q.id}</td><td><b>${esc(q.label)}</b></td><td class="mono hide-sm">${esc(q.keywords)}</td><td class="num">${res(q.id)}</td><td><div class="links">${ext(indeedUrl(q.keywords), 'Past 24h', 'btn sm')}${ext(indeedUrl(q.keywords, 3), 'Past 3 days', 'btn sm')}</div></td></tr>`).join('') : '<tr><td colspan="5" class="sub" style="padding:14px">No gaps or capped searches in Indeed queries.</td></tr>'}</tbody></table></div>
     <div class="head"><h2 class="h2">Naukri.com searches</h2><span class="sub">Posted today · opens in a new tab</span></div>
     <div class="note${nk?.state === 'ok' ? '' : ' warn'}" data-testid="note-naukri">${ico(nk?.state === 'ok' ? 'info' : 'alert')}<span>${nk?.state === 'ok' ? `Naukri answered the last scan with ${nk.returned} listings.` : 'Naukri asks automated visitors to complete an interactive check, so the scanner does not read it. These links run each search for you with the freshness filter applied. Each employer row has its own Naukri link too.'}</span></div>
     <div class="tablewrap"><table data-testid="table-naukri"><thead><tr><th>Search</th><th>Keywords</th><th>Open</th></tr></thead><tbody>${se.naukri.skill_searches.map((q, i) => `<tr><td><b>${esc(q.label)}</b></td><td class="mono">${esc(q.k)}${q.experience != null ? ` · ${q.experience}+ yrs` : ''}</td><td>${ext(nkUrl(q), 'Posted today', 'btn sm', `link-naukri-${i}`)}</td></tr>`).join('')}</tbody></table></div>

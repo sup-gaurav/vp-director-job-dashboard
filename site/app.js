@@ -27,7 +27,8 @@ function renderScanState() {
 function renderTabs() {
   const ready = S.loaded && S.cfg, fresh = ready ? openRoles().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours).length : null;
   const tracked = Object.values(S.track).filter(t => t.s && t.s !== 'skip').length;
-  $('#tabs').innerHTML = [['shortlist', 'Shortlist', fresh], ['tracker', 'Tracker', tracked || null], ['insights', 'Insights'], ['employers', 'Employers', ready ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']]
+  const dueLauncher = ready && window.VP?.analytics ? (VP.analytics.launcherDueCount() || null) : null;
+  $('#tabs').innerHTML = [['shortlist', 'Shortlist', fresh], ['tracker', 'Tracker', tracked || null], ['insights', 'Insights'], ['employers', 'Employers', ready ? S.cfg.employers.length : null], ['launcher', 'Search launcher', dueLauncher], ['coverage', 'Coverage'], ['logic', 'Logic']]
     .map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
 }
 const VIEWS = {shortlist: viewShortlist, tracker: viewTracker, insights: viewInsights, employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic};
@@ -213,7 +214,16 @@ document.addEventListener('click', async e => {
   if (d.layout) { S.layout = d.layout; store.set('layout', d.layout); return render(); }
   if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: -1}; return render(); }
   if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
-  if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
+  if (d.check) {
+    const now = new Date().toISOString();
+    S.checks[d.check] = now; store.set('checks', S.checks);
+    if (window.VP?.state) {
+      const h = VP.state.ext.check_history[d.check] || [];
+      VP.state.ext.check_history[d.check] = [now, ...h].slice(0, 5);
+      VP.state.saveExt('check_history');
+    }
+    return render();
+  }
   if (d.delView != null) { S.views.splice(+d.delView, 1); store.set('views', S.views); return render(); }
   if (d.copyJob) { const j = S.jobs.find(x => x.id === d.copyJob); return copy(`${j.title}, ${j.company} (${cityList(j).join(', ')})\n${applyUrl(j)}`, 'Role and link copied.'); }
   switch (d.act) {

@@ -475,6 +475,61 @@ def run_batch_6(page, url, results):
     check_clean(page, "batch6-desktop")
 
 
+def run_batch_7(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+    page.click('[data-testid="tab-employers"]')
+    page.wait_for_selector('[data-testid="employer-kpis"]')
+
+    # #31 Employer Intelligence Drawer & Pulse
+    page.locator('[data-testid^="open-emp-"]').first.click()
+    page.wait_for_selector('[data-testid="drawer-employer"]')
+    page.fill('#emp-note-input', 'Strong risk analytics leadership')
+    page.locator('#emp-note-input').dispatch_event('input')
+    emp_note_ok = page.evaluate("() => Object.values(VP.state.ext.emp_notes).some(v => v.includes('risk analytics'))")
+    page.click('[data-testid="button-close-drawer"]')
+    ok(31, "Employer Intelligence Drawer", emp_note_ok, f"(notePersisted={emp_note_ok})")
+
+    # #32 Employers Tab Sorting, Multi-Facet Filters & KPIs
+    kpis_ok = page.locator('[data-testid="employer-kpis"] .kpi').count() == 4
+    page.click('[data-esort="h72"]')
+    no_group = page.locator('.grouphead').count() == 0
+    page.click('[data-esort="category"]')
+    has_group = page.locator('.grouphead').count() > 1
+    page.select_option('[data-emp-extra="portal"]', 'ok')
+    ok_rows = page.locator('[data-testid^="row-employer-"]').count()
+    page.select_option('[data-emp-extra="portal"]', '')
+    ok(32, "Employers KPIs, Sort & Filters", kpis_ok and no_group and has_group and ok_rows > 0, f"(workingPortals={ok_rows})")
+
+    # #33 Custom Search Builder & Saved Queries
+    page.click('[data-testid="tab-launcher"]')
+    page.wait_for_selector('[data-testid="custom-search-builder"]')
+    page.select_option('#cs-platform', 'ats')
+    page.select_option('#cs-city', 'Bengaluru')
+    page.click('[data-testid="cs-save"]')
+    cs_ok = page.evaluate("() => VP.state.ext.custom_searches.length === 1")
+    ok(33, "Custom Search Builder", cs_ok, f"(savedSearches={1 if cs_ok else 0})")
+
+    # #34 Launcher Gap Filter & Check-Cadence History
+    page.click('[data-testid="button-launcher-gaps"]')
+    gaps_active = page.evaluate("() => VP.state.ext.launcherGapsOnly === true")
+    page.click('[data-testid="button-launcher-gaps"]')
+    page.locator('[data-check]').first.click()
+    ch_ok = page.evaluate("() => Object.values(VP.state.ext.check_history).some(a => a.length >= 1)")
+    ok(34, "Launcher Gap Filter & History", gaps_active and ch_ok, f"(gapsToggle={gaps_active}, checkHist={ch_ok})")
+
+    # #35 Application Conversion Funnel on Tracker
+    page.evaluate("() => { const id = filtered()[0].j.id; markMany([id], 'saved'); markMany([id], 'applied'); go('tracker'); }")
+    page.wait_for_selector('[data-testid="tracker-funnel"]')
+    f_txt = page.locator('[data-testid="tracker-funnel"]').inner_text()
+    ok(35, "Tracker Conversion Funnel", "100%" in f_txt and "Saved" in f_txt and "Applied" in f_txt, "(funnelRendered=True)")
+
+    check_clean(page, "batch7-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -501,7 +556,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue
