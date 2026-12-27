@@ -101,7 +101,7 @@ function fitParts(j) {
 function fitOf(j) { const parts = fitParts(j), w = parts.reduce((a, x) => a + x[1], 0); return w ? Math.round(100 * parts.reduce((a, x) => a + x[1] * x[2], 0) / w) : null; }
 
 /* ---------------------------------------------------------------- names and links */
-const PLATFORM = {linkedin: 'LinkedIn', indeed: 'Indeed', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', oracle: 'Oracle', ashby: 'Ashby', successfactors: 'SuccessFactors', career_site: 'Employer site', own_site: 'Own site'};
+const PLATFORM = {linkedin: 'LinkedIn', indeed: 'Indeed', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', oracle: 'Oracle', ashby: 'Ashby', successfactors: 'SuccessFactors', phenom: 'Phenom', sitemap: 'Own site map', avature: 'Avature', smartrecruiters: 'SmartRecruiters', peoplestrong: 'PeopleStrong', deutsche: 'Own site', amazon: 'Own site', career_site: 'Employer site', own_site: 'Own site'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => (S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id;
 const emp = id => S.cfg.employers.find(e => e.id === id);

@@ -52,7 +52,7 @@ Tracking, notes, saved views and your profile stay in your browser. Use **Tracke
 
 - **LinkedIn**: public, logged-out search pages. 36 level and tool searches, plus the target employers. Each search looks back only to its own last answer. Quiet employers share a search; the ones LinkedIn can only find by name take turns over 3 scans. Searches left unanswered go first next time, then those that find the most new roles. Requests are spaced several seconds apart, slow down when asked, and stop when told to. The plan is made in `scanner/plan.py`.
 - **Indeed**: 12 searches, through JobSpy.
-- **Employer career sites**: public job feeds on Workday, Oracle, SuccessFactors, Greenhouse, Lever and Ashby. `robots.txt` is followed.
+- **Employer career sites**: their own job search or site map, and public feeds on Oracle, SuccessFactors, Phenom, Avature, SmartRecruiters, PeopleStrong, Greenhouse, Lever, Ashby and Workday. `portal_url` and `portal_type` in `config/employers.json` say where and how. `robots.txt` is followed, and Workday employers take turns because it answers only a few per scan.
 - **Naukri, Foundit, IIMJobs and others**: opened by hand from the Search launcher. Naukri asks for an interactive check, which the scanner does not try to get around.
 
 There are no logins, proxies or CAPTCHA workarounds. A source that does not answer is reported as a gap, not as zero jobs.

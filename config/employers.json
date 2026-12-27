@@ -96,7 +96,7 @@
     "Goldman Sachs"
    ],
    "careers_url": "https://www.goldmansachs.com/careers/",
-   "portal_url": "",
+   "portal_url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -176,7 +176,7 @@
     "Bank of America Merrill Lynch"
    ],
    "careers_url": "https://careers.bankofamerica.com/en-us/job-search/india",
-   "portal_url": "https://ghr.wd1.myworkdayjobs.com/Lateral-APAC",
+   "portal_url": "https://careers.bankofamerica.com/sitemap.xml",
    "grade_in_description": true,
    "linkedin_ids": [
     {
@@ -200,7 +200,9 @@
      "name": "Bank of America Merchant Services"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap",
+   "date_order": "mdy"
   },
   {
    "n": 5,
@@ -218,7 +220,7 @@
     "Citicorp"
    ],
    "careers_url": "https://jobs.citi.com/employment/india-risk-management-jobs/287/19624/1269750/2",
-   "portal_url": "https://citi.wd5.myworkdayjobs.com/2",
+   "portal_url": "https://jobs.citi.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -234,7 +236,8 @@
      "name": "CITI"
     }
    ],
-   "read_careers": true
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 6,
@@ -250,7 +253,7 @@
     "Barclays Bank"
    ],
    "careers_url": "https://search.jobs.barclays/india",
-   "portal_url": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays",
+   "portal_url": "https://search.jobs.barclays/sitemap.xml",
    "grade_in_description": true,
    "linkedin_ids": [
     {
@@ -262,7 +265,8 @@
      "name": "Barclays PLC"
     }
    ],
-   "read_careers": true
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 7,
@@ -279,7 +283,7 @@
     "DWS"
    ],
    "careers_url": "https://careers.db.com/",
-   "portal_url": "https://db.wd3.myworkdayjobs.com/DBWebsite/",
+   "portal_url": "https://careers.db.com/professionals/search-roles/",
    "grade_in_description": true,
    "linkedin_ids": [
     {
@@ -303,7 +307,8 @@
      "name": "Deutsche Bank Easy"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "deutsche"
   },
   {
    "n": 8,
@@ -338,7 +343,8 @@
      "name": "Credit Suisse Funds AG"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 9,
@@ -378,7 +384,8 @@
      "name": "BNP Paribas Asset Management"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 10,
@@ -419,7 +426,8 @@
      "name": "Societe Generale Assurances"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 11,
@@ -460,7 +468,8 @@
      "name": "Crédit Agricole CIB Finance (Guernsey) Limited"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 12,
@@ -477,7 +486,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 13,
@@ -555,7 +565,8 @@
      "name": "Mizuho"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 16,
@@ -586,7 +597,8 @@
      "name": "SMBC Global Services"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 17,
@@ -601,10 +613,11 @@
     "Macquarie"
    ],
    "careers_url": "https://www.macquarie.com/in/en/careers.html",
-   "portal_url": "",
+   "portal_url": "https://recruitment.macquarie.com/en_US/careers/SearchJobs/India",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "avature"
   },
   {
    "n": 18,
@@ -621,7 +634,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 19,
@@ -661,7 +675,7 @@
     "State Street Global Advisors"
    ],
    "careers_url": "https://careers.statestreet.com/india",
-   "portal_url": "https://statestreet.wd1.myworkdayjobs.com/Global",
+   "portal_url": "https://careers.statestreet.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -685,7 +699,8 @@
      "name": "State Street Bank, Quincy, IL"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 21,
@@ -740,7 +755,7 @@
     "OakNorth Bank"
    ],
    "careers_url": "https://oaknorth.co.uk/jobs/",
-   "portal_url": "",
+   "portal_url": "https://jobs.ashbyhq.com/oaknorth",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -758,7 +773,7 @@
     "Wells Fargo India"
    ],
    "careers_url": "https://www.wellsfargojobs.com/en/jobs/",
-   "portal_url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs",
+   "portal_url": "https://www.wellsfargojobs.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -782,7 +797,8 @@
      "name": "WELLS FARGO HOME MTG"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 24,
@@ -868,10 +884,11 @@
     "Synchrony Financial"
    ],
    "careers_url": "https://www.synchronycareers.com/en/About-Us-India",
-   "portal_url": "",
+   "portal_url": "https://www.synchronycareers.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 27,
@@ -888,7 +905,7 @@
     "PNC Financial"
    ],
    "careers_url": "https://careers.pnc.com/",
-   "portal_url": "https://pnc.wd5.myworkdayjobs.com/External",
+   "portal_url": "https://careers.pnc.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -908,7 +925,8 @@
      "name": "PNC Solutions"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 28,
@@ -950,7 +968,7 @@
     "Standard Chartered GBS"
    ],
    "careers_url": "https://www.sc.com/en/global-careers/experienced-hire/spotlight-career-opportunities/careers-in-india/",
-   "portal_url": "https://jobs.standardchartered.com/",
+   "portal_url": "https://jobs.standardchartered.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -974,7 +992,9 @@
      "name": "Standard Chartered"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap",
+   "date_order": "dmy"
   },
   {
    "n": 30,
@@ -993,7 +1013,8 @@
    "portal_url": "",
    "grade_in_description": true,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 31,
@@ -1027,7 +1048,7 @@
     "ING Hubs"
    ],
    "careers_url": "https://www.ing.jobs/",
-   "portal_url": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR",
+   "portal_url": "https://careers.ing.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1035,7 +1056,8 @@
      "name": "ING"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 33,
@@ -1057,7 +1079,8 @@
      "name": "Rabobank"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 34,
@@ -1120,7 +1143,8 @@
      "name": "ABN AMRO UK"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 36,
@@ -1136,7 +1160,7 @@
     "RBC Capital Markets"
    ],
    "careers_url": "https://jobs.rbc.com/",
-   "portal_url": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1",
+   "portal_url": "https://jobs.rbc.com/ca/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1148,7 +1172,8 @@
      "name": "RBC Capital Markets"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 37,
@@ -1200,7 +1225,8 @@
      "name": "Scotiabank"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 39,
@@ -1218,7 +1244,7 @@
     "Bank of Montreal"
    ],
    "careers_url": "https://jobs.bmo.com/",
-   "portal_url": "https://bmo.wd3.myworkdayjobs.com/External",
+   "portal_url": "https://jobs.bmo.com/ca/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1230,7 +1256,8 @@
      "name": "BMO"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 40,
@@ -1387,7 +1414,7 @@
     "Westpac Group"
    ],
    "careers_url": "https://www.westpac.com.au/about-westpac/careers/",
-   "portal_url": "",
+   "portal_url": "https://ebuu.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1442,7 +1469,8 @@
      "name": "Emirates NBD PJSC"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 47,
@@ -1469,7 +1497,8 @@
      "name": "First Abu Dhabi Bank Misr (FABMISR)"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 48,
@@ -1492,7 +1521,8 @@
      "name": "Mashreq"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 49,
@@ -1530,7 +1560,8 @@
      "name": "HDFC Bank RBG"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 50,
@@ -1568,7 +1599,8 @@
      "name": "Icici Bank Limited (Auto Loan Dept)"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 51,
@@ -1606,7 +1638,8 @@
      "name": "Axis Bank - Akota, Vadodara"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 52,
@@ -1622,7 +1655,7 @@
     "Kotak Mahindra"
    ],
    "careers_url": "https://www.kotak.bank.in/en/career.html",
-   "portal_url": "",
+   "portal_url": "https://hcbt.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1656,7 +1689,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 54,
@@ -1695,7 +1729,8 @@
      "name": "Indusind Bank Tech Limited"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 55,
@@ -1717,7 +1752,8 @@
      "name": "YES BANK"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 56,
@@ -1732,7 +1768,7 @@
     "IDFC Bank"
    ],
    "careers_url": "https://careers.idfcfirst.bank.in/",
-   "portal_url": "",
+   "portal_url": "https://careers.idfcfirst.bank.in/in/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1740,7 +1776,8 @@
      "name": "IDFC FIRST Bank"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 57,
@@ -1757,7 +1794,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 58,
@@ -1774,7 +1812,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 59,
@@ -1788,10 +1827,11 @@
     "RBL Bank"
    ],
    "careers_url": "https://www.rbl.bank.in/careers",
-   "portal_url": "",
+   "portal_url": "https://rblcareers.peoplestrong.com/job/joblist",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "peoplestrong"
   },
   {
    "n": 60,
@@ -1808,7 +1848,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 61,
@@ -1825,7 +1866,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 62,
@@ -1842,7 +1884,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 63,
@@ -1859,7 +1902,7 @@
     "Bajaj Finserv Limited"
    ],
    "careers_url": "https://www.bajajfinserv.in/careers-finance",
-   "portal_url": "",
+   "portal_url": "https://bflcareers.peoplestrong.com/job/joblist",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1871,7 +1914,8 @@
      "name": "Bajaj Housing Finance Limited"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "peoplestrong"
   },
   {
    "n": 64,
@@ -1886,7 +1930,7 @@
     "Aditya Birla Sun Life"
    ],
    "careers_url": "https://www.adityabirlacapital.com/careers",
-   "portal_url": "",
+   "portal_url": "https://abgcareers.peoplestrong.com/job/joblist?unit=Financial+Services",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -1898,7 +1942,8 @@
      "name": "ABCD Aditya Birla Capital Digital"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "peoplestrong"
   },
   {
    "n": 65,
@@ -1954,7 +1999,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 67,
@@ -1972,7 +2018,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 68,
@@ -1995,7 +2042,8 @@
      "name": "Shriram Finance Limited"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 69,
@@ -2013,7 +2061,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 70,
@@ -2039,7 +2088,8 @@
      "name": "SMFG India Credit"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 71,
@@ -2073,7 +2123,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 73,
@@ -2091,7 +2142,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 74,
@@ -2108,7 +2160,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 75,
@@ -2126,7 +2179,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 76,
@@ -2143,7 +2197,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 77,
@@ -2160,7 +2215,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 78,
@@ -2177,7 +2233,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 79,
@@ -2191,10 +2248,11 @@
     "Equitas Small Finance Bank"
    ],
    "careers_url": "https://horizonecareer.peoplestrong.com/",
-   "portal_url": "",
+   "portal_url": "https://horizonecareer.peoplestrong.com/job/joblist",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "peoplestrong"
   },
   {
    "n": 80,
@@ -2211,7 +2269,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 81,
@@ -2228,7 +2287,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 82,
@@ -2246,7 +2306,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 83,
@@ -2396,7 +2457,8 @@
      "name": "McKinsey New Ventures (part of McKinsey & Company)"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 88,
@@ -2413,7 +2475,7 @@
     "Boston Consulting Group (BCG)"
    ],
    "careers_url": "https://careers.bcg.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.bcg.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -2433,7 +2495,8 @@
      "name": "BCG"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 89,
@@ -2457,7 +2520,8 @@
      "name": "Bain & Company"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 90,
@@ -2472,7 +2536,7 @@
     "Oliver Wyman Group"
    ],
    "careers_url": "https://www.oliverwyman.com/careers.html",
-   "portal_url": "https://mmc.wd1.myworkdayjobs.com/MMC",
+   "portal_url": "https://careers.marsh.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -2484,7 +2548,9 @@
      "name": "Oliver Wyman Vector"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom",
+   "title_has": "Oliver Wyman"
   },
   {
    "n": 91,
@@ -2498,7 +2564,7 @@
     "Kearney"
    ],
    "careers_url": "https://www.google.com/search?q=Kearney+careers+India",
-   "portal_url": "",
+   "portal_url": "https://kearney.wd504.myworkdayjobs.com/External",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -2539,7 +2605,8 @@
      "name": "Roland Berger Consulting D"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 93,
@@ -2568,7 +2635,8 @@
      "name": "Accenture in India"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 94,
@@ -2607,7 +2675,8 @@
      "name": "Alvarez & Marsal | Mexico"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 95,
@@ -2645,7 +2714,8 @@
      "name": "FTI CONSULTING ACUITY LLC"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 96,
@@ -2667,7 +2737,8 @@
      "name": "Protiviti"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 97,
@@ -2682,7 +2753,7 @@
     "Wipro Capco"
    ],
    "careers_url": "https://www.capco.com/Careers/Job-Search",
-   "portal_url": "",
+   "portal_url": "https://job-boards.greenhouse.io/capco",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -2716,7 +2787,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 99,
@@ -2734,7 +2806,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 100,
@@ -2748,7 +2821,7 @@
     "Crowe"
    ],
    "careers_url": "https://crowe.wd12.myworkdayjobs.com/External_Careers",
-   "portal_url": "",
+   "portal_url": "https://crowe.wd12.myworkdayjobs.com/External_Careers",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -2765,10 +2838,11 @@
     "Kroll"
    ],
    "careers_url": "https://www.google.com/search?q=Kroll+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.kroll.com/en/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 102,
@@ -2786,7 +2860,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 103,
@@ -2803,7 +2878,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 104,
@@ -2919,7 +2995,8 @@
      "name": "Tiger Analytics"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 108,
@@ -2950,7 +3027,8 @@
      "name": "LATENTVIEW ANALYTICS UK LIMITED"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 109,
@@ -2986,7 +3064,8 @@
      "name": "MU Sigma Eta Rho"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 110,
@@ -3003,7 +3082,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 111,
@@ -3053,7 +3133,8 @@
      "name": "Acuity Analytics"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 113,
@@ -3070,7 +3151,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 114,
@@ -3085,10 +3167,11 @@
     "WNS Global Services"
    ],
    "careers_url": "https://www.google.com/search?q=WNS+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=WNSGlobalServices144",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 115,
@@ -3102,10 +3185,11 @@
     "Sutherland"
    ],
    "careers_url": "https://jobs.smartrecruiters.com/Sutherland",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Sutherland",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 116,
@@ -3122,7 +3206,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 117,
@@ -3137,10 +3222,11 @@
     "NIQ"
    ],
    "careers_url": "https://jobs.smartrecruiters.com/NielsenIQ",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=NielsenIQ",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 118,
@@ -3157,7 +3243,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 119,
@@ -3171,10 +3258,11 @@
     "Gartner"
    ],
    "careers_url": "https://www.google.com/search?q=Gartner+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.gartner.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 120,
@@ -3208,7 +3296,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 122,
@@ -3226,7 +3315,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 123,
@@ -3241,7 +3331,7 @@
     "Experian India"
    ],
    "careers_url": "https://www.experian.in/careers",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Experian",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3253,7 +3343,8 @@
      "name": "Experian India"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 124,
@@ -3268,7 +3359,7 @@
     "Equifax India"
    ],
    "careers_url": "https://careers.equifax.com/en/jobs/",
-   "portal_url": "https://equifax.wd5.myworkdayjobs.com/External",
+   "portal_url": "https://careers.equifax.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3280,7 +3371,8 @@
      "name": "Equifax India"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 125,
@@ -3341,7 +3433,8 @@
      "name": "CRIF India"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 127,
@@ -3375,7 +3468,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 129,
@@ -3403,7 +3497,8 @@
      "name": "Crisil Integral IQ"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 130,
@@ -3445,7 +3540,7 @@
     "Moody's Corporation"
    ],
    "careers_url": "https://careers.moodys.com/en/location/india-jobs/49841/1269750/2",
-   "portal_url": "",
+   "portal_url": "https://careers.moodys.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3469,7 +3564,8 @@
      "name": "Moody's Analytics Knowledge Services"
     }
    ],
-   "read_careers": true
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 132,
@@ -3486,7 +3582,7 @@
     "India Ratings & Research"
    ],
    "careers_url": "https://careers.fitch.group/go/View-All-Jobs/8883701/",
-   "portal_url": "",
+   "portal_url": "https://careers.fitch.group/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3510,7 +3606,8 @@
      "name": "INDIA RATINGS AND RESEARCH PRIVATE LIMITED"
     }
    ],
-   "read_careers": true
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 133,
@@ -3546,7 +3643,8 @@
      "name": "ICRA"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 134,
@@ -3575,7 +3673,8 @@
      "name": "Credit Analysis & Research Limited (Care Ratings)"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 135,
@@ -3603,7 +3702,8 @@
      "name": "Morningstar Corporation"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 136,
@@ -3645,7 +3745,8 @@
      "name": "Bloomberg"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 138,
@@ -3659,10 +3760,11 @@
     "MSCI"
    ],
    "careers_url": "https://www.google.com/search?q=MSCI+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.msci.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 139,
@@ -3684,7 +3786,8 @@
      "name": "FactSet"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 140,
@@ -3715,7 +3818,8 @@
      "name": "ICE"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 141,
@@ -3772,7 +3876,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 144,
@@ -3789,7 +3894,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 145,
@@ -3807,7 +3913,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 146,
@@ -3824,7 +3931,7 @@
     "American Express Global Business Services"
    ],
    "careers_url": "https://www.americanexpress.com/en-us/careers/",
-   "portal_url": "",
+   "portal_url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3862,7 +3969,7 @@
     "Mastercard"
    ],
    "careers_url": "https://careers.mastercard.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.mastercard.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -3870,7 +3977,8 @@
      "name": "Mastercard"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 148,
@@ -3888,7 +3996,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 149,
@@ -3951,10 +4060,11 @@
     "Fiserv"
    ],
    "careers_url": "https://www.google.com/search?q=Fiserv+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.fiserv.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 152,
@@ -3968,10 +4078,11 @@
     "FIS"
    ],
    "careers_url": "https://www.google.com/search?q=FIS+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.fisglobal.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 153,
@@ -3988,7 +4099,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 154,
@@ -4005,7 +4117,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 155,
@@ -4061,7 +4174,8 @@
      "name": "Revolut"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 158,
@@ -4138,7 +4252,8 @@
      "name": "PhonePe"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 161,
@@ -4203,7 +4318,7 @@
     "LazyPay"
    ],
    "careers_url": "https://corporate.payu.com/careers/",
-   "portal_url": "https://careers.payu.in/jobs",
+   "portal_url": "https://careers.payu.in/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4215,7 +4330,8 @@
      "name": "PayU Finance"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 164,
@@ -4237,7 +4353,8 @@
      "name": "BharatPe"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 165,
@@ -4271,7 +4388,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 167,
@@ -4285,7 +4403,7 @@
     "Zeta"
    ],
    "careers_url": "https://www.zeta.tech/in/careers/work-with-us",
-   "portal_url": "",
+   "portal_url": "https://jobs.lever.co/zeta",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -4333,7 +4451,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 170,
@@ -4366,7 +4485,8 @@
      "name": "Fibe"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 171,
@@ -4390,7 +4510,8 @@
      "name": "KreditBee"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 172,
@@ -4412,7 +4533,8 @@
      "name": "Lendingkart"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 173,
@@ -4429,7 +4551,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 174,
@@ -4448,7 +4571,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 175,
@@ -4484,7 +4608,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 177,
@@ -4502,7 +4627,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 178,
@@ -4516,7 +4642,7 @@
     "BlackRock"
    ],
    "careers_url": "https://careers.blackrock.com/location/india-jobs/45831/1269750/2/1",
-   "portal_url": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional",
+   "portal_url": "https://careers.blackrock.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4524,7 +4650,8 @@
      "name": "BlackRock"
     }
    ],
-   "read_careers": true
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 179,
@@ -4543,7 +4670,7 @@
     "FMR India"
    ],
    "careers_url": "https://jobs.fidelity.com/",
-   "portal_url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
+   "portal_url": "https://jobs.fidelity.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4567,7 +4694,8 @@
      "name": "Fidelity Investments Management Services"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 180,
@@ -4601,7 +4729,8 @@
      "name": "VANGUARD"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 181,
@@ -4631,7 +4760,8 @@
      "name": "Invesco Group, Corp"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 182,
@@ -4645,7 +4775,7 @@
     "Franklin Templeton"
    ],
    "careers_url": "https://careers.franklintempleton.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.franklintempleton.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4669,7 +4799,8 @@
      "name": "Legg Mason (Acquired by Franklin Templeton)"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 183,
@@ -4725,7 +4856,8 @@
      "name": "T. Rowe Price Australia"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 185,
@@ -4739,7 +4871,7 @@
     "Schroders"
    ],
    "careers_url": "https://www.schroders.com/en/careers/",
-   "portal_url": "",
+   "portal_url": "https://ekbq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4766,7 +4898,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 187,
@@ -4780,7 +4913,7 @@
     "Arcesium"
    ],
    "careers_url": "https://www.google.com/search?q=Arcesium+careers+India",
-   "portal_url": "",
+   "portal_url": "https://job-boards.greenhouse.io/arcesiumllc",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -4817,7 +4950,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 190,
@@ -4835,7 +4969,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 191,
@@ -4852,7 +4987,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 192,
@@ -4869,7 +5005,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 193,
@@ -4887,7 +5024,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 194,
@@ -4905,7 +5043,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 195,
@@ -4946,7 +5085,8 @@
      "name": "Icici Prudential Life Insurance Company PrivateLimited"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 196,
@@ -4962,7 +5102,7 @@
     "Allianz Technology"
    ],
    "careers_url": "https://careers.allianz.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.allianz.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -4978,7 +5118,8 @@
      "name": "Allianz Technology"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 197,
@@ -4993,7 +5134,7 @@
     "Zurich"
    ],
    "careers_url": "https://careers.zurich.com/",
-   "portal_url": "",
+   "portal_url": "https://www.careers.zurich.com/search/?q=&locationsearch=India",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -5028,7 +5169,8 @@
      "name": "AXA XL"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 199,
@@ -5055,7 +5197,8 @@
      "name": "Africa Prudential Plc"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 200,
@@ -5081,7 +5224,8 @@
      "name": "Metlife"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 201,
@@ -5112,7 +5256,8 @@
      "name": "AIG"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 202,
@@ -5126,7 +5271,7 @@
     "Chubb"
    ],
    "careers_url": "https://careers.chubb.com/",
-   "portal_url": "",
+   "portal_url": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -5149,7 +5294,7 @@
     "SwissRe"
    ],
    "careers_url": "https://careers.swissre.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.swissre.com/search/?q=&locationsearch=India",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -5167,7 +5312,7 @@
     "Munich Reinsurance"
    ],
    "careers_url": "https://careers.munichre.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.munichre.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -5191,7 +5336,8 @@
      "name": "Munich Re Ventures"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 205,
@@ -5208,10 +5354,12 @@
     "Guy Carpenter"
    ],
    "careers_url": "https://careers.marshmclennan.com/",
-   "portal_url": "https://mmc.wd1.myworkdayjobs.com/MMC",
+   "portal_url": "https://careers.marsh.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom",
+   "title_lacks": "Oliver Wyman"
   },
   {
    "n": 206,
@@ -5228,7 +5376,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 207,
@@ -5243,7 +5392,7 @@
     "Willis Towers Watson"
    ],
    "careers_url": "https://careers.wtwco.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.wtwco.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -5259,7 +5408,8 @@
      "name": "WTW inc."
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 208,
@@ -5294,7 +5444,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 210,
@@ -5312,7 +5463,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 211,
@@ -5329,7 +5481,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 212,
@@ -5347,7 +5500,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 213,
@@ -5365,7 +5519,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 214,
@@ -5382,7 +5537,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 215,
@@ -5399,10 +5555,11 @@
     "Amazon India"
    ],
    "careers_url": "https://www.amazon.jobs/",
-   "portal_url": "",
+   "portal_url": "https://www.amazon.jobs/en/search",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "amazon"
   },
   {
    "n": 216,
@@ -5420,7 +5577,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 217,
@@ -5439,7 +5597,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 218,
@@ -5457,7 +5616,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 219,
@@ -5475,7 +5635,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 220,
@@ -5493,7 +5654,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 221,
@@ -5511,7 +5673,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 222,
@@ -5530,7 +5693,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 223,
@@ -5545,7 +5709,7 @@
     "Oracle India"
    ],
    "careers_url": "https://careers.oracle.com/",
-   "portal_url": "",
+   "portal_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/jobs",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -5563,10 +5727,11 @@
     "SAP Labs India"
    ],
    "careers_url": "https://jobs.sap.com/",
-   "portal_url": "",
+   "portal_url": "https://jobs.sap.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 225,
@@ -5599,7 +5764,7 @@
     "Adobe India"
    ],
    "careers_url": "https://careers.adobe.com/",
-   "portal_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+   "portal_url": "https://careers.adobe.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -5607,7 +5772,8 @@
      "name": "Adobe"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 227,
@@ -5621,10 +5787,11 @@
     "Cisco"
    ],
    "careers_url": "https://www.google.com/search?q=Cisco+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.cisco.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 228,
@@ -5641,7 +5808,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 229,
@@ -5658,7 +5826,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 230,
@@ -5675,7 +5844,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 231,
@@ -5689,10 +5859,11 @@
     "LinkedIn"
    ],
    "careers_url": "https://www.google.com/search?q=LinkedIn+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=LinkedIn3",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 232,
@@ -5710,7 +5881,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 233,
@@ -5747,7 +5919,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 235,
@@ -5761,10 +5934,11 @@
     "Expedia Group"
    ],
    "careers_url": "https://lifeatexpediagroup.com/jobs",
-   "portal_url": "",
+   "portal_url": "https://careers.expediagroup.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 236,
@@ -5781,7 +5955,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 237,
@@ -5798,7 +5973,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 238,
@@ -5832,7 +6008,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 240,
@@ -5850,7 +6027,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 241,
@@ -5867,7 +6045,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 242,
@@ -5884,7 +6063,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 243,
@@ -5932,10 +6112,11 @@
     "Teradata"
    ],
    "careers_url": "https://careers.teradata.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.teradata.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 246,
@@ -5958,7 +6139,8 @@
      "name": "SAS"
     }
    ],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 247,
@@ -5972,10 +6154,11 @@
     "ServiceNow"
    ],
    "careers_url": "https://www.google.com/search?q=ServiceNow+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.servicenow.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 248,
@@ -6193,10 +6376,11 @@
     "Freshworks"
    ],
    "careers_url": "https://www.google.com/search?q=Freshworks+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Freshworks",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 261,
@@ -6213,7 +6397,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 262,
@@ -6230,7 +6415,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 263,
@@ -6283,7 +6469,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 266,
@@ -6317,10 +6504,11 @@
     "Lowe's India"
    ],
    "careers_url": "https://www.google.com/search?q=Lowe+s+careers+India",
-   "portal_url": "",
+   "portal_url": "https://talent.lowes.com/in/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 268,
@@ -6337,10 +6525,11 @@
     "Tesco Bengaluru"
    ],
    "careers_url": "https://www.tescobusinesssolutions.com/careers",
-   "portal_url": "",
+   "portal_url": "https://careers.tesco.com/en_GB/careers/SearchJobs/India",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "avature"
   },
   {
    "n": 269,
@@ -6358,7 +6547,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 270,
@@ -6376,7 +6566,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 271,
@@ -6392,10 +6583,11 @@
     "Unilever India"
    ],
    "careers_url": "https://careers.unilever.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.unilever.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 272,
@@ -6411,10 +6603,11 @@
     "Procter & Gamble India"
    ],
    "careers_url": "https://www.pgcareers.com/",
-   "portal_url": "",
+   "portal_url": "https://www.pgcareers.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 273,
@@ -6430,7 +6623,7 @@
     "Nestle India"
    ],
    "careers_url": "https://www.nestle.com/jobs",
-   "portal_url": "",
+   "portal_url": "https://jobdetails.nestle.com/search/?q=&locationsearch=India",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -6452,7 +6645,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 275,
@@ -6470,7 +6664,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 276,
@@ -6489,7 +6684,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 277,
@@ -6508,7 +6704,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its jobs are on Workday, which refuses automated readers"
   },
   {
    "n": 278,
@@ -6522,7 +6719,7 @@
     "ExxonMobil"
    ],
    "careers_url": "https://www.google.com/search?q=ExxonMobil+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.exxonmobil.com/search/?q=&locationsearch=India",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -6543,7 +6740,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 280,
@@ -6557,10 +6755,11 @@
     "GE Vernova"
    ],
    "careers_url": "https://www.google.com/search?q=GE+Vernova+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.gevernova.com/sitemap-5242e6cd-en.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 281,
@@ -6574,10 +6773,11 @@
     "GE Aerospace"
    ],
    "careers_url": "https://www.google.com/search?q=GE+Aerospace+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.geaerospace.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 282,
@@ -6593,10 +6793,11 @@
     "Bosch Global Software"
    ],
    "careers_url": "https://www.bosch.in/careers/",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=BoschGroup",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 283,
@@ -6610,7 +6811,7 @@
     "Honeywell"
    ],
    "careers_url": "https://www.google.com/search?q=Honeywell+careers+India",
-   "portal_url": "",
+   "portal_url": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -6630,7 +6831,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 285,
@@ -6644,10 +6846,11 @@
     "Caterpillar"
    ],
    "careers_url": "https://www.google.com/search?q=Caterpillar+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.caterpillar.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 286,
@@ -6662,10 +6865,11 @@
     "Ford"
    ],
    "careers_url": "https://www.careers.ford.com/en/India-jobs",
-   "portal_url": "",
+   "portal_url": "https://www.careers.ford.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 287,
@@ -6682,7 +6886,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 288,
@@ -6700,7 +6905,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 289,
@@ -6715,10 +6921,11 @@
     "UnitedHealth Group"
    ],
    "careers_url": "https://www.google.com/search?q=Optum+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.unitedhealthgroup.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 290,
@@ -6733,10 +6940,11 @@
     "The Cigna Group"
    ],
    "careers_url": "https://www.google.com/search?q=Evernorth+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.thecignagroup.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 291,
@@ -6754,7 +6962,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 292,
@@ -6769,10 +6978,11 @@
     "J&J India"
    ],
    "careers_url": "https://careers.jnj.com/",
-   "portal_url": "",
+   "portal_url": "https://www.careers.jnj.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 293,
@@ -6790,7 +7000,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 294,
@@ -6805,10 +7016,11 @@
     "GSK India"
    ],
    "careers_url": "https://www.gsk.com/en-gb/careers/",
-   "portal_url": "",
+   "portal_url": "https://jobs.gsk.com/gb/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 295,
@@ -6823,10 +7035,11 @@
     "Sanofi India"
    ],
    "careers_url": "https://careers.sanofi.com/",
-   "portal_url": "",
+   "portal_url": "https://jobs.sanofi.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 296,
@@ -6841,10 +7054,11 @@
     "AstraZeneca India"
    ],
    "careers_url": "https://careers.astrazeneca.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.astrazeneca.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 297,
@@ -6858,10 +7072,11 @@
     "Takeda"
    ],
    "careers_url": "https://www.google.com/search?q=Takeda+careers+India",
-   "portal_url": "",
+   "portal_url": "https://jobs.takeda.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 298,
@@ -6879,7 +7094,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 299,
@@ -6895,10 +7111,11 @@
     "Eli Lilly and Company"
    ],
    "careers_url": "https://www.google.com/search?q=Eli+Lilly+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.lilly.com/us/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 300,
@@ -6912,7 +7129,7 @@
     "Novo Nordisk"
    ],
    "careers_url": "https://www.google.com/search?q=Novo+Nordisk+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.novonordisk.com/search/?q=&locationsearch=India",
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
@@ -6929,10 +7146,11 @@
     "Amgen"
    ],
    "careers_url": "https://www.google.com/search?q=Amgen+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.amgen.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 302,
@@ -6949,7 +7167,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 303,
@@ -6966,7 +7185,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 304,
@@ -6980,10 +7200,11 @@
     "Philips"
    ],
    "careers_url": "https://www.google.com/search?q=Philips+careers+India",
-   "portal_url": "",
+   "portal_url": "https://www.careers.philips.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 305,
@@ -7000,7 +7221,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 306,
@@ -7019,7 +7241,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 307,
@@ -7037,7 +7260,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 308,
@@ -7054,7 +7278,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 309,
@@ -7073,7 +7298,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 310,
@@ -7092,7 +7318,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 311,
@@ -7108,10 +7335,12 @@
     "Wipro BFSI"
    ],
    "careers_url": "https://careers.wipro.com/viewalljobs/",
-   "portal_url": "",
+   "portal_url": "https://careers.wipro.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap",
+   "date_order": "mdy"
   },
   {
    "n": 312,
@@ -7130,7 +7359,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 313,
@@ -7145,10 +7375,11 @@
     "Cognizant Technology Solutions"
    ],
    "careers_url": "https://careers.cognizant.com/india-en/",
-   "portal_url": "",
+   "portal_url": "https://careers.cognizant.com/sitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 314,
@@ -7206,7 +7437,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 316,
@@ -7224,7 +7456,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 317,
@@ -7241,7 +7474,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 318,
@@ -7258,7 +7492,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 319,
@@ -7276,7 +7511,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 320,
@@ -7290,10 +7526,11 @@
     "Nagarro"
    ],
    "careers_url": "https://www.nagarro.com/careers",
-   "portal_url": "",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Nagarro1",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
   },
   {
    "n": 321,
@@ -7311,7 +7548,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 322,
@@ -7326,10 +7564,11 @@
     "Sapient"
    ],
    "careers_url": "https://careers.publicissapient.com/",
-   "portal_url": "",
+   "portal_url": "https://careers.publicissapient.com/careersJobDetailSitemap.xml",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "sitemap"
   },
   {
    "n": 323,
@@ -7346,7 +7585,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   },
   {
    "n": 324,
@@ -7360,10 +7600,11 @@
     "NTT DATA"
    ],
    "careers_url": "https://www.google.com/search?q=NTT+DATA+careers+India",
-   "portal_url": "",
+   "portal_url": "https://careers.nttdata.com/global/en",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "portal_type": "phenom"
   },
   {
    "n": 325,
@@ -7380,7 +7621,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "Its careers site refuses automated readers"
   },
   {
    "n": 326,
@@ -7397,7 +7639,8 @@
    "portal_url": "",
    "grade_in_description": false,
    "linkedin_ids": [],
-   "read_careers": false
+   "read_careers": false,
+   "feed_note": "No job list that a program may read was found on its careers site"
   }
  ],
  "extra_boards": [

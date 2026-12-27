@@ -1,6 +1,7 @@
 """Offline tests: no network. Run with `python -m unittest discover -s tests`."""
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -675,6 +676,199 @@ class PlanTests(unittest.TestCase):
         b.publish()
         group, = common.load_json(common.DATA / "status.json")["left_out"]
         self.assertEqual((group["kind"], group["count"], group["with_tool"], group["examples"][0]["title"]), ("General Manager, DGM, AGM", 1, 1, "DGM - MIS"))
+
+
+class FakeSite:
+    """Stands in for portals.Client: answers from a dictionary of address -> text, or a function of the address."""
+    date_order = ""
+
+    def __init__(self, pages, known=()):
+        self.pages, self.asked, self._known = pages, [], set(known)
+
+    def known(self, url):
+        return url in self._known
+
+    def request(self, url, payload=None):
+        self.asked.append(url)
+        text = self.pages(url) if callable(self.pages) else self.pages[url]
+        return types.SimpleNamespace(text=text, json=lambda: json.loads(text))
+
+
+class ReaderTests(unittest.TestCase):
+    TODAY = portals.now_utc().date().isoformat()
+    OLD = (portals.now_utc() - timedelta(days=20)).date().isoformat()
+
+    def read(self, kind, url, site):
+        rows = []
+        _, status = portals.vendor(url, "Acme", site, rows.append, kind=kind)
+        return status, [r for r in rows if not r.get("left_out")], [r for r in rows if r.get("left_out")]
+
+    @staticmethod
+    def posting(title, city, country, day):
+        data = {"@type": "JobPosting", "title": title, "datePosted": day, "description": "SQL and Python. " * 20, "jobLocation": {"address": [{"addressLocality": city, "addressCountry": {"name": country}}]}}
+        return f'<script type="application/ld+json">{json.dumps(data)}</script>'
+
+    def test_phenom_reads_newest_first_and_stops_at_old_jobs(self):
+        def job(n, title, day, country="India"):
+            return {"jobSeqNo": f"J{n}", "title": title, "country": country, "cityStateCountry": f"Pune, {country}", "postedDate": day + "T00:00:00.000+0000", "jobId": n}
+        listing = [job(1, "Vice President, Risk", self.TODAY), job(2, "Data Analyst", self.TODAY), job(3, "Director, Data", self.TODAY, "France"), job(4, "Plant Head", self.TODAY)] + [job(n, "Director, Old", self.OLD) for n in range(5, 40)]
+
+        def answer(url):
+            if "/job/" in url:
+                return 'x phApp.ddo = ' + json.dumps({"jobDetail": {"data": {"job": {"description": "<p>Python</p>"}}}}) + "; phApp.y = 1"
+            at = int(re.search(r"from=(\d+)", url)[1])
+            self.assertNotIn("&s=", url)                  # that parameter switches the sort order off
+            return 'phApp.ddo = ' + json.dumps({"eagerLoadRefineSearch": {"status": 200, "totalHits": len(listing), "data": {"jobs": listing[at: at + 10]}}}) + ";"
+        site = FakeSite(answer)
+        status, rows, left = self.read("phenom", "https://careers.acme.com/global/en", site)
+        self.assertEqual((status, [r["title"] for r in rows], [r["title"] for r in left]), ("recent_postings_complete", ["Vice President, Risk"], ["Plant Head"]))
+        self.assertEqual((rows[0]["description"], rows[0]["location"], len(site.asked)), ("Python", "Pune, India", 3))
+
+    def test_sitemap_opens_only_senior_jobs_that_may_be_in_india(self):
+        root = "https://jobs.acme.com"
+        paths = ["/job/mumbai/vice-president-risk/12/34", "/job/new-york/vice-president-risk/12/35", "/job/pune/analyst/12/36", "/en/about-us/our-story"]
+        pages = {f"{root}/sitemap.xml": "<sitemapindex><loc>https://jobs.acme.com/jobs.xml</loc></sitemapindex>",
+                 f"{root}/jobs.xml": "<urlset>" + "".join(f"<url><loc>{root}{p}</loc></url>" for p in paths) + "</urlset>",
+                 root + paths[0]: self.posting("Vice President, Risk", "Mumbai", "India", self.TODAY)}
+        status, rows, _ = self.read("sitemap", f"{root}/sitemap.xml", FakeSite(pages))
+        self.assertEqual((status, [(r["title"], r["location"]) for r in rows]), ("exhausted_published_feed", [("Vice President, Risk", "Mumbai, India")]))
+
+    def test_sitemap_reads_one_language_and_works_through_a_backlog(self):
+        root = "https://jobs.acme.com"
+        locs = [f"{root}/{lang}/jobs/r-{n}/director-data-{n}/" for lang in ("fr-ca", "india-en", "en") for n in range(5)]
+        pages = {f"{root}/sitemap.xml": "".join(f"<url><loc>{u}</loc><lastmod>2026-12-0{i % 5 + 1}</lastmod></url>" for i, u in enumerate(locs))}
+        pages.update({u: self.posting("Director, Data", "Paris", "France", self.TODAY) for u in locs})
+        with unittest.mock.patch.object(portals, "MAX_NEW_PAGES", 2):
+            site = FakeSite(pages)
+            status, _, _ = self.read("sitemap", f"{root}/sitemap.xml", site)
+            self.assertEqual((status, site.asked[1:]), ("backlog_continues_next_scan", [f"{root}/en/jobs/r-{n}/director-data-{n}/" for n in (4, 3)]))
+            site = FakeSite(pages, known=[u for u in locs if not u.endswith("-0/")])
+            self.assertEqual((self.read("sitemap", f"{root}/sitemap.xml", site)[0], len(site.asked)), ("exhausted_published_feed", 2))
+
+    def test_sitemap_passes_over_a_few_broken_pages(self):
+        root = "https://jobs.acme.com"
+        locs = [f"{root}/job/mumbai/director-data/1/{n}" for n in range(9)]
+
+        def answer(broken, code):
+            def respond(url):
+                if url.endswith("sitemap.xml"):
+                    return "".join(f"<url><loc>{u}</loc></url>" for u in locs)
+                if locs.index(url) < broken:
+                    raise portals.requests.HTTPError(response=types.SimpleNamespace(status_code=code))
+                return self.posting("Director, Data", "Mumbai", "India", self.TODAY)
+            return respond
+        for broken, code, expected in ((2, 500, ("2 job pages failed", 7)), (2, 404, ("exhausted_published_feed", 7))):
+            status, rows, _ = self.read("sitemap", f"{root}/sitemap.xml", FakeSite(answer(broken, code)))
+            self.assertEqual((status, len(rows)), expected)
+        for broken, code in ((6, 500), (1, 403)):
+            self.assertRaises(portals.requests.HTTPError, self.read, "sitemap", f"{root}/sitemap.xml", FakeSite(answer(broken, code)))
+
+    def test_page_without_structured_data(self):
+        page = '<h1>Director - Credit</h1><b>Job Location:</b><i>Mumbai, IND</i><b>Posting Start Date:</b><i>10/12/2026</i><main>' + "Uses SQL daily. " * 30 + "</main>"
+        site, rows = FakeSite({"https://a.com/job/1": page}), []
+        site.date_order = "dmy"
+        portals.read_page("https://a.com/job/1", "Acme", site, rows)
+        self.assertEqual([rows[0][k] for k in ("title", "location", "date_posted")], ["Director - Credit", "Mumbai, IND", "2026-12-10"])
+        self.assertIn("SQL", rows[0]["description"])
+        self.assertEqual([portals.day_from(x, o) for x, o in (("12/27/26", "mdy"), ("27/12/2026", "dmy"), ("10/12/2026", ""), ("soon", "dmy"))], ["2026-12-27", "2026-12-27", "", ""])
+
+    def test_avature_follows_pages(self):
+        base = "https://careers.acme.com/en/careers/SearchJobs/India"
+        card = '<article class="article--result"><a href="https://careers.acme.com/en/careers/JobDetail?jobId={}">{}</a><p>{}</p></article>'
+        pages = {base: card.format(1, "Associate Director, Data", "Gurugram Office") + card.format(2, "Director, Data", "London") + f'<a href="{base}/?jobOffset=2">2</a>', f"{base}/?jobOffset=2": card.format(3, "Analyst", "Pune"),
+                 "https://careers.acme.com/en/careers/JobDetail?jobId=1": '<h1>Join us</h1><div class="article__content">' + "Tableau. " * 40 + "</div>"}
+        status, rows, _ = self.read("avature", base, FakeSite(pages))
+        self.assertEqual((status, [(r["title"], r["location"]) for r in rows]), ("exhausted_published_feed", [("Associate Director, Data", "Gurugram Office")]))
+
+    def test_smartrecruiters_keeps_india(self):
+        def job(n, title, country, day):
+            return {"name": title, "releasedDate": day + "T09:15:00.000Z", "location": {"country": country}, "shortLocation": "Pune, India", "applyUrl": f"https://jobs.smartrecruiters.com/Acme/{n}?x=1"}
+        found = {"totalFound": 3, "content": [job(1, "Director, Data", "in", self.TODAY), job(2, "Director, Data", "fr", self.TODAY), job(3, "Director, Data", "in", self.OLD)]}
+        site = FakeSite(lambda url: json.dumps(found) if "/sr-jobs/search" in url else self.posting("Director, Data", "Pune", "India", self.OLD))
+        status, rows, _ = self.read("smartrecruiters", "https://jobs.smartrecruiters.com/?company=Acme", site)
+        self.assertEqual((status, [r["job_url"] for r in rows], rows[0]["date_posted"][:10]), ("exhausted_published_feed", ["https://jobs.smartrecruiters.com/Acme/1"], self.TODAY))
+
+    def test_peoplestrong_reads_one_unit_of_a_group(self):
+        def job(n, title, unit):
+            return {"jobTitle": title, "jobPostedDate": self.TODAY, "locationHierarchyComplete": "India>West>Mumbai", "organizationUnitComplete": unit, "jobDetailUrl": f"https://acme.peoplestrong.com/job/detail/A{n}", "jobCode": f"A/{n}"}
+        found = {"totalRecords": 3, "response": [job(1, "Vice President, Risk", "Financial Services>Risk"), job(2, "Vice President, Kilns", "Cement"), job(3, "Clerk", "Financial Services")]}
+        site = FakeSite(lambda url: json.dumps({"response": {"jobDescription": "<p>SAS</p>"}} if "/cp/job/A1/" in url else found))
+        status, rows, _ = self.read("peoplestrong", "https://acme.peoplestrong.com/job/joblist?unit=Financial+Services", site)
+        self.assertEqual((status, [(r["title"], r["description"], r["location"]) for r in rows]), ("exhausted_published_feed", [("Vice President, Risk", "SAS", "Mumbai, West, India")]))
+
+    def test_deutsche_bank(self):
+        item = {"MatchedObjectDescriptor": {"PositionID": "77", "PositionTitle": "Risk Lead, AVP", "PositionLocation": [{"CityName": "Pune"}], "PublicationStartDate": self.TODAY}}
+        site = FakeSite(lambda url: json.dumps({"html": "<b>Python</b>"} if "jobhtml" in url else {"SearchResult": {"SearchResultCountAll": 1, "SearchResultItems": [item]}}))
+        status, rows, _ = self.read("deutsche", "https://careers.db.com/", site)
+        self.assertEqual((status, rows[0]["location"], rows[0]["description"]), ("exhausted_published_feed", "Pune, India", "Python"))
+        self.assertIn("77", common.norm_url(rows[0]["job_url"]))      # the part after # is dropped, so the number must also stand before it
+
+    def client(self, answers, **kw):
+        """A real Client whose session answers from {address: (status, text, headers)}."""
+        c = portals.Client(["https://a.com", "https://b.com"], portals.time.monotonic() + 600, **kw)
+        asked = []
+
+        def respond(method, url, **_):
+            asked.append(url)
+            status, text, headers = answers.get(url, (404, "", {}))
+            r = portals.requests.Response()
+            r.status_code, r._content, r.url = status, text.encode(), url
+            r.headers.update(headers)
+            return r
+        c.session.request, c.allowed = respond, lambda url: portals.urlparse(url).hostname
+        return c, asked
+
+    def test_robots_answers(self):
+        with unittest.mock.patch("time.sleep"):
+            c, _ = self.client({"https://a.com/robots.txt": (301, "", {"Location": "https://b.com/robots.txt"}), "https://b.com/robots.txt": (200, "User-agent: *\nDisallow: /x", {}), "https://a.com/y": (200, "ok", {}),
+                                "https://api.ashbyhq.com/robots.txt": (401, "Unauthorized", {}), "https://api.ashbyhq.com/posting-api/job-board/z": (200, "{}", {}), "https://c.com/robots.txt": (401, "", {})})
+            self.assertEqual(c.request("https://a.com/y").text, "ok")
+            self.assertRaises(PermissionError, c.request, "https://a.com/x")
+            self.assertEqual(c.request("https://api.ashbyhq.com/posting-api/job-board/z").status_code, 200)
+            self.assertRaises(PermissionError, c.request, "https://c.com/jobs")
+
+    def test_a_vendor_that_refuses_everyone_is_not_asked_again_and_again(self):
+        hosts = [f"t{n}.wd1.myworkdayjobs.com" for n in range(6)]
+        with unittest.mock.patch("time.sleep"):
+            c, asked = self.client({f"https://{h}/robots.txt": (429, "", {}) for h in hosts})
+            for h in hosts:
+                self.assertRaises(portals.RateLimited, c.request, f"https://{h}/jobs")
+        self.assertEqual([sum(h in u for u in asked) for h in hosts], [3, 3, 3, 1, 1, 1])
+
+    def test_employers_of_one_vendor_take_turns_and_shared_sites_are_split(self):
+        site = "https://{}.wd1.myworkdayjobs.com/Jobs"
+        employers = [{"id": x, "name": x, "portal_url": site.format(x), **extra} for x, extra in (("a", {}), ("b", {"title_has": "Wyman"}), ("c", {"title_lacks": "Wyman"}))]
+        order = []
+
+        def read(entry, client, emit):
+            order.append(entry["id"])
+            emit({"title": "Oliver Wyman - Director", "job_url": "x"})
+            emit({"title": "Director", "job_url": "y"})
+            return {"state": "ok", "returned": 2}
+        with unittest.mock.patch.object(portals, "read_employer", read):
+            rows, _ = portals.scan(employers, 1, lambda u: False, log=lambda *a, **k: None, last_read={"a": "2026-12-27", "b": "2026-12-20"})
+        self.assertEqual(order, ["c", "b", "a"])
+        self.assertEqual([(r["employer_id"], r["job_url"]) for r in rows], [("c", "y"), ("b", "x"), ("a", "x"), ("a", "y")])
+
+    def test_an_empty_failed_feed_is_a_gap(self):
+        entry = {"id": "a", "name": "A", "portal_url": "https://a.com/sitemap.xml", "portal_type": "sitemap"}
+        site = FakeSite({"https://a.com/sitemap.xml": "<html>moved</html>"})
+        site.guard = lambda: None
+        self.assertEqual(portals.read_employer(entry, site, print)["state"], "error")
+
+    def test_a_job_abroad_is_opened_once(self):
+        for kind, remembered in (("sitemap", ["https://a.com/job/1"]), ("greenhouse", [])):      # only site maps hide the place until the page is opened
+            s = scan()
+            row = {"job_url": "https://a.com/job/1", "title": "Director, Data", "location": "Paris, France", "employer_id": EMPLOYERS["employers"][0]["id"], "seen_at": s.started}
+            with unittest.mock.patch.object(portals, "scan", lambda *a, **k: ([row], {})), unittest.mock.patch.object(portals, "system", lambda e: kind):
+                s.run_portals(1)
+            self.assertEqual((s.observations, list(s.archive["checked"])), ([], remembered))
+
+    def test_every_employer_has_a_feed_or_a_reason(self):
+        for e in EMPLOYERS["employers"]:
+            self.assertNotEqual(bool(e["portal_url"] or e["read_careers"]), bool(e.get("feed_note")), e["name"])
+            self.assertIn(e.get("portal_type", "phenom"), portals.READERS)
+            self.assertIn(portals.system(e), pipeline.PLATFORM_OF)
 
 
 class SiteTests(unittest.TestCase):

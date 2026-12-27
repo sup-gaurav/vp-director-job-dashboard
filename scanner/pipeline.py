@@ -27,7 +27,8 @@ from .scoring import Scorer
 
 ARCHIVE = STATE / "archive.json"
 PRECISION = {"hour": 3, "day": 2, "coarse": 1, None: -1}
-PLATFORM_OF = {"workday": "workday", "oracle": "oracle", "greenhouse": "greenhouse", "lever": "lever", "ashby": "ashby", "successfactors": "career_site", "own_site": "career_site"}
+PLATFORM_OF = {"workday": "workday", "oracle": "oracle", "greenhouse": "greenhouse", "lever": "lever", "ashby": "ashby", "successfactors": "career_site", "own_site": "career_site",
+               "phenom": "career_site", "sitemap": "career_site", "avature": "career_site", "amazon": "career_site", "peoplestrong": "career_site", "deutsche": "career_site", "smartrecruiters": "smartrecruiters"}
 MIN_DESCRIPTION = 200
 
 
@@ -38,7 +39,7 @@ class Scan:
         self.scoring = load_json(CONFIG / "scoring.json")
         self.search = load_json(CONFIG / "search.json")
         self.scorer = Scorer(self.scoring, self.employers)
-        self.archive = {"jobs": {}, "learned": {}, "searches": {}, "checked": {}, "left_out": {}, "history": [], **(load_json(ARCHIVE, {}) or {})}
+        self.archive = {"jobs": {}, "learned": {}, "searches": {}, "sites": {}, "checked": {}, "left_out": {}, "history": [], **(load_json(ARCHIVE, {}) or {})}
         loc = self.scoring["location"]
         self.places = [norm(p) for p in [*loc["primary"]["cities"], *loc["secondary"]["cities"], "gurugram", "gurgaon", "noida", "bangalore", "delhi", "ahmedabad", *loc["state_only"]["states"]]]
         self.by_id = {e["id"]: e for e in self.employers["employers"] + self.employers["extra_boards"]}
@@ -191,7 +192,7 @@ class Scan:
         employers = self.employers["employers"] + self.employers["extra_boards"]
         if self.args.max_queries:
             employers = [e for e in employers if e.get("portal_url")][: self.args.max_queries]
-        rows, self.portal_status = portals.scan(employers, minutes, lambda url: norm_url(url) in urls)
+        rows, self.portal_status = portals.scan(employers, minutes, lambda url: norm_url(url) in urls, last_read=self.archive["sites"])
         for row in rows:
             seen_at, emp = row.pop("seen_at"), self.by_id[row["employer_id"]]
             place = str(row.get("location") or "")
@@ -200,6 +201,8 @@ class Scan:
                 row.update(company=emp["name"], job_id=row.get("requisition_id") or stable_id(row["url"]), location=place if rules.in_india(place) or not place else place)
                 if place and not self.scorer.locate(place)["india"]:
                     self.funnel["observations"] = self.funnel.get("observations", 0) + 1
+                    if portals.system(emp) == "sitemap":
+                        self.archive["checked"][row["url"]] = iso(self.started)      # had to be opened to learn that it is abroad
                     continue
                 if row.pop("left_out", False):          # a results page gave the title only
                     self.note_left_out(row["title"], row["company"], row["url"])
@@ -507,7 +510,7 @@ class Scan:
         learned, terms, employers = self.archive["learned"], self.search["linkedin"]["company_terms"], []
         for emp in self.employers["employers"]:
             ids = [h["id"] for h in learned.get(emp["id"], {}).get("linkedin_ids") or emp["linkedin_ids"]]
-            employers.append({**{k: emp[k] for k in ("n", "id", "name", "category", "tier", "focus", "query", "careers_url", "portal_url")}, "system": portals.system(emp) if emp["portal_url"] or emp["read_careers"] else None,
+            employers.append({**{k: emp[k] for k in ("n", "id", "name", "category", "tier", "focus", "query", "careers_url", "portal_url")}, "feed_note": emp.get("feed_note"), "system": portals.system(emp) if emp["portal_url"] or emp["read_careers"] else None,
                               "linkedin_ids": ids, "searched_at": learned.get(emp["id"], {}).get("searched_at"), "linkedin_keywords": linkedin.or_terms(terms) if ids else linkedin.company_keywords(emp["query"], terms)})
         return {"categories": self.employers["categories"], "tiers": self.employers["tiers"], "employers": employers, "extra_boards": self.employers["extra_boards"],
                 "scoring": self.scoring, "search": self.search, "tools": [label for label, _ in rules.TOOLS], "levels": [label for label, _ in rules.LEVELS]}
@@ -596,6 +599,9 @@ class Scan:
                                 "vp_director_listings": sum(q.get("senior") or 0 for q in qs)})
         self.phases.sort(key=lambda p: p["id"])
         plan.remember(self.archive, self.queries, self.started)
+        self.archive["sites"].update({k: iso(self.started) for k, p in self.portal_status.items() if p["state"] in ("ok", "partial")})
+        for key, p in self.portal_status.items():
+            p["last_read"] = self.archive["sites"].get(key)
 
         p = self.phase(6, "Merging, descriptions and ranking")
         self.merge()

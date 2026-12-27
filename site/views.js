@@ -230,11 +230,11 @@ function viewEmployers() {
   const counts = {};
   rows.forEach(({j, L}) => { if (j.employer_id) { const c = counts[j.employer_id] ||= [0, 0]; if (L.age <= w.primary_hours) c[0]++; if (L.age <= w.secondary_hours) c[1]++; } });
   const portal = e => {
-    if (!e.system) return '<span class="tag" title="No public job feed; searched on LinkedIn and Indeed instead">No feed</span>';
+    if (!e.system) return `<span class="tag">LinkedIn and Indeed only</span><div class="sub" style="font-size:12px">${esc(e.feed_note || 'No public job feed found')}</div>`;
     const a = sites[e.id];
     if (!a) return `<span class="tag">${esc(pname(e.system))} · pending</span>`;
     const read = a.state === 'ok' || a.state === 'partial';
-    return `<span class="tag ${a.state === 'ok' ? 'good' : 'warn'}" title="${esc(pname(e.system) + (a.error ? ': ' + a.error : ''))}">${ico(a.state === 'ok' ? 'check' : 'alert')}${read ? plural(a.returned, 'listing') + ' read' : a.state === 'blocked' ? 'Refused' : 'No answer'}</span>`;
+    return `<span class="tag ${a.state === 'ok' ? 'good' : 'warn'}" title="${esc(pname(e.system) + (a.error ? ': ' + a.error : ''))}">${ico(a.state === 'ok' ? 'check' : 'alert')}${read ? plural(a.returned, 'listing') + ' read' : a.state === 'blocked' ? 'Refused' : 'No answer'}</span>${read ? '' : `<div class="sub" style="font-size:12px">${a.last_read ? 'Last read ' + esc(rel(a.last_read)) : 'Not read yet'}; also searched on LinkedIn</div>`}`;
   };
   let body = '', total = 0;
   for (const [cat, name] of Object.entries(S.cfg.categories)) {
@@ -251,7 +251,7 @@ function viewEmployers() {
     <div class="head"><h2 class="h2">Target employer universe</h2><span class="sub">${total} of ${S.cfg.employers.length} employers across ${Object.keys(S.cfg.categories).length} categories</span></div>
     <div class="filters"><div class="chips" role="group" aria-label="Category"><button class="chip" aria-pressed="${!f.category}" data-ecat="">All</button>${Object.entries(S.cfg.categories).map(([k, v]) => `<button class="chip" aria-pressed="${f.category === k}" data-ecat="${k}" data-testid="filter-ecat-${k}" title="${esc(v)}">${k}</button>`).join('')}</div>
       <div class="grow"><label class="sr" for="eq">Search employers</label><input type="search" id="eq" placeholder="Search employers" value="${esc(f.q)}"></div>
-      <label class="check"><input type="checkbox" data-et="hiring" data-testid="toggle-hiring"${f.hiring ? ' checked' : ''}>With roles in ${w.secondary_hours}h</label><label class="check"><input type="checkbox" data-et="feed"${f.feed ? ' checked' : ''}>With a job feed</label></div>
+      <label class="check"><input type="checkbox" data-et="hiring" data-testid="toggle-hiring"${f.hiring ? ' checked' : ''}>With roles in ${w.secondary_hours}h</label><label class="check"><input type="checkbox" data-et="feed"${f.feed ? ' checked' : ''}>Career site read directly</label></div>
     <div class="tablewrap"><table data-testid="table-employers"><thead><tr><th class="num">#</th><th>Employer</th><th>Tier</th><th class="num">${w.primary_hours}h</th><th class="num">${w.secondary_hours}h</th><th>Career portal</th><th>Open a fresh search</th></tr></thead><tbody>${body || '<tr><td colspan="7" class="empty">No employers match.</td></tr>'}</tbody></table></div>
   </section>`;
 }
@@ -299,7 +299,7 @@ function viewCoverage() {
     ${st.left_out ? `<details class="fold" data-testid="fold-left-out"><summary>Senior-sounding titles left out <span>${st.left_out.reduce((n, g) => n + g.count, 0)} in the last ${w.retain_days} days</span></summary>
       <p class="sub" style="padding:0 var(--s4)">These did not count as VP or Director level, so they are not in the shortlist. If a kind belongs there, the rule is in scanner/rules.py.</p>
       <div class="tablewrap"><table><thead><tr><th>Kind</th><th class="num">Titles</th><th class="num">Known to name a tool</th><th>Examples</th></tr></thead><tbody>${st.left_out.map(g => `<tr><td><b>${esc(g.kind)}</b></td><td class="num">${g.count}</td><td class="num">${g.with_tool}</td><td>${g.examples.map(x => `<div>${ext(x.url, esc(x.title), 'linkish')} <span class="sub">${esc(x.company)}${x.tools?.length ? ' · ' + esc(x.tools.slice(0, 3).join(', ')) : ''}</span></div>`).join('')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">None so far.</td></tr>'}</tbody></table></div></details>` : ''}
-    <details class="fold" data-testid="fold-portals"><summary>Career portals <span>${po.ok ?? 0} of ${po.configured ?? 0} answered</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Listings read</th><th>Detail</th></tr></thead><tbody>${sites.map(([, a]) => `<tr><td><b>${esc(a.name)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.returned ?? 0}</td><td class="sub">${esc(a.error || '')}</td></tr>`).join('')}</tbody></table></div></details>
+    <details class="fold" data-testid="fold-portals"><summary>Career portals <span>${po.ok ?? 0} of ${po.configured ?? 0} answered</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Listings read</th><th>Detail</th></tr></thead><tbody>${sites.map(([, a]) => `<tr><td><b>${esc(a.name)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.returned ?? 0}</td><td class="sub">${esc([a.error, a.state !== 'ok' && a.last_read ? 'last read ' + rel(a.last_read) : ''].filter(Boolean).join('; '))}</td></tr>`).join('')}</tbody></table></div></details>
   </section>`;
 }
 
@@ -327,7 +327,7 @@ function viewLogic() {
       <li><b>Search order.</b> Searches left unanswered in the last scan go first, then the ones that find the most new roles per request.</li>
       <li><b>Indeed.</b> ${se.indeed.queries.length} searches over the last ${win.secondary_hours} hours, with full descriptions.</li>
       <li><b>Naukri.com.</b> One probe per scan. Naukri requires an interactive check, so its searches open from the Search launcher instead.</li>
-      <li><b>Career portals.</b> Public job feeds on Workday, Oracle, SuccessFactors, Greenhouse, Lever and Ashby, for employers that have one. Sites that refuse automated reading are left alone and listed as gaps.</li>
+      <li><b>Career portals.</b> ${S.cfg.employers.filter(e => e.system).length} of ${S.cfg.employers.length} employers are read directly, through their own job search, their site map, or systems such as Oracle, SuccessFactors, Phenom and Greenhouse. The rest are searched on LinkedIn and Indeed. Sites that refuse automated reading are left alone and listed as gaps. Workday answers only a few employers per scan, so those take turns.</li>
       <li><b>Merging and reading.</b> The same role on several sites, or in several cities, becomes one entry. Titles that name only a grade, such as “Vice President”, are joined only when their descriptions match. LinkedIn job pages are opened to check the tools, applicants and apply link.</li>
       <li><b>Scoring and digest.</b> Every role is scored, the top 10 go into a daily digest, and this page is republished.</li>
     </ol>

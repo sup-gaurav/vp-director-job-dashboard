@@ -201,6 +201,20 @@ def in_india(location) -> bool:
     return not _ABROAD.search(location) and bool(_CODE.search(location) or _CITY.search(location))
 
 
+_FOREIGN = re.compile(r"\b(?:abroad|usa?|united states|canada|uk|united kingdom|england|scotland|ireland|germany|france|spain|portugal|italy|netherlands|belgium|switzerland|austria|"
+                      r"poland|czech\w*|hungary|romania|bulgaria|sweden|norway|denmark|finland|turkey|israel|uae|dubai|abu dhabi|saudi|qatar|egypt|south africa|nigeria|kenya|china|hong kong|"
+                      r"taiwan|japan|korea|singapore|malaysia|philippines|manila|indonesia|thailand|vietnam|australia|new zealand|brazil|mexico|argentina|chile|colombia|costa rica|"
+                      r"new york|new jersey|texas|california|florida|illinois|chicago|boston|massachusetts|atlanta|charlotte|dallas|houston|austin|seattle|denver|phoenix|san francisco|"
+                      r"los angeles|philadelphia|pennsylvania|ohio|michigan|minnesota|minneapolis|virginia|maryland|london|edinburgh|glasgow|manchester|dublin|paris|berlin|munich|frankfurt|"
+                      r"madrid|barcelona|lisbon|milan|rome|amsterdam|brussels|zurich|geneva|warsaw|krakow|prague|budapest|bucharest|toronto|montreal|vancouver|sydney|melbourne|tokyo|"
+                      r"shanghai|beijing|shenzhen|seoul|taipei|bangkok|jakarta|sao paulo)\b", re.I)
+
+
+def abroad(words) -> bool:
+    """True when a job address names a place outside India. Only used to decide which pages are worth opening."""
+    return not in_india(words) and bool(_FOREIGN.search(str(words or "")))
+
+
 def work_mode(text) -> str:
     text = str(text or "")
     if re.search(r"\bhybrid\b", text, re.I):
