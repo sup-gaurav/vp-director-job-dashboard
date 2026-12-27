@@ -530,6 +530,62 @@ def run_batch_7(page, url, results):
     check_clean(page, "batch7-desktop")
 
 
+def run_batch_8(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+
+    # #36 Multi-Format Export Hub
+    page.click('[data-testid="button-export-hub"]')
+    page.wait_for_selector('[data-testid="export-hub"]')
+    has_opts = page.locator('[data-testid="export-format"] option').count() == 4
+    page.click('[data-testid="button-close-modal"]')
+    ok(36, "Multi-Format Export Hub", has_opts, f"(formats=4:{has_opts})")
+
+    # #37 Calendar .ics Export
+    ics_txt = page.evaluate("""() => {
+        const id = filtered()[0].j.id;
+        setTrackField(id, 'follow', today());
+        return VP.data.buildICS([id]);
+    }""")
+    ok(37, "Calendar .ics Export", "BEGIN:VCALENDAR" in ics_txt and "BEGIN:VEVENT" in ics_txt and "VALARM" in ics_txt, f"(len={len(ics_txt)})")
+
+    # #38 Interactive Daily Briefing / Digest Viewer
+    page.click('[data-testid="button-digest"]')
+    page.wait_for_selector('[data-testid="digest-live"]')
+    dig_txt = page.locator('[data-testid="digest-live"]').inner_text()
+    page.click('[data-testid="button-close-modal"]')
+    ok(38, "Daily Executive Briefing", "top 5 open picks" in dig_txt.lower(), "(liveBriefingRendered=True)")
+
+    # #39 Smart Backup Diff, Selective Restore & Conflict Resolver
+    page.evaluate("() => { const id = filtered()[0].j.id; markMany([id], 'saved'); }")
+    ext_bkp = page.evaluate("() => JSON.parse(VP.data.buildExtendedBackup())")
+    has_ext = ext_bkp.get("kind") == "vpdir-backup" and "ext_meta" in ext_bkp and "watchlist" in ext_bkp
+    page.evaluate("() => go('tracker')")
+    page.click('[data-testid="button-restore-diff"]')
+    page.wait_for_selector('[data-testid="restore-diff-modal"]')
+    page.click('[data-testid="button-close-modal"]')
+    ok(39, "Extended Backup & Smart Restore", has_ext, f"(hasExtendedFields={has_ext})")
+
+    # #40 Import External Roles (Manual Job Entry)
+    page.click('[data-testid="tab-shortlist"]')
+    before_add = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    page.click('[data-testid="button-add-job"]')
+    page.wait_for_selector('[data-testid="manual-job-form"]')
+    page.fill('#manual-job-form [name="title"]', 'VP - Strategic Analytics (Manual)')
+    page.fill('#manual-job-form [name="company"]', 'JPMorgan Chase')
+    page.locator('#manual-job-form [value="Python"]').check()
+    page.click('[data-testid="manual-job-submit"]')
+    page.wait_for_timeout(150)
+    after_add = int(page.locator('[data-testid="text-count"]').inner_text().split()[0])
+    manual_badge = page.locator('.tag.custom-job').count() >= 1
+    ok(40, "Manual External Role Import", after_add == before_add + 1 and manual_badge, f"({before_add}->{after_add}, badge={manual_badge})")
+
+    check_clean(page, "batch8-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -556,7 +612,7 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7), (8, run_batch_8)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue

@@ -177,6 +177,7 @@ async function restore(file) {
     saveMarks(); syncMarks({save: true});
     if (d.profile) { S.profile = d.profile; store.set('profile', S.profile); }
     if (Array.isArray(d.views)) { S.views = d.views.filter(v => typeof v.name === 'string' && typeof v.q === 'string'); store.set('views', S.views); }
+    window.VP?.data?.applyExtendedFields?.(d);
     render(); toast(`${plural(Object.keys(clean).length, 'tracked role')} restored.`);
   } catch (e) { toast('That file is not a backup from this dashboard.'); }
 }
@@ -240,7 +241,7 @@ document.addEventListener('click', async e => {
     case 'save-view': { const name = (prompt('Name this view', '') || '').trim().slice(0, 40); if (name) { S.views.push({name, q: encodeView()}); store.set('views', S.views); render(); toast(`View “${name}” saved.`); } return; }
     case 'copy-view': return copy(`${location.origin}${location.pathname}#shortlist?${encodeView()}`, 'Link to this view copied.');
     case 'csv': return csv();
-    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, mark_fps: S.fps, profile: S.profile, views: S.views}, null, 1));
+    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', window.VP?.data ? VP.data.buildExtendedBackup() : JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, mark_fps: S.fps, profile: S.profile, views: S.views}, null, 1));
     case 'restore': return $('#restore-file').click();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();
