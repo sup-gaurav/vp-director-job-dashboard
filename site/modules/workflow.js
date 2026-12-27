@@ -279,6 +279,7 @@
       <div class="links" style="margin-bottom:12px">
         <button type="button" class="btn sm" data-wf-act="copy-compare-md" data-testid="button-copy-compare-md">${ico('copy')} Copy Markdown</button>
         <button type="button" class="btn sm" data-wf-act="open-compare-links">${ico('out')} Open all apply links</button>
+        <button type="button" class="btn sm" onclick="window.print()" data-testid="button-print-compare">${ico('printer')} Print</button>
         ${sharedTools.length ? `<span class="sub" style="margin-left:auto">Shared tools: <b>${esc(sharedTools.join(', '))}</b></span>` : ''}
       </div>
       <div class="tablewrap"><table class="compare"><tbody>

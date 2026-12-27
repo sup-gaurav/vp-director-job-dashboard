@@ -143,6 +143,8 @@
       </div>
       <div class="links" style="margin-top:16px">
         <button type="button" class="btn sm" data-ux-act="reset-cols">Reset defaults</button>
+        <button type="button" class="btn sm" data-ux-act="mark-visible-viewed" data-testid="button-mark-visible-viewed">Mark visible as viewed</button>
+        <button type="button" class="btn sm ghost" data-ux-act="clear-viewed" data-testid="button-clear-viewed">Clear viewed history</button>
       </div>
     `);
   }
@@ -340,6 +342,7 @@
   }
 
   function openPalette() {
+    st().setPref('paletteOpened', true);
     const dlg = ensurePaletteDialog();
     _cmdIdx = 0;
     _cmdItems = buildPaletteItems('');
@@ -354,11 +357,13 @@
     openModal('Workspace tools', 'Secondary workflows and utilities — keeping the main toolbar uncluttered.', `
       <div class="tools-grid" data-testid="tools-menu-grid">
         ${tile('Command palette', 'Quick jump (Ctrl+K)', 'search', 'palette')}
+        ${tile('Workspace preferences', 'Defaults, contrast & fonts', 'sliders', 'preferences')}
         ${tile('Recently viewed', `${st().ext.recent.length} roles in history`, 'clock', 'recents')}
         ${tile('Columns & density', 'Customize table display', 'columns', 'view-options')}
         ${tile('Action history', `${_undoStack.length} undo · ${_redoStack.length} redo`, 'undo', 'history')}
         ${tile('Manage saved views', `${S.views.length} saved views`, 'pin', 'manage-views')}
         ${tile('Search syntax', 'Boolean, fields & regex', 'help', 'search-help')}
+        ${tile('Quick-Start guide', 'Show onboarding checklist', 'check', 'show-tour')}
         ${window.VP?.workflow ? tile('Rapid Triage mode', 'Keyboard-first review', 'zap', 'triage') : ''}
         ${window.VP?.workflow ? tile('Muted companies', `${st().ext.blocklist.length} muted`, 'eyeOff', 'muted') : ''}
         ${window.VP?.analytics ? tile('What-If simulator', 'Test custom score weights', 'sliders', 'simulator') : ''}
@@ -371,6 +376,148 @@
         ${window.VP?.data ? tile('Transfer code', 'Compact sync copy/paste', 'copy', 'transfer') : ''}
       </div>
     `, true);
+  }
+
+  /* ---------------------------------------------------------------- #46 Desktop Split-Pane Live Preview */
+  const splitActive = () => !!st().getPref('splitPane', false) && window.innerWidth > 1100;
+
+  function renderSplitPreview(rows) {
+    if (!rows.length) return '';
+    let id = st().ext.previewId;
+    if (!id || !rows.some(r => r.j.id === id)) id = rows[0].j.id;
+    st().ext.previewId = id;
+    const j = S.jobs.find(x => x.id === id);
+    if (!j) return '';
+    const L = live(j), t = S.track[id] || {};
+    return `<aside class="split-preview" data-testid="split-preview" aria-label="Live role preview">
+      <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)} · ${esc(cityList(j).join(', '))}</div></div></div>
+      <div class="tags">${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}${window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(id) : ''}</div>
+      <div class="links">
+        ${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary')}
+        <button type="button" class="btn sm" data-open-full-drawer="${esc(id)}" data-testid="split-expand-drawer">Full drawer</button>
+        <button type="button" class="btn sm ghost" onclick="window.print()">${ico('printer')} Print</button>
+      </div>
+      <div class="row" style="display:flex;gap:8px;align-items:center">${markSel(id, j.title)}${j.applicants_text ? `<span class="sub">${esc(j.applicants_text)}</span>` : ''}</div>
+      ${j.evidence?.length ? `<div><h3 class="h3">Tool evidence</h3>${j.evidence.slice(0, 2).map(q => `<p class="quote">${esc(q.text)}</p>`).join('')}</div>` : ''}
+      ${j.excerpt ? `<div><h3 class="h3">Excerpt</h3><p class="excerpt">${esc(j.excerpt.slice(0, 500))}${j.excerpt.length > 500 ? '…' : ''}</p></div>` : ''}
+      ${t.note ? `<div><h3 class="h3">Your note</h3><p class="sub">${esc(t.note)}</p></div>` : ''}
+    </aside>`;
+  }
+
+  /* ---------------------------------------------------------------- #47 Viewed-Role Tracking */
+  function markViewed(id) {
+    if (!id) return;
+    st().ext.viewed[id] = Date.now();
+    st().saveExt('viewed');
+  }
+
+  /* ---------------------------------------------------------------- #48 Sticky Mobile Bottom Action Bar */
+  function ensureMobileBar() {
+    if ($('#mobile-bar')) return;
+    const nav = document.createElement('nav');
+    nav.id = 'mobile-bar';
+    nav.className = 'mobile-bar';
+    nav.dataset.testid = 'mobile-bar';
+    nav.setAttribute('aria-label', 'Quick mobile actions');
+    nav.innerHTML = `
+      <button type="button" data-mob="search">${ico('search')}<span>Search</span></button>
+      <button type="button" data-mob="filters">${ico('sliders')}<span>Filters</span></button>
+      <button type="button" data-mob="triage">${ico('zap')}<span>Triage</span></button>
+      <button type="button" data-mob="tracker">${ico('star')}<span>Tracker</span></button>
+      <button type="button" data-mob="palette">${ico('keys')}<span>⌘K</span></button>`;
+    document.body.appendChild(nav);
+  }
+
+  /* ---------------------------------------------------------------- #49 Quick-Start Checklist & Smart Empty State */
+  function renderQuickStart() {
+    if (st().getPref('tourDismissed', false)) return '';
+    const steps = [
+      ['profile', 'Set profile', !!S.profile, () => openProfile()],
+      ['view', 'Save a view', (S.views || []).length > 0, () => VP.search?.openViewManager()],
+      ['track', 'Track a role', Object.values(S.track).some(t => t.s && t.s !== 'skip'), () => $('#roles')?.scrollIntoView()],
+      ['watch', 'Watch employer', st().ext.watchlist.length > 0, () => go('employers')],
+      ['palette', 'Try ⌘K palette', !!st().getPref('paletteOpened', false), () => openPalette()],
+    ];
+    const done = steps.filter(s => s[2]).length;
+    if (done === steps.length) return '';
+    return `<div class="quickstart" data-testid="quickstart-bar" role="region" aria-label="Quick-start checklist">
+      <span class="sub" style="font-weight:700">Quick start (${done}/${steps.length})</span>
+      <div class="qs-steps">${steps.map(([k, l, ok]) => `<button type="button" class="qs-step${ok ? ' done' : ''}" data-qs-step="${k}">${ok ? '✓ ' : ''}${esc(l)}</button>`).join('')}</div>
+      <button type="button" class="btn ghost icon" style="width:28px;height:28px;min-height:28px" data-ux-act="dismiss-tour" data-testid="dismiss-quickstart" aria-label="Dismiss quick start">${ico('x')}</button>
+    </div>`;
+  }
+
+  function renderSmartEmpty() {
+    const f = S.f;
+    const suggestions = [];
+    const testRelax = (label, patch, rmSpec) => {
+      const alt = {...f, ...patch};
+      const n = filtered(alt).length;
+      if (n > 0) suggestions.push({label, count: n, rmSpec});
+    };
+    if (f.window && f.window < 72) testRelax('Widen to 72h', {window: 72}, 'setwin:72');
+    if (f.window) testRelax('Show All dates', {window: 0}, 'setwin:0');
+    if (f.q?.trim()) testRelax('Clear search', {q: ''}, 'text:q');
+    if (f.city) testRelax(`Clear city (${f.city})`, {city: ''}, 'text:city');
+    if (f.category) testRelax(`Clear category (${f.category})`, {category: ''}, 'text:category');
+    if (f.platform) testRelax(`Clear platform`, {platform: ''}, 'text:platform');
+    if (f.bands.size) testRelax('Clear tier chips', {bands: new Set()}, 'clearbands');
+    if (f.tools.size) testRelax('Clear required tools', {tools: new Set()}, 'cleartools');
+    if (f.minScore) testRelax('Remove min score', {minScore: ''}, 'text:minScore');
+    if (f.minFit) testRelax('Remove min fit', {minFit: ''}, 'text:minFit');
+    if (f.hasSalary) testRelax('Include unlisted salary', {hasSalary: false}, 'flag:hasSalary');
+    if (f.hideReposts) testRelax('Include reposts', {hideReposts: false}, 'unhide:hideReposts');
+    if (f.hideDone) testRelax('Include applied/skipped', {hideDone: false}, 'unhide:hideDone');
+    if (!f.excluded) testRelax('Show filtered-out', {excluded: true}, 'setflag:excluded');
+
+    return `<div class="panel empty" data-testid="empty-roles">
+      <h3>No roles match these filters</h3>
+      <p>${suggestions.length ? 'Try relaxing one of these filters to see real matching roles:' : 'Try a wider window or clear all filters.'}</p>
+      ${suggestions.length ? `<div class="recovery-pills" data-testid="empty-recovery-pills">${suggestions.slice(0, 6).map(s => `<button type="button" class="chip" data-recover-filter="${esc(s.rmSpec)}">${esc(s.label)} <b>(+${s.count})</b></button>`).join('')}</div>` : ''}
+      <button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button>
+    </div>`;
+  }
+
+  /* ---------------------------------------------------------------- #50 Workspace Preferences Hub */
+  function openPreferences() {
+    const p = st().ext.prefs;
+    openModal('Workspace preferences', 'Personalize defaults, polling, contrast, typography, and timestamps. Saved locally in this browser.', `
+      <form id="prefs-form" class="form-grid" data-testid="preferences-form">
+        <label>Startup tab
+          <select name="startupTab" data-testid="pref-startup-tab">
+            ${[['shortlist', 'Shortlist'], ['tracker', 'Tracker'], ['insights', 'Insights'], ['employers', 'Employers'], ['launcher', 'Search launcher']].map(([v, l]) => `<option value="${v}"${p.startupTab === v ? ' selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </label>
+        <label>Default posting window
+          <select name="defaultWindow" data-testid="pref-default-window">
+            ${[['30', '30 hours'], ['72', '72 hours'], ['168', '7 days'], ['0', 'All dates']].map(([v, l]) => `<option value="${v}"${String(p.defaultWindow) === v ? ' selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </label>
+        <label>Auto-refresh interval
+          <select name="pollMinutes" data-testid="pref-poll">
+            ${[['0', 'Off'], ['5', 'Every 5 minutes'], ['15', 'Every 15 minutes'], ['30', 'Every 30 minutes']].map(([v, l]) => `<option value="${v}"${String(p.pollMinutes) === v ? ' selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </label>
+        <label>Font scale
+          <select name="fontScale" data-testid="pref-font-scale">
+            ${[['95', '95% Compact'], ['100', '100% Default'], ['110', '110% Large']].map(([v, l]) => `<option value="${v}"${String(p.fontScale) === v ? ' selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </label>
+        <label>Timestamp format
+          <select name="timeFormat" data-testid="pref-time-format">
+            ${[['ist24', 'IST 24-hour'], ['ist12', 'IST 12-hour (AM/PM)'], ['relative', 'Relative first']].map(([v, l]) => `<option value="${v}"${p.timeFormat === v ? ' selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </label>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:16px">
+          <label class="check"><input type="checkbox" name="highContrast" data-testid="pref-high-contrast"${p.highContrast ? ' checked' : ''}>High-contrast borders &amp; muted text</label>
+          <label class="check"><input type="checkbox" name="showShortcutHints"${p.showShortcutHints !== false ? ' checked' : ''}>Show keyboard shortcut badges</label>
+        </div>
+        <div class="full links" style="margin-top:8px">
+          <button type="submit" class="btn primary" data-testid="pref-save">Save preferences</button>
+          <button type="button" class="btn ghost" data-ux-act="reset-prefs">Reset defaults</button>
+        </div>
+      </form>
+    `);
   }
 
   /* ---------------------------------------------------------------- back-to-top button */
@@ -388,20 +535,17 @@
 
   /* ---------------------------------------------------------------- events */
   document.addEventListener('keydown', e => {
-    // Global Cmd/Ctrl+K palette
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       const dlg = $('#cmd-palette');
       if (dlg?.open) dlg.close(); else openPalette();
       return;
     }
-    // Global Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z (skip inside editable fields)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest?.('input,textarea,select')) {
       e.preventDefault();
       if (e.shiftKey) runRedo(); else runUndo();
       return;
     }
-    // Navigation inside command palette
     const dlg = $('#cmd-palette');
     if (dlg?.open) {
       if (e.key === 'ArrowDown') { e.preventDefault(); _cmdIdx = Math.min(_cmdItems.length - 1, _cmdIdx + 1); renderPaletteList(); }
@@ -431,10 +575,52 @@
     if (d.act === 'cmd-palette') return openPalette();
     if (d.act === 'tools-menu') return openToolsMenu();
     if (d.act === 'view-options') return openViewOptions();
+    if (d.act === 'toggle-split') {
+      st().setPref('splitPane', !st().getPref('splitPane', false));
+      render();
+      return;
+    }
+    if (d.openFullDrawer) {
+      const id = d.openFullDrawer;
+      const prev = st().getPref('splitPane', false);
+      st().setPref('splitPane', false);
+      openDrawer(id);
+      st().setPref('splitPane', prev);
+      return;
+    }
+    if (d.mob) {
+      if (d.mob === 'search') { go('shortlist'); setTimeout(() => $('#q')?.focus(), 50); }
+      else if (d.mob === 'filters') { go('shortlist'); S.moreFilters = true; render(); $('#roles')?.scrollIntoView(); }
+      else if (d.mob === 'triage') VP.workflow?.openTriage();
+      else if (d.mob === 'tracker') go('tracker');
+      else if (d.mob === 'palette') openPalette();
+      return;
+    }
+    if (d.qsStep) {
+      if (d.qsStep === 'profile') openProfile();
+      else if (d.qsStep === 'view') VP.search?.openViewManager();
+      else if (d.qsStep === 'track') $('#roles')?.scrollIntoView();
+      else if (d.qsStep === 'watch') go('employers');
+      else if (d.qsStep === 'palette') openPalette();
+      return;
+    }
+    if (d.recoverFilter) {
+      const spec = d.recoverFilter;
+      if (spec.startsWith('setwin:')) S.f.window = +spec.slice(7);
+      else if (spec === 'clearbands') S.f.bands.clear();
+      else if (spec === 'cleartools') S.f.tools.clear();
+      else if (spec.startsWith('unhide:')) S.f[spec.slice(7)] = false;
+      else if (spec.startsWith('setflag:')) S.f[spec.slice(8)] = true;
+      else return VP.search?.removeFilter(spec);
+      refilter();
+      return;
+    }
     if (d.toolsRun) {
       $('#modal')?.close();
       switch (d.toolsRun) {
         case 'palette': return openPalette();
+        case 'preferences': return openPreferences();
+        case 'show-tour': st().setPref('tourDismissed', false); S.tab = 'shortlist'; return render();
         case 'recents': return openRecents();
         case 'view-options': return openViewOptions();
         case 'history': return openHistory();
@@ -456,7 +642,17 @@
     if (d.uxAct === 'undo') { runUndo(); if ($('#modal').open) openHistory(); return; }
     if (d.uxAct === 'redo') { runRedo(); if ($('#modal').open) openHistory(); return; }
     if (d.uxAct === 'clear-recents') { st().ext.recent = []; st().saveExt('recent'); openRecents(); return; }
+    if (d.uxAct === 'dismiss-tour') { st().setPref('tourDismissed', true); render(); return; }
+    if (d.uxAct === 'mark-visible-viewed') {
+      filtered().slice(0, S.limit).forEach(({j}) => { st().ext.viewed[j.id] = Date.now(); });
+      st().saveExt('viewed');
+      render();
+      toast('Marked visible roles as viewed.');
+      return;
+    }
+    if (d.uxAct === 'clear-viewed') { st().ext.viewed = {}; st().saveExt('viewed'); render(); toast('Cleared viewed history.'); return; }
     if (d.uxAct === 'reset-cols') { st().setPref('cols', {...st().DEFAULT_COLS}); st().setPref('density', 'comfortable'); applyPrefsToDOM(); render(); openViewOptions(); return; }
+    if (d.uxAct === 'reset-prefs') { st().ext.prefs = {...st().DEFAULT_PREFS, cols: {...st().DEFAULT_COLS}}; st().saveExt('prefs'); applyPrefsToDOM(); if (typeof window.VP_restartPoll === 'function') window.VP_restartPoll(st().DEFAULT_PREFS.pollMinutes); $('#modal').close(); render(); toast('Preferences reset.'); return; }
     if (d.setDensity) { st().setPref('density', d.setDensity); applyPrefsToDOM(); render(); openViewOptions(); return; }
     if (d.pageNav) {
       st().ext.page = Math.max(1, st().ext.page + (d.pageNav === 'next' ? 1 : -1));
@@ -464,6 +660,26 @@
       $('#roles')?.scrollIntoView({block: 'start'});
       return;
     }
+  });
+
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'prefs-form') return;
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const p = st().ext.prefs;
+    p.startupTab = fd.get('startupTab') || 'shortlist';
+    p.defaultWindow = +fd.get('defaultWindow');
+    p.pollMinutes = +fd.get('pollMinutes');
+    p.fontScale = fd.get('fontScale') || '100';
+    p.timeFormat = fd.get('timeFormat') || 'ist24';
+    p.highContrast = fd.get('highContrast') === 'on';
+    p.showShortcutHints = fd.get('showShortcutHints') === 'on';
+    st().saveExt('prefs');
+    applyPrefsToDOM();
+    if (typeof window.VP_restartPoll === 'function') window.VP_restartPoll(p.pollMinutes);
+    $('#modal').close();
+    render();
+    toast('Preferences saved.');
   });
 
   document.addEventListener('change', e => {
@@ -489,6 +705,8 @@
     _virtTimer = setTimeout(updateVirtualWindow, 16);
   }, {passive: true});
 
+  ensureMobileBar();
+
   window.VP.ux = {
     snapAll,
     pushUndo,
@@ -496,6 +714,7 @@
     runRedo,
     openHistory,
     recordRecent,
+    markViewed,
     renderPinnedStrip,
     openRecents,
     colOn,
@@ -506,6 +725,11 @@
     renderPagination,
     openPalette,
     openToolsMenu,
+    openPreferences,
+    splitActive,
+    renderSplitPreview,
+    renderQuickStart,
+    renderSmartEmpty,
     undoCount: () => _undoStack.length,
     redoCount: () => _redoStack.length,
   };

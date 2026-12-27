@@ -26,10 +26,11 @@ function roleRow({j, L}) {
   const watchHtml = window.VP?.state?.isWatched(j.company) ? ` <span class="tag watched" title="Watched employer">${ico('star')}Watching</span>` : '';
   const metaHtml = cOn('tags') && window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(j.id) : '';
   const toolsHtml = cOn('tools') ? toolTags(j, 6) : '';
+  const viewedHtml = window.VP?.state?.isViewed(j.id) ? '<span class="viewed-dot" title="Viewed"></span>' : '';
   return `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
     <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
     <td>${scoreBox(j, L)}</td>
-    <td class="role"><div class="t">${hl(j.title)} ${j.custom ? '<span class="tag custom-job">Manual</span> ' : ''}${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${tierHtml}${watchHtml}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${metaHtml}${levelTags(j)}${toolsHtml}</div></td>
+    <td class="role"><div class="t">${viewedHtml}${hl(j.title)} ${j.custom ? '<span class="tag custom-job">Manual</span> ' : ''}${newTag(L)}${repostTag(j)}</div><div class="c">${hl(j.company)}${tierHtml}${watchHtml}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div><div class="tags" style="margin-top:4px">${fitTag(L)}${metaHtml}${levelTags(j)}${toolsHtml}</div></td>
     ${cOn('fit') ? `<td class="num nowrap">${L.fit != null ? L.fit + '%' : '—'}</td>` : ''}
     ${cOn('exp') ? `<td class="muted nowrap">${esc(j.exp_years?.text || '—')}</td>` : ''}
     ${cOn('mode') ? `<td class="muted nowrap">${esc(j.work_mode || '—')}</td>` : ''}
@@ -44,9 +45,10 @@ function roleRow({j, L}) {
 function roleCard({j, L}) {
   const watchHtml = window.VP?.state?.isWatched(j.company) ? ` <span class="tag watched">${ico('star')}Watching</span>` : '';
   const metaHtml = window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(j.id) : '';
+  const viewedHtml = window.VP?.state?.isViewed(j.id) ? '<span class="viewed-dot" title="Viewed"></span>' : '';
   return `<li class="rcard${L.excluded ? ' dim' : ''}" data-card="${esc(j.id)}">
     <div class="rtop"><input type="checkbox" data-select-job="${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}">${scoreBox(j, L)}
-      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${hl(j.title)}${j.custom ? ' <span class="tag custom-job">Manual</span>' : ''}</button><div class="m"><b>${hl(j.company)}</b>${watchHtml} · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
+      <div class="rmain"><button class="t" data-open="${esc(j.id)}">${viewedHtml}${hl(j.title)}${j.custom ? ' <span class="tag custom-job">Manual</span>' : ''}</button><div class="m"><b>${hl(j.company)}</b>${watchHtml} · ${cityTag(j)}</div><div class="m">${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div></div></div>
     <div class="tags">${newTag(L)}${repostTag(j)}${L.excluded ? `<span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${freshTag(L)}${fitTag(L)}${metaHtml}${levelTags(j)}${toolTags(j, 6)}</div>
     <div class="rfoot">${markSel(j.id, j.title)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary')}</div></li>`;
 }
@@ -86,9 +88,20 @@ function viewShortlist() {
   const cities = uniq(cityGroups), plats = uniq(j => j.platforms);
   const sortBtn = (k, label) => `<button data-sort="${k}" data-testid="sort-${k}">${label}${S.sort.key === k ? (S.sort.dir < 0 ? ' ↓' : ' ↑') : ''}</button>`;
   const check = (k, label, tid) => `<label class="check"><input type="checkbox" data-t="${k}" data-testid="toggle-${tid}"${f[k] ? ' checked' : ''}>${label}</label>`;
+  const splitOn = !!window.VP?.ux?.splitActive();
+  const listHtml = !rows.length ? ''
+    : layoutNow() === 'cards' ? `<div class="filters"><span class="sub">Sort by</span><select id="sort-cards" aria-label="Sort by">${[['posted', 'Newest'], ['score', 'Score'], ['applicants', 'Fewest applicants'], ['tools', 'Most tools'], ...(S.profile ? [['fit', 'My fit']] : [])].map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><ul class="rcards" data-testid="cards-roles">${shown.map(roleCard).join('')}</ul>`
+    : `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role${S.profile ? ` · ${sortBtn('fit', 'Fit')}` : ''}</th>${cOn('fit') ? `<th>${sortBtn('fit', 'Fit')}</th>` : ''}${cOn('exp') ? '<th>Exp</th>' : ''}${cOn('mode') ? '<th>Mode</th>' : ''}${cOn('salary') ? '<th>Salary</th>' : ''}<th>Location</th><th>${sortBtn('posted', 'Posted')}</th>${cOn('applicants') ? `<th>${sortBtn('applicants', 'Applicants')}</th>` : ''}${cOn('platforms') ? '<th>Found on</th>' : ''}<th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>${virt.top}${shown.map(roleRow).join('')}${virt.bottom}</tbody></table></div>`;
+  const pagerHtml = window.VP?.ux ? VP.ux.renderPagination(rows, slice) : (rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : '');
+  const resultsHtml = !rows.length
+    ? (window.VP?.ux ? VP.ux.renderSmartEmpty() : `<div class="panel empty" data-testid="empty-roles"><h3>No roles match these filters</h3><p>Try a wider window or clear a filter.</p><button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button></div>`)
+    : splitOn
+      ? `<div class="split-shell"><div>${listHtml}${pagerHtml}</div>${VP.ux.renderSplitPreview(rows)}</div>`
+      : `${listHtml}${pagerHtml}`;
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d, go], i) => `<button class="kpi ${c}" ${go === 'coverage' ? 'data-goto="coverage"' : `data-view="${esc(go + keep)}"`} data-testid="kpi-${i}"><span class="v">${esc(v)}</span><span class="l">${esc(l)}</span><span class="d">${esc(d)}</span></button>`).join('')}</div>
   ${notes.join('')}
+  ${window.VP?.ux ? VP.ux.renderQuickStart() : ''}
   <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><div class="links"><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}${f.city ? ` in ${esc(f.city)}` : ''}, ranked by score then freshness${S.profile ? '' : ' · <button class="linkish" data-act="profile">Set your profile to see your fit</button>'}</span>${window.VP?.data ? `<button type="button" class="btn sm ghost" data-act="open-digest" data-testid="button-digest">${ico('spark')} Briefing</button>` : ''}</div></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
@@ -97,6 +110,7 @@ function viewShortlist() {
     : `<div class="panel empty" data-testid="empty-top"><h3>No role left to apply to in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head" id="roles"><h2 class="h2">All roles</h2><div class="links"><span class="sub"><span data-testid="text-count">${rows.length} shown</span>${doneHidden ? `<span data-testid="text-hidden-done"> · ${doneHidden} skipped or applied hidden</span>` : ''}${repostsHidden ? `<span data-testid="text-hidden-reposts"> · ${plural(repostsHidden, 'repost')} hidden</span>` : ''}</span>
     <div class="seg small" role="group" aria-label="Layout">${[['table', 'Table'], ['cards', 'Cards']].map(([v, l]) => `<button data-layout="${v}" aria-pressed="${layoutNow() === v}">${l}</button>`).join('')}</div>
+    ${window.VP?.ux ? `<button class="btn sm hide-sm${splitOn ? ' primary' : ''}" data-act="toggle-split" data-testid="button-split-pane" aria-pressed="${splitOn}" title="Desktop split-pane preview">${ico('columns')} Split</button>` : ''}
     <button class="btn sm" data-act="triage" data-testid="button-triage" title="Keyboard-first rapid review">${ico('zap')} Triage</button>
     <button class="btn sm" data-act="view-options" data-testid="button-view-options" title="Columns & density">${ico('columns')} View</button>
     ${window.VP?.data ? `<button class="btn sm" data-act="add-job" data-testid="button-add-job" title="Add external role">${ico('plus')} Add role</button><button class="btn sm" data-act="export-hub" data-testid="button-export-hub" title="Multi-format Export Hub">${ico('down')} Export</button>` : ''}
@@ -138,10 +152,7 @@ function viewShortlist() {
     <button class="btn sm ghost" data-act="clear-selection" disabled>Clear selection</button>
     <span class="sub bulk-scope">Select all includes matching jobs behind “Show more”, not jobs outside your filters.</span>
   </div>
-  ${!rows.length ? `<div class="panel empty" data-testid="empty-roles"><h3>No roles match these filters</h3><p>Try a wider window or clear a filter.</p><button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button></div>`
-    : layoutNow() === 'cards' ? `<div class="filters"><span class="sub">Sort by</span><select id="sort-cards" aria-label="Sort by">${[['posted', 'Newest'], ['score', 'Score'], ['applicants', 'Fewest applicants'], ['tools', 'Most tools'], ...(S.profile ? [['fit', 'My fit']] : [])].map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><ul class="rcards" data-testid="cards-roles">${shown.map(roleCard).join('')}</ul>`
-    : `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role${S.profile ? ` · ${sortBtn('fit', 'Fit')}` : ''}</th>${cOn('fit') ? `<th>${sortBtn('fit', 'Fit')}</th>` : ''}${cOn('exp') ? '<th>Exp</th>' : ''}${cOn('mode') ? '<th>Mode</th>' : ''}${cOn('salary') ? '<th>Salary</th>' : ''}<th>Location</th><th>${sortBtn('posted', 'Posted')}</th>${cOn('applicants') ? `<th>${sortBtn('applicants', 'Applicants')}</th>` : ''}${cOn('platforms') ? '<th>Found on</th>' : ''}<th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>${virt.top}${shown.map(roleRow).join('')}${virt.bottom}</tbody></table></div>`}
-  ${window.VP?.ux ? VP.ux.renderPagination(rows, slice) : (rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : '')}
+  ${resultsHtml}
   </section>`;
 }
 
@@ -196,7 +207,7 @@ function drawerHtml(id) {
   return `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(cityList(j).length > 1 ? cityList(j).join(', ') : j.location || j.city)}</div></div><span class="x nowrap">${step(-1, 'Previous', 'prev')}${step(1, 'Next', 'next')}${close}</span></div>
     <div class="tags">${j.custom ? '<span class="tag custom-job">Manual</span>' : ''}${newTag(L)}${repostTag(j)}${freshTag(L)}${fitTag(L)}${levelTags(j)}${j.salary ? `<span class="tag">${esc(j.salary)}</span>` : ''}${window.VP?.workflow ? VP.workflow.renderRoleMetaBadges(id) : ''}</div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}${e && window.VP?.analytics ? `<button class="btn sm" data-open-emp="${esc(e.id)}" data-testid="button-company-intel">${ico('building')} Company intel</button>` : ''}${j.custom && window.VP?.data ? `<button class="btn sm" data-edit-custom-job="${esc(j.id)}">${ico('edit')} Edit</button>` : ''}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}<button class="btn" data-copy-job="${esc(j.id)}">${ico('link')} Copy</button><button type="button" class="btn sm" onclick="window.print()" data-testid="button-print-role">${ico('printer')} Print</button>${window.VP?.workflow ? `<button class="btn sm${VP.state.isWatched(j.company) ? ' primary' : ''}" data-watch-company="${esc(j.company)}" data-testid="button-watch-company">${ico('star')} ${VP.state.isWatched(j.company) ? 'Watching' : 'Watch'}</button><button class="btn sm${VP.state.isMuted(j.company) ? ' primary' : ''}" data-mute-company="${esc(j.company)}" data-testid="button-mute-company">${ico('eyeOff')} ${VP.state.isMuted(j.company) ? 'Muted' : 'Mute'}</button>` : ''}${e && window.VP?.analytics ? `<button class="btn sm" data-open-emp="${esc(e.id)}" data-testid="button-company-intel">${ico('building')} Company intel</button>` : ''}${j.custom && window.VP?.data ? `<button class="btn sm" data-edit-custom-job="${esc(j.id)}">${ico('edit')} Edit</button>` : ''}</div>
     ${window.VP?.workflow ? VP.workflow.renderDrawerTabs(id) : ''}
     ${tabBody}
   </div>`;

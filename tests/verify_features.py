@@ -640,6 +640,90 @@ def run_batch_9(page, url, results):
     check_clean(page, "batch9-desktop")
 
 
+def run_batch_10(page, url, results):
+    def ok(num, name, cond, detail=""):
+        results.append((num, name, bool(cond), str(detail)))
+        print(f"  {'PASS' if cond else 'FAIL'} #{num} {name} {detail}")
+
+    reset_to_clean(page, url, clear_storage=True)
+
+    # #46 Desktop Split-Pane Live Preview
+    page.click('[data-testid="button-split-pane"]')
+    page.wait_for_selector('[data-testid="split-preview"]')
+    first_id_pv = page.evaluate("() => VP.state.ext.previewId")
+    first_head = page.locator('[data-testid="split-preview"] .dhead').inner_text()
+    second_row = page.locator('[data-testid="table-roles"] tbody tr').nth(1)
+    second_row.locator('td.role').click()
+    page.wait_for_timeout(120)
+    second_id_pv = page.evaluate("() => VP.state.ext.previewId")
+    second_head = page.locator('[data-testid="split-preview"] .dhead').inner_text()
+    page.click('[data-testid="split-expand-drawer"]')
+    page.wait_for_selector('#drawer[open]')
+    drawer_open = page.locator('#drawer[open]').count() == 1
+    page.click('[data-testid="button-close-drawer"]')
+    page.click('[data-testid="button-split-pane"]')  # toggle off cleanly
+    ok(46, "Desktop Split-Pane Live Preview", first_id_pv != second_id_pv and first_head != second_head and drawer_open, f"(updated={first_id_pv != second_id_pv}, expandDrawer={drawer_open})")
+
+    # #47 Viewed-Role Tracking & Per-Tab Scroll Restoration
+    dot_count_before = page.locator('tbody .viewed-dot').count()
+    page.evaluate("() => { window.scrollTo(0, 600); go('tracker'); }")
+    page.wait_for_timeout(80)
+    page.evaluate("() => go('shortlist')")
+    page.wait_for_timeout(80)
+    saved_scroll = page.evaluate("() => S._scrollByTab?.shortlist || 0")
+    page.click('[data-testid="button-view-options"]')
+    page.wait_for_selector('[data-testid="button-clear-viewed"]')
+    page.click('[data-testid="button-clear-viewed"]')
+    page.click('[data-testid="button-close-modal"]')
+    dot_count_after = page.locator('tbody .viewed-dot').count()
+    ok(47, "Viewed Tracking & Scroll Restore", dot_count_before >= 1 and dot_count_after == 0 and saved_scroll > 0, f"(dots {dot_count_before}->{dot_count_after}, scroll={saved_scroll})")
+
+    # #48 Print-Ready Views & Mobile Bottom Action Bar
+    first_id = page.evaluate("() => filtered()[0].j.id")
+    page.evaluate(f"() => openDrawer('{first_id}')")
+    page.wait_for_selector('[data-testid="button-print-role"]')
+    has_print = page.locator('[data-testid="button-print-role"]').count() == 1
+    page.click('[data-testid="button-close-drawer"]')
+    mob_hidden_desktop = not page.locator('[data-testid="mobile-bar"]').is_visible()
+    ok(48, "Print CSS & Mobile Action Bar", has_print and mob_hidden_desktop, f"(printBtn={has_print}, mobHiddenDesktop={mob_hidden_desktop})")
+
+    # #49 Quick-Start Checklist & Smart Empty State Recovery
+    has_qs = page.locator('[data-testid="quickstart-bar"]').count() == 1
+    page.click('[data-testid="dismiss-quickstart"]')
+    page.wait_for_timeout(80)
+    qs_gone = page.locator('[data-testid="quickstart-bar"]').count() == 0
+    page.fill('[data-testid="input-search"]', 'zzzzunlikelyterm999')
+    page.wait_for_selector('[data-testid="empty-recovery-pills"]')
+    page.locator('[data-testid="empty-recovery-pills"] button').first.click()
+    page.wait_for_timeout(120)
+    recovered = int(page.locator('[data-testid="text-count"]').inner_text().split()[0]) > 0
+    ok(49, "Quick-Start & Smart Empty Recovery", has_qs and qs_gone and recovered, f"(qsShown={has_qs}, dismissed={qs_gone}, recovered={recovered})")
+
+    # #50 Workspace Preferences Hub
+    page.click('[data-testid="button-tools-menu"]')
+    page.wait_for_selector('[data-tools-run="preferences"]')
+    page.click('[data-tools-run="preferences"]')
+    page.wait_for_selector('[data-testid="preferences-form"]')
+    page.select_option('[data-testid="pref-default-window"]', '72')
+    page.select_option('[data-testid="pref-font-scale"]', '110')
+    page.select_option('[data-testid="pref-time-format"]', 'ist12')
+    page.check('[data-testid="pref-high-contrast"]')
+    page.click('[data-testid="pref-save"]')
+    page.wait_for_timeout(120)
+    page.goto("about:blank")
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_selector('[data-testid="text-count"]')
+    prefs_check = page.evaluate("""() => ({
+        contrast: document.documentElement.dataset.contrast,
+        fontSize: document.documentElement.style.fontSize,
+        win: S.f.window,
+        fmt: fmtIST(new Date().toISOString()),
+    })""")
+    ok(50, "Workspace Preferences Hub", prefs_check["contrast"] == "high" and prefs_check["fontSize"] == "110%" and prefs_check["win"] == 72 and ("am" in prefs_check["fmt"].lower() or "pm" in prefs_check["fmt"].lower()), str(prefs_check))
+
+    check_clean(page, "batch10-desktop")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch", type=int)
@@ -666,23 +750,30 @@ def main():
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
-            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7), (8, run_batch_8), (9, run_batch_9)]
+            batches = [(1, run_batch_1), (2, run_batch_2), (3, run_batch_3), (4, run_batch_4), (5, run_batch_5), (6, run_batch_6), (7, run_batch_7), (8, run_batch_8), (9, run_batch_9), (10, run_batch_10)]
             for bnum, fn in batches:
                 if (only_batch and bnum != only_batch) or (not only_batch and bnum > max_batch):
                     continue
                 print(f"\n=== Verifying Batch {bnum} (Desktop 1440x900) ===")
                 fn(page, url, results)
 
-            # Mobile viewport check (390x844)
+            # Mobile viewport check (390x844) across all 7 tabs
             print("\n=== Verifying Mobile Layout (390x844) ===")
             mctx = browser.new_context(viewport={"width": 390, "height": 844})
             mpage = mctx.new_page()
             mpage.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url) or route.request.url.startswith("data:") or route.request.url.startswith("blob:") else route.abort())
             mpage.on("console", lambda m: console_errors.append(f"[mobile] {m.text}") if m.type == "error" and "ERR_FAILED" not in m.text else None)
             mpage.on("pageerror", lambda e: page_errors.append(f"[mobile] {e}"))
-            reset_to_clean(mpage, url)
+            reset_to_clean(mpage, url, clear_storage=True)
             mpage.wait_for_timeout(300)
-            check_clean(mpage, "mobile-shortlist")
+            mob_bar_vis = mpage.locator('[data-testid="mobile-bar"]').is_visible()
+            print(f"  mobile-bar visible at 390px: {mob_bar_vis}")
+            if not mob_bar_vis:
+                results.append((48, "Mobile Bar Visible at 390px", False, "hidden on mobile"))
+            for tab in ("shortlist", "tracker", "insights", "employers", "launcher", "coverage", "logic"):
+                mpage.click(f'[data-testid="tab-{tab}"]')
+                mpage.wait_for_timeout(120)
+                check_clean(mpage, f"mobile-{tab}")
             mctx.close()
             browser.close()
     finally:

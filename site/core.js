@@ -59,7 +59,14 @@ const layoutNow = () => S.layout || (narrow.matches ? 'cards' : 'table');       
 /* ---------------------------------------------------------------- time */
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const IST = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false});
-const fmtIST = iso => iso ? IST.format(new Date(iso)) + ' IST' : '—';
+const IST12 = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true});
+const fmtIST = iso => {
+  if (!iso) return '—';
+  const tf = window.VP?.state?.getPref('timeFormat', 'ist24');
+  if (tf === 'relative') return rel(iso);
+  if (tf === 'ist12') return IST12.format(new Date(iso)) + ' IST';
+  return IST.format(new Date(iso)) + ' IST';
+};
 const rel = iso => { if (!iso) return 'never'; const h = (Date.now() - Date.parse(iso)) / HOUR; return h < 1 ? `${Math.max(1, Math.round(h * 60))}m ago` : h < 48 ? `${Math.round(h)}h ago` : `${Math.round(h / 24)}d ago`; };
 const ageOf = j => j.posted_at ? Math.max(0, (Date.now() - Date.parse(j.posted_at)) / HOUR) : null;
 // Listings that only say "1 day ago" are shown in days, the way the source states them, not as an invented hour count.
