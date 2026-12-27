@@ -13,7 +13,6 @@ import argparse
 import glob
 import html
 import json
-import math
 import os
 import re
 import time
@@ -21,9 +20,9 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import indeed, linkedin, naukri, portals, roles, rules
+from . import indeed, linkedin, naukri, plan, portals, roles, rules
 from .common import (CONFIG, DATA, STATE, Budget, Http, age_hours, clean_text, iso, load_json, norm, norm_company, norm_title,
-                     norm_url, now_utc, parse_iso, posted_estimate, save_json, stable_id)
+                     norm_url, now_utc, parse_iso, posted_estimate, relative_bounds, save_json, stable_id)
 from .scoring import Scorer
 
 ARCHIVE = STATE / "archive.json"
@@ -39,7 +38,7 @@ class Scan:
         self.scoring = load_json(CONFIG / "scoring.json")
         self.search = load_json(CONFIG / "search.json")
         self.scorer = Scorer(self.scoring, self.employers)
-        self.archive = {"jobs": {}, "learned": {}, "checked": {}, "history": [], **(load_json(ARCHIVE, {}) or {})}
+        self.archive = {"jobs": {}, "learned": {}, "searches": {}, "checked": {}, "left_out": {}, "history": [], **(load_json(ARCHIVE, {}) or {})}
         loc = self.scoring["location"]
         self.places = [norm(p) for p in [*loc["primary"]["cities"], *loc["secondary"]["cities"], "gurugram", "gurgaon", "noida", "bangalore", "delhi", "ahmedabad", *loc["state_only"]["states"]]]
         self.by_id = {e["id"]: e for e in self.employers["employers"] + self.employers["extra_boards"]}
@@ -79,54 +78,81 @@ class Scan:
         if not rules.level_of(title, row.get("description", ""))[0] and not grade_unknown:
             if row.get("url"):
                 self.archive["checked"][row["url"]] = iso(self.started)
+                self.note_left_out(title, html.unescape(row.get("company", "")), row["url"], row.get("description"))
             return
         self.observations.append({**row, "title": title, "company": html.unescape(row.get("company", "")), "seen_at": seen_at, "estimate": estimate, "via": via, "grade_unknown": grade_unknown, **extra})
 
+    def note_left_out(self, title, company, url, description=""):
+        """Remember a title that sounds senior but does not count, so the level rules can be checked against real postings."""
+        kind = rules.near_miss(title)
+        if kind:
+            entry = {"kind": kind, "title": title[:120], "company": company[:80], "at": iso(self.started)}
+            if description:
+                entry["tools"] = rules.tools_in(title + " " + clean_text(description))
+            self.archive["left_out"][norm_url(url)] = entry
+
+    def left_out_summary(self, examples=6):
+        """Near misses by kind. The same employer and title counts once; examples that name a tool come first."""
+        kinds = {}
+        for url, e in sorted(self.archive["left_out"].items(), key=lambda x: (bool(x[1].get("tools")), x[1]["at"]), reverse=True):
+            kinds.setdefault(e["kind"], {}).setdefault((norm_company(e["company"]), norm_title(e["title"])), {**{k: e.get(k) for k in ("title", "company", "tools")}, "url": url})
+        return [{"kind": kind, "count": len(rows), "with_tool": sum(bool(r["tools"]) for r in rows.values()), "examples": list(rows.values())[:examples]}
+                for kind, rows in sorted(kinds.items(), key=lambda x: -len(x[1]))]
+
     # ------------------------------------------------------------ 1-2 LinkedIn
     def linkedin_plan(self):
-        """All level × tool searches, plus the employers whose turn it is (those searched longest ago go first)."""
-        cfg = self.search["linkedin"]
-        skill = [{"id": q["id"], "kind": "skill", "label": q["label"], "set": q["set"], "keywords": q["keywords"], "max_pages": cfg["max_pages_skill"]} for q in cfg["skill_queries"]]
-        learned = self.archive["learned"]
-        turn = sorted(self.employers["employers"], key=lambda e: (learned.get(e["id"], {}).get("searched_at") or "", e["n"]))
-        if not self.args.full:
-            turn = turn[: math.ceil(len(turn) / cfg["rotate"])]
-        company = []
-        for emp in turn:
-            ids = learned.get(emp["id"], {}).get("linkedin_ids") or emp["linkedin_ids"]
-            terms = cfg["company_terms"]
-            q = {"id": f"C{emp['n']:03d}", "kind": "company", "label": emp["name"], "employer_id": emp["id"], "max_pages": cfg["max_pages_company"]}
-            q.update({"mode": "company_filter", "company_ids": [h["id"] for h in ids], "keywords": linkedin.or_terms(terms)} if ids else {"mode": "keyword", "keywords": linkedin.company_keywords(emp["query"], terms)})
-            company.append(q)
+        found = plan.build(self.search, self.employers["employers"], self.archive, self.started, self.windows, self.args.full)
         if self.args.max_queries:
-            skill, company = skill[: self.args.max_queries], company[: self.args.max_queries]
-        return skill + company
+            found = [q for kind in ("skill", "company") for q in [q for q in found if q["kind"] == kind][: self.args.max_queries]]
+        return found
 
-    def run_linkedin(self, queries, hours, budget):
+    def run_linkedin(self, queries, budget, hours=None):
+        """Run searches in the given order. `hours` overrides how far back each one looks."""
+        known = {s["job_id"] for j in self.archive["jobs"].values() for s in j["sources"].values() if s["platform"] == "linkedin"}
+        known |= {m[1] for m in (re.search(r"linkedin\.com/jobs/view/(\d+)", u) for u in self.archive["checked"]) if m}
         for q in queries:
-            record = {k: q[k] for k in ("id", "kind", "label", "set", "keywords", "mode", "employer_id") if k in q}
-            record.update(window_hours=hours, returned=0)
+            window = hours or q["hours"]
+            record = {k: q[k] for k in ("id", "kind", "label", "set", "keywords", "mode", "employer_ids", "employers") if k in q}
+            record.update(window_hours=window, returned=0)
+            self.queries.append(record)
             if self.guard.aborted or budget.spent:
                 record["state"] = "skipped_throttled" if self.guard.aborted else "skipped_budget"
-                self.queries.append(record)
                 continue
-            seen_at = now_utc()
+            seen_at, cards = now_utc(), []
+            last = None if hours else parse_iso(q["last_ok"])
+
+            def nothing_new(page, last=last, seen_at=seen_at):
+                """Every listing on this page was stored before, and the page reaches back to this search's last answer."""
+                bounds = relative_bounds(page[-1]["posted_text"])
+                return bool(last and bounds and bounds[0] > age_hours(last, seen_at) and all(c["job_id"] in known for c in page))
+
+            def ask(q=q, cards=cards, stop=nothing_new):
+                return linkedin.search(self.li_http, q["keywords"], "India", int(window * 3600), q["max_pages"], budget, q.get("company_ids"), cards, stop)
+
             try:
-                result = self.guard.run(lambda q=q: linkedin.search(self.li_http, q["keywords"], "India", int(hours * 3600), q["max_pages"], budget, q.get("company_ids")), budget)
+                result = self.guard.run(ask, budget)
+                status = result[1] if result else {"state": "throttled", "returned": len(cards)}      # pages read before the limit still count
             except ConnectionError as exc:
-                result = [], {"state": "network_error", "error": str(exc)[:160], "returned": 0}
-            if result is None:
-                record["state"] = "throttled"
-            else:
-                cards, status = result
-                record.update(status)
-                emp = self.by_id.get(q.get("employer_id")) or {}
-                for card in cards:
-                    self.keep({**card, "platform": "linkedin"}, seen_at, posted_estimate(seen_at, linkedin.card_bounds(card), hours), q["id"], window=hours, assume_india=True,
-                              grade_unknown=q.get("mode") == "company_filter" and emp.get("grade_in_description"))
-                record["senior"] = sum(bool(rules.level_of(html.unescape(c["title"]))[0]) for c in cards)
-            self.queries.append(record)
-            print(f"   {record['id']} {record['label'][:34]:34} {hours}h -> {record['state']} {record['returned']} listings, {record.get('senior', 0)} VP/Director", flush=True)
+                status = {"state": "network_error", "error": str(exc)[:160], "returned": len(cards)}
+            record.update(status, at=iso(seen_at))
+            per = record["per_employer"] = {} if q["kind"] == "company" else None
+            senior = fresh = 0
+            for card in cards:
+                emp = self.scorer.match_employer(card["company"]) if q["kind"] == "company" else None
+                emp = emp if emp and emp["id"] in q["employer_ids"] else None
+                is_senior = bool(rules.level_of(html.unescape(card["title"]))[0])
+                is_fresh = is_senior and card["job_id"] not in known
+                senior, fresh = senior + is_senior, fresh + is_fresh
+                if emp:
+                    count = per.setdefault(emp["id"], {"returned": 0, "fresh": 0})
+                    count["returned"] += 1
+                    count["fresh"] += is_fresh
+                self.keep({**card, "platform": "linkedin"}, seen_at, posted_estimate(seen_at, linkedin.card_bounds(card), window), f"C{emp['n']:03d}" if emp else q["id"], window=window, assume_india=True,
+                          grade_unknown=q.get("mode") == "company_filter" and bool(emp and emp.get("grade_in_description")))
+            record.update(senior=senior, fresh=fresh)
+            if per is None:
+                del record["per_employer"]
+            print(f"   {record['id']} {record['label'][:34]:34} {window}h -> {record['state']} {record['returned']} listings, {senior} VP/Director, {fresh} new", flush=True)
 
     def refresh_company_ids(self, budget, limit=40):
         """Look up LinkedIn's id for employers that lack one, so later searches can be limited to that employer."""
@@ -174,6 +200,9 @@ class Scan:
                 row.update(company=emp["name"], job_id=row.get("requisition_id") or stable_id(row["url"]), location=place if rules.in_india(place) or not place else place)
                 if place and not self.scorer.locate(place)["india"]:
                     self.funnel["observations"] = self.funnel.get("observations", 0) + 1
+                    continue
+                if row.pop("left_out", False):          # a results page gave the title only
+                    self.note_left_out(row["title"], row["company"], row["url"])
                     continue
             self.keep(row, seen_at, None if row.get("seen_only") else portals.posted(row, seen_at), "site:" + emp["id"])
 
@@ -408,6 +437,7 @@ class Scan:
                 del self.archive["jobs"][key]
                 self.touched.discard(key)
         self.archive["checked"] = {u: t for u, t in self.archive["checked"].items() if t >= cutoff}
+        self.archive["left_out"] = {u: e for u, e in self.archive["left_out"].items() if e["at"] >= cutoff and rules.near_miss(e["title"])}      # a rule change clears what it now accepts
 
     # ------------------------------------------------------------ 7 publishing
     def publish(self, finished=True):
@@ -448,7 +478,8 @@ class Scan:
             ok = lambda qs: sum(q["state"] == "ok" for q in qs)  # noqa: E731
             state = lambda qs: "not_run" if not qs else self.verdict(ok(qs), len(qs))  # noqa: E731
             self.sources["linkedin"] = {**self.sources.get("linkedin", {}), "queries": len(li), "ok": ok(li), "state": state(li), "throttle_events": self.guard.events, "aborted": self.guard.aborted,
-                                        "requests": self.li_http.requests, "details": self.details, "employers_total": len(self.employers["employers"]), "rotate": 1 if self.args.full else self.search["linkedin"]["rotate"]}
+                                        "requests": self.li_http.requests, "details": self.details, "employers_total": len(self.employers["employers"]), "employers_searched": len({m for q in li if q["state"] == "ok" for m in q.get("employer_ids", [])}),
+                                        "employers_by_name": sum(not (self.archive["learned"].get(e["id"], {}).get("linkedin_ids") or e["linkedin_ids"]) for e in self.employers["employers"]), "rotate": 1 if self.args.full else self.search["linkedin"]["rotate"]}
             self.sources["indeed"] = {"queries": len(ind), "ok": ok(ind), "returned": sum(q["returned"] for q in ind), "state": state(ind)}
             sites = self.portal_status.values()
             answered = sum(p["state"] in ("ok", "partial") for p in sites)
@@ -456,7 +487,7 @@ class Scan:
         run_id, repo = os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_REPOSITORY")
         status = {"schema": 2, "state": "complete", "started": iso(self.started), "finished": iso(now), "duration_seconds": round((now - self.started).total_seconds()),
                   "trigger": os.environ.get("SCAN_TRIGGER") or "local", "run_id": run_id, "run_url": f"https://github.com/{repo}/actions/runs/{run_id}" if run_id and repo else None,
-                  "secondary_window_used": self.secondary_used, "phases": self.phases, "sources": self.sources, "funnel": self.funnel, "queries": self.queries, "portals": self.portal_status,
+                  "secondary_window_used": self.secondary_used, "phases": self.phases, "sources": self.sources, "funnel": self.funnel, "queries": self.queries, "portals": self.portal_status, "left_out": self.left_out_summary(),
                   "coverage_note": "Counts show what public, logged-out pages returned to this scan. A failed, limited or refused source is a gap, not zero vacancies."}
         if finished:
             self.archive["history"] = (self.archive["history"] + [{
@@ -486,7 +517,7 @@ class Scan:
         path.parent.mkdir(parents=True, exist_ok=True)
         guard = {k: getattr(self.guard, k) for k in ("aborted", "cooled", "strikes", "events")}
         path.write_text(json.dumps({"schema": 2, "kind": kind, "guard": guard, "requests": self.li_http.requests, "queries": self.queries, "portals": self.portal_status, "phases": self.phases,
-                                    "observations": self.observations, "seen": self.funnel.get("observations", 0), "checked": self.archive["checked"]}, default=datetime.isoformat, ensure_ascii=False), encoding="utf-8")
+                                    "observations": self.observations, "seen": self.funnel.get("observations", 0), "checked": self.archive["checked"], "left_out": self.archive["left_out"]}, default=datetime.isoformat, ensure_ascii=False), encoding="utf-8")
 
     def read_shards(self, pattern):
         done = set()
@@ -500,6 +531,7 @@ class Scan:
             self.phases += [p for p in shard["phases"] if not p["name"].startswith("LinkedIn")]
             self.funnel["observations"] = self.funnel.get("observations", 0) + shard["seen"]
             self.archive["checked"].update(shard["checked"])
+            self.archive["left_out"].update(shard.get("left_out", {}))
             self.li_http.requests += shard["requests"]
             self.guard.events += shard["guard"]["events"]
             self.guard.aborted |= shard["guard"]["aborted"]
@@ -535,16 +567,16 @@ class Scan:
         args = self.args
         if args.rescore:
             return self.rescore()
-        plan, primary = self.linkedin_plan(), self.windows["primary_hours"]
+        planned, primary = self.linkedin_plan(), self.windows["primary_hours"]
         li_budget, detail_budget = Budget(args.linkedin_minutes * 60), Budget(args.detail_minutes * 60)
         if args.linkedin_out:
-            part, parts = map(int, args.slice.split("/"))
+            number, parts = map(int, args.slice.split("/"))
             prior = json.loads(os.environ.get("LINKEDIN_PRIOR_GUARD") or "{}")
             if prior.get("aborted"):
                 self.guard.aborted = True      # LinkedIn already told an earlier slice to stop
             with li_budget:
-                self.run_linkedin(plan[part - 1::parts], primary, li_budget)      # every part gets a fair mix of long and short searches
-            return self.write_shard(args.linkedin_out, f"linkedin-{part}")
+                self.run_linkedin(plan.part(planned, number, parts), li_budget)
+            return self.write_shard(args.linkedin_out, f"linkedin-{number}")
         if args.boards_out:
             self.collect_boards()
             return self.write_shard(args.boards_out, "boards")
@@ -552,31 +584,30 @@ class Scan:
         if args.shards_in:
             self.read_shards(args.shards_in)
             have = {q["id"] for q in self.queries}
-            missing = [q for q in plan if q["id"] not in have]
-            self.queries += [{**{k: q[k] for k in ("id", "kind", "label", "keywords")}, "window_hours": primary, "state": "not_collected", "returned": 0} for q in missing]
+            missing = [q for q in planned if q["id"] not in have]
+            self.queries += [{**{k: q[k] for k in ("id", "kind", "label", "keywords", "mode", "employer_ids", "employers") if k in q}, "window_hours": q["hours"], "state": "not_collected", "returned": 0} for q in missing]
         else:
             with li_budget:
-                self.run_linkedin(plan, primary, li_budget)
+                self.run_linkedin(planned, li_budget)
             self.collect_boards()
         for number, kind, name in ((1, "skill", "LinkedIn level × tool searches"), (2, "company", "LinkedIn employer searches")):
             qs = [q for q in self.queries if q["kind"] == kind]
             self.phases.append({"id": number, "name": name, "state": self.verdict(sum(q["state"] == "ok" for q in qs), len(qs)), "searches": len(qs), "answered": sum(q["state"] == "ok" for q in qs),
                                 "vp_director_listings": sum(q.get("senior") or 0 for q in qs)})
         self.phases.sort(key=lambda p: p["id"])
-        for q in self.queries:
-            if q["kind"] == "company" and q["state"] == "ok":
-                self.archive["learned"].setdefault(q["employer_id"], {})["searched_at"] = iso(self.started)
+        plan.remember(self.archive, self.queries, self.started)
 
         p = self.phase(6, "Merging, descriptions and ranking")
         self.merge()
         with detail_budget:
             self.enrich(detail_budget)
-        ready = sum(1 for k in self.touched for j in [self.scored(self.archive["jobs"][k])] if j["score"] and not j["excluded"] and (self.age(j) or 1e9) <= primary)
+        # Counted over everything stored: a search no longer returns again what it returned last time.
+        ready = sum(1 for stored in self.archive["jobs"].values() for j in [self.scored(stored)] if j["score"] and not j["excluded"] and not j.get("closed") and (self.age(j) or 1e9) <= primary)
         self.funnel["qualified_before_extra_window"] = ready
         if ready < self.windows["secondary_trigger_below"] and not args.no_secondary and not self.guard.aborted:
             self.secondary_used = True
             with li_budget:
-                self.run_linkedin([q for q in plan if q["kind"] == "skill"], self.windows["secondary_hours"], li_budget)
+                self.run_linkedin([q for q in planned if q["kind"] == "skill"], li_budget, self.windows["secondary_hours"])
             self.merge()
             with detail_budget:
                 self.enrich(detail_budget)

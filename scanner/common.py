@@ -197,6 +197,8 @@ def norm_title(title: str) -> str:
     text = norm(title)
     text = re.sub(r"\b(sr|snr)\b", "senior", text)
     text = re.sub(r"\bmodelling\b", "modeling", text)
+    text = re.sub(r"\b(?:([ased]) )?v p\b", lambda m: (m[1] or "") + "vp", text)          # V.P., A.V.P.
+    text = re.sub(r"\bdir\b", "director", text)
     text = re.sub(r"\bvice president\b", "vp", text)
     text = re.sub(r"\bassistant vp\b|\bassociate vp\b", "avp", text)
     return text

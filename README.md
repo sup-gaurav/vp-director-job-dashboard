@@ -12,7 +12,7 @@ A job must meet all three conditions. The score only sets the order; it never hi
 
 | Condition | Met when |
 |---|---|
-| Level | The title says AVP, VP, SVP, EVP, Managing / Executive / Associate Director, Director, Chief officer or Head, or the description states the grade ("Corporate Title: Vice President"). "Executive Assistant to the Director" and similar titles do not count. |
+| Level | The title says AVP, VP, SVP, EVP, Managing / Executive / Associate Director, Director, Chief officer, Head or Principal, or the description states the grade ("Corporate Title: Vice President"). "Analytics Head", "V.P." and "Sr. Dir" count; "Branch Head", "Principal Engineer", "Executive Assistant to the Director" and similar titles do not. |
 | Tool | The title or description names at least one of Python, SQL, SAS, Power BI, Tableau, dashboarding, advanced Excel, VBA, Qlik, Looker, Alteryx, Snowflake, Databricks, Spark, a cloud warehouse, SPSS/Stata or another BI tool. Plain "MS Excel" or "MS Office" does not count. |
 | Location | The workplace is in India. |
 
@@ -39,7 +39,7 @@ Tools 30 · Function 22 · Seniority 20 · Employer 12 · Location 6 · Freshnes
 | Insights | Which tools, employers, cities, functions, levels and years of experience the market asks for |
 | Employers | 326 target employers, their open roles and one-click searches |
 | Search launcher | Every search as a link, including the sites that must be opened by hand |
-| Coverage | What each source answered in the last scan, and what it did not |
+| Coverage | What each source answered in the last scan, what it did not, and senior-sounding titles that were left out |
 | Logic | The rules and weights in use |
 
 Select a role to see the sentences that name each tool, the score breakdown and similar roles. Press `?` for keyboard shortcuts.
@@ -50,7 +50,7 @@ Tracking, notes, saved views and your profile stay in your browser. Use **Tracke
 
 ## Where it looks
 
-- **LinkedIn**: public, logged-out search pages. 36 level and tool searches in every scan, plus a search for each target employer once every 3 scans. Requests are spaced several seconds apart, slow down when asked, and stop when told to.
+- **LinkedIn**: public, logged-out search pages. 36 level and tool searches, plus the target employers. Each search looks back only to its own last answer. Quiet employers share a search; the ones LinkedIn can only find by name take turns over 3 scans. Searches left unanswered go first next time, then those that find the most new roles. Requests are spaced several seconds apart, slow down when asked, and stop when told to. The plan is made in `scanner/plan.py`.
 - **Indeed**: 12 searches, through JobSpy.
 - **Employer career sites**: public job feeds on Workday, Oracle, SuccessFactors, Greenhouse, Lever and Ashby. `robots.txt` is followed.
 - **Naukri, Foundit, IIMJobs and others**: opened by hand from the Search launcher. Naukri asks for an interactive check, which the scanner does not try to get around.

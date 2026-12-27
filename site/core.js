@@ -119,7 +119,8 @@ function nkUrl({k, l, experience}) {
   return u + '&jobAge=1';
 }
 const viaText = via => {
-  const label = Object.fromEntries((S.status?.queries || []).map(q => [q.id, q.kind === 'company' ? `${q.label} employer search` : `“${q.label}” search`]));
+  const label = {...Object.fromEntries((S.status?.queries || []).filter(q => q.kind !== 'company').map(q => [q.id, `“${q.label}” search`])),
+    ...Object.fromEntries(S.cfg.employers.map(e => ['C' + String(e.n).padStart(3, '0'), `${e.name} employer search`]))};
   const names = [...new Set((via || []).map(v => label[v] || (v.startsWith('site:') ? 'employer career site' : v === 'naukri' ? 'Naukri search' : v)))];
   return names.length ? `found by ${names.slice(0, 4).join(', ')}${names.length > 4 ? ` and ${names.length - 4} more` : ''}` : '';
 };

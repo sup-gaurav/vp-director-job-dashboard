@@ -5,6 +5,7 @@ import sys
 import tempfile
 import types
 import unittest
+import unittest.mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -15,7 +16,7 @@ os.environ["DASH_DATA_DIR"], os.environ["DASH_STATE_DIR"] = os.path.join(_tmp, "
 
 from bs4 import BeautifulSoup  # noqa: E402
 
-from scanner import common, indeed, linkedin, pipeline, portals, rules  # noqa: E402
+from scanner import common, indeed, linkedin, pipeline, plan, portals, rules  # noqa: E402
 from scanner.scoring import Scorer  # noqa: E402
 
 FIX = ROOT / "tests" / "fixtures"
@@ -42,13 +43,21 @@ class LevelTests(unittest.TestCase):
                              ("Assistant Vice President", "AVP"), ("Associate Vice-President, MIS", "AVP"), ("Assitant Vice President, KYC", "AVP"), ("Deputy Vice President", "AVP"),
                              ("SVP Analytics", "SVP / EVP"), ("Senior Vice President", "SVP / EVP"), ("Director Analytics", "Director"), ("Sr Director, BI", "Director"),
                              ("Associate Director - Risk", "Associate Director"), ("Managing Director", "Managing / Executive Director"), ("Executive Director, Data", "Managing / Executive Director"),
-                             ("Head of Analytics", "Head"), ("Global Head, Reporting", "Head"), ("Chief Data Officer", "Chief officer")]:
+                             ("Head of Analytics", "Head"), ("Global Head, Reporting", "Head"), ("Analytics Head", "Head"), ("Head Analytics", "Head"), ("National Head Risk Analytics", "Head"),
+                             ("V.P. Analytics", "VP"), ("A.V.P. - MIS", "AVP"), ("Sr. V.P. Finance", "SVP / EVP"), ("VP2 Risk", "VP"), ("Sr. Dir. Analytics", "Director"), ("Assoc. Dir., Risk", "Associate Director"),
+                             ("Principal - Data Science", "Principal"), ("Principal Data Scientist", "Principal"), ("Investment Team, Principal", "Principal"), ("Chief Data Officer", "Chief officer")]:
             self.assertEqual(self.level(title), level, title)
 
     def test_unwanted_titles(self):
         for title in ["Executive Assistant to Director", "EA to Vice President", "Secretary to the Managing Director", "Senior Manager Analytics", "Data Analyst", "Creative Director", "Branch Head",
-                      "Headcount Analyst", "Internship - Office of the Director", "VPN Engineer", "Directory Services Engineer", "Relationship Officer"]:
+                      "Headcount Analyst", "Internship - Office of the Director", "VPN Engineer", "Directory Services Engineer", "Relationship Officer", "Plant Head", "Head Office Analyst", "Finance Head Office Executive",
+                      "Principal Engineer", "Principal Data Engineer", "Principal Consultant - SAP", "Vice Principal", "School Principal", "Active Dir Admin", "General Manager"]:
             self.assertEqual(self.level(title), "", title)
+
+    def test_near_misses(self):
+        for title, kind in [("DGM MIS", "General Manager, DGM, AGM"), ("Plant Head", "Head"), ("Principal Engineer", "Principal"), ("Chief Data Scientist", "Chief or C-level"), ("Analytics Head", ""), ("EA to CFO", ""),
+                            ("Data Analyst", ""), ("Head Office Analyst", "")]:
+            self.assertEqual(rules.near_miss(title), kind, title)
 
     def test_grade_stated_in_description(self):
         self.assertEqual(rules.level_of("Credit Officer", "Corporate Title: Vice President. Location: Pune"), ("VP", "description"))
@@ -357,16 +366,6 @@ class PipelineTests(unittest.TestCase):
         b.merge()
         self.assertEqual(len(b.archive["jobs"]), 1)
 
-    def test_linkedin_turns_cover_everyone(self):
-        s = scan()
-        seen = set()
-        for turn in range(SEARCH["linkedin"]["rotate"]):
-            for q in s.linkedin_plan():
-                if q["kind"] == "company":
-                    seen.add(q["employer_id"])
-                    s.archive["learned"].setdefault(q["employer_id"], {})["searched_at"] = f"2026-12-2{turn}T00:00:00Z"
-        self.assertEqual(len(seen), len(EMPLOYERS["employers"]))
-
     def test_rescore_before_the_first_scan(self):
         s = scan()
         s.rescore()
@@ -528,6 +527,154 @@ class RoleTests(unittest.TestCase):
         twin = {**jobs[1], "id": "c"}
         write_digest([*jobs, twin], common.load_json(common.DATA / "status.json"), SCORING, NOW)
         self.assertEqual(len(common.load_json(common.DATA / "digest.json")["ids"]), 2)
+
+
+class FakeLinkedIn:
+    """Answers like the logged-out search: newest first, ten to a page, and a refusal once `limit` requests were made.
+
+    Jobs are (id, hours old, title, employer LinkedIn id or None, company).
+    """
+    def __init__(self, jobs, limit=10**9):
+        self.jobs, self.limit, self.requests, self.asked = sorted(jobs, key=lambda j: j[1]), limit, 0, []
+
+    def get(self, url, params=None, **kw):
+        self.requests += 1
+        if self.requests > self.limit:
+            raise common.Throttled("HTTP 429")
+        self.asked.append(params)
+        ids = set(params["f_C"].split(",")) if params.get("f_C") else None
+        hits = [j for j in self.jobs if j[1] * 3600 <= int(params["f_TPR"][1:]) and (ids is None or j[3] in ids)]
+        page = hits[params["start"]: params["start"] + 10]
+        card = '<li><div data-entity-urn="urn:li:jobPosting:{}"><h3 class="base-search-card__title">{}</h3><h4 class="base-search-card__subtitle">{}</h4><span class="job-search-card__location">Pune, India</span><time>{} hours ago</time></div></li>'
+        return types.SimpleNamespace(status_code=200, text="".join(card.format(j[0], j[2], j[4], int(j[1])) for j in page))
+
+
+class PlanTests(unittest.TestCase):
+    def setUp(self):
+        waits = unittest.mock.patch("time.sleep")
+        waits.start()
+        self.addCleanup(waits.stop)
+
+    def scan(self, jobs=(), limit=10**9, **archive):
+        s = scan()
+        s.archive.update(archive)
+        s.li_http = FakeLinkedIn(jobs, limit)
+        return s
+
+    @staticmethod
+    def run_all(s, queries):
+        with common.Budget(3600) as budget:
+            s.run_linkedin(queries, budget)
+        plan.remember(s.archive, s.queries, s.started)
+
+    def test_every_search_and_employer_is_planned_once(self):
+        s = self.scan()
+        found = s.linkedin_plan()
+        self.assertEqual(len({q["id"] for q in found}), len(found))
+        self.assertEqual({q["id"] for q in found if q["kind"] == "skill"}, {q["id"] for q in SEARCH["linkedin"]["skill_queries"]})
+        members = [m for q in found for m in q.get("employer_ids", [])]
+        self.assertEqual(len(set(members)), len(members))
+        self.assertTrue({e["id"] for e in EMPLOYERS["employers"] if e["linkedin_ids"]} <= set(members))
+        for q in found:
+            self.assertEqual(len(q.get("company_ids", [])), len(set(q.get("company_ids", []))))
+            self.assertLessEqual(len(q.get("employer_ids", [])), SEARCH["linkedin"]["group_size"])
+
+    def test_employers_without_an_id_take_turns(self):
+        s, seen = self.scan(), set()
+        for turn in range(SEARCH["linkedin"]["rotate"]):
+            found = s.linkedin_plan()
+            seen |= {m for q in found for m in q.get("employer_ids", [])}
+            plan.remember(s.archive, [{**q, "state": "ok", "window_hours": 30, "at": f"2026-12-2{turn}T00:00:00Z"} for q in found], s.started)
+        self.assertEqual(len(seen), len(EMPLOYERS["employers"]))
+
+    def test_parts_cover_the_plan_in_order(self):
+        found = self.scan().linkedin_plan()
+        parts = [plan.part(found, n, 4) for n in (1, 2, 3, 4)]
+        self.assertEqual([q["id"] for p in parts for q in p], [q["id"] for q in found])
+        cost = [sum(q["max_pages"] for q in p) for p in parts]
+        self.assertLess(max(cost) - min(cost), 13)
+
+    def test_window_reaches_back_to_the_last_answer(self):
+        at = lambda h: common.iso(NOW - timedelta(hours=h - 0.1))  # noqa: E731
+        self.assertEqual([plan.hours_back(x, NOW, 30, 72) for x in (None, at(4), at(20), at(400))], [30, 7, 23, 72])
+
+    def test_missed_searches_go_first_then_the_productive_ones(self):
+        ok = common.iso(NOW - timedelta(hours=4))
+        memory = {q["id"]: {"ok_at": ok, "missed": 0, "yield": 0.1} for q in SEARCH["linkedin"]["skill_queries"]}
+        memory["S20"]["missed"], memory["S30"]["missed"], memory["S11"]["yield"] = 2, 1, 5
+        order = [q["id"] for q in self.scan(searches=memory).linkedin_plan() if q["kind"] == "skill"]
+        self.assertEqual(order[:3], ["S20", "S30", "S11"])
+
+    def test_busy_employers_search_alone_and_shared_windows_fit_the_oldest(self):
+        named = [e for e in EMPLOYERS["employers"] if e["linkedin_ids"]]
+        busy, late = named[0], named[5]
+        learned = {e["id"]: {"per_day": 0.2, "searched_at": common.iso(NOW - timedelta(hours=3.9))} for e in named}
+        learned[busy["id"]]["per_day"], learned[late["id"]]["searched_at"] = 9, common.iso(NOW - timedelta(hours=19.9))
+        found = self.scan(learned=learned).linkedin_plan()
+        of = lambda e: next(q for q in found if e["id"] in q.get("employer_ids", []))  # noqa: E731
+        self.assertEqual((of(busy)["employer_ids"], of(busy)["hours"]), ([busy["id"]], 7))
+        self.assertGreater(len(of(late)["employer_ids"]), 1)
+        self.assertEqual(of(late)["hours"], 23)
+
+    def test_shared_search_credits_each_employer(self):
+        a, b = [e for e in EMPLOYERS["employers"] if e["linkedin_ids"]][:2]
+        jobs = [(1, 1, "Vice President, SQL", a["linkedin_ids"][0]["id"], a["name"]), (2, 2, "Data Analyst", a["linkedin_ids"][0]["id"], a["name"]), (3, 3, "Director, Risk", b["linkedin_ids"][0]["id"], b["name"])]
+        s = self.scan(jobs)
+        q = next(q for q in s.linkedin_plan() if a["id"] in q.get("employer_ids", []))
+        self.assertIn(b["id"], q["employer_ids"])
+        self.run_all(s, [q])
+        self.assertEqual(s.queries[0]["per_employer"], {a["id"]: {"returned": 2, "fresh": 1}, b["id"]: {"returned": 1, "fresh": 1}})
+        self.assertGreater(s.archive["learned"][a["id"]]["per_day"], s.archive["learned"][b["id"]]["per_day"])
+        self.assertEqual({o["via"] for o in s.observations}, {f"C{e['n']:03d}" for e in (a, b)})
+        self.assertEqual(s.li_http.requests, 1)                       # a short page is the last one
+
+    def test_a_busy_employer_does_not_hide_the_others(self):
+        busy, quiet = [e for e in EMPLOYERS["employers"] if e["linkedin_ids"]][:2]
+        jobs = [(n, n / 10, "Vice President, SQL", busy["linkedin_ids"][0]["id"], busy["name"]) for n in range(1, 200)] + [(900, 25, "Director, Risk", quiet["linkedin_ids"][0]["id"], quiet["name"])]
+        s = self.scan(jobs)
+        of = lambda e: next(q for q in s.linkedin_plan() if e["id"] in q.get("employer_ids", []))  # noqa: E731
+        self.run_all(s, [of(busy)])
+        self.assertTrue(s.queries[0]["capped"])
+        self.assertNotIn("900", {o["job_id"] for o in s.observations})
+        self.assertEqual((of(busy)["employer_ids"], busy["id"] in of(quiet)["employer_ids"], of(quiet)["hours"]), ([busy["id"]], False, 30))
+        self.run_all(s, [of(quiet)])
+        self.assertIn("900", {o["job_id"] for o in s.observations})
+
+    def skill(self, s, name="S01"):
+        return next(q for q in s.linkedin_plan() if q["id"] == name)
+
+    def test_stops_when_a_page_holds_nothing_new(self):
+        jobs = [(n, n / 10, "Vice President, SQL", None, f"Firm {n}") for n in range(1, 300)]           # ten an hour
+        ok = {"S01": {"ok_at": common.iso(NOW - timedelta(hours=1))}}
+        s = self.scan(jobs, searches=ok)
+        s.archive["checked"] = {f"https://www.linkedin.com/jobs/view/{n}": common.iso(NOW) for n in range(10, 300)}
+        self.run_all(s, [self.skill(s)])
+        self.assertLessEqual(s.li_http.requests, 4)                   # it could have read four hours of listings, six pages at most
+        self.assertTrue(set(range(1, 10)) <= {int(o["job_id"]) for o in s.observations})
+        s = self.scan(jobs, searches=ok)                              # the same, but nothing was stored before: read on
+        self.run_all(s, [self.skill(s)])
+        self.assertGreaterEqual(s.li_http.requests, 4)
+
+    def test_rate_limit_keeps_the_pages_already_read(self):
+        jobs = [(n, n / 10, "Vice President, SQL", None, f"Firm {n}") for n in range(1, 100)]
+        s = self.scan(jobs, limit=3)
+        self.run_all(s, [self.skill(s)])
+        self.assertEqual((s.queries[0]["state"], s.queries[0]["returned"], len(s.observations)), ("throttled", 30, 30))
+        self.assertEqual([p["start"] for p in s.li_http.asked], [0, 10, 20])                             # page one was asked for once
+        self.assertEqual(s.archive["searches"]["S01"], {"missed": 1})
+        s.li_http = FakeLinkedIn(jobs)                                # it goes first, and further back, next time
+        self.assertEqual((s.linkedin_plan()[0]["id"], s.linkedin_plan()[0]["hours"]), ("S01", 30))
+
+    def test_left_out_titles_travel_to_the_status_page(self):
+        a, b = scan(), pipeline.Scan(types.SimpleNamespace(full=False, max_queries=0, max_details=5))
+        a.keep(listing("indeed", 1, title="DGM - MIS"), a.started, None, "I01")
+        a.keep(listing("indeed", 2, title="Data Analyst"), a.started, None, "I01")
+        path = Path(_tmp) / "left.json"
+        a.write_shard(path, "boards")
+        b.read_shards(str(path))
+        b.publish()
+        group, = common.load_json(common.DATA / "status.json")["left_out"]
+        self.assertEqual((group["kind"], group["count"], group["with_tool"], group["examples"][0]["title"]), ("General Manager, DGM, AGM", 1, 1, "DGM - MIS"))
 
 
 class SiteTests(unittest.TestCase):

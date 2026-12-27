@@ -8,15 +8,23 @@ import re
 
 # ---------------------------------------------------------------- seniority
 # Order matters: the first match wins, so "Associate Director" must come before "Director".
+# "Analytics Head" and "Head Analytics" are Heads; "Branch Head", "Plant Head" and "Head Office" are not.
+_FIELD = (r"data|analytics?|insights?|bi|business\s+intelligence|mis|reporting|risk|credit|fraud|compliance|aml|financial\s+crime|modell?ing|finance|accounts?|fp&a|treasury|audit|tax|pricing|"
+          r"strategy|product|technology|it|digital|engineering|operations|ops|ai|ml|machine\s+learning|(?:data|decision)\s+science|research|quant\w*|transformation|governance|portfolio|collections|"
+          r"underwriting|marketing|growth|crm|supply\s+chain|procurement|hr|human\s+resources|people|sales|customer\s+success|investments?|legal|programs?")
+_UNIT = r"business|national|country|regional|zonal|practice|vertical|delivery|department|division|group|global|functional?"
 LEVELS = [
-    ("AVP", r"\b(?:ass\w*t\.?|associate|assoc\.?|deputy|junior)\s+vice[\s-]+president\b|\b(?:avp|dvp)\b"),
-    ("SVP / EVP", r"\b(?:senior|executive|sr\.?|exec\.?|group)\s+vice[\s-]+president\b|\b(?:svp|evp)\b|\b(?:senior|sr\.?)\s+vp\b"),
-    ("VP", r"\bvice[\s-]+president\b|\bvp\b"),
+    ("AVP", r"\b(?:ass\w*t\.?|associate|assoc\.?|deputy|junior)\s+vice[\s-]+president\b|\b(?:avp|dvp)\d?\b"),
+    ("SVP / EVP", r"\b(?:senior|executive|sr\.?|exec\.?|group)\s+vice[\s-]+president\b|\b(?:svp|evp)\d?\b|\b(?:senior|sr\.?)\s+vp\d?\b"),
+    ("VP", r"\bvice[\s-]+president\b|\bvp\d?\b"),
     ("Managing / Executive Director", r"\b(?:managing|executive|exec\.?)\s+director\b"),
     ("Associate Director", r"\b(?:associate|assistant|assoc\.?|asst\.?|deputy)\s+director\b"),
     ("Director", r"\bdirector\b"),
     ("Chief officer", r"\bchief\s+(?:\w+\s+){1,3}officer\b"),
-    ("Head", r"\bhead\s+of\b|^\s*(?:(?:global|regional|national|country|group|india)\s+)?head\s*[-–,:|]|[-–,|]\s*head\s*$"),
+    ("Head", r"\bhead\s+of\b|^\s*(?:(?:global|regional|national|country|group|india)\s+)?head\s*[-–,:|]|[-–,|]\s*head\s*$"
+             r"|\bhead\s+(?:" + _FIELD + r")\b|\b(?:" + _FIELD + "|" + _UNIT + r")\s+head\b(?!\s*(?:office|quarter|count|hunt))"),
+    # In consulting and investing a Principal ranks with a Director. "Principal Engineer" and "Principal Consultant" are other grades.
+    ("Principal", r"^(?!.*\b(?:engineer|developer|architect|consultant|programmer|school|college)\b)(?:\s*principal\s*(?:[-–,:|(/]|$)|.*[-–,|/(]\s*principal\s*\)?\s*$|.*\bprincipal\s+(?:data|analytics?|risk|credit|decision|quant\w*|machine learning|ai|bi|business intelligence|strategy|insights?)\b)"),
 ]
 LEVELS = [(name, re.compile(pattern, re.I)) for name, pattern in LEVELS]
 
@@ -24,7 +32,7 @@ LEVELS = [(name, re.compile(pattern, re.I)) for name, pattern in LEVELS]
 NOT_SENIOR = re.compile(
     r"\b(?:assistant|secretary|ea|pa|aide|support|associate|analyst|office)\s+to\b"
     r"|\bexecutive\s+(?:assistant|secretary)\b|\bpersonal\s+assistant\b|\bsecretary\b"
-    r"|\breporting\s+to\b|\bdirector['’]?s\s+office\b"
+    r"|\bvice[\s-]+principal\b|\breporting\s+to\b|\bdirector['’]?s\s+office\b"
     r"|\b(?:art|creative|film|casting|music|choir|medical|nursing|funeral)\s+director\b"
     r"|\bintern(?:ship)?\b|\bfresher\b|\btrainee\b|\bapprentice\b|\breceptionist\b|\bdata entry\b", re.I)
 
@@ -42,9 +50,15 @@ def readable(text) -> str:
     return str(text or "").replace("_", " ")
 
 
+def spelled_out(title) -> str:
+    """Write short forms in full: "Sr. V.P." becomes "Sr. VP" and "Assoc. Dir." becomes "Assoc. Director"."""
+    title = re.sub(r"\b([ASED]\.?\s?)?V\.\s?P\b\.?", lambda m: (m[1] or "")[:1] + "VP", readable(title), flags=re.I)
+    return re.sub(r"(?<!active )\bdir\b\.?(?!ect)", "Director", title, flags=re.I)
+
+
 def level_of(title, description=""):
     """Return (level, 'title' or 'description'), or ('', '') when the job is not VP/Director level."""
-    title = readable(title)
+    title = spelled_out(title)
     if NOT_SENIOR.search(title):
         return "", ""
     for name, pattern in LEVELS:
@@ -57,6 +71,24 @@ def level_of(title, description=""):
             if pattern.search(words):
                 return name, "description"
     return "", ""
+
+
+# Titles that sound senior but do not count. The Coverage tab lists them, so a wrong rule shows up instead of losing jobs quietly.
+NEAR_MISSES = [
+    ("General Manager, DGM, AGM", r"\bgeneral\s+manager\b|\b(?:gm|dgm|agm|cgm|avgm|sr\.?\s*gm)\b"),
+    ("Head", r"\bhead\b(?!\s*(?:office|quarter|count|hunt))"),
+    ("Principal", r"\bprincipal\b"),
+    ("Chief or C-level", r"\bchief\b|\b(?:ceo|cfo|cto|coo|cio|cdo|cro|cmo|ciso|chro)\b"),
+    ("Partner, President, Country Manager", r"^\s*(?:managing\s+|equity\s+)?partner\b|\bpresident\b|\bcountry\s+manager\b"),
+]
+NEAR_MISSES = [(name, re.compile(pattern, re.I)) for name, pattern in NEAR_MISSES]
+
+
+def near_miss(title) -> str:
+    title = spelled_out(title)
+    if NOT_SENIOR.search(title) or level_of(title)[0]:
+        return ""
+    return next((name for name, pattern in NEAR_MISSES if pattern.search(title)), "")
 
 
 # -------------------------------------------------------------------- tools

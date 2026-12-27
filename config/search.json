@@ -10,6 +10,10 @@
   "max_pages_company": 2,
   "max_pages_skill": 6,
   "rotate": 3,
+  "busy_per_day": 5,
+  "group_size": 8,
+  "group_listings": 10,
+  "max_pages_group": 4,
   "company_name_reject": "stadium|plaza|foundation|chapter|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|ayco|\\bpage\\b|fort ?,|alumni|\\bfans?\\b|recruit",
   "skill_queries": [
    {
@@ -255,8 +259,8 @@
    },
    {
     "id": "I05",
-    "label": "Senior and executive VP titles",
-    "keywords": "title:(\"senior vice president\" OR \"executive vice president\")"
+    "label": "Head titles with a tool",
+    "keywords": "title:(head) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)"
    },
    {
     "id": "I06",

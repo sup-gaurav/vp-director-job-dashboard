@@ -1,6 +1,7 @@
 """LinkedIn public (logged-out) job search: Methods A (company) and B (skill)."""
 from __future__ import annotations
 
+import math
 import re
 import time
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
@@ -102,11 +103,18 @@ def looks_blocked(markup: str) -> bool:
     return "authwall" in low or "sign in to linkedin" in low or "captcha" in low
 
 
-def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None):
-    """Run one query. Returns (cards, status) where status records coverage honestly."""
-    cards, seen, pages = [], set(), 0
+PAGE = 10       # listings on a full page
+
+
+def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None, read=None, nothing_new=None):
+    """Run one query. Returns (cards, status) where status records coverage honestly.
+
+    `read` holds the pages read so far. Passing the same list again after a rate limit goes on from there instead of from page one.
+    `nothing_new(page)` may end the search early: results are newest first, so what follows is older still.
+    """
+    cards = [] if read is None else read
+    seen, pages, start = {c["job_id"] for c in cards}, math.ceil(len(cards) / PAGE), len(cards)
     status = {"state": "ok", "pages": 0, "returned": 0, "capped": False}
-    start = 0
     while pages < max_pages:
         if budget.spent:
             status["state"] = "budget_exhausted"
@@ -123,13 +131,18 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
             break
         if looks_blocked(resp.text):
             raise Throttled("login wall")
-        page = [c for c in parse_cards(resp.text) if c["job_id"] not in seen]
+        found = parse_cards(resp.text)
+        page = [c for c in found if c["job_id"] not in seen]
         if not page:
             break
         for card in page:
             seen.add(card["job_id"])
         cards.extend(page)
         start += len(page)
+        if len(found) < PAGE:
+            break  # a short page is the last one
+        if nothing_new and nothing_new(page):
+            break
         if pages == max_pages:
             status["capped"] = True
     status["pages"], status["returned"] = pages, len(cards)

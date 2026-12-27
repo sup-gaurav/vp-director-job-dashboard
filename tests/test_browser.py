@@ -47,6 +47,8 @@ def fixture():
         add("linkedin", n, hours, title="Vice President - Listed Again SQL", company="Citi")
     add("workday", 2200, 24 * 60, title="Director - Old Posting SQL", company="Nomura")
     add("linkedin", 2201, 3, title="Director - Old Posting SQL", company="Nomura")
+    s.keep(base.listing("indeed", 2300, title="DGM - MIS and Analytics"), s.started, None, "I01")      # a near miss for the Coverage tab
+    s.queries = [{"id": "C001", "kind": "company", "label": "Citi and 1 more", "employers": ["Citi", "HSBC"], "keywords": "VP", "window_hours": 7, "state": "ok", "returned": 3, "senior": 2}]
     s.merge()
     for i, job in enumerate(s.archive["jobs"].values()):       # half of them were found in an earlier scan
         if i % 2:

@@ -149,6 +149,10 @@ def structured(document,base,company):
 class Sink:
     def __init__(self,emit):self.emit=emit;self.count=0;self.seen=0
     def append(self,row):self.emit(row);self.count+=1
+    def skip(self,title,url,place=''):
+        """Count a job that is not read. A title that sounds senior is passed on for the list of near misses."""
+        self.seen+=1
+        if url and rules.near_miss(title):self.emit({'title':title,'job_url':url,'location':place,'left_out':True})
     def __iter__(self):return iter(())
     def __len__(self):return self.count
 
@@ -196,8 +200,8 @@ def workday(url,company,client,rows,grade_in_description):
         for j,age in zip(postings,ages):
             path=j.get('externalPath','');title=j.get('title','')
             if age is not None and age>RECENT_DAYS or not path:rows.seen+=1;continue
-            if not senior(title) and not grade_in_description:rows.seen+=1;continue
             page_url='https://'+host+'/'+site+path
+            if not senior(title) and not grade_in_description:rows.skip(title,page_url);continue
             if client.known(page_url):rows.append({'job_url':page_url,'seen_only':True});continue
             info=client.request(root+path).json().get('jobPostingInfo') or {}
             start=str(info.get('startDate') or '')
@@ -226,8 +230,9 @@ def oracle(url,company,client,rows,grade_in_description):
         if not isinstance(page,list):raise ValueError('Invalid Oracle schema')
         if not page:return 'exhausted_published_feed'
         for j in page:
-            if not recent(j.get('PostedDate')) or not (senior(j.get('Title')) or grade_in_description):rows.seen+=1;continue
+            if not recent(j.get('PostedDate')):rows.seen+=1;continue
             number=str(j['Id']);page_url=f'https://{p.hostname}/hcmUI/CandidateExperience/en/sites/{site}/job/{number}'
+            if not (senior(j.get('Title')) or grade_in_description):rows.skip(j.get('Title') or '',page_url,j.get('PrimaryLocation') or '');continue
             if client.known(page_url):rows.append({'job_url':page_url,'seen_only':True});continue
             found=client.request(api+f'recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22{quote(number)}%22,siteNumber={site}').json().get('items') or []
             if not found:continue
@@ -256,7 +261,7 @@ def successfactors(url,company,client,rows,grade_in_description):
         if not fresh:return 'exhausted_published_feed' if seen else 'no_listing_found'
         seen.update(fresh);offset+=len(links)
         for link,(title,place) in fresh.items():
-            if not (senior(title) or grade_in_description):rows.seen+=1;continue
+            if not (senior(title) or grade_in_description):rows.skip(title,link,place);continue
             if client.known(link):rows.append({'job_url':link,'seen_only':True});continue
             found,_=structured(client.request(link).text,link,company)
             for row in found[:1]:
