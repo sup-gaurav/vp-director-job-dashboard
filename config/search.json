@@ -470,16 +470,12 @@
   }
  ],
  "schedule": {
-  "cron_utc": "15 2,6,10,14,18,22 * * *",
+  "cron_utc": "15 2,14 * * *",
   "hours_utc": [
    2,
-   6,
-   10,
-   14,
-   18,
-   22
+   14
   ],
   "minute_utc": 15,
-  "label": "Every 4 hours"
+  "label": "Twice a day, 07:45 and 19:45 IST"
  }
 }
