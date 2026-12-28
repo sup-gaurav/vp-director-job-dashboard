@@ -23,6 +23,7 @@ from pathlib import Path
 from . import indeed, linkedin, naukri, plan, portals, roles, rules
 from .common import (CONFIG, DATA, STATE, Budget, Http, age_hours, clean_text, iso, load_json, norm, norm_company, norm_title,
                      norm_url, now_utc, parse_iso, posted_estimate, relative_bounds, save_json, stable_id)
+from .descriptions import save_descriptions
 from .scoring import Scorer
 
 ARCHIVE = STATE / "archive.json"
@@ -347,7 +348,8 @@ class Scan:
         self.observations = []
 
     def read(self, job, text):
-        """Keep what a description says, not the description itself."""
+        """Keep what a description says in the archive; the text itself goes only to descriptions.json."""
+        self.__dict__.setdefault("full_text", {})[job["id"]] = text
         job.update(facts=self.scorer.read(job["title"], text), desc_chars=len(text), excerpt=text[:900])
 
     @staticmethod
@@ -499,6 +501,7 @@ class Scan:
                 "indeed": self.sources["indeed"]["returned"], "portals_ok": self.sources["portals"]["ok"], "observations": self.funnel.get("observations", 0)}])[-60:]
         status["history"] = self.archive["history"]
         save_json(DATA / "jobs.json", {"generated_at": iso(now), "scan_started": iso(self.started), "jobs": out})
+        save_descriptions(DATA / "descriptions.json", out, self.__dict__.get("full_text", {}))
         save_json(DATA / "status.json", status, indent=1)
         save_json(DATA / "config.json", self.site_config())
         save_json(ARCHIVE, self.archive, indent=0)
