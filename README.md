@@ -1,6 +1,6 @@
 # VP & Director Dashboard
 
-Finds VP and Director level jobs in India that name a data tool, ranks them, and publishes them on GitHub Pages twice a day.
+Finds VP and Director level jobs in India that name a data tool, ranks them, and publishes them on GitHub Pages every 6 hours.
 
 **Live dashboard: https://sup-gaurav.github.io/vp-director-job-dashboard/**
 
@@ -59,7 +59,7 @@ There are no logins, proxies or CAPTCHA workarounds. A source that does not answ
 
 ## Running it
 
-- **Automatic**: twice a day, at 07:45 and 19:45 IST.
+- **Automatic**: every 6 hours, at 01:45, 07:45, 13:45 and 19:45 IST.
 - **By hand**: Refresh on the dashboard, or Actions → *VP and Director job scan* → Run workflow. A scan takes one to three hours; the page keeps the previous results until it finishes.
 - **Daily list**: the 07:45 IST scan opens an issue in this repository with the top 10, and GitHub emails it to the owner. To stop it, add a repository variable `DIGEST_ISSUE` with the value `off`.
 

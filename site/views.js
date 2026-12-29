@@ -41,7 +41,7 @@ function roleCard({j, L}) {
 
 function viewShortlist() {
   const st = S.status, sc = S.cfg.scoring, w = sc.windows, f = S.f;
-  if (never()) return `<section class="view"><div class="panel empty" data-testid="empty-never-run"><h3>No scan has run yet</h3><p>Scans run twice a day, or start one now. It usually takes one to three hours.</p><button class="btn primary" data-act="refresh" data-testid="button-first-scan">${ico('refresh')} Run first scan</button></div></section>`;
+  if (never()) return `<section class="view"><div class="panel empty" data-testid="empty-never-run"><h3>No scan has run yet</h3><p>Scans run every six hours, or start one now. It usually takes one to three hours.</p><button class="btn primary" data-act="refresh" data-testid="button-first-scan">${ico('refresh')} Run first scan</button></div></section>`;
   const ok = openRoles(), li = st.sources?.linkedin || {}, po = st.sources?.portals || {}, ind = st.sources?.indeed || {};
   const in30 = ok.filter(x => x.L.age != null && x.L.age <= w.primary_hours), in72 = ok.filter(x => x.L.age != null && x.L.age <= w.secondary_hours);
   const band = n => sc.bands[n - 1];
