@@ -7761,6 +7761,2407 @@
     }
    ],
    "read_careers": false
+  },
+  {
+   "n": 328,
+   "id": "first-citizens-bank",
+   "name": "First Citizens Bank",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US commercial bank GCC (Bengaluru) — banking ops, risk, data and tech",
+   "query": "First Citizens India",
+   "aliases": [
+    "First Citizens Bank",
+    "First Citizens India",
+    "FC Global Services India"
+   ],
+   "careers_url": "https://jobs.firstcitizens.com/",
+   "portal_url": "https://svb.wd5.myworkdayjobs.com/firstcitizensindia",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 329,
+   "id": "csb-bank",
+   "name": "CSB Bank",
+   "category": "C",
+   "tier": "C3",
+   "focus": "Fairfax-backed Indian private sector bank — credit, risk, retail and treasury",
+   "query": "CSB Bank",
+   "aliases": [
+    "CSB Bank",
+    "CSB Bank Limited",
+    "Catholic Syrian Bank"
+   ],
+   "careers_url": "https://www.csb.co.in/careers",
+   "portal_url": "https://iaamcp.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 330,
+   "id": "dtcc",
+   "name": "DTCC",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global post-trade financial markets infrastructure GCC (Hyderabad, Chennai)",
+   "query": "DTCC",
+   "aliases": [
+    "DTCC",
+    "Depository Trust & Clearing Corporation",
+    "DTCC India"
+   ],
+   "careers_url": "https://www.dtcc.com/careers",
+   "portal_url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 331,
+   "id": "cme-group",
+   "name": "CME Group",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global derivatives exchange & clearing GCC (Bengaluru) — risk, quant and engineering",
+   "query": "CME Group",
+   "aliases": [
+    "CME Group",
+    "Chicago Mercantile Exchange",
+    "CME Group India"
+   ],
+   "careers_url": "https://www.cmegroup.com/careers.html",
+   "portal_url": "https://cmegroup.wd1.myworkdayjobs.com/cme_careers",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 332,
+   "id": "swift",
+   "name": "SWIFT",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global interbank financial messaging & payments network GCC (Mumbai)",
+   "query": "SWIFT",
+   "aliases": [
+    "SWIFT",
+    "S.W.I.F.T.",
+    "SWIFT India"
+   ],
+   "careers_url": "https://www.swift.com/careers",
+   "portal_url": "https://swift.wd3.myworkdayjobs.com/Join-Swift",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 333,
+   "id": "finastra",
+   "name": "Finastra",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global core banking, treasury & capital markets software GCC (Bengaluru, Pune)",
+   "query": "Finastra",
+   "aliases": [
+    "Finastra",
+    "Finastra Software Solutions"
+   ],
+   "careers_url": "https://www.finastra.com/careers",
+   "portal_url": "https://finastra.wd3.myworkdayjobs.com/FINC",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 334,
+   "id": "wolters-kluwer",
+   "name": "Wolters Kluwer",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global GRC, finance, tax & regulatory technology GCC (Pune, Bengaluru)",
+   "query": "Wolters Kluwer",
+   "aliases": [
+    "Wolters Kluwer",
+    "Wolters Kluwer India"
+   ],
+   "careers_url": "https://careers.wolterskluwer.com/",
+   "portal_url": "https://wk.wd3.myworkdayjobs.com/External",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 335,
+   "id": "verisk",
+   "name": "Verisk",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global insurance risk analytics & underwriting data GCC (Gurugram, Hyderabad)",
+   "query": "Verisk",
+   "aliases": [
+    "Verisk",
+    "Verisk Analytics",
+    "Verisk India"
+   ],
+   "careers_url": "https://www.verisk.com/company/careers/",
+   "portal_url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 336,
+   "id": "clarivate",
+   "name": "Clarivate",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global intelligence, IP & financial research analytics GCC (Bengaluru, Noida)",
+   "query": "Clarivate",
+   "aliases": [
+    "Clarivate",
+    "Clarivate Analytics"
+   ],
+   "careers_url": "https://careers.clarivate.com/",
+   "portal_url": "https://careers.clarivate.com",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 337,
+   "id": "alphasense",
+   "name": "AlphaSense",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Financial market intelligence & AI research GCC (Pune, Mumbai, Bengaluru)",
+   "query": "AlphaSense",
+   "aliases": [
+    "AlphaSense",
+    "AlphaSense India"
+   ],
+   "careers_url": "https://www.alpha-sense.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/alphasense",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 338,
+   "id": "clearwater-analytics",
+   "name": "Clearwater Analytics",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Investment accounting, risk & portfolio analytics SaaS GCC (Noida)",
+   "query": "Clearwater Analytics",
+   "aliases": [
+    "Clearwater Analytics",
+    "Clearwater Analytics India"
+   ],
+   "careers_url": "https://clearwateranalytics.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/clearwater",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 339,
+   "id": "the-citco-group",
+   "name": "The Citco Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global alternative asset & hedge fund administration GCC (Mumbai, Hyderabad, Pune)",
+   "query": "Citco",
+   "aliases": [
+    "The Citco Group",
+    "Citco",
+    "Citco Fund Services",
+    "Citco Group Services"
+   ],
+   "careers_url": "https://www.citco.com/careers",
+   "portal_url": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?location=India&locationId=300000000431886&locationLevel=country&mode=location",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 340,
+   "id": "tiaa",
+   "name": "TIAA",
+   "category": "H",
+   "tier": "H1",
+   "focus": "US retirement & investment management GCC (Mumbai, Pune, Bengaluru)",
+   "query": "TIAA",
+   "aliases": [
+    "TIAA",
+    "TIAA Global Capabilities",
+    "TIAA India"
+   ],
+   "careers_url": "https://careers.tiaa.org/",
+   "portal_url": "https://tiaa.wd1.myworkdayjobs.com/Search",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 341,
+   "id": "charles-schwab",
+   "name": "Charles Schwab",
+   "category": "H",
+   "tier": "H1",
+   "focus": "US brokerage, wealth & asset management GCC (Hyderabad)",
+   "query": "Charles Schwab",
+   "aliases": [
+    "Charles Schwab",
+    "Schwab",
+    "Charles Schwab India"
+   ],
+   "careers_url": "https://www.schwabjobs.com/",
+   "portal_url": "https://www.schwabjobs.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 342,
+   "id": "alter-domus",
+   "name": "Alter Domus",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global private equity & fund administration GCC (Hyderabad)",
+   "query": "Alter Domus",
+   "aliases": [
+    "Alter Domus",
+    "Alter Domus India"
+   ],
+   "careers_url": "https://careers.alterdomus.com/",
+   "portal_url": "https://careers.alterdomus.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 343,
+   "id": "csc-global",
+   "name": "CSC",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global fund administration & capital markets corporate services GCC (Mumbai)",
+   "query": "CSC Global",
+   "aliases": [
+    "CSC",
+    "CSC Global",
+    "Corporation Service Company"
+   ],
+   "careers_url": "https://www.cscglobal.com/service/careers/",
+   "portal_url": "https://hczw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 344,
+   "id": "iq-eq",
+   "name": "IQ-EQ",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global investor services, fund accounting & compliance GCC (Hyderabad)",
+   "query": "IQ-EQ",
+   "aliases": [
+    "IQ-EQ",
+    "IQEQ",
+    "IQ-EQ India"
+   ],
+   "careers_url": "https://iqeq.com/careers/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=IQEQ",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 345,
+   "id": "aqr-capital-management",
+   "name": "AQR Capital Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global quantitative investment management GCC (Bengaluru)",
+   "query": "AQR Capital",
+   "aliases": [
+    "AQR Capital Management",
+    "AQR",
+    "AQR Capital"
+   ],
+   "careers_url": "https://www.aqr.com/About-Us/Careers",
+   "portal_url": "https://boards.greenhouse.io/aqr",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 346,
+   "id": "tower-research-capital",
+   "name": "Tower Research Capital",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global quantitative trading & market-making GCC (Gurugram, Bengaluru)",
+   "query": "Tower Research",
+   "aliases": [
+    "Tower Research Capital",
+    "Tower Research"
+   ],
+   "careers_url": "https://www.tower-research.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/towerresearchcapital",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 347,
+   "id": "worldquant",
+   "name": "WorldQuant",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global quantitative asset management & research GCC (Mumbai, Bengaluru)",
+   "query": "WorldQuant",
+   "aliases": [
+    "WorldQuant",
+    "WorldQuant Research India"
+   ],
+   "careers_url": "https://www.worldquant.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/worldquant",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 348,
+   "id": "qube-research-and-technologies",
+   "name": "Qube Research & Technologies",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global quantitative & systematic investment manager GCC (Mumbai, Bengaluru)",
+   "query": "Qube Research",
+   "aliases": [
+    "Qube Research & Technologies",
+    "Qube Research",
+    "QRT"
+   ],
+   "careers_url": "https://www.qube-rt.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/quberesearchandtechnologies",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 349,
+   "id": "optiver",
+   "name": "Optiver",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global electronic market maker & quantitative trading GCC (Mumbai)",
+   "query": "Optiver",
+   "aliases": [
+    "Optiver",
+    "Optiver India"
+   ],
+   "careers_url": "https://optiver.com/working-at-optiver/career-opportunities/",
+   "portal_url": "https://boards.greenhouse.io/optiverus",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 350,
+   "id": "jump-trading",
+   "name": "Jump Trading",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global algorithmic trading & quant research GCC (Gurugram, Bengaluru)",
+   "query": "Jump Trading",
+   "aliases": [
+    "Jump Trading",
+    "Jump Trading India"
+   ],
+   "careers_url": "https://www.jumptrading.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/jumptrading",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 351,
+   "id": "icapital",
+   "name": "iCapital",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global alternative investments fintech platform GCC (India)",
+   "query": "iCapital",
+   "aliases": [
+    "iCapital",
+    "iCapital Network"
+   ],
+   "careers_url": "https://icapital.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/icapitalnetwork",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 352,
+   "id": "juniper-square",
+   "name": "Juniper Square",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private markets fund administration & investment ops software GCC (Bengaluru)",
+   "query": "Juniper Square",
+   "aliases": [
+    "Juniper Square"
+   ],
+   "careers_url": "https://www.junipersquare.com/careers",
+   "portal_url": "https://jobs.ashbyhq.com/junipersquare",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 353,
+   "id": "qbe",
+   "name": "QBE",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global commercial & specialty insurance GCC (Mumbai, Bengaluru)",
+   "query": "QBE Insurance",
+   "aliases": [
+    "QBE",
+    "QBE Insurance",
+    "QBE Global Services"
+   ],
+   "careers_url": "https://careers.qbe.com/",
+   "portal_url": "https://careers.qbe.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 354,
+   "id": "assurant",
+   "name": "Assurant",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global specialty insurance & risk solutions GCC (Hyderabad)",
+   "query": "Assurant",
+   "aliases": [
+    "Assurant",
+    "Assurant India"
+   ],
+   "careers_url": "https://jobs.assurant.com/",
+   "portal_url": "https://jobs.assurant.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 355,
+   "id": "intuit",
+   "name": "Intuit",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global financial software, payments & AI GCC (Bengaluru)",
+   "query": "Intuit",
+   "aliases": [
+    "Intuit",
+    "Intuit India"
+   ],
+   "careers_url": "https://www.intuit.com/careers/",
+   "portal_url": "https://jobs.intuit.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 356,
+   "id": "bread-financial",
+   "name": "Bread Financial",
+   "category": "G",
+   "tier": "G1",
+   "focus": "US consumer finance, cards & payments GCC (Bengaluru)",
+   "query": "Bread Financial",
+   "aliases": [
+    "Bread Financial",
+    "Bread Financial India",
+    "Bread Financial Global Solutions"
+   ],
+   "careers_url": "https://careers.breadfinancial.com/in/en",
+   "portal_url": "https://careers.breadfinancial.com/in/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 357,
+   "id": "aci-worldwide",
+   "name": "ACI Worldwide",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global real-time payments & banking software GCC (Pune, Bengaluru)",
+   "query": "ACI Worldwide",
+   "aliases": [
+    "ACI Worldwide",
+    "ACI Payments"
+   ],
+   "careers_url": "https://www.aciworldwide.com/careers",
+   "portal_url": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs?location=India&locationId=300000000300092&locationLevel=country&mode=location",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 358,
+   "id": "wise",
+   "name": "Wise",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global cross-border payments & FX infrastructure GCC (Hyderabad, India)",
+   "query": "Wise",
+   "aliases": [
+    "Wise",
+    "Wise Payments",
+    "TransferWise"
+   ],
+   "careers_url": "https://wise.jobs/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Wise",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 359,
+   "id": "payoneer",
+   "name": "Payoneer",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global cross-border B2B payments & treasury GCC (Gurugram, Bengaluru)",
+   "query": "Payoneer",
+   "aliases": [
+    "Payoneer",
+    "Payoneer India"
+   ],
+   "careers_url": "https://www.payoneer.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/payoneer",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 360,
+   "id": "tide",
+   "name": "Tide",
+   "category": "G",
+   "tier": "G1",
+   "focus": "UK SME business banking & financial platform GCC (Hyderabad, Gurugram)",
+   "query": "Tide",
+   "aliases": [
+    "Tide",
+    "Tide Platform",
+    "Tide India"
+   ],
+   "careers_url": "https://www.tide.co/careers/",
+   "portal_url": "https://boards.greenhouse.io/tide",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 361,
+   "id": "nium",
+   "name": "Nium",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global real-time B2B payments & cards infrastructure GCC (Mumbai, Bengaluru)",
+   "query": "Nium",
+   "aliases": [
+    "Nium",
+    "Nium India"
+   ],
+   "careers_url": "https://www.nium.com/careers",
+   "portal_url": "https://jobs.lever.co/nium",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 362,
+   "id": "navan",
+   "name": "Navan",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global corporate cards, expense & travel fintech GCC (Bengaluru)",
+   "query": "Navan",
+   "aliases": [
+    "Navan",
+    "TripActions"
+   ],
+   "careers_url": "https://navan.com/careers",
+   "portal_url": "https://boards.greenhouse.io/tripactions",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 363,
+   "id": "tala",
+   "name": "Tala",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global digital credit & financial inclusion fintech GCC (Bengaluru)",
+   "query": "Tala",
+   "aliases": [
+    "Tala",
+    "Tala Mobile"
+   ],
+   "careers_url": "https://tala.co/careers/",
+   "portal_url": "https://jobs.lever.co/tala",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 364,
+   "id": "socure",
+   "name": "Socure",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global digital identity, KYC & fraud risk AI GCC (Bengaluru, Chennai)",
+   "query": "Socure",
+   "aliases": [
+    "Socure",
+    "Socure India"
+   ],
+   "careers_url": "https://www.socure.com/company/careers",
+   "portal_url": "https://jobs.ashbyhq.com/socure",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 365,
+   "id": "eclerx",
+   "name": "eClerx",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Financial markets operations, risk analytics & data hub (Mumbai, Pune, Chandigarh)",
+   "query": "eClerx",
+   "aliases": [
+    "eClerx",
+    "eClerx Services"
+   ],
+   "careers_url": "https://eclerx.com/careers/",
+   "portal_url": "https://fa-ewji-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 366,
+   "id": "guidepoint",
+   "name": "Guidepoint",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global investment research & expert network GCC (Mumbai, Pune)",
+   "query": "Guidepoint",
+   "aliases": [
+    "Guidepoint",
+    "Guidepoint Global"
+   ],
+   "careers_url": "https://www.guidepoint.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/guidepoint",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 367,
+   "id": "third-bridge",
+   "name": "Third Bridge",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global private equity & institutional investment research GCC (Mumbai)",
+   "query": "Third Bridge",
+   "aliases": [
+    "Third Bridge",
+    "Third Bridge India"
+   ],
+   "careers_url": "https://thirdbridge.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/thirdbridge",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 368,
+   "id": "abb",
+   "name": "ABB",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Swiss-Swedish electrification & robotics GCC (Bengaluru, Hyderabad, Chennai)",
+   "query": "ABB",
+   "aliases": [
+    "ABB",
+    "ABB India",
+    "ABB Global Industries"
+   ],
+   "careers_url": "https://careers.abb/global/en",
+   "portal_url": "https://careers.abb/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 369,
+   "id": "abbott",
+   "name": "Abbott",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global healthcare & medical devices GCC (Mumbai, Bengaluru)",
+   "query": "Abbott",
+   "aliases": [
+    "Abbott",
+    "Abbott India",
+    "Abbott Laboratories"
+   ],
+   "careers_url": "https://www.jobs.abbott/us/en",
+   "portal_url": "https://www.jobs.abbott/us/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 370,
+   "id": "danaher",
+   "name": "Danaher",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global life sciences & diagnostics India Development Center (Bengaluru)",
+   "query": "Danaher",
+   "aliases": [
+    "Danaher",
+    "Danaher India",
+    "Danaher Corporation"
+   ],
+   "careers_url": "https://jobs.danaher.com/global/en",
+   "portal_url": "https://jobs.danaher.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 371,
+   "id": "ge-healthcare",
+   "name": "GE HealthCare",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global medtech & healthcare AI engineering GCC (Bengaluru)",
+   "query": "GE HealthCare",
+   "aliases": [
+    "GE HealthCare",
+    "GE Healthcare India"
+   ],
+   "careers_url": "https://careers.gehealthcare.com/global/en",
+   "portal_url": "https://careers.gehealthcare.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 372,
+   "id": "roche",
+   "name": "Roche",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Swiss pharma & diagnostics digital GCC (Pune, Hyderabad, Mumbai)",
+   "query": "Roche",
+   "aliases": [
+    "Roche",
+    "Roche India",
+    "F. Hoffmann-La Roche"
+   ],
+   "careers_url": "https://careers.roche.com/global/en",
+   "portal_url": "https://careers.roche.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 373,
+   "id": "thermo-fisher-scientific",
+   "name": "Thermo Fisher Scientific",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global life sciences & clinical GCC (Bengaluru, Hyderabad, Pune)",
+   "query": "Thermo Fisher",
+   "aliases": [
+    "Thermo Fisher Scientific",
+    "Thermo Fisher",
+    "Thermo Fisher India"
+   ],
+   "careers_url": "https://jobs.thermofisher.com/global/en",
+   "portal_url": "https://jobs.thermofisher.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 374,
+   "id": "zimmer-biomet",
+   "name": "Zimmer Biomet",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global medical devices & orthopaedics GCC (Gurugram, Bengaluru)",
+   "query": "Zimmer Biomet",
+   "aliases": [
+    "Zimmer Biomet",
+    "Zimmer Biomet India"
+   ],
+   "careers_url": "https://careers.zimmerbiomet.com/us/en",
+   "portal_url": "https://careers.zimmerbiomet.com/us/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 375,
+   "id": "boehringer-ingelheim",
+   "name": "Boehringer Ingelheim",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German biopharma GBS & digital GCC (Mumbai, Bengaluru)",
+   "query": "Boehringer Ingelheim",
+   "aliases": [
+    "Boehringer Ingelheim",
+    "Boehringer Ingelheim India"
+   ],
+   "careers_url": "https://www.boehringer-ingelheim.com/careers",
+   "portal_url": "https://jobs.boehringer-ingelheim.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 376,
+   "id": "boston-scientific",
+   "name": "Boston Scientific",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global medtech R&D & GCC (Gurugram, Pune)",
+   "query": "Boston Scientific",
+   "aliases": [
+    "Boston Scientific",
+    "Boston Scientific India"
+   ],
+   "careers_url": "https://jobs.bostonscientific.com/",
+   "portal_url": "https://jobs.bostonscientific.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 377,
+   "id": "becton-dickinson",
+   "name": "Becton Dickinson",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global medical technology GCC (Bengaluru, Gurugram)",
+   "query": "Becton Dickinson",
+   "aliases": [
+    "Becton Dickinson",
+    "BD",
+    "Becton, Dickinson and Company"
+   ],
+   "careers_url": "https://jobs.bd.com/",
+   "portal_url": "https://jobs.bd.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 378,
+   "id": "baxter",
+   "name": "Baxter",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global healthcare & medtech R&D GCC (Bengaluru, Gurugram)",
+   "query": "Baxter",
+   "aliases": [
+    "Baxter",
+    "Baxter International",
+    "Baxter India"
+   ],
+   "careers_url": "https://jobs.baxter.com/",
+   "portal_url": "https://jobs.baxter.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 379,
+   "id": "icon",
+   "name": "ICON",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global clinical research & data science GCC (Chennai, Bengaluru, Hyderabad)",
+   "query": "ICON plc",
+   "aliases": [
+    "ICON",
+    "ICON plc",
+    "ICON Clinical Research"
+   ],
+   "careers_url": "https://careers.iconplc.com/",
+   "portal_url": "https://careers.iconplc.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 380,
+   "id": "quest-diagnostics",
+   "name": "Quest Diagnostics",
+   "category": "J",
+   "tier": "J1",
+   "focus": "US diagnostic information services IT GCC (Hyderabad)",
+   "query": "Quest Diagnostics",
+   "aliases": [
+    "Quest Diagnostics",
+    "Quest Diagnostics India"
+   ],
+   "careers_url": "https://careers.questdiagnostics.com/",
+   "portal_url": "https://careers.questdiagnostics.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 381,
+   "id": "eversana",
+   "name": "EVERSANA",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global life sciences commercialization & analytics GCC (Pune, Bengaluru)",
+   "query": "EVERSANA",
+   "aliases": [
+    "EVERSANA",
+    "EVERSANA India"
+   ],
+   "careers_url": "https://www.eversana.com/careers/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=EVERSANA1",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 382,
+   "id": "komodo-health",
+   "name": "Komodo Health",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Healthcare data platform & AI analytics GCC (Bengaluru)",
+   "query": "Komodo Health",
+   "aliases": [
+    "Komodo Health",
+    "Komodo Health India"
+   ],
+   "careers_url": "https://www.komodohealth.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/komodohealth",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 383,
+   "id": "dhl",
+   "name": "DHL",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global logistics IT Services & finance GCC (Chennai, Indore, Mumbai)",
+   "query": "DHL",
+   "aliases": [
+    "DHL",
+    "DHL Group",
+    "DHL IT Services",
+    "DHL Express"
+   ],
+   "careers_url": "https://careers.dhl.com/global/en",
+   "portal_url": "https://careers.dhl.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 384,
+   "id": "kuehne-nagel",
+   "name": "Kuehne+Nagel",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Swiss global logistics IT & operations GCC (Pune, Bengaluru)",
+   "query": "Kuehne+Nagel",
+   "aliases": [
+    "Kuehne+Nagel",
+    "Kuehne + Nagel",
+    "Kuehne Nagel"
+   ],
+   "careers_url": "https://jobs.kuehne-nagel.com/global/en",
+   "portal_url": "https://jobs.kuehne-nagel.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 385,
+   "id": "ups",
+   "name": "UPS",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global logistics technology & engineering GCC (Chennai, Pune)",
+   "query": "UPS",
+   "aliases": [
+    "UPS",
+    "United Parcel Service",
+    "UPS India"
+   ],
+   "careers_url": "https://www.jobs-ups.com/",
+   "portal_url": "https://www.jobs-ups.com/global/en/sitemap_index.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 386,
+   "id": "dp-world",
+   "name": "DP World",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global ports, trade finance & supply chain GCC (Mumbai, Bengaluru, Chennai)",
+   "query": "DP World",
+   "aliases": [
+    "DP World",
+    "DP World India"
+   ],
+   "careers_url": "https://www.dpworld.com/careers",
+   "portal_url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?location=India&locationId=300000000273955&locationLevel=country",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 387,
+   "id": "expeditors",
+   "name": "Expeditors",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global freight forwarding & logistics tech GCC (Chennai, Bengaluru)",
+   "query": "Expeditors",
+   "aliases": [
+    "Expeditors",
+    "Expeditors International"
+   ],
+   "careers_url": "https://www.expeditors.com/careers",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Expeditors",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 388,
+   "id": "mars",
+   "name": "Mars",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global consumer goods digital & shared services GCC (Hyderabad, Pune)",
+   "query": "Mars",
+   "aliases": [
+    "Mars",
+    "Mars Incorporated",
+    "Mars Global Services"
+   ],
+   "careers_url": "https://careers.mars.com/global/en",
+   "portal_url": "https://careers.mars.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 389,
+   "id": "reckitt",
+   "name": "Reckitt",
+   "category": "J",
+   "tier": "J1",
+   "focus": "UK consumer health & hygiene digital GCC (Gurugram, Hyderabad)",
+   "query": "Reckitt",
+   "aliases": [
+    "Reckitt",
+    "Reckitt Benckiser",
+    "Reckitt India"
+   ],
+   "careers_url": "https://careers.reckitt.com/",
+   "portal_url": "https://careers.reckitt.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 390,
+   "id": "loreal",
+   "name": "L'Oréal",
+   "category": "J",
+   "tier": "J1",
+   "focus": "French beauty tech, analytics & GBS GCC (Mumbai, Pune, Bengaluru)",
+   "query": "L'Oreal",
+   "aliases": [
+    "L'Oréal",
+    "L'Oreal",
+    "Loreal India"
+   ],
+   "careers_url": "https://careers.loreal.com/",
+   "portal_url": "https://careers.loreal.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 391,
+   "id": "adidas",
+   "name": "Adidas",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German apparel GBS, tech & analytics GCC (Chennai, Gurugram)",
+   "query": "Adidas",
+   "aliases": [
+    "Adidas",
+    "adidas Group",
+    "Adidas India"
+   ],
+   "careers_url": "https://careers.adidas-group.com/",
+   "portal_url": "https://jobs.adidas-group.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 392,
+   "id": "ikea",
+   "name": "IKEA",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Swedish home retail digital & technology GCC (Bengaluru)",
+   "query": "IKEA",
+   "aliases": [
+    "IKEA",
+    "IKEA India",
+    "Ingka Group"
+   ],
+   "careers_url": "https://jobs.ikea.com/",
+   "portal_url": "https://jobs.ikea.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 393,
+   "id": "ecolab",
+   "name": "Ecolab",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global water, hygiene & industrial digital GCC (Pune, Bengaluru)",
+   "query": "Ecolab",
+   "aliases": [
+    "Ecolab",
+    "Ecolab India",
+    "Ecolab Digital Center"
+   ],
+   "careers_url": "https://jobs.ecolab.com/global/en",
+   "portal_url": "https://jobs.ecolab.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 394,
+   "id": "louis-dreyfus-company",
+   "name": "Louis Dreyfus Company",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global agri-commodities trading, finance & IT GCC (Gurugram)",
+   "query": "Louis Dreyfus",
+   "aliases": [
+    "Louis Dreyfus Company",
+    "Louis Dreyfus",
+    "LDC"
+   ],
+   "careers_url": "https://www.ldc.com/careers/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=LouisDreyfusCompany",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 395,
+   "id": "3m",
+   "name": "3M",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global industrial R&D, finance & GBS GCC (Bengaluru, Pune)",
+   "query": "3M",
+   "aliases": [
+    "3M",
+    "3M India",
+    "3M Company"
+   ],
+   "careers_url": "https://careers.3m.com/",
+   "portal_url": "https://careers.3m.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 396,
+   "id": "boeing",
+   "name": "Boeing",
+   "category": "J",
+   "tier": "J1",
+   "focus": "US aerospace engineering & technology GCC (Bengaluru, Chennai)",
+   "query": "Boeing",
+   "aliases": [
+    "Boeing",
+    "Boeing India",
+    "The Boeing Company"
+   ],
+   "careers_url": "https://jobs.boeing.com/",
+   "portal_url": "https://jobs.boeing.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 397,
+   "id": "thales",
+   "name": "Thales",
+   "category": "J",
+   "tier": "J1",
+   "focus": "French aerospace, defence & cybersecurity engineering GCC (Noida, Bengaluru)",
+   "query": "Thales",
+   "aliases": [
+    "Thales",
+    "Thales Group",
+    "Thales India"
+   ],
+   "careers_url": "https://careers.thalesgroup.com/global/en",
+   "portal_url": "https://careers.thalesgroup.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 398,
+   "id": "alstom",
+   "name": "Alstom",
+   "category": "J",
+   "tier": "J1",
+   "focus": "French rail & mobility engineering GCC (Bengaluru, Hyderabad)",
+   "query": "Alstom",
+   "aliases": [
+    "Alstom",
+    "Alstom India",
+    "Alstom Transport"
+   ],
+   "careers_url": "https://jobsearch.alstom.com/",
+   "portal_url": "https://jobsearch.alstom.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 399,
+   "id": "volvo-group",
+   "name": "Volvo Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Swedish commercial transport & digital GCC (Bengaluru)",
+   "query": "Volvo Group",
+   "aliases": [
+    "Volvo Group",
+    "Volvo Group India",
+    "Volvo"
+   ],
+   "careers_url": "https://jobs.volvogroup.com/",
+   "portal_url": "https://jobs.volvogroup.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 400,
+   "id": "zf-group",
+   "name": "ZF Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German automotive tech & software GCC (Hyderabad, Chennai, Pune)",
+   "query": "ZF Group",
+   "aliases": [
+    "ZF Group",
+    "ZF Friedrichshafen",
+    "ZF India"
+   ],
+   "careers_url": "https://jobs.zf.com/",
+   "portal_url": "https://jobs.zf.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 401,
+   "id": "daimler-truck",
+   "name": "Daimler Truck",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German commercial vehicles R&D & Fuso Tech Center GCC (Chennai, Bengaluru)",
+   "query": "Daimler Truck",
+   "aliases": [
+    "Daimler Truck",
+    "Daimler India Commercial Vehicles",
+    "DICV"
+   ],
+   "careers_url": "https://www.daimlertruck.com/en/career",
+   "portal_url": "https://fa-exdu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 402,
+   "id": "cummins",
+   "name": "Cummins",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global powertrains & industrial engineering GCC (Pune)",
+   "query": "Cummins",
+   "aliases": [
+    "Cummins",
+    "Cummins India"
+   ],
+   "careers_url": "https://www.cummins.com/careers",
+   "portal_url": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 403,
+   "id": "carrier",
+   "name": "Carrier",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global intelligent climate & energy solutions GCC (Hyderabad, Bengaluru)",
+   "query": "Carrier",
+   "aliases": [
+    "Carrier",
+    "Carrier Global",
+    "Carrier India"
+   ],
+   "careers_url": "https://jobs.carrier.com/",
+   "portal_url": "https://jobs.carrier.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 404,
+   "id": "trane-technologies",
+   "name": "Trane Technologies",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global climate & industrial Engineering Technology Center (Bengaluru, Chennai)",
+   "query": "Trane Technologies",
+   "aliases": [
+    "Trane Technologies",
+    "Trane Technologies India"
+   ],
+   "careers_url": "https://careers.tranetechnologies.com/global/en",
+   "portal_url": "https://careers.tranetechnologies.com/global/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 405,
+   "id": "chevron",
+   "name": "Chevron",
+   "category": "J",
+   "tier": "J1",
+   "focus": "US energy giant ENGINE technology & engineering GCC (Bengaluru)",
+   "query": "Chevron",
+   "aliases": [
+    "Chevron",
+    "Chevron ENGINE",
+    "Chevron India"
+   ],
+   "careers_url": "https://careers.chevron.com/",
+   "portal_url": "https://careers.chevron.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 406,
+   "id": "halliburton",
+   "name": "Halliburton",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global energy technology & R&D GCC (Pune, Bengaluru)",
+   "query": "Halliburton",
+   "aliases": [
+    "Halliburton",
+    "Halliburton India"
+   ],
+   "careers_url": "https://jobs.halliburton.com/",
+   "portal_url": "https://jobs.halliburton.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 407,
+   "id": "bhp",
+   "name": "BHP",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Australian resources & commodities technology GCC (Bengaluru)",
+   "query": "BHP",
+   "aliases": [
+    "BHP",
+    "BHP Group",
+    "BHP India"
+   ],
+   "careers_url": "https://careers.bhp.com/",
+   "portal_url": "https://careers.bhp.com/search/?q=&locationsearch=India",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 408,
+   "id": "technip-energies",
+   "name": "Technip Energies",
+   "category": "J",
+   "tier": "J1",
+   "focus": "French energy transition engineering & digital GCC (Noida, Chennai, Mumbai)",
+   "query": "Technip Energies",
+   "aliases": [
+    "Technip Energies",
+    "Technip Energies India"
+   ],
+   "careers_url": "https://www.ten.com/en/careers",
+   "portal_url": "https://hcxg.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 409,
+   "id": "clean-harbors",
+   "name": "Clean Harbors",
+   "category": "J",
+   "tier": "J1",
+   "focus": "North American environmental & industrial IT GCC (Hyderabad)",
+   "query": "Clean Harbors",
+   "aliases": [
+    "Clean Harbors",
+    "Clean Harbors India"
+   ],
+   "careers_url": "https://careers.cleanharbors.com/",
+   "portal_url": "https://epyc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CLH-IN/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 410,
+   "id": "wsp",
+   "name": "WSP",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Canadian global engineering & advisory GCC (Bengaluru, Noida)",
+   "query": "WSP",
+   "aliases": [
+    "WSP",
+    "WSP Global",
+    "WSP India"
+   ],
+   "careers_url": "https://www.wsp.com/en-in/careers",
+   "portal_url": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 411,
+   "id": "arcadis",
+   "name": "Arcadis",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Dutch global engineering & sustainability GEC (Bengaluru, Hyderabad, Mumbai, Noida)",
+   "query": "Arcadis",
+   "aliases": [
+    "Arcadis",
+    "Arcadis India",
+    "Arcadis GEC"
+   ],
+   "careers_url": "https://www.arcadis.com/en/careers",
+   "portal_url": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?location=India&locationId=300000000258248&locationLevel=country&mode=location",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 412,
+   "id": "nokia",
+   "name": "Nokia",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Finnish telecom networks R&D & GCC (Bengaluru, Chennai, Noida)",
+   "query": "Nokia",
+   "aliases": [
+    "Nokia",
+    "Nokia Solutions and Networks",
+    "Nokia India"
+   ],
+   "careers_url": "https://www.nokia.com/about-us/careers/",
+   "portal_url": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 413,
+   "id": "att",
+   "name": "AT&T",
+   "category": "J",
+   "tier": "J1",
+   "focus": "US telecom global technology & engineering GCC (Bengaluru, Hyderabad, Chennai)",
+   "query": "AT&T",
+   "aliases": [
+    "AT&T",
+    "AT&T Global Business Services",
+    "AT&T India"
+   ],
+   "careers_url": "https://www.att.jobs/",
+   "portal_url": "https://www.att.jobs/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 414,
+   "id": "bt-group",
+   "name": "BT Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "UK telecom digital & network engineering GCC (Gurugram, Bengaluru)",
+   "query": "BT Group",
+   "aliases": [
+    "BT Group",
+    "British Telecom",
+    "BT India"
+   ],
+   "careers_url": "https://jobs.bt.com/",
+   "portal_url": "https://jobs.bt.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 415,
+   "id": "comcast",
+   "name": "Comcast",
+   "category": "J",
+   "tier": "J1",
+   "focus": "US media & broadband technology GCC (Chennai, Bengaluru)",
+   "query": "Comcast",
+   "aliases": [
+    "Comcast",
+    "Comcast India",
+    "Comcast India Engineering Center"
+   ],
+   "careers_url": "https://jobs.comcast.com/",
+   "portal_url": "https://jobs.comcast.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 416,
+   "id": "disney",
+   "name": "Disney",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global entertainment & streaming technology GCC (Bengaluru, Mumbai)",
+   "query": "Disney",
+   "aliases": [
+    "Disney",
+    "The Walt Disney Company",
+    "Disney India"
+   ],
+   "careers_url": "https://www.disneycareers.com/",
+   "portal_url": "https://www.disneycareers.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 417,
+   "id": "springer-nature",
+   "name": "Springer Nature",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German-British publishing technology & data GCC (Pune)",
+   "query": "Springer Nature",
+   "aliases": [
+    "Springer Nature",
+    "Springer Nature India"
+   ],
+   "careers_url": "https://careers.springernature.com/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Springernature",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 418,
+   "id": "sixt",
+   "name": "SIXT",
+   "category": "J",
+   "tier": "J1",
+   "focus": "German mobility & fleet tech R&D GCC (Bengaluru)",
+   "query": "SIXT",
+   "aliases": [
+    "SIXT",
+    "Sixt Research & Development India"
+   ],
+   "careers_url": "https://www.sixt.jobs/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=SIXT",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 419,
+   "id": "hewlett-packard-enterprise",
+   "name": "Hewlett Packard Enterprise",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global enterprise cloud, AI & infrastructure GCC (Bengaluru, Chennai)",
+   "query": "HPE",
+   "aliases": [
+    "Hewlett Packard Enterprise",
+    "HPE",
+    "HPE India"
+   ],
+   "careers_url": "https://careers.hpe.com/us/en",
+   "portal_url": "https://careers.hpe.com/us/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 420,
+   "id": "synopsys",
+   "name": "Synopsys",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global EDA & silicon engineering GCC (Bengaluru, Hyderabad, Noida)",
+   "query": "Synopsys",
+   "aliases": [
+    "Synopsys",
+    "Synopsys India"
+   ],
+   "careers_url": "https://careers.synopsys.com/",
+   "portal_url": "https://careers.synopsys.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 421,
+   "id": "palo-alto-networks",
+   "name": "Palo Alto Networks",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global cybersecurity engineering & AI GCC (Bengaluru, Mumbai)",
+   "query": "Palo Alto Networks",
+   "aliases": [
+    "Palo Alto Networks",
+    "Palo Alto Networks India"
+   ],
+   "careers_url": "https://jobs.paloaltonetworks.com/",
+   "portal_url": "https://jobs.paloaltonetworks.com/en/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 422,
+   "id": "arm",
+   "name": "Arm",
+   "category": "I",
+   "tier": "I1",
+   "focus": "UK semiconductor architecture R&D GCC (Bengaluru, Noida)",
+   "query": "Arm",
+   "aliases": [
+    "Arm",
+    "Arm Holdings",
+    "Arm India"
+   ],
+   "careers_url": "https://careers.arm.com/",
+   "portal_url": "https://careers.arm.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 423,
+   "id": "netapp",
+   "name": "NetApp",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global enterprise cloud data infrastructure GCC (Bengaluru)",
+   "query": "NetApp",
+   "aliases": [
+    "NetApp",
+    "NetApp India"
+   ],
+   "careers_url": "https://careers.netapp.com/",
+   "portal_url": "https://careers.netapp.com/sitemap.xml",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "sitemap"
+  },
+  {
+   "n": 424,
+   "id": "ebay",
+   "name": "eBay",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global e-commerce & payments product engineering GCC (Bengaluru)",
+   "query": "eBay",
+   "aliases": [
+    "eBay",
+    "eBay Inc",
+    "eBay India"
+   ],
+   "careers_url": "https://jobs.ebayinc.com/us/en",
+   "portal_url": "https://jobs.ebayinc.com/us/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 425,
+   "id": "arista-networks",
+   "name": "Arista Networks",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global cloud networking R&D GCC (Bengaluru, Pune)",
+   "query": "Arista Networks",
+   "aliases": [
+    "Arista Networks",
+    "Arista Networks India"
+   ],
+   "careers_url": "https://www.arista.com/en/careers",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Aristanetworks",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 426,
+   "id": "western-digital",
+   "name": "Western Digital",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global data storage & semiconductor engineering GCC (Bengaluru)",
+   "query": "Western Digital",
+   "aliases": [
+    "Western Digital",
+    "Western Digital India"
+   ],
+   "careers_url": "https://jobs.westerndigital.com/",
+   "portal_url": "https://jobs.smartrecruiters.com/?company=Westerndigital",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "smartrecruiters"
+  },
+  {
+   "n": 427,
+   "id": "coherent",
+   "name": "Coherent",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global photonics & optical networking R&D GCC (Hyderabad, Bengaluru)",
+   "query": "Coherent",
+   "aliases": [
+    "Coherent",
+    "Coherent Corp",
+    "Coherent India"
+   ],
+   "careers_url": "https://www.coherent.com/company/careers",
+   "portal_url": "https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 428,
+   "id": "anthropic",
+   "name": "Anthropic",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Frontier AI research & enterprise safety lab (Bengaluru)",
+   "query": "Anthropic",
+   "aliases": [
+    "Anthropic",
+    "Anthropic PBC"
+   ],
+   "careers_url": "https://www.anthropic.com/careers",
+   "portal_url": "https://boards.greenhouse.io/anthropic",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 429,
+   "id": "akamai",
+   "name": "Akamai",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global cloud delivery & cybersecurity GCC (Bengaluru)",
+   "query": "Akamai",
+   "aliases": [
+    "Akamai",
+    "Akamai Technologies",
+    "Akamai India"
+   ],
+   "careers_url": "https://www.akamai.com/careers",
+   "portal_url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 430,
+   "id": "coupang",
+   "name": "Coupang",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global commerce & supply chain engineering GCC (Bengaluru)",
+   "query": "Coupang",
+   "aliases": [
+    "Coupang",
+    "Coupang India"
+   ],
+   "careers_url": "https://www.coupang.jobs/",
+   "portal_url": "https://boards.greenhouse.io/coupang",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 431,
+   "id": "smartsheet",
+   "name": "Smartsheet",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise work management SaaS GCC (Bengaluru)",
+   "query": "Smartsheet",
+   "aliases": [
+    "Smartsheet",
+    "Smartsheet India"
+   ],
+   "careers_url": "https://www.smartsheet.com/careers",
+   "portal_url": "https://boards.greenhouse.io/smartsheet",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 432,
+   "id": "nice",
+   "name": "NICE",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global CX AI & financial crime compliance GCC (Pune, Bengaluru)",
+   "query": "NICE",
+   "aliases": [
+    "NICE",
+    "NICE Systems",
+    "NICE Actimize",
+    "NICE India"
+   ],
+   "careers_url": "https://www.nice.com/careers",
+   "portal_url": "https://boards.greenhouse.io/nice",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 433,
+   "id": "pubmatic",
+   "name": "PubMatic",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global programmatic adtech engineering GCC (Pune)",
+   "query": "PubMatic",
+   "aliases": [
+    "PubMatic",
+    "PubMatic India"
+   ],
+   "careers_url": "https://pubmatic.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/pubmatic",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 434,
+   "id": "tekion",
+   "name": "Tekion",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global automotive cloud platform GCC (Bengaluru, Chennai)",
+   "query": "Tekion",
+   "aliases": [
+    "Tekion",
+    "Tekion Corp",
+    "Tekion India"
+   ],
+   "careers_url": "https://tekion.com/careers",
+   "portal_url": "https://jobs.ashbyhq.com/tekion",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 435,
+   "id": "onetrust",
+   "name": "OneTrust",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global privacy, GRC & AI governance SaaS GCC (Bengaluru)",
+   "query": "OneTrust",
+   "aliases": [
+    "OneTrust",
+    "OneTrust India"
+   ],
+   "careers_url": "https://www.onetrust.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/onetrust",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 436,
+   "id": "servicetitan",
+   "name": "ServiceTitan",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise field-service cloud SaaS GCC (Bengaluru)",
+   "query": "ServiceTitan",
+   "aliases": [
+    "ServiceTitan",
+    "ServiceTitan India"
+   ],
+   "careers_url": "https://www.servicetitan.com/careers",
+   "portal_url": "https://jobs.ashbyhq.com/servicetitan",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 437,
+   "id": "five9",
+   "name": "Five9",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global cloud contact-center AI GCC (Bengaluru)",
+   "query": "Five9",
+   "aliases": [
+    "Five9",
+    "Five9 India"
+   ],
+   "careers_url": "https://www.five9.com/about/careers",
+   "portal_url": "https://boards.greenhouse.io/five9",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 438,
+   "id": "netskope",
+   "name": "Netskope",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global SASE cloud security GCC (Bengaluru)",
+   "query": "Netskope",
+   "aliases": [
+    "Netskope",
+    "Netskope India"
+   ],
+   "careers_url": "https://www.netskope.com/company/careers",
+   "portal_url": "https://boards.greenhouse.io/netskope",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 439,
+   "id": "blue-yonder",
+   "name": "Blue Yonder",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global supply chain & retail AI software GCC (Hyderabad, Bengaluru)",
+   "query": "Blue Yonder",
+   "aliases": [
+    "Blue Yonder",
+    "Blue Yonder India"
+   ],
+   "careers_url": "https://careers.blueyonder.com/us/en",
+   "portal_url": "https://careers.blueyonder.com/us/en",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false,
+   "portal_type": "phenom"
+  },
+  {
+   "n": 440,
+   "id": "glean",
+   "name": "Glean",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise AI search & knowledge graph GCC (Bengaluru)",
+   "query": "Glean",
+   "aliases": [
+    "Glean",
+    "Glean Technologies"
+   ],
+   "careers_url": "https://www.glean.com/careers",
+   "portal_url": "https://boards.greenhouse.io/gleanwork",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 441,
+   "id": "solarwinds",
+   "name": "SolarWinds",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise IT observability & management GCC (Bengaluru)",
+   "query": "SolarWinds",
+   "aliases": [
+    "SolarWinds",
+    "SolarWinds India"
+   ],
+   "careers_url": "https://www.solarwinds.com/company/careers",
+   "portal_url": "https://boards.greenhouse.io/solarwinds",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 442,
+   "id": "kong",
+   "name": "Kong",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global cloud API gateway & connectivity GCC (Bengaluru)",
+   "query": "Kong",
+   "aliases": [
+    "Kong",
+    "Kong Inc"
+   ],
+   "careers_url": "https://konghq.com/careers",
+   "portal_url": "https://jobs.ashbyhq.com/kong",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 443,
+   "id": "motive",
+   "name": "Motive",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global fleet, safety & supply chain IoT GCC (Bengaluru)",
+   "query": "Motive",
+   "aliases": [
+    "Motive",
+    "Motive Technologies",
+    "KeepTruckin"
+   ],
+   "careers_url": "https://gomotive.com/company/careers/",
+   "portal_url": "https://boards.greenhouse.io/gomotive",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 444,
+   "id": "wiz",
+   "name": "Wiz",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global cloud security engineering GCC (Bengaluru)",
+   "query": "Wiz",
+   "aliases": [
+    "Wiz",
+    "Wiz Inc"
+   ],
+   "careers_url": "https://www.wiz.io/careers",
+   "portal_url": "https://boards.greenhouse.io/wizinc",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 445,
+   "id": "uipath",
+   "name": "UiPath",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global enterprise automation & agentic AI GCC (Bengaluru)",
+   "query": "UiPath",
+   "aliases": [
+    "UiPath",
+    "UiPath India"
+   ],
+   "careers_url": "https://www.uipath.com/company/careers",
+   "portal_url": "https://jobs.ashbyhq.com/uipath",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 446,
+   "id": "coupa",
+   "name": "Coupa",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global business spend management & treasury SaaS GCC (Pune, Hyderabad)",
+   "query": "Coupa",
+   "aliases": [
+    "Coupa",
+    "Coupa Software",
+    "Coupa India"
+   ],
+   "careers_url": "https://www.coupa.com/careers",
+   "portal_url": "https://jobs.lever.co/coupa",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 447,
+   "id": "ivalua",
+   "name": "Ivalua",
+   "category": "I",
+   "tier": "I2",
+   "focus": "French global spend & procurement cloud GCC (Pune)",
+   "query": "Ivalua",
+   "aliases": [
+    "Ivalua",
+    "Ivalua India"
+   ],
+   "careers_url": "https://www.ivalua.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/ivalua",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 448,
+   "id": "sauce-labs",
+   "name": "Sauce Labs",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Global continuous quality & testing cloud GCC (Bengaluru)",
+   "query": "Sauce Labs",
+   "aliases": [
+    "Sauce Labs",
+    "Sauce Labs India"
+   ],
+   "careers_url": "https://saucelabs.com/company/careers",
+   "portal_url": "https://boards.greenhouse.io/saucelabs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 449,
+   "id": "sambanova-systems",
+   "name": "SambaNova Systems",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise AI hardware & platform engineering GCC (Bengaluru)",
+   "query": "SambaNova",
+   "aliases": [
+    "SambaNova Systems",
+    "SambaNova"
+   ],
+   "careers_url": "https://sambanova.ai/careers/",
+   "portal_url": "https://boards.greenhouse.io/sambanovasystems",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 450,
+   "id": "tenstorrent",
+   "name": "Tenstorrent",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Next-generation AI processor engineering GCC (Bengaluru)",
+   "query": "Tenstorrent",
+   "aliases": [
+    "Tenstorrent",
+    "Tenstorrent India"
+   ],
+   "careers_url": "https://tenstorrent.com/careers",
+   "portal_url": "https://boards.greenhouse.io/tenstorrent",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 451,
+   "id": "singlestore",
+   "name": "SingleStore",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Real-time distributed SQL & AI database GCC (Bengaluru)",
+   "query": "SingleStore",
+   "aliases": [
+    "SingleStore",
+    "SingleStoreDB"
+   ],
+   "careers_url": "https://www.singlestore.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/singlestore",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 452,
+   "id": "expleo",
+   "name": "Expleo",
+   "category": "K",
+   "tier": "K1",
+   "focus": "French global BFSI, automotive & engineering services hub (Chennai, Pune, Bengaluru)",
+   "query": "Expleo",
+   "aliases": [
+    "Expleo",
+    "Expleo Group",
+    "Expleo India"
+   ],
+   "careers_url": "https://expleo.com/global/en/careers/",
+   "portal_url": "https://iacfgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Expleo/jobs?location=India&locationId=300000000447393&locationLevel=country&mode=location",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 453,
+   "id": "hexaware",
+   "name": "Hexaware",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Global BFSI IT, cloud & digital operations services (Mumbai, Chennai, Pune)",
+   "query": "Hexaware",
+   "aliases": [
+    "Hexaware",
+    "Hexaware Technologies"
+   ],
+   "careers_url": "https://jobs.hexaware.com/",
+   "portal_url": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 454,
+   "id": "orion-innovation",
+   "name": "Orion Innovation",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Global BFSI & digital product engineering hub (Chennai, Kochi, Bengaluru)",
+   "query": "Orion Innovation",
+   "aliases": [
+    "Orion Innovation",
+    "Orion Innovation India"
+   ],
+   "careers_url": "https://www.orioninnovation.com/careers/",
+   "portal_url": "https://boards.greenhouse.io/orioninnovation",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
   }
  ],
  "extra_boards": [
