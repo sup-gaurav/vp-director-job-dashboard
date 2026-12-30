@@ -107,5 +107,103 @@ export default async function ({check, open, until, wait}) {
   // ---- backup
   const data = js("JSON.stringify({kind: 'vpdir-backup', track: S.track, mark_fps: S.fps})"); await fresh();
   await js('restore')(new win.File([data], 'b.json')); check('a backup brings marks and fingerprints back', !listed(target) && !listed(more) && Object.keys(stored('mark_fps')).some(k => k.startsWith('role:')));
+
+  // ---- regression checks: cross-scan drift, siblings, generic titles, legacy snapshots, and UI leaks
+  // 1) 3-part role_key split/mutation with new id and url
+  await fresh();
+  const baseJob = copy(original.jobs.find(j => !j.excluded && !j.reposted));
+  const splitV1 = {...copy(baseJob), id: 'split111111111', alt_ids: [], role_key: 'citi|vp risk', alt_role_keys: [], title: 'VP - Risk Analytics', company: 'Citi', apply_url: null, sources: [{...baseJob.sources[0], platform: 'indeed', url: 'https://in.indeed.com/viewjob?jk=split1a'}]};
+  await fresh([splitV1, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${splitV1.id}"]`, 'skip');
+  const splitV2 = {...copy(splitV1), id: 'split222222222', role_key: 'citi|vp risk|deadbeef123456', sources: [{...baseJob.sources[0], platform: 'career_site', url: 'https://jobs.citi.com/job/risk/999001'}]};
+  await publish([splitV2, ...original.jobs.filter(j => j.id !== baseJob.id)]); await reload();
+  check('skip survives 3-part role_key split', js(`S.jobs.some(j => j.id === '${splitV2.id}')`) && !listed(splitV2.id) && Object.keys(stored('track')).join() === splitV2.id, Object.keys(stored('track')).join());
+
+  // 2) title suffix/city/grade-order drift
+  const orderV1 = {...copy(baseJob), id: 'order111111111', alt_ids: [], role_key: 'mufg|fde avp', alt_role_keys: [], title: 'Forward Deployed Engineer - Assistant Vice President', company: 'MUFG', apply_url: null, sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/88112233'}]};
+  await fresh([orderV1, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${orderV1.id}"]`, 'skip');
+  const orderV2 = {...copy(orderV1), id: 'order222222222', role_key: 'other|completelydifferent', title: 'Assistant Vice President, Forward Deployed Engineer (Hybrid) - Pune', sources: [{...baseJob.sources[0], platform: 'career_site', url: 'https://careers.mufg.com/job/889944'}]};
+  await publish([orderV2, ...original.jobs.filter(j => j.id !== baseJob.id)]); await reload();
+  check('skip survives title suffix, city and grade-order drift', js(`S.jobs.some(j => j.id === '${orderV2.id}')`) && !listed(orderV2.id));
+
+  // 3) company name / registry normalization
+  const coV1 = {...copy(baseJob), id: 'co111111111111', alt_ids: [], role_key: 'emerson electric|director risk sql', alt_role_keys: [], title: 'Director - Risk SQL', company: 'Emerson Electric India Pvt Ltd', apply_url: null, sources: [{...baseJob.sources[0], platform: 'indeed', url: 'https://in.indeed.com/viewjob?jk=emer11'}]};
+  await fresh([coV1, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${coV1.id}"]`, 'skip');
+  const coV2 = {...copy(coV1), id: 'co222222222222', role_key: 'emerson-electric|director risk sql', company: 'Emerson Electric', sources: [{...baseJob.sources[0], platform: 'career_site', url: 'https://emerson.example/jobs/554433'}]};
+  await publish([coV2, ...original.jobs.filter(j => j.id !== baseJob.id)]); await reload();
+  check('skip survives company name and registry normalization', js(`S.jobs.some(j => j.id === '${coV2.id}')`) && !listed(coV2.id));
+
+  // 4) immediate sibling twin hiding + Undo + reset to New
+  const sib1 = {...copy(baseJob), id: 'sib11111111111', alt_ids: [], role_key: 'barclays|sib analytics vp', alt_role_keys: [], title: 'Analytics Lead - Vice President', company: 'Barclays', apply_url: null, sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/77110011'}]};
+  const sib2 = {...copy(sib1), id: 'sib22222222222', role_key: 'barclays|sib analytics vp hybrid|abc123', title: 'Analytics Lead - Vice President (Hybrid)', sources: [{...baseJob.sources[0], platform: 'career_site', url: 'https://search.jobs.barclays/job/77110022'}]};
+  await fresh([sib1, sib2, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${sib1.id}"]`, 'skip');
+  check('skip immediately hides live sibling twin', !listed(sib1.id) && !listed(sib2.id) && Object.keys(stored('track')).length === 1, Object.keys(stored('track')).join());
+  click('#undo');
+  check('undo restores both sibling twins', listed(sib1.id) && listed(sib2.id) && !Object.keys(stored('track')).length);
+  change(`tr [data-mark="${sib1.id}"]`, 'skip');
+  click('[data-tab="tracker"]'); click('details.fold summary'); change(`[data-mark="${sib1.id}"]`, '');
+  check('resetting skipped sibling to New clears every trace', !Object.keys(stored('track')).length && !Object.keys(stored('mark_fps')).length, JSON.stringify(stored('mark_fps')));
+  await reload();
+  check('both siblings return after reset to New', listed(sib1.id) && listed(sib2.id));
+
+  // 5) generic grade-only titles with distinct descriptions
+  const vp1 = {...copy(baseJob), id: 'genv1111111111', alt_ids: [], role_key: 'nomura|generic|aaa111', alt_role_keys: [], title: 'Vice President', company: 'Nomura', excerpt: 'Lead retail credit analytics, build SQL and Python scorecards, manage stakeholder reporting across Mumbai and London teams for IFRS9 portfolios.', apply_url: null, sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/66110011'}]};
+  const vp2 = {...copy(vp1), id: 'genv2222222222', role_key: 'nomura|generic|bbb222', excerpt: 'Own investment banking operations controls, run SAS audit sampling, coordinate treasury remediation and present findings to committee chairs.', sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/66110022'}]};
+  await fresh([vp1, vp2, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${vp1.id}"]`, 'skip');
+  check('generic title skip does not hide distinct job', !listed(vp1.id) && listed(vp2.id));
+  const vp1Repost = {...copy(vp1), id: 'genv3333333333', role_key: 'nomura|generic|ccc333', sources: [{...baseJob.sources[0], platform: 'indeed', url: 'https://in.indeed.com/viewjob?jk=repostgen'}]};
+  await publish([vp1Repost, vp2, ...original.jobs.filter(j => j.id !== baseJob.id)]); await reload();
+  check('generic title repost stays hidden while distinct job stays visible', !listed(vp1Repost.id) && listed(vp2.id));
+
+  // 6) legacy vpdir.track record with only snap: {company, title}
+  await fresh();
+  const legTarget = js('filtered()')[3].j;
+  localStorage.setItem('vpdir.track', JSON.stringify({legacygone99: {s: 'skip', at: '2026-12-20T00:00:00Z', snap: {company: legTarget.company, title: legTarget.title}}}));
+  await reload();
+  check('legacy track with only snap company and title hides role', !listed(legTarget.id));
+
+  // 7) alt_role_keys and regional/slug LinkedIn URL
+  const altV1 = {...copy(baseJob), id: 'alt11111111111', alt_ids: [], role_key: 'hsbc|unique role alpha', alt_role_keys: [], title: 'Director - Alpha Programme', company: 'HSBC', apply_url: null, sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/99887766'}]};
+  await fresh([altV1, ...original.jobs.filter(j => j.id !== baseJob.id)]);
+  change(`tr [data-mark="${altV1.id}"]`, 'skip');
+  const altV2 = {...copy(altV1), id: 'alt22222222222', role_key: 'hsbc|renamed role beta', alt_role_keys: ['hsbc|unique role alpha'], title: 'Director - Beta Initiative', sources: [{...baseJob.sources[0], platform: 'linkedin', url: 'https://in.linkedin.com/jobs/view/vp-role-99887766/?trk=abc'}]};
+  await publish([altV2, ...original.jobs.filter(j => j.id !== baseJob.id)]); await reload();
+  check('skip survives via alt_role_keys and regional slug LinkedIn URL', !listed(altV2.id) && Object.keys(stored('mark_fps')).includes('src:linkedin:99887766'));
+
+  // 8) UI leak checks: Command Palette, Employer Drawer, Scan Delta, Recently Viewed, Smart Empty
+  await fresh();
+  const uiTarget = js("filtered().find(x => x.j.employer_id && x.j.title.length >= 8).j");
+  js(`openDrawer('${uiTarget.id}')`); click('[data-act="close-drawer"]');
+  change(`tr [data-mark="${uiTarget.id}"]`, 'skip');
+  // Command Palette
+  click('[data-testid="button-cmd-palette"]');
+  q('[data-testid="input-cmd-palette"]').value = uiTarget.title;
+  q('[data-testid="input-cmd-palette"]').dispatchEvent(new win.Event('input', {bubbles: true}));
+  const palText = text('[data-testid="cmd-palette-list"]');
+  q('#cmd-palette').close();
+  // Employer Drawer
+  js(`VP.analytics.openEmployerDrawer('${uiTarget.employer_id}')`);
+  const empDrawerText = text('[data-testid="drawer-employer"]');
+  click('[data-act="close-drawer"]');
+  // Recently Viewed
+  js('VP.ux.openRecents()');
+  const recentsText = text('#modal');
+  click('[data-act="close-modal"]');
+  // Scan Delta
+  await js('VP.data.openScanDelta()');
+  const deltaText = text('#modal');
+  click('[data-act="close-modal"]');
+  // Smart Empty recovery pills must not offer "Include applied/skipped"
+  q('#q').value = 'zzzznonexistent999'; q('#q').dispatchEvent(new win.Event('input', {bubbles: true})); await wait(200);
+  const emptyText = text('[data-testid="empty-roles"]');
+  click('[data-testid="button-clear"]');
+  check('skipped role excluded from palette, employer drawer, recents, scan delta and empty recovery',
+    !palText.includes(uiTarget.title) && !empDrawerText.includes(uiTarget.title) && !recentsText.includes(uiTarget.title) && !deltaText.includes(uiTarget.title) && !/Include applied\/skipped/i.test(emptyText),
+    JSON.stringify({pal: palText.includes(uiTarget.title), emp: empDrawerText.includes(uiTarget.title), rec: recentsText.includes(uiTarget.title), del: deltaText.includes(uiTarget.title), empty: /Include applied\/skipped/i.test(emptyText)}));
+
   localStorage.clear(); await publish(original.jobs);
 }

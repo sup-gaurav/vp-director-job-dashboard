@@ -529,6 +529,36 @@ class RoleTests(unittest.TestCase):
         write_digest([*jobs, twin], common.load_json(common.DATA / "status.json"), SCORING, NOW)
         self.assertEqual(len(common.load_json(common.DATA / "digest.json")["ids"]), 2)
 
+    def test_linkedin_url_canonicalization(self):
+        expected = "https://www.linkedin.com/jobs/view/4498910774"
+        for raw in (
+            "https://in.linkedin.com/jobs/view/vp-analytics-at-citi-4498910774/?trk=abc",
+            "https://www.linkedin.com/jobs/view/4498910774?refId=x&trackingId=y#top",
+            "https://uk.linkedin.com/jobs/view/4498910774/",
+        ):
+            self.assertEqual(common.norm_url(raw), expected, raw)
+
+    def test_alt_role_keys_preserved_on_mutation_and_absorb(self):
+        # Generic job first stored without excerpt gets role_key barclays|generic|g1; enriching it must keep the old role_key.
+        s = self.dedup(stored("g1", title="Vice President", excerpt="", sources=[source("linkedin", 10)]))
+        self.assertEqual(s.archive["jobs"]["g1"]["role_key"], "barclays|generic|g1")
+        s.archive["jobs"]["g1"]["excerpt"] = DATA_JOB
+        s.dedup_archive()
+        rk_after = s.archive["jobs"]["g1"]["role_key"]
+        self.assertNotEqual(rk_after, "barclays|generic|g1")
+        self.assertIn("barclays|generic|g1", s.archive["jobs"]["g1"]["alt_role_keys"])
+        # Merging another job with its own role_key keeps that absorbed role_key too, and second pass is idempotent.
+        s.archive["jobs"]["g2"] = stored("g2", title="Vice President", first_seen="2026-12-02T00:00:00Z", excerpt=DATA_JOB, sources=[source("indeed", 11)], role_key="barclays|generic|oldhash")
+        s.dedup_archive()
+        job = s.archive["jobs"]["g1"]
+        self.assertIn("barclays|generic|g1", job["alt_role_keys"])
+        self.assertIn("barclays|generic|oldhash", job["alt_role_keys"])
+        before = json.dumps(s.archive["jobs"], sort_keys=True)
+        self.assertEqual((s.dedup_archive(), json.dumps(s.archive["jobs"], sort_keys=True)), (0, before))
+        out, = self.publish(s)
+        self.assertIn("barclays|generic|g1", out["alt_role_keys"])
+        self.assertIn("barclays|generic|oldhash", out["alt_role_keys"])
+
 
 class FakeLinkedIn:
     """Answers like the logged-out search: newest first, ten to a page, and a refusal once `limit` requests were made.

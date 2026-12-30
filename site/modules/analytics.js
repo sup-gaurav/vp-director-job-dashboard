@@ -232,7 +232,7 @@
   /* ---------------------------------------------------------------- #31 Employer Intelligence Drawer & Pulse */
   function employerPulse(empId) {
     const w = S.cfg.scoring.windows;
-    const roles = base().filter(x => !x.L.excluded && x.j.employer_id === empId);
+    const roles = base().filter(x => !x.L.excluded && !DONE.has(markOf(x.j.id)) && x.j.employer_id === empId);
     const in72 = roles.filter(x => x.L.age != null && x.L.age <= w.secondary_hours).length;
     const in7d = roles.filter(x => x.L.age != null && x.L.age <= 168).length;
     if (in72 >= 3) return {k: 'hot', label: 'Hot', cls: 'good'};
@@ -243,7 +243,7 @@
   function openEmployerDrawer(empId) {
     const e = emp(empId);
     if (!e) return;
-    const roles = base().filter(x => !x.L.excluded && x.j.employer_id === empId).sort((a, b) => (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
+    const roles = base().filter(x => !x.L.excluded && !DONE.has(markOf(x.j.id)) && x.j.employer_id === empId).sort((a, b) => (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
     const pulse = employerPulse(empId);
     const watched = st().isWatched(e.name), muted = st().isMuted(e.name);
     const avgScore = roles.length ? Math.round(roles.reduce((a, r) => a + r.L.total, 0) / roles.length) : 0;

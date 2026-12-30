@@ -214,7 +214,10 @@ def norm_url(url: str) -> str:
     except ValueError:
         return str(url or "")
     query = parts.query
-    if parts.hostname and parts.hostname.endswith("linkedin.com") and "/jobs/view/" in parts.path:
+    if parts.hostname and parts.hostname.lower().endswith("linkedin.com") and "/jobs/view/" in parts.path:
+        match = re.search(r"/jobs/view/(?:[^/]*-)?(\d+)/?$", parts.path)
+        if match:
+            return f"https://www.linkedin.com/jobs/view/{match.group(1)}"
         query = ""
     elif query:
         # A long number is a vacancy number on some career sites (?position=128841), not a place in a result list.

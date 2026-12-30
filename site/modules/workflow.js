@@ -122,11 +122,11 @@
   }
 
   function getSnoozeDueList() {
-    return Object.entries(st().ext.snooze).filter(([, s]) => s?.until && s.until <= today()).map(([id, s]) => ({id, ...s}));
+    return Object.entries(st().ext.snooze).filter(([id, s]) => s?.until && s.until <= today() && markOf(id) !== 'skip').map(([id, s]) => ({id, ...s}));
   }
 
   function getActiveSnoozeCount() {
-    return Object.keys(st().ext.snooze).filter(id => st().isSnoozedActive(id)).length;
+    return Object.keys(st().ext.snooze).filter(id => st().isSnoozedActive(id) && markOf(id) !== 'skip').length;
   }
 
   /* ---------------------------------------------------------------- #14 Company Watchlist & Mute/Blocklist */
@@ -173,7 +173,7 @@
     if (due.length) {
       out.push(`<div class="note warn" data-testid="note-snooze-due">${ico('clock')}<span>${plural(due.length, 'snoozed role')} resurfaced today. ${due.slice(0, 3).map(d => `<button type="button" class="linkish" data-open="${esc(d.id)}">${esc(d.title)}</button>`).join(', ')} · <button type="button" class="linkish" data-dismiss-due-snoozes="1">Dismiss all</button></span></div>`);
     }
-    const mutedRoles = st().ext.blocklist.length ? base().filter(({j, L}) => !L.excluded && st().isMuted(j.company)).length : 0;
+    const mutedRoles = st().ext.blocklist.length ? base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && st().isMuted(j.company)).length : 0;
     if (mutedRoles) {
       out.push(`<div class="note" data-testid="note-muted-hidden">${ico('eyeOff')}<span>${plural(mutedRoles, 'role')} from muted employers hidden. <button type="button" class="linkish" data-act="muted-manager">Manage list</button></span></div>`);
     }
@@ -192,6 +192,12 @@
 
   function renderTriage() {
     if (!_triage) return;
+    while (_triage.idx < _triage.queue.length) {
+      const candId = _triage.queue[_triage.idx];
+      const cand = S.jobs.find(x => x.id === candId);
+      if (cand && markOf(candId) !== 'skip') break;
+      _triage.idx++;
+    }
     if (_triage.idx >= _triage.queue.length) {
       openModal('Triage complete', 'You walked through the current shortlist queue.', `
         <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
@@ -207,7 +213,6 @@
     }
     const id = _triage.queue[_triage.idx];
     const j = S.jobs.find(x => x.id === id);
-    if (!j) { _triage.idx++; return renderTriage(); }
     const L = live(j), prio = st().getRolePriority(id);
     openModal(`Rapid Triage · ${_triage.idx + 1} of ${_triage.queue.length}`, 'Use keyboard shortcuts or buttons for rapid executive review.', `
       <div class="triage-meta" data-testid="triage-stats">
@@ -241,7 +246,12 @@
   function triageAct(act) {
     if (!_triage) return;
     const id = _triage.queue[_triage.idx];
-    if (act === 'prev') { _triage.idx = Math.max(0, _triage.idx - 1); return renderTriage(); }
+    if (act === 'prev') {
+      let i = _triage.idx - 1;
+      while (i >= 0 && (!S.jobs.some(x => x.id === _triage.queue[i]) || markOf(_triage.queue[i]) === 'skip')) i--;
+      if (i >= 0) _triage.idx = i;
+      return renderTriage();
+    }
     if (act === 'next') { _triage.idx++; _triage.reviewed++; return renderTriage(); }
     if (act === 'save') { markMany([id], 'saved'); _triage.saved++; _triage.reviewed++; _triage.idx++; return renderTriage(); }
     if (act === 'applied') { markMany([id], 'applied'); _triage.applied++; _triage.reviewed++; _triage.idx++; return renderTriage(); }
@@ -571,7 +581,7 @@
   const totalCTC = c => !c ? 0 : (+c.fixed || 0) + (+c.variable || 0) + (+c.equity || 0);
 
   function openCompCompare() {
-    const items = Object.entries(st().ext.meta).filter(([, m]) => m.comp && totalCTC(m.comp) > 0).map(([id, m]) => {
+    const items = Object.entries(st().ext.meta).filter(([id, m]) => markOf(id) !== 'skip' && m.comp && totalCTC(m.comp) > 0).map(([id, m]) => {
       const j = S.jobs.find(x => x.id === id);
       const snap = S.track[id]?.snap;
       return {id, title: j?.title || snap?.title || 'Role', company: j?.company || snap?.company || '', comp: m.comp, total: totalCTC(m.comp)};
@@ -919,7 +929,7 @@
   }
 
   function renderSnoozedTrackerSection() {
-    const entries = Object.entries(st().ext.snooze || {});
+    const entries = Object.entries(st().ext.snooze || {}).filter(([id]) => markOf(id) !== 'skip');
     if (!entries.length) return '';
     return `<details class="fold" data-testid="tracker-snoozed"><summary>Snoozed <span>${plural(entries.length, 'role')}</span></summary><div class="tablewrap"><table><tbody>${entries.map(([id, sn]) => `<tr><td><b>${esc(sn.title || id)}</b><div class="sub">${esc(sn.company || '')} · until ${esc(sn.until)}</div></td><td style="text-align:right"><button type="button" class="btn sm" data-unsnooze="${esc(id)}">Wake now</button></td></tr>`).join('')}</tbody></table></div></details>`;
   }

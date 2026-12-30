@@ -343,7 +343,7 @@
         S.track[id] = {...cur, ...t, s: t.s || '', note, log: Array.isArray(t.log) ? t.log.filter(l => ok.has(l[0])) : (cur?.log || [])};
       });
       Object.entries(d.mark_fps || {}).forEach(([k, f]) => {
-        if (/^(id|role|url):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
+        if (/^(id|role|url|ct|src|desc):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
       });
       saveMarks();
       syncMarks({save: true});
@@ -481,11 +481,11 @@
     if (prev && prev.jobs?.length) {
       const prevIds = new Set(prev.jobs.map(j => j.id));
       const curIds = new Set(S.jobs.filter(j => !j.custom).map(j => j.id));
-      added = S.jobs.filter(j => !j.custom && !j.excluded && !prevIds.has(j.id));
+      added = S.jobs.filter(j => !j.custom && !j.closed && !j.excluded && markOf(j.id) !== 'skip' && !prevIds.has(j.id));
       dropped = prev.jobs.filter(j => !j.excluded && !curIds.has(j.id));
-      reposts = S.jobs.filter(j => !j.custom && j.reposted && prev.jobs.some(p => p.id === j.id && !p.reposted));
+      reposts = S.jobs.filter(j => !j.custom && !j.closed && markOf(j.id) !== 'skip' && j.reposted && prev.jobs.some(p => p.id === j.id && !p.reposted));
     } else {
-      added = S.jobs.filter(j => !j.custom && !j.excluded && started && j.first_seen >= started);
+      added = S.jobs.filter(j => !j.custom && !j.closed && !j.excluded && markOf(j.id) !== 'skip' && started && j.first_seen >= started);
       dropped = Object.entries(S.track).filter(([id, t]) => t.s && !['skip', 'rejected'].includes(t.s) && !S.jobs.some(j => j.id === id && !j.closed)).map(([id, t]) => ({id, title: t.snap?.title || 'Tracked role', company: t.snap?.company || ''}));
     }
     const droppedTracked = dropped.filter(j => S.track[j.id]?.s && !['skip', 'rejected'].includes(S.track[j.id].s));
@@ -538,7 +538,7 @@
   function auditFingerprints() {
     const fps = S.fps || {};
     const track = S.track || {};
-    const orphans = Object.entries(fps).filter(([, f]) => !f || !f.id || !track[f.id]).map(([k]) => k);
+    const orphans = Object.entries(fps).filter(([, f]) => !f || !f.id || !f.s || (!track[f.id] && f.s !== 'skip')).map(([k]) => k);
     return {total: Object.keys(fps).length, orphans};
   }
 
@@ -724,9 +724,14 @@
         const before = window.VP?.ux?.snapAll();
         applyExtendedFields(obj);
         if (obj.track) {
+          const ok = new Set(MARKS.map(m => m[0]));
           syncMarks();
-          Object.entries(obj.track).forEach(([id, v]) => { if (/^[\w-]{1,40}$/.test(id)) S.track[id] = {...S.track[id], ...v}; });
-          Object.entries(obj.mark_fps || {}).forEach(([k, f]) => { if (/^(id|role|url):./.test(k)) S.fps[k] = f; });
+          Object.entries(obj.track).forEach(([id, v]) => {
+            if (/^[\w-]{1,40}$/.test(id) && v && ok.has(v.s || '')) S.track[id] = joinMarks(S.track[id], {...v, s: v.s || '', log: Array.isArray(v.log) ? v.log.filter(l => ok.has(l[0])) : []});
+          });
+          Object.entries(obj.mark_fps || {}).forEach(([k, f]) => {
+            if (/^(id|role|url|ct|src|desc):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
+          });
           saveMarks();
           syncMarks({save: true});
         }
@@ -794,6 +799,7 @@
     if (idx >= 0) list[idx] = job; else list.unshift(job);
     st().saveExt('custom_jobs');
     mergeCustomJobs();
+    syncMarks();
     $('#modal').close();
     render();
     toast(`Manual role “${title}” saved (${sc.total} pts).`);

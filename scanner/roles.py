@@ -113,6 +113,7 @@ def join_facts(best, rest):
 def absorb(job, other):
     """Fold `other` into `job`, which was seen first and keeps its id."""
     job["alt_ids"] = [i for i in unique([*job.get("alt_ids", []), other["id"], *other.get("alt_ids", [])]) if i != job["id"]]
+    job["alt_role_keys"] = [r for r in unique([*job.get("alt_role_keys", []), other.get("role_key"), *other.get("alt_role_keys", [])]) if r and r != job.get("role_key")][-20:]
     job["locations"] = unique([*(job.get("locations") or [job["location"]]), *(other.get("locations") or [other["location"]])])
     for key, src in other["sources"].items():
         add_source(job["sources"], key, src)

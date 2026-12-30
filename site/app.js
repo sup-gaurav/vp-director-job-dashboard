@@ -76,7 +76,7 @@ function markMany(ids, value) {
   if (window.VP?.ux) VP.ux.pushUndo(`Mark ${plural(ids.length, 'job')} ${markName(value)}`, fullBefore, fullAfter);
   render();
   if ($('#drawer').open) openDrawer($('#drawer').dataset.id);
-  toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { [S.track, S.fps] = JSON.parse(before); saveMarks(); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
+  toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { [S.track, S.fps] = JSON.parse(before); saveMarks(); rebuildAliases(); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
 }
 function bulkMark(value) {
   // Take a snapshot before "Hide applied and skipped" removes marked jobs from the current results.
@@ -178,7 +178,7 @@ async function restore(file) {
     for (const [id, t] of Object.entries(d.track)) if (/^[\w-]{1,40}$/.test(id) && t && ok.has(t.s || '')) clean[id] = {...t, s: t.s || '', log: Array.isArray(t.log) ? t.log.filter(l => ok.has(l[0])) : []};
     syncMarks();
     S.track = {...S.track, ...clean};
-    for (const [k, f] of Object.entries(d.mark_fps || {})) if (/^(id|role|url):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
+    for (const [k, f] of Object.entries(d.mark_fps || {})) if (/^(id|role|url|ct|src|desc):./.test(k) && f?.s && ok.has(f.s) && /^[\w-]{1,40}$/.test(f.id)) S.fps[k] = {s: f.s, id: f.id, at: String(f.at || '')};
     for (const [id, t] of Object.entries(clean)) { forget(new Set(t.s ? [] : [id])); Object.values(S.fps).forEach(f => { if (f.id === id) Object.assign(f, {s: t.s, at: t.at}); }); }
     saveMarks(); syncMarks({save: true});
     if (d.profile) { S.profile = d.profile; store.set('profile', S.profile); }

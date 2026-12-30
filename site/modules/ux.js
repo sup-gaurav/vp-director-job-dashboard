@@ -91,7 +91,7 @@
   }
 
   function openRecents() {
-    const list = st().ext.recent.map(r => ({...r, j: S.jobs.find(x => x.id === r.id), snap: S.track[r.id]?.snap})).filter(r => r.j || r.snap);
+    const list = st().ext.recent.map(r => ({...r, j: S.jobs.find(x => x.id === r.id), snap: S.track[r.id]?.snap})).filter(r => (r.j || r.snap) && markOf(r.id) !== 'skip');
     openModal('Recently viewed roles', 'Last 15 roles you opened in this browser.', `
       ${list.length ? `<div class="tablewrap"><table><tbody>${list.map(r => {
         const title = r.j?.title || r.snap?.title || 'Untitled';
@@ -313,7 +313,7 @@
     });
 
     if (S.jobs?.length && q.length >= 2) {
-      S.jobs.filter(j => !j.closed && match(j.title, j.company, j.city)).slice(0, 8).forEach(j => {
+      S.jobs.filter(j => !j.closed && markOf(j.id) !== 'skip' && match(j.title, j.company, j.city)).slice(0, 8).forEach(j => {
         items.push({group: 'Roles', label: j.title, sub: `${j.company} · ${j.city}`, run: () => openDrawer(j.id)});
       });
     }
@@ -467,7 +467,6 @@
     if (f.minFit) testRelax('Remove min fit', {minFit: ''}, 'text:minFit');
     if (f.hasSalary) testRelax('Include unlisted salary', {hasSalary: false}, 'flag:hasSalary');
     if (f.hideReposts) testRelax('Include reposts', {hideReposts: false}, 'unhide:hideReposts');
-    if (f.hideDone) testRelax('Include applied/skipped', {hideDone: false}, 'unhide:hideDone');
     if (!f.excluded) testRelax('Show filtered-out', {excluded: true}, 'setflag:excluded');
 
     return `<div class="panel empty" data-testid="empty-roles">

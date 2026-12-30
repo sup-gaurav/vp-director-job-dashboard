@@ -249,7 +249,11 @@ class Scan:
             if not extra:
                 break
         for key, job in jobs.items():
-            job["role_key"] = keys[key][0]
+            new_rk = keys[key][0]
+            old_rk = job.get("role_key")
+            prev = [*job.get("alt_role_keys", []), *([old_rk] if old_rk and old_rk != new_rk else [])]
+            job["alt_role_keys"] = [r for r in roles.unique(prev) if r != new_rk][-20:]
+            job["role_key"] = new_rk
             job.setdefault("alt_ids", [])
             job.setdefault("locations", roles.unique([job["location"]]))
             if len(job["locations"]) > 1:
@@ -458,7 +462,7 @@ class Scan:
                 continue
             platforms = sorted({x["platform"] for x in job["sources"].values()})
             out.append({
-                "id": job["id"], "role_key": job["role_key"], "alt_ids": job["alt_ids"], "title": job["title"], "company": job["company"], "company_raw": job["company_raw"] if job["company_raw"] != job["company"] else None,
+                "id": job["id"], "role_key": job["role_key"], "alt_role_keys": job.get("alt_role_keys", []), "alt_ids": job["alt_ids"], "title": job["title"], "company": job["company"], "company_raw": job["company_raw"] if job["company_raw"] != job["company"] else None,
                 **{k: s[k] for k in ("employer_id", "category", "tier", "city", "cities", "function", "level", "level_source", "tools", "evidence", "penalized", "exp_years", "work_mode", "read", "score", "excluded", "band")},
                 "location": job["location"], "locations": job["locations"], "original_posted_at": roles.original_posted_at(job), "posted_at": best["posted_at"] if best else None, "precision": best.get("precision") if best else None,
                 "posted_source": best["platform"] if best else None, "posted_text": best.get("posted_text") if best else None,

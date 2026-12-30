@@ -49,7 +49,7 @@ const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
   f: {...blankFilters(), window: 30}, sort: NEWEST(), limit: 50, moreFilters: false,
   layout: store.get('layout', null),
-  track: store.get('track', {}), fps: store.get('mark_fps', {}), checks: store.get('checks', {}), views: store.get('views', []), profile: store.get('profile', null),
+  track: store.get('track', {}), fps: store.get('mark_fps', {}), checks: store.get('checks', {}), views: store.get('views', []), profile: store.get('profile', null), _aliasMark: {},
   selected: new Set(), empF: {category: '', hiring: false, feed: false, q: ''}, ins: {window: 72, table: false}, cursor: -1, since: null,
 };
 
@@ -138,15 +138,92 @@ const viaText = via => {
 const STAGES = [['saved', 'Saved'], ['applied', 'Applied'], ['interview', 'Interview'], ['offer', 'Offer'], ['rejected', 'Closed']];
 const MARKS = [['', 'New'], ...STAGES, ['skip', 'Skip']];
 const DONE = new Set(['applied', 'interview', 'offer', 'rejected', 'skip']);
-const markOf = id => S.track[id]?.s || '';
+const markOf = id => S.track[id]?.s || S._aliasMark?.[id]?.s || '';
 const markName = v => (MARKS.find(m => m[0] === v) || MARKS[0])[1];
 
 const TRACKING = /^(utm_\w+|trk|refid|trackingid|position|pagenum|currentpage|source)$/i;
+const JOB_PARAM = /[?&](?:jk|j|gh_jid|ashby_jid|jobid|reqid|requisitionid)=[^&]{4,}/i;
+const CO_SUFFIX = /\b(?:private|pvt|limited|ltd|llp|llc|inc|incorporated|corp|corporation|plc|co|company|group|india|services|service|technologies|technology|solutions|global)\b/g;
+const GRADE_WORDS = new Set('senior junior lead leader principal expert specialist manager analyst associate assistant deputy officer executive consultant advisor director vp avp svp evp dvp president head chief managing general group staff team member level grade band role position i ii iii iv v 1 2 3 4 5 of the and for in at to hybrid remote onsite office full time permanent contract india'.split(' '));
+const MOVE_GRADE = new Set(['vp', 'avp', 'svp', 'evp', 'dvp', 'director']);
+const DIR_QUAL = new Set(['associate', 'assistant', 'managing', 'executive', 'senior', 'deputy']);
+const MODE_NOISE = new Set(['hybrid', 'remote', 'onsite', 'wfh']);
+const BASE_PLACES = ['gurugram', 'gurgaon', 'noida', 'bangalore', 'bengaluru', 'mumbai', 'navi mumbai', 'pune', 'hyderabad', 'chennai', 'delhi', 'ncr', 'kolkata', 'ahmedabad', 'gandhinagar', 'jaipur', 'kochi', 'thiruvananthapuram', 'coimbatore', 'chandigarh', 'mohali', 'indore', 'vadodara', 'india'];
+let _placesCfg = null, _placesRx = null;
+
+function normText(s) {
+  return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function normCo(name) {
+  const base = normText(name);
+  const stripped = base.replace(CO_SUFFIX, ' ').replace(/\s+/g, ' ').trim();
+  return (stripped || base).replace(/\s+/g, '');
+}
+function placeRegex() {
+  if (_placesCfg === S.cfg && _placesRx) return _placesRx;
+  const loc = S.cfg?.scoring?.location;
+  const all = new Set(BASE_PLACES);
+  if (loc) {
+    Object.keys(loc.primary?.cities || {}).forEach(c => all.add(normText(c)));
+    Object.keys(loc.secondary?.cities || {}).forEach(c => all.add(normText(c)));
+    (loc.state_only?.states || []).forEach(st => all.add(normText(st)));
+  }
+  const terms = [...all].filter(Boolean).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  _placesCfg = S.cfg;
+  _placesRx = terms.length ? new RegExp(`\\b(?:${terms.join('|')})\\b`, 'g') : null;
+  return _placesRx;
+}
+function normTitleCore(title) {
+  let s = normText(title)
+    .replace(/\b(sr|snr)\b/g, 'senior')
+    .replace(/\bmodelling\b/g, 'modeling')
+    .replace(/\b(?:([ased]) )?v p\b/g, (_, p) => (p || '') + 'vp')
+    .replace(/\bdir\b/g, 'director')
+    .replace(/\bvice president\b/g, 'vp')
+    .replace(/\b(?:assistant|associate|deputy)\s+vp\b/g, 'avp')
+    .replace(/\b(?:senior|executive)\s+vp\b/g, 'svp')
+    .replace(/\b\d{4,}\b/g, ' ');
+  const rx = placeRegex();
+  if (rx) s = s.replace(rx, ' ');
+  return s.split(/\s+/).filter(w => w && !MODE_NOISE.has(w));
+}
+function ctPrint(company, title) {
+  const co = normCo(company), words = normTitleCore(title);
+  if (!co || !words.some(w => !GRADE_WORDS.has(w))) return null;
+  const grades = [], domain = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (DIR_QUAL.has(w) && words[i + 1] === 'director') { grades.push(w + ' director'); i++; }
+    else if (MOVE_GRADE.has(w)) grades.push(w);
+    else domain.push(w);
+  }
+  if (!domain.some(w => !GRADE_WORDS.has(w))) return null;
+  return `ct:${co}|${domain.join(' ')}|${[...new Set(grades)].sort().join(' ')}`;
+}
+function hash64(str) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+  }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+function descPrint(j) {
+  if (!j || ctPrint(j.company, j.title)) return null;
+  const co = normCo(j.company), ex = normText(j.excerpt);
+  if (!co || ex.length < 60) return null;
+  return `desc:${co}|${hash64(ex.slice(0, 600))}`;
+}
+
 function normUrl(url) {                                 // the same rules as norm_url() in scanner/common.py
   let u; try { u = new URL(url); } catch (e) { return ''; }
   u.hash = '';
-  if (/(^|\.)linkedin\.com$/.test(u.hostname) && u.pathname.includes('/jobs/view/')) u.search = '';
-  else for (const [k, v] of [...u.searchParams]) if (TRACKING.test(k) && !(k.toLowerCase() === 'position' && /^\d{5,}$/.test(v))) u.searchParams.delete(k);
+  if (/(^|\.)linkedin\.com$/i.test(u.hostname) && u.pathname.includes('/jobs/view/')) {
+    const m = u.pathname.match(/\/jobs\/view\/(?:[^/]*-)?(\d+)\/?$/);
+    if (m) return `https://www.linkedin.com/jobs/view/${m[1]}`;
+    u.search = '';
+  } else for (const [k, v] of [...u.searchParams]) if (TRACKING.test(k) && !(k.toLowerCase() === 'position' && /^\d{5,}$/.test(v))) u.searchParams.delete(k);
   return u.href;
 }
 const jobUrls = j => [...new Set([...(j.sources || []).map(s => s.url), j.apply_url].map(normUrl).filter(Boolean))];
@@ -156,11 +233,61 @@ function findSharedUrls(jobs) {
   jobs.forEach(j => jobUrls(j).forEach(u => (seen.has(u) ? shared : seen).add(u)));
   return shared;
 }
-// A page address without any number names no particular job, even when only one job uses it today.
-const urlPrint = u => u && !sharedUrls.has(u) && /\d/.test(u.replace(/^\w+:\/\/[^/]*/, '')) ? ['url:' + u] : [];
+function srcPrints(u) {
+  if (!u || sharedUrls.has(u)) return [];
+  let p; try { p = new URL(u); } catch (e) { return []; }
+  const out = [];
+  if (/(^|\.)linkedin\.com$/i.test(p.hostname)) {
+    const m = p.pathname.match(/\/jobs\/view\/(?:[^/]*-)?(\d+)\/?$/);
+    if (m) out.push('src:linkedin:' + m[1]);
+  } else if (/(^|\.)indeed\./i.test(p.hostname)) {
+    const jk = p.searchParams.get('jk');
+    if (jk) out.push('src:indeed:' + jk.toLowerCase());
+  } else if (/(^|\.)jobvite\.com$/i.test(p.hostname)) {
+    const jv = p.searchParams.get('j');
+    if (jv) out.push('src:jobvite:' + jv.toLowerCase());
+  }
+  return out;
+}
+// A page address without any number or job-id parameter names no particular job, even when only one job uses it today.
+function urlPrint(u) {
+  if (!u || sharedUrls.has(u)) return [];
+  const rest = u.replace(/^\w+:\/\/[^/]*/, '');
+  const out = (/\d/.test(rest) || JOB_PARAM.test(rest)) ? ['url:' + u] : [];
+  return [...out, ...srcPrints(u)];
+}
 const jobIds = j => [j.id, ...(j.alt_ids || [])];
-const prints = j => [...jobIds(j).map(i => 'id:' + i), ...(j.role_key ? ['role:' + j.role_key] : []), ...jobUrls(j).flatMap(urlPrint)];
-const snapOf = j => ({title: j.title, company: j.company, city: j.city, url: applyUrl(j), level: j.level, tools: j.tools, score: live(j).total});
+function prints(j) {
+  const out = [
+    ...jobIds(j).map(i => 'id:' + i),
+    ...[j.role_key, ...(j.alt_role_keys || [])].filter(Boolean).map(r => 'role:' + r),
+    ...jobUrls(j).flatMap(urlPrint),
+  ];
+  const ct = ctPrint(j.company, j.title);
+  if (ct) out.push(ct);
+  if (j.company_raw) {
+    const ctRaw = ctPrint(j.company_raw, j.title);
+    if (ctRaw && ctRaw !== ct) out.push(ctRaw);
+  }
+  const dp = descPrint(j);
+  if (dp) out.push(dp);
+  return [...new Set(out)];
+}
+function snapOf(j) {
+  const df = descPrint(j);
+  return {title: j.title, company: j.company, city: j.city, url: applyUrl(j), level: j.level, tools: j.tools, score: live(j).total, ...(j.role_key ? {role_key: j.role_key} : {}), ...(df ? {desc_fp: df} : {})};
+}
+function snapPrints(id, t) {
+  const s = t?.snap;
+  const out = ['id:' + id, ...urlPrint(normUrl(s?.url))];
+  if (s?.role_key) out.push('role:' + s.role_key);
+  if (s?.company && s?.title) {
+    const ct = ctPrint(s.company, s.title);
+    if (ct) out.push(ct);
+  }
+  if (s?.desc_fp) out.push(s.desc_fp);
+  return [...new Set(out)];
+}
 const saveMarks = () => { store.set('track', S.track); store.set('mark_fps', S.fps); };
 
 function joinMarks(a, b) {                              // two records of one role: the latest stage wins, notes are kept
@@ -171,6 +298,17 @@ function joinMarks(a, b) {                              // two records of one ro
 }
 const remember = (j, id = j.id) => { const t = S.track[id]; prints(j).forEach(k => { S.fps[k] = {s: t.s, id, at: t.at}; }); };
 function forget(ids) { for (const [k, f] of Object.entries(S.fps)) if (ids.has(f.id) || ids.has(k.slice(3)) && k.startsWith('id:')) delete S.fps[k]; }
+function rebuildAliases(linkFps = false) {
+  const alias = {};
+  for (const j of S.jobs) {
+    if (S.track[j.id]?.s) continue;
+    const hit = prints(j).map(k => S.fps[k]).find(f => f?.s);
+    if (!hit) continue;
+    alias[j.id] = {s: hit.s, id: hit.id, at: hit.at};
+    if (linkFps && S.track[hit.id]?.s) remember(j, hit.id);
+  }
+  S._aliasMark = alias;
+}
 
 /* Read the stored marks and attach them to the jobs now loaded. Runs after every load, before every change, and when another tab changes them. */
 function syncMarks({save = false} = {}) {
@@ -182,35 +320,69 @@ function syncMarks({save = false} = {}) {
   };
   sharedUrls = findSharedUrls(S.jobs);
   for (const [id, t] of Object.entries(track)) if (t.s && !here.has(id)) {      // roles no longer listed under this id
-    for (const k of ['id:' + id, ...urlPrint(normUrl(t.snap?.url))]) fps[k] ||= {s: t.s, id, at: t.at};
+    for (const k of snapPrints(id, t)) fps[k] ||= {s: t.s, id, at: t.at};
   }
   for (const j of S.jobs) {
     (j.alt_ids || []).forEach(a => { if (track[a] && !here.has(a)) adopt(j, a); });
-    if (!markOf(j.id)) {
+    if (!track[j.id]?.s) {
       const hit = prints(j).map(k => fps[k]).find(f => f?.s);
-      if (hit && track[hit.id]?.s && hit.id !== j.id) adopt(j, hit.id);
-      else if (hit) track[j.id] = joinMarks({s: hit.s, at: hit.at, log: [[hit.s, hit.at]], snap: snapOf(j)}, track[j.id]);
+      if (hit && hit.id !== j.id) {
+        if (track[hit.id]?.s && !here.has(hit.id)) adopt(j, hit.id);
+        else if (!track[hit.id]?.s && !here.has(hit.id)) {
+          track[j.id] = joinMarks({s: hit.s, at: hit.at, log: [[hit.s, hit.at]], snap: snapOf(j)}, track[j.id]);
+          Object.values(fps).forEach(f => { if (f.id === hit.id) f.id = j.id; });
+        }
+      } else if (hit && hit.id === j.id) {
+        track[j.id] = joinMarks({s: hit.s, at: hit.at, log: [[hit.s, hit.at]], snap: snapOf(j)}, track[j.id]);
+      }
     }
-    if (markOf(j.id)) remember(j);
+    if (track[j.id]?.s) remember(j);
   }
+  rebuildAliases(true);
   if (save && JSON.stringify([track, fps]) !== before) saveMarks();
 }
 function setMarks(ids, value) {
   syncMarks();
   const now = new Date().toISOString();
-  for (const id of ids) {
-    const old = S.track[id], j = S.jobs.find(x => x.id === id);
+  for (const rawId of ids) {
+    const alias = S._aliasMark?.[rawId];
+    const canonical = (alias && S.track[alias.id]?.s) ? alias.id : rawId;
+    const old = S.track[rawId] || S.track[canonical], j = S.jobs.find(x => x.id === rawId);
     if (!value) {                                       // back to New: nothing may bring the old mark back
-      const all = new Set(j ? jobIds(j) : [id]);
-      forget(all); if (j) prints(j).forEach(k => delete S.fps[k]);
+      const all = new Set([rawId, canonical]);
+      const addJob = x => { if (x) jobIds(x).forEach(i => all.add(i)); };
+      addJob(j); addJob(S.jobs.find(x => x.id === canonical));
+      for (const [sid, am] of Object.entries(S._aliasMark || {})) if (all.has(am.id)) { all.add(sid); addJob(S.jobs.find(x => x.id === sid)); }
+      const deadPrints = new Set();
+      for (const x of S.jobs) if (all.has(x.id)) prints(x).forEach(k => deadPrints.add(k));
+      if (S.track[canonical]) snapPrints(canonical, S.track[canonical]).forEach(k => deadPrints.add(k));
+      if (S.track[rawId]) snapPrints(rawId, S.track[rawId]).forEach(k => deadPrints.add(k));
+      for (const [otherId, ot] of Object.entries(S.track)) {
+        if (all.has(otherId) || ot?.s !== 'skip') continue;
+        const oj = S.jobs.find(x => x.id === otherId);
+        const ops = [...(oj ? prints(oj) : []), ...snapPrints(otherId, ot)];
+        if (ops.some(k => deadPrints.has(k))) {
+          all.add(otherId);
+          addJob(oj);
+          ops.forEach(k => deadPrints.add(k));
+        }
+      }
+      forget(all); deadPrints.forEach(k => delete S.fps[k]);
       all.forEach(i => delete S.track[i]);
-      if (old?.note || old?.follow) S.track[id] = {...old, s: ''};
+      if (old?.note || old?.follow) S.track[canonical] = {...old, s: ''};
       continue;
     }
+    if (canonical !== rawId && S.track[canonical]?.s) {
+      S.track[rawId] = joinMarks(S.track[canonical], S.track[rawId]);
+      delete S.track[canonical];
+      Object.values(S.fps).forEach(f => { if (f.id === canonical) f.id = rawId; });
+    }
+    const prev = S.track[rawId];
     // A short copy is kept, so a tracked role stays in the tracker after the listing disappears from the scan.
-    S.track[id] = {...old, s: value, at: old?.s === value ? old.at : now, log: [...(old?.log || []), [value, now]].slice(-12), snap: j ? snapOf(j) : old?.snap};
-    if (j) remember(j); else Object.values(S.fps).forEach(f => { if (f.id === id) Object.assign(f, {s: value, at: S.track[id].at}); });
+    S.track[rawId] = {...prev, s: value, at: prev?.s === value ? prev.at : now, log: [...(prev?.log || []), [value, now]].slice(-12), snap: j ? snapOf(j) : prev?.snap};
+    if (j) remember(j); else Object.values(S.fps).forEach(f => { if (f.id === rawId) Object.assign(f, {s: value, at: S.track[rawId].at}); });
   }
+  rebuildAliases(true);
   saveMarks();
 }
 const setMark = (id, value) => setMarks([id], value);
