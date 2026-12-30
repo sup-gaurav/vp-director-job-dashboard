@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="modules/features.css">
 </head>
 <body>
 <a class="skip" href="#main" id="skip-link">Skip to content</a>
@@ -24,6 +25,8 @@
     </div>
     <div class="scan-state" id="scan-state" data-testid="status-scan" aria-live="polite"></div>
     <div class="top-actions">
+      <button class="btn ghost icon cmd-trigger" data-act="cmd-palette" data-testid="button-cmd-palette" aria-label="Command palette" title="Command palette (Ctrl+K)"><span class="ico" data-ico="search"></span><span class="kbd-badge hide-sm">⌘K</span></button>
+      <button class="btn ghost icon" data-act="tools-menu" data-testid="button-tools-menu" aria-label="Workspace tools" title="Workspace tools"><span class="ico" data-ico="menu"></span></button>
       <button class="btn ghost icon" data-act="profile" data-testid="button-profile" aria-label="My profile" title="My profile"><span class="ico" data-ico="user"></span></button>
       <button class="btn ghost icon hide-sm" data-act="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><span class="ico" data-ico="keys"></span></button>
       <button class="btn ghost icon" id="btn-theme" data-testid="button-theme" aria-label="Switch colour theme" title="Switch colour theme"></button>
@@ -38,7 +41,13 @@
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="core.js" defer></script>
+<script src="modules/state.js" defer></script>
+<script src="modules/search.js" defer></script>
 <script src="views.js" defer></script>
+<script src="modules/workflow.js" defer></script>
+<script src="modules/analytics.js" defer></script>
+<script src="modules/ux.js" defer></script>
+<script src="modules/data.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

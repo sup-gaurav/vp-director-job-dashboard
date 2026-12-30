@@ -18,7 +18,7 @@ function renderScanState() {
   else {
     const failed = run?.conclusion === 'failure', nx = nextRun();
     cls = st.sources?.linkedin?.state !== 'ok' || failed ? 'warn' : 'ok';
-    html = `<span title="${esc(fmtIST(st.finished))}">Updated ${esc(rel(st.finished))}</span><span class="hide-sm"> · next ${esc(nx ? fmtIST(nx.toISOString()) : '—')}</span>${failed ? ' · ' + ext(run.html_url, 'last run failed') : ''}`;
+    html = `<span title="${esc(fmtIST(st.finished))}">Updated ${esc(rel(st.finished))}</span><span class="hide-sm"> · next ${esc(nx ? fmtIST(nx.toISOString()) : '—')}</span>${window.VP?.data ? ` · <button type="button" class="linkish" data-data-act="open-delta" data-testid="button-scan-delta" title="What changed since last scan">Delta</button>` : ''}${failed ? ' · ' + ext(run.html_url, 'last run failed') : ''}`;
   }
   el.className = 'scan-state ' + cls;
   el.innerHTML = `<span class="dot"></span><span>${html}</span>`;
@@ -27,7 +27,8 @@ function renderScanState() {
 function renderTabs() {
   const ready = S.loaded && S.cfg, fresh = ready ? openRoles().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours).length : null;
   const tracked = Object.values(S.track).filter(t => t.s && t.s !== 'skip').length;
-  $('#tabs').innerHTML = [['shortlist', 'Shortlist', fresh], ['tracker', 'Tracker', tracked || null], ['insights', 'Insights'], ['employers', 'Employers', ready ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']]
+  const dueLauncher = ready && window.VP?.analytics ? (VP.analytics.launcherDueCount() || null) : null;
+  $('#tabs').innerHTML = [['shortlist', 'Shortlist', fresh], ['tracker', 'Tracker', tracked || null], ['insights', 'Insights'], ['employers', 'Employers', ready ? S.cfg.employers.length : null], ['launcher', 'Search launcher', dueLauncher], ['coverage', 'Coverage'], ['logic', 'Logic']]
     .map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
 }
 const VIEWS = {shortlist: viewShortlist, tracker: viewTracker, insights: viewInsights, employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic};
@@ -37,12 +38,18 @@ function render(keepFocus) {
   if (!S.loaded) { main.innerHTML = `<section class="view"><div class="kpis">${'<div class="kpi"><div class="skeleton" style="height:28px;width:60%"></div><div class="skeleton" style="height:14px;width:80%;margin-top:10px"></div></div>'.repeat(6)}</div><div class="skeleton" style="height:320px"></div></section>`; return; }
   if (S.loadError || !S.cfg) { main.innerHTML = `<section class="view"><div class="panel empty" data-testid="error-load"><h3>Could not load the published data</h3><p>${esc(S.loadError || 'Unknown error')}</p><button class="btn primary" data-act="reload">Try again</button></div></section>`; return; }
   const id = keepFocus && document.activeElement?.id, pos = ['q', 'eq'].includes(id) ? document.activeElement.selectionStart : null;
+  window.VP?.ux?.applyPrefsToDOM();
   main.innerHTML = VIEWS[S.tab]();
   if (S.tab === 'shortlist') { syncSelection(); showCursor(false); }
   if (pos != null) { const q = $('#' + id); q.focus(); q.setSelectionRange(pos, pos); }
   syncHash();
 }
-function go(tab) { S.tab = tab; S.cursor = -1; render(); window.scrollTo(0, 0); }
+function go(tab) {
+  S._scrollByTab = S._scrollByTab || {};
+  S._scrollByTab[S.tab] = window.scrollY;
+  S.tab = tab; S.cursor = -1; render();
+  window.scrollTo(0, S._scrollByTab[tab] || 0);
+}
 function toast(msg, undo) {
   const t = $('#toast'); t.innerHTML = esc(msg) + (undo ? ' <button class="linkish" id="undo">Undo</button>' : ''); t.classList.add('on');
   if (undo) $('#undo').onclick = () => { undo(); t.classList.remove('on'); };
@@ -57,13 +64,16 @@ function syncSelection() {
   if (all) { all.checked = ids.size > 0 && n === ids.size; all.indeterminate = n > 0 && n < ids.size; all.disabled = !ids.size; }
   const count = $('#selection-count'); if (count) count.textContent = `${n} of ${ids.size} matching jobs selected`;
   $$('[data-select-job]').forEach(i => { i.checked = S.selected.has(i.dataset.selectJob); i.closest('tr,li').classList.toggle('selected', i.checked); });
-  $$('[data-bulk-mark],[data-act="clear-selection"]').forEach(b => { b.disabled = !n; });
+  $$('[data-bulk-mark],[data-act="clear-selection"],[data-act="bulk-tag"]').forEach(b => { b.disabled = !n; });
   const cmp = $('[data-act="compare"]'); if (cmp) { cmp.disabled = n < 2 || n > 4; cmp.title = 'Select two to four roles to compare them side by side'; }
 }
 function markMany(ids, value) {
   syncMarks();
   const before = JSON.stringify([S.track, S.fps]);
+  const fullBefore = window.VP?.ux?.snapAll();
   setMarks(ids, value);
+  const fullAfter = window.VP?.ux?.snapAll();
+  if (window.VP?.ux) VP.ux.pushUndo(`Mark ${plural(ids.length, 'job')} ${markName(value)}`, fullBefore, fullAfter);
   render();
   if ($('#drawer').open) openDrawer($('#drawer').dataset.id);
   toast(`${plural(ids.length, 'job')} marked ${markName(value)}.`, () => { [S.track, S.fps] = JSON.parse(before); saveMarks(); render(); if ($('#drawer').open) openDrawer($('#drawer').dataset.id); });
@@ -76,8 +86,12 @@ function bulkMark(value) {
 
 /* ---------------------------------------------------------------- dialogs */
 function openDrawer(id) {
-  const d = $('#drawer'), html = drawerHtml(id); if (!html) return;
+  window.VP?.ux?.recordRecent(id);
+  window.VP?.ux?.markViewed(id);
+  const d = $('#drawer');
   const same = d.open && d.dataset.id === id, top = d.scrollTop;
+  if (!same && window.VP?.state) VP.state.ext.drawerTab = 'overview';
+  const html = drawerHtml(id); if (!html) return;
   d.innerHTML = html; d.dataset.id = id;
   if (!d.open) d.showModal();
   d.scrollTop = same ? top : 0;
@@ -131,6 +145,7 @@ function openProfile() {
     <div class="row"><button class="btn primary" type="submit" data-testid="button-save-profile">Save profile</button>${S.profile ? '<button class="btn" type="button" data-act="clear-profile">Remove profile</button>' : ''}</div></form>`, true);
 }
 function openCompare() {
+  if (window.VP?.workflow?.renderCompare) return VP.workflow.renderCompare();
   const rows = [...S.selected].map(id => S.jobs.find(j => j.id === id)).filter(Boolean).slice(0, 4).map(j => ({j, L: live(j)}));
   if (rows.length < 2) return;
   const line = (label, pick) => `<tr><th scope="row">${label}</th>${rows.map(x => `<td>${pick(x) || '<span class="muted">—</span>'}</td>`).join('')}</tr>`;
@@ -168,6 +183,7 @@ async function restore(file) {
     saveMarks(); syncMarks({save: true});
     if (d.profile) { S.profile = d.profile; store.set('profile', S.profile); }
     if (Array.isArray(d.views)) { S.views = d.views.filter(v => typeof v.name === 'string' && typeof v.q === 'string'); store.set('views', S.views); }
+    window.VP?.data?.applyExtendedFields?.(d);
     render(); toast(`${plural(Object.keys(clean).length, 'tracked role')} restored.`);
   } catch (e) { toast('That file is not a backup from this dashboard.'); }
 }
@@ -180,7 +196,7 @@ function showCursor(scroll) {
   n.classList.add('cursor'); if (scroll) n.scrollIntoView({block: 'nearest'});
   return n.dataset.open || n.dataset.card;
 }
-const refilter = () => { S.limit = 50; S.cursor = -1; render(); };
+const refilter = () => { S.limit = window.VP?.state?.getPref('pageSize', 50); if (typeof S.limit !== 'number') S.limit = 50; if (window.VP?.state) VP.state.ext.page = 1; S.cursor = -1; render(); };
 const toggle = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); refilter(); };
 
 document.addEventListener('click', async e => {
@@ -195,7 +211,17 @@ document.addEventListener('click', async e => {
   if (d.goto) { e.preventDefault(); return go(d.goto); }
   if (d.save) return markMany([d.save], markOf(d.save) === 'saved' ? '' : 'saved');
   if (d.skip) return markMany([d.skip], 'skip');
-  if (d.open) return openDrawer(d.open);
+  if (d.open) {
+    if ($('#modal').open && e.target.closest('#modal')) $('#modal').close();
+    if (window.VP?.ux?.splitActive() && e.target.closest('[data-testid="table-roles"], .rcards') && !e.target.closest('#modal')) {
+      VP.state.ext.previewId = d.open;
+      VP.ux.markViewed(d.open);
+      VP.ux.recordRecent(d.open);
+      render();
+      return;
+    }
+    return openDrawer(d.open);
+  }
   if (d.view != null) { decodeView(d.view); S.moreFilters = S.moreFilters || extraFilterCount() > 0; S.tab = 'shortlist'; render(); return $('#roles')?.scrollIntoView(); }
   if (d.window != null) { S.f.window = +d.window; return refilter(); }
   if (d.ins != null) { S.ins.window = +d.ins; return render(); }
@@ -205,7 +231,16 @@ document.addEventListener('click', async e => {
   if (d.layout) { S.layout = d.layout; store.set('layout', d.layout); return render(); }
   if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: -1}; return render(); }
   if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
-  if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
+  if (d.check) {
+    const now = new Date().toISOString();
+    S.checks[d.check] = now; store.set('checks', S.checks);
+    if (window.VP?.state) {
+      const h = VP.state.ext.check_history[d.check] || [];
+      VP.state.ext.check_history[d.check] = [now, ...h].slice(0, 5);
+      VP.state.saveExt('check_history');
+    }
+    return render();
+  }
   if (d.delView != null) { S.views.splice(+d.delView, 1); store.set('views', S.views); return render(); }
   if (d.copyJob) { const j = S.jobs.find(x => x.id === d.copyJob); return copy(`${j.title}, ${j.company} (${cityList(j).join(', ')})\n${applyUrl(j)}`, 'Role and link copied.'); }
   switch (d.act) {
@@ -222,7 +257,7 @@ document.addEventListener('click', async e => {
     case 'save-view': { const name = (prompt('Name this view', '') || '').trim().slice(0, 40); if (name) { S.views.push({name, q: encodeView()}); store.set('views', S.views); render(); toast(`View “${name}” saved.`); } return; }
     case 'copy-view': return copy(`${location.origin}${location.pathname}#shortlist?${encodeView()}`, 'Link to this view copied.');
     case 'csv': return csv();
-    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, mark_fps: S.fps, profile: S.profile, views: S.views}, null, 1));
+    case 'backup': return download(`vp-director-tracking-${today()}.json`, 'application/json', window.VP?.data ? VP.data.buildExtendedBackup() : JSON.stringify({kind: 'vpdir-backup', saved: new Date().toISOString(), track: S.track, mark_fps: S.fps, profile: S.profile, views: S.views}, null, 1));
     case 'restore': return $('#restore-file').click();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();
@@ -265,7 +300,16 @@ document.addEventListener('keydown', e => {
   if (S.tab !== 'shortlist' || !S.cfg) return;
   if (e.key === '/') { e.preventDefault(); return $('#q')?.focus(); }
   const shown = Math.min(filtered().length, S.limit);
-  if (e.key === 'j' || e.key === 'k') { S.cursor = Math.max(0, Math.min(shown - 1, S.cursor + (e.key === 'j' ? 1 : -1))); return showCursor(true); }
+  if (e.key === 'j' || e.key === 'k') {
+    S.cursor = Math.max(0, Math.min(shown - 1, S.cursor + (e.key === 'j' ? 1 : -1)));
+    const cid = showCursor(true);
+    if (cid && window.VP?.ux?.splitActive()) {
+      VP.state.ext.previewId = cid;
+      const pv = $('[data-testid="split-preview"]'), rows = filtered();
+      if (pv && rows.length) pv.outerHTML = VP.ux.renderSplitPreview(rows);
+    }
+    return;
+  }
   const id = S.cursor >= 0 && showCursor(false); if (!id) return;
   if (e.key === 'Enter') openDrawer(id);
   else if (e.key === 'o') window.open(applyUrl(S.jobs.find(j => j.id === id)), '_blank', 'noopener');
@@ -305,11 +349,21 @@ function readHash() {
 $$('[data-ico]').forEach(n => { n.innerHTML = ico(n.dataset.ico); });
 setTheme(store.get('theme', null) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 const linked = readHash();
+window.VP_restartPoll = mins => {
+  clearInterval(S._pollTimer);
+  if (mins > 0) S._pollTimer = setInterval(async () => { if (document.visibilityState !== 'visible') return; if (await load() && !$('#drawer').open && !$('#modal').open) render(); checkRun(); }, mins * 60000);
+};
 (async () => {
   render();                                             // placeholders while the data loads
   await load();
-  if (!linked && S.status?.secondary_window_used) S.f.window = 72;
+  if (!linked) {
+    const stTab = window.VP?.state?.getPref('startupTab', 'shortlist');
+    if (stTab && VIEWS[stTab]) S.tab = stTab;
+    const defWin = window.VP?.state?.getPref('defaultWindow', 30);
+    if (defWin !== 30 && defWin !== undefined) S.f.window = +defWin;
+    else if (S.status?.secondary_window_used) S.f.window = 72;
+  }
   render(); checkRun();
 })();
 setInterval(() => { if (document.visibilityState === 'visible' && S.loaded && !S.loadError) renderScanState(); }, 60000);
-setInterval(async () => { if (document.visibilityState !== 'visible') return; if (await load() && !$('#drawer').open && !$('#modal').open) render(); checkRun(); }, 15 * 60000);
+window.VP_restartPoll(window.VP?.state?.getPref('pollMinutes', 15) ?? 15);

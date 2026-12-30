@@ -43,7 +43,7 @@ const store = (() => {
   };
 })();
 
-const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', target: false, verified: false, onlyNew: false, isNew: false, hideDone: true, hideReposts: true, excluded: false, q: ''});
+const blankFilters = () => ({window: 0, bands: new Set(), tools: new Set(), toolMode: 'all', excludeTools: new Set(), category: '', city: '', platform: '', level: '', func: '', mode: '', years: '', company: '', minScore: '', minFit: '', maxApplicants: '', freshState: '', tag: '', priority: '', target: false, verified: false, onlyNew: false, isNew: false, hasSalary: false, multiSource: false, watchedOnly: false, unviewedOnly: false, showSnoozed: false, hideDone: true, hideReposts: true, excluded: false, q: ''});
 const NEWEST = () => ({key: 'posted', dir: -1});
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -59,7 +59,14 @@ const layoutNow = () => S.layout || (narrow.matches ? 'cards' : 'table');       
 /* ---------------------------------------------------------------- time */
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const IST = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false});
-const fmtIST = iso => iso ? IST.format(new Date(iso)) + ' IST' : '—';
+const IST12 = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true});
+const fmtIST = iso => {
+  if (!iso) return '—';
+  const tf = window.VP?.state?.getPref('timeFormat', 'ist24');
+  if (tf === 'relative') return rel(iso);
+  if (tf === 'ist12') return IST12.format(new Date(iso)) + ' IST';
+  return IST.format(new Date(iso)) + ' IST';
+};
 const rel = iso => { if (!iso) return 'never'; const h = (Date.now() - Date.parse(iso)) / HOUR; return h < 1 ? `${Math.max(1, Math.round(h * 60))}m ago` : h < 48 ? `${Math.round(h)}h ago` : `${Math.round(h / 24)}d ago`; };
 const ageOf = j => j.posted_at ? Math.max(0, (Date.now() - Date.parse(j.posted_at)) / HOUR) : null;
 // Listings that only say "1 day ago" are shown in days, the way the source states them, not as an invented hour count.
@@ -226,20 +233,27 @@ const inCity = (j, c) => !c || cityList(j).includes(c) || cityGroups(j).includes
 
 /* ---------------------------------------------------------------- filters */
 /* Roles still open to you: qualifying, not skipped or applied to, and not a repost while those are hidden. Every count uses this. */
-const openRoles = () => base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && !(S.f.hideReposts && j.reposted));
+const openRoles = () => base().filter(({j, L}) => !L.excluded && !DONE.has(markOf(j.id)) && !(S.f.hideReposts && j.reposted) && !window.VP?.state?.isMuted(j.company) && !window.VP?.state?.isSnoozedActive(j.id));
 function base() { return S.jobs.filter(j => !j.closed).map(j => ({j, L: live(j)})); }
 const SORTS = {
-  score: r => r.L.total, posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9), fit: r => r.L.fit ?? -1, tools: r => r.j.tools.length,
+  score: r => (window.VP?.state?.ext?.prefs?.useCustomWeights && VP.state.ext.prefs.customWeights && window.VP?.analytics) ? VP.analytics.simScore(r.j, r.L, VP.state.ext.prefs.customWeights) : r.L.total,
+  posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9), fit: r => r.L.fit ?? -1, tools: r => r.j.tools.length,
 };
 function filtered(f = S.f) {
-  const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const qRaw = (f.q || '').trim();
+  const words = window.VP?.search ? null : qRaw.toLowerCase().split(/\s+/).filter(Boolean);
   const rows = base().filter(({j, L}) => {
     if (!f.excluded && L.excluded) return false;
     if (f.window && (L.age == null || L.age > f.window)) return false;
     if (f.bands.size && !f.bands.has(L.band)) return false;
-    if (f.tools.size && ![...f.tools].every(t => j.tools.includes(t))) return false;
+    if (f.tools.size) {
+      const ok = f.toolMode === 'any' ? [...f.tools].some(t => j.tools.includes(t)) : [...f.tools].every(t => j.tools.includes(t));
+      if (!ok) return false;
+    }
     if (f.category && j.category !== f.category) return false;
     if (f.company && j.company !== f.company) return false;
+    if (!f.company && window.VP?.state?.isMuted(j.company)) return false;
+    if (!f.showSnoozed && window.VP?.state?.isSnoozedActive(j.id)) return false;
     if (!inCity(j, f.city)) return false;
     if (f.platform && !j.platforms.includes(f.platform)) return false;
     if (f.level && j.level !== f.level) return false;
@@ -252,22 +266,33 @@ function filtered(f = S.f) {
     if (f.onlyNew && !L.new24) return false;
     if (f.hideReposts && j.reposted) return false;
     if (f.hideDone && DONE.has(markOf(j.id))) return false;
-    if (words.length) { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${(j.locations || [j.location]).join(' ')} ${cityList(j).join(' ')} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
+    if (window.VP?.search && !VP.search.extraFacetMatch(j, L, f)) return false;
+    if (qRaw) {
+      if (window.VP?.search) { if (!VP.search.matchesQuery(j, L, qRaw)) return false; }
+      else { const text = `${j.title} ${j.company} ${j.company_raw || ''} ${(j.locations || [j.location]).join(' ')} ${cityList(j).join(' ')} ${j.level} ${j.function} ${j.tools.join(' ')}`.toLowerCase(); if (!words.every(w => text.includes(w))) return false; }
+    }
     return true;
   });
   const {key, dir} = S.sort, val = SORTS[key] || SORTS.posted;
   return rows.sort((a, b) => (a.L.excluded ? 1 : 0) - (b.L.excluded ? 1 : 0) || (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * dir || (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
 }
-const extraFilterCount = () => { const f = S.f; return f.tools.size + ['level', 'func', 'mode', 'years', 'company'].filter(k => f[k]).length; };
+const extraFilterCount = () => {
+  const f = S.f;
+  return f.tools.size + (f.excludeTools?.size || 0) + (f.toolMode === 'any' ? 1 : 0)
+    + ['level', 'func', 'mode', 'years', 'company', 'minScore', 'minFit', 'maxApplicants', 'freshState', 'tag', 'priority'].filter(k => f[k]).length
+    + ['hasSalary', 'multiSource', 'watchedOnly', 'unviewedOnly', 'showSnoozed'].filter(k => f[k]).length;
+};
 
 /* Filters live in the address bar, so a view can be bookmarked, saved or sent to someone. */
 // hideDone and hideReposts are on unless a link says otherwise, so no link brings skipped jobs back by accident.
-const FLAGS = ['target', 'verified', 'onlyNew', 'isNew', 'excluded'], HIDES = ['hideDone', 'hideReposts'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'q'];
+const FLAGS = ['target', 'verified', 'onlyNew', 'isNew', 'excluded', 'hasSalary', 'multiSource', 'watchedOnly', 'unviewedOnly', 'showSnoozed'], HIDES = ['hideDone', 'hideReposts'], TEXTS = ['category', 'city', 'platform', 'level', 'func', 'mode', 'years', 'company', 'minScore', 'minFit', 'maxApplicants', 'freshState', 'tag', 'priority', 'q'];
 function encodeView() {
   const f = S.f, p = new URLSearchParams();
   p.set('w', f.window);
   if (f.bands.size) p.set('tier', [...f.bands].map(b => b.slice(5)).join(','));
   if (f.tools.size) p.set('tools', [...f.tools].join(','));
+  if (f.excludeTools?.size) p.set('xtools', [...f.excludeTools].join(','));
+  if (f.toolMode === 'any') p.set('tmode', 'any');
   TEXTS.forEach(k => f[k] && p.set(k, f[k]));
   const on = FLAGS.filter(k => f[k]); if (on.length) p.set('on', on.join(','));
   const off = HIDES.filter(k => !f[k]); if (off.length) p.set('off', off.join(','));
@@ -278,6 +303,8 @@ function decodeView(text) {
   const p = new URLSearchParams(text), f = blankFilters(), list = k => (p.get(k) || '').split(',').filter(Boolean);
   f.window = [30, 72, 168].includes(+p.get('w')) ? +p.get('w') : 0;
   f.bands = new Set(list('tier').filter(n => '123'.includes(n)).map(n => 'Tier ' + n)); f.tools = new Set(list('tools'));
+  f.excludeTools = new Set(list('xtools'));
+  f.toolMode = p.get('tmode') === 'any' ? 'any' : 'all';
   TEXTS.forEach(k => { f[k] = p.get(k) || ''; });
   list('on').forEach(k => { if (FLAGS.includes(k)) f[k] = true; });
   list('off').forEach(k => { if (HIDES.includes(k)) f[k] = false; });
@@ -301,7 +328,22 @@ async function load() {
     const [cfg, status, jobs] = await Promise.all(['config.json', 'status.json', 'jobs.json'].map(getJSON));
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     Object.assign(S, {cfg, status, jobs: jobs.jobs || [], loadError: null, loaded: true});
+    if (window.VP?.state) VP.state.ext.offlineSnapshot = null;
+    window.VP?.data?.mergeCustomJobs?.();
     syncMarks({save: true});
+    if (window.VP?.data?.saveSnapshot) VP.data.saveSnapshot(cfg, status, jobs.jobs || []);
     return changed;
-  } catch (e) { S.loadError = e.message; S.loaded = true; return false; }
+  } catch (e) {
+    try {
+      const cached = await window.VP?.data?.idbGet?.('latest');
+      if (cached?.cfg && cached?.status && Array.isArray(cached?.jobs)) {
+        Object.assign(S, {cfg: cached.cfg, status: cached.status, jobs: cached.jobs, loadError: null, loaded: true});
+        if (window.VP?.state) VP.state.ext.offlineSnapshot = cached.savedAt || new Date().toISOString();
+        window.VP?.data?.mergeCustomJobs?.();
+        syncMarks({save: false});
+        return true;
+      }
+    } catch (ce) { /* fall through to loadError */ }
+    S.loadError = e.message; S.loaded = true; return false;
+  }
 }
