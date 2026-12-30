@@ -263,6 +263,10 @@
     {
      "id": "64236958",
      "name": "Barclays PLC"
+    },
+    {
+     "id": "2623994",
+     "name": "Barclays UK"
     }
    ],
    "read_careers": false,
@@ -615,7 +619,12 @@
    "careers_url": "https://www.macquarie.com/in/en/careers.html",
    "portal_url": "https://recruitment.macquarie.com/en_US/careers/SearchJobs/India",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "3537",
+     "name": "Macquarie Group"
+    }
+   ],
    "read_careers": false,
    "portal_type": "avature"
   },
@@ -1012,7 +1021,12 @@
    "careers_url": "https://jobs.natwestgroup.com/search/jobs/in/country/india",
    "portal_url": "",
    "grade_in_description": true,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "4777",
+     "name": "NatWest"
+    }
+   ],
    "read_careers": false,
    "feed_note": "Its careers site refuses automated readers"
   },
@@ -2623,7 +2637,7 @@
     "Accenture Middle East"
    ],
    "careers_url": "https://www.accenture.com/in-en/careers",
-   "portal_url": "",
+   "portal_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
    "grade_in_description": false,
    "linkedin_ids": [
     {
@@ -2635,8 +2649,7 @@
      "name": "Accenture in India"
     }
    ],
-   "read_careers": false,
-   "feed_note": "Its jobs are on Workday, which refuses automated readers"
+   "read_careers": false
   },
   {
    "n": 94,
@@ -3993,11 +4006,15 @@
     "Visa Inc"
    ],
    "careers_url": "https://www.visa.com/careers",
-   "portal_url": "",
+   "portal_url": "https://visa.wd5.myworkdayjobs.com/Visa",
    "grade_in_description": false,
-   "linkedin_ids": [],
-   "read_careers": false,
-   "feed_note": "Its jobs are on Workday, which refuses automated readers"
+   "linkedin_ids": [
+    {
+     "id": "2190",
+     "name": "Visa"
+    }
+   ],
+   "read_careers": false
   },
   {
    "n": 149,
@@ -4080,7 +4097,12 @@
    "careers_url": "https://www.google.com/search?q=FIS+careers+India",
    "portal_url": "https://careers.fisglobal.com/us/en",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "3128",
+     "name": "FIS"
+    }
+   ],
    "read_careers": false,
    "portal_type": "phenom"
   },
@@ -5557,7 +5579,12 @@
    "careers_url": "https://www.amazon.jobs/",
    "portal_url": "https://www.amazon.jobs/en/search",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1586",
+     "name": "Amazon"
+    }
+   ],
    "read_careers": false,
    "portal_type": "amazon"
   },
@@ -5576,7 +5603,12 @@
    "careers_url": "https://www.google.com/about/careers/applications/",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1441",
+     "name": "Google"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -5596,7 +5628,12 @@
    "careers_url": "https://jobs.careers.microsoft.com/",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1035",
+     "name": "Microsoft"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -5634,7 +5671,16 @@
    "careers_url": "https://www.metacareers.com/",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "10667",
+     "name": "Meta"
+    },
+    {
+     "id": "76987811",
+     "name": "Facebook"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -5880,7 +5926,12 @@
    "careers_url": "https://www.uber.com/careers",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1815218",
+     "name": "Uber"
+    }
+   ],
    "read_careers": false,
    "feed_note": "Its careers site refuses automated readers"
   },
@@ -5899,7 +5950,12 @@
    "careers_url": "https://careers.airbnb.com/",
    "portal_url": "https://boards.greenhouse.io/airbnb",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "309694",
+     "name": "Airbnb"
+    }
+   ],
    "read_careers": false
   },
   {
@@ -6080,7 +6136,12 @@
    "careers_url": "https://www.databricks.com/company/careers",
    "portal_url": "https://boards.greenhouse.io/databricks",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "3477522",
+     "name": "Databricks"
+    }
+   ],
    "read_careers": false
   },
   {
@@ -6414,7 +6475,12 @@
    "careers_url": "https://www.google.com/search?q=Atlassian+careers+India",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "22688",
+     "name": "Atlassian"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -6739,7 +6805,12 @@
    "careers_url": "https://www.siemens.com/careers",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1043",
+     "name": "Siemens"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -7297,7 +7368,12 @@
    "careers_url": "https://www.tcs.com/careers/india",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1353",
+     "name": "Tata Consultancy Services"
+    }
+   ],
    "read_careers": false,
    "feed_note": "Its careers site refuses automated readers"
   },
@@ -7337,7 +7413,12 @@
    "careers_url": "https://careers.wipro.com/viewalljobs/",
    "portal_url": "https://careers.wipro.com/sitemap.xml",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1318",
+     "name": "Wipro"
+    }
+   ],
    "read_careers": false,
    "portal_type": "sitemap",
    "date_order": "mdy"
@@ -7358,7 +7439,12 @@
    "careers_url": "https://www.hcltech.com/careers",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "1756",
+     "name": "HCLTech"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -7510,7 +7596,12 @@
    "careers_url": "https://www.google.com/search?q=EPAM+Systems+careers+India",
    "portal_url": "",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "4972",
+     "name": "EPAM Systems"
+    }
+   ],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
   },
@@ -7602,7 +7693,12 @@
    "careers_url": "https://www.google.com/search?q=NTT+DATA+careers+India",
    "portal_url": "https://careers.nttdata.com/global/en",
    "grade_in_description": false,
-   "linkedin_ids": [],
+   "linkedin_ids": [
+    {
+     "id": "2494361",
+     "name": "NTT DATA"
+    }
+   ],
    "read_careers": false,
    "portal_type": "phenom"
   },
@@ -7641,6 +7737,30 @@
    "linkedin_ids": [],
    "read_careers": false,
    "feed_note": "No job list that a program may read was found on its careers site"
+  },
+  {
+   "n": 327,
+   "id": "emerson-electric",
+   "name": "Emerson Electric",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Industrial automation, engineering, analytics and finance",
+   "query": "Emerson",
+   "aliases": [
+    "Emerson Electric",
+    "Emerson",
+    "Emerson Process Management"
+   ],
+   "careers_url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "portal_url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+   "grade_in_description": false,
+   "linkedin_ids": [
+    {
+     "id": "2753",
+     "name": "Emerson Electric"
+    }
+   ],
+   "read_careers": false
   }
  ],
  "extra_boards": [
