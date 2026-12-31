@@ -1,12 +1,12 @@
 {
  "schema": 2,
  "state": "complete",
- "started": "2026-12-31T13:53:40Z",
- "finished": "2026-12-31T14:29:51Z",
- "duration_seconds": 2171,
- "trigger": "manual",
- "run_id": "52962269298",
- "run_url": "https://github.com/sup-gaurav/vp-director-job-dashboard/actions/runs/52962269298",
+ "started": "2026-12-31T15:48:47Z",
+ "finished": "2026-12-31T16:29:00Z",
+ "duration_seconds": 2413,
+ "trigger": "schedule",
+ "run_id": "52971618127",
+ "run_url": "https://github.com/sup-gaurav/vp-director-job-dashboard/actions/runs/52971618127",
  "secondary_window_used": false,
  "phases": [
   {
@@ -15,30 +15,30 @@
    "state": "partial",
    "searches": 36,
    "answered": 1,
-   "vp_director_listings": 120
+   "vp_director_listings": 96
   },
   {
    "id": 2,
    "name": "LinkedIn employer searches",
    "state": "partial",
    "searches": 74,
-   "answered": 13,
-   "vp_director_listings": 27
+   "answered": 9,
+   "vp_director_listings": 118
   },
   {
    "id": 3,
    "name": "Indeed searches",
    "state": "ok",
-   "started": "2026-12-31T12:15:16Z",
-   "seconds": 5.7,
+   "started": "2026-12-31T14:30:34Z",
+   "seconds": 6.6,
    "searches": 12,
-   "listings": 319
+   "listings": 317
   },
   {
    "id": 4,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-31T12:15:22Z",
+   "started": "2026-12-31T14:30:40Z",
    "seconds": 27.1,
    "note": "HTTPSConnectionPool(host='www.naukri.com', port=443): Read timed out. (read timeout=25)"
   },
@@ -46,82 +46,83 @@
    "id": 5,
    "name": "Employer career sites",
    "state": "partial",
-   "started": "2026-12-31T12:15:49Z",
-   "seconds": 570.9,
+   "started": "2026-12-31T14:31:07Z",
+   "seconds": 744.7,
    "sites": 323,
-   "answered": 287,
-   "listings": 87959
+   "answered": 286,
+   "listings": 87567
   },
   {
    "id": 6,
    "name": "Merging, descriptions and ranking",
    "state": "partial",
-   "started": "2026-12-31T13:53:40Z",
-   "seconds": 2170.2,
-   "roles_seen": 860,
+   "started": "2026-12-31T15:48:47Z",
+   "seconds": 2412.1,
+   "roles_seen": 872,
    "descriptions": {
-    "read": 18,
-    "failed": 12,
-    "unread": 27
+    "read": 22,
+    "failed": 14,
+    "unread": 47
    }
   },
   {
    "id": 7,
    "name": "Publishing",
    "state": "ok",
-   "started": "2026-12-31T14:29:50Z",
+   "started": "2026-12-31T16:28:59Z",
    "seconds": 0.0
   }
  ],
  "sources": {
   "linkedin": {
    "id_lookup": {
-    "attempted": 0,
-    "found": 0
+    "attempted": 1,
+    "found": 0,
+    "stopped": "HTTP 429"
    },
    "queries": 110,
-   "ok": 14,
+   "ok": 10,
    "state": "partial",
-   "throttle_events": 183,
+   "throttle_events": 165,
    "aborted": true,
-   "requests": 313,
+   "requests": 304,
    "details": {
-    "read": 18,
-    "failed": 12,
-    "unread": 27
+    "read": 22,
+    "failed": 14,
+    "unread": 47
    },
    "employers_total": 454,
-   "employers_searched": 69,
+   "employers_searched": 30,
    "employers_by_name": 171,
    "rotate": 6
   },
   "indeed": {
    "queries": 12,
    "ok": 12,
-   "returned": 319,
+   "returned": 317,
    "state": "ok"
   },
   "portals": {
    "configured": 323,
-   "ok": 287,
-   "returned": 87959,
+   "ok": 286,
+   "returned": 87567,
    "state": "partial"
   }
  },
  "funnel": {
-  "observations": 19625,
-  "duplicates_joined": 0,
-  "qualified_before_extra_window": 34,
-  "roles_tracked": 2647,
-  "qualified_total": 798,
-  "qualified_primary": 34,
-  "qualified_secondary": 151,
-  "no_tool": 858,
-  "tool_unconfirmed": 25,
-  "new_this_scan": 14,
-  "tier1": 9,
+  "observations": 19629,
+  "duplicates_joined": 2,
+  "qualified_before_extra_window": 42,
+  "roles_tracked": 2695,
+  "qualified_total": 807,
+  "qualified_primary": 41,
+  "qualified_secondary": 154,
+  "no_tool": 871,
+  "tool_unconfirmed": 45,
+  "new_this_scan": 6,
+  "tier1": 10,
   "tier2": 10,
-  "tier3": 15
+  "tier3": 21
  },
  "queries": [
   {
@@ -130,10 +131,10 @@
    "keywords": "title:(\"vice president\")",
    "kind": "indeed",
    "window_hours": 72,
-   "senior": 30,
+   "senior": 26,
    "state": "ok",
    "pages": 1,
-   "returned": 30,
+   "returned": 26,
    "capped": false
   },
   {
@@ -154,88 +155,16 @@
    "keywords": "title:(AVP OR DVP)",
    "kind": "indeed",
    "window_hours": 72,
-   "senior": 15,
+   "senior": 13,
    "state": "ok",
    "pages": 1,
-   "returned": 16,
+   "returned": 13,
    "capped": false
   },
   {
    "id": "I04",
    "label": "Assistant and associate VP titles",
    "keywords": "title:(\"assistant vice president\" OR \"associate vice president\" OR \"deputy vice president\")",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 12,
-   "state": "ok",
-   "pages": 1,
-   "returned": 12,
-   "capped": false
-  },
-  {
-   "id": "I05",
-   "label": "Head titles with a tool",
-   "keywords": "title:(head) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 18,
-   "state": "ok",
-   "pages": 1,
-   "returned": 26,
-   "capped": false
-  },
-  {
-   "id": "I06",
-   "label": "Director titles",
-   "keywords": "title:(director)",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 67,
-   "state": "ok",
-   "pages": 3,
-   "returned": 109,
-   "capped": false
-  },
-  {
-   "id": "I07",
-   "label": "Associate and assistant director titles",
-   "keywords": "title:(\"associate director\" OR \"assistant director\" OR \"deputy director\")",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 24,
-   "state": "ok",
-   "pages": 1,
-   "returned": 24,
-   "capped": false
-  },
-  {
-   "id": "I08",
-   "label": "Managing, executive and senior director titles",
-   "keywords": "title:(\"managing director\" OR \"executive director\" OR \"senior director\")",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 5,
-   "state": "ok",
-   "pages": 1,
-   "returned": 24,
-   "capped": false
-  },
-  {
-   "id": "I09",
-   "label": "Head of titles",
-   "keywords": "title:(\"head of\")",
-   "kind": "indeed",
-   "window_hours": 72,
-   "senior": 37,
-   "state": "ok",
-   "pages": 1,
-   "returned": 37,
-   "capped": false
-  },
-  {
-   "id": "I10",
-   "label": "VP titles naming a tool",
-   "keywords": "title:(\"vice president\" OR VP OR AVP OR SVP) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
    "kind": "indeed",
    "window_hours": 72,
    "senior": 11,
@@ -245,15 +174,87 @@
    "capped": false
   },
   {
+   "id": "I05",
+   "label": "Head titles with a tool",
+   "keywords": "title:(head) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 17,
+   "state": "ok",
+   "pages": 1,
+   "returned": 25,
+   "capped": false
+  },
+  {
+   "id": "I06",
+   "label": "Director titles",
+   "keywords": "title:(director)",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 69,
+   "state": "ok",
+   "pages": 3,
+   "returned": 113,
+   "capped": false
+  },
+  {
+   "id": "I07",
+   "label": "Associate and assistant director titles",
+   "keywords": "title:(\"associate director\" OR \"assistant director\" OR \"deputy director\")",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 27,
+   "state": "ok",
+   "pages": 1,
+   "returned": 27,
+   "capped": false
+  },
+  {
+   "id": "I08",
+   "label": "Managing, executive and senior director titles",
+   "keywords": "title:(\"managing director\" OR \"executive director\" OR \"senior director\")",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 3,
+   "state": "ok",
+   "pages": 1,
+   "returned": 20,
+   "capped": false
+  },
+  {
+   "id": "I09",
+   "label": "Head of titles",
+   "keywords": "title:(\"head of\")",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 41,
+   "state": "ok",
+   "pages": 1,
+   "returned": 41,
+   "capped": false
+  },
+  {
+   "id": "I10",
+   "label": "VP titles naming a tool",
+   "keywords": "title:(\"vice president\" OR VP OR AVP OR SVP) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
+   "kind": "indeed",
+   "window_hours": 72,
+   "senior": 12,
+   "state": "ok",
+   "pages": 1,
+   "returned": 12,
+   "capped": false
+  },
+  {
    "id": "I11",
    "label": "Director and head titles naming a tool",
    "keywords": "title:(director OR \"head of\") (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
    "kind": "indeed",
    "window_hours": 72,
-   "senior": 18,
+   "senior": 16,
    "state": "ok",
    "pages": 1,
-   "returned": 22,
+   "returned": 20,
    "capped": false
   },
   {
@@ -262,10 +263,10 @@
    "keywords": "(\"corporate title\" OR \"vice president expectations\") (\"vice president\" OR VP OR AVP OR director) (python OR sql OR sas OR \"power bi\" OR tableau OR dashboard OR dashboards OR \"advanced excel\" OR vba OR qlik OR alteryx)",
    "kind": "indeed",
    "window_hours": 72,
-   "senior": 4,
+   "senior": 5,
    "state": "ok",
    "pages": 1,
-   "returned": 4,
+   "returned": 5,
    "capped": false
   },
   {
@@ -274,11 +275,11 @@
    "label": "AVP + Tableau",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Tableau\"",
-   "window_hours": 58,
-   "returned": 10,
+   "window_hours": 60,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:25:43Z",
-   "senior": 8,
+   "at": "2026-12-31T14:30:34Z",
+   "senior": 0,
    "fresh": 0
   },
   {
@@ -287,11 +288,11 @@
    "label": "AVP + SAS",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"SAS\"",
-   "window_hours": 57,
+   "window_hours": 59,
    "returned": 10,
    "state": "throttled",
-   "at": "2026-12-31T12:27:50Z",
-   "senior": 8,
+   "at": "2026-12-31T14:32:35Z",
+   "senior": 9,
    "fresh": 1
   },
   {
@@ -321,37 +322,12 @@
     "Societe Generale"
    ],
    "window_hours": 72,
-   "returned": 20,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:30:14Z",
-   "per_employer": {
-    "societe-generale": {
-     "returned": 4,
-     "fresh": 1
-    },
-    "siemens": {
-     "returned": 5,
-     "fresh": 0
-    },
-    "hcltech": {
-     "returned": 1,
-     "fresh": 0
-    },
-    "pepsico": {
-     "returned": 7,
-     "fresh": 0
-    },
-    "wipro": {
-     "returned": 2,
-     "fresh": 0
-    },
-    "bp": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 6,
-   "fresh": 1
+   "at": "2026-12-31T14:36:03Z",
+   "per_employer": {},
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "S23",
@@ -359,10 +335,10 @@
    "label": "Director + Advanced Excel",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:34:03Z",
+   "at": "2026-12-31T14:38:19Z",
    "senior": 0,
    "fresh": 0
   },
@@ -372,11 +348,11 @@
    "label": "VP / SVP + Tableau",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Tableau\"",
-   "window_hours": 54,
-   "returned": 10,
+   "window_hours": 57,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:36:21Z",
-   "senior": 8,
+   "at": "2026-12-31T14:40:35Z",
+   "senior": 0,
    "fresh": 0
   },
   {
@@ -385,12 +361,12 @@
    "label": "Director + Python",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Python\"",
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 30,
    "state": "throttled",
-   "at": "2026-12-31T12:38:54Z",
+   "at": "2026-12-31T14:44:55Z",
    "senior": 23,
-   "fresh": 10
+   "fresh": 1
   },
   {
    "id": "S21",
@@ -398,10 +374,10 @@
    "label": "VP / SVP + Advanced Excel",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:42:05Z",
+   "at": "2026-12-31T14:47:51Z",
    "senior": 0,
    "fresh": 0
   },
@@ -411,12 +387,12 @@
    "label": "Associate Director / Head + Tableau",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Tableau\"",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 10,
    "state": "throttled",
-   "at": "2026-12-31T12:44:27Z",
+   "at": "2026-12-31T14:50:08Z",
    "senior": 3,
-   "fresh": 1
+   "fresh": 0
   },
   {
    "id": "S15",
@@ -424,10 +400,10 @@
    "label": "Director + Power BI",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Power BI\"",
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:46:56Z",
+   "at": "2026-12-31T14:52:48Z",
    "senior": 0,
    "fresh": 0
   },
@@ -437,12 +413,12 @@
    "label": "AVP + Power BI",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Power BI\"",
-   "window_hours": 54,
-   "returned": 20,
+   "window_hours": 57,
+   "returned": 10,
    "state": "throttled",
-   "at": "2026-12-31T12:49:13Z",
-   "senior": 8,
-   "fresh": 1
+   "at": "2026-12-31T14:55:07Z",
+   "senior": 5,
+   "fresh": 0
   },
   {
    "id": "S33",
@@ -450,12 +426,12 @@
    "label": "Product & strategy analytics",
    "set": "Role themes",
    "keywords": "(\"Director\" OR \"Head of\" OR \"Associate Director\" OR \"VP\") AND (\"Product Analytics\" OR \"Strategy\" OR \"Business Analytics\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 10,
    "state": "throttled",
-   "at": "2026-12-31T12:51:56Z",
+   "at": "2026-12-31T14:57:50Z",
    "senior": 9,
-   "fresh": 4
+   "fresh": 0
   },
   {
    "id": "S29",
@@ -463,12 +439,12 @@
    "label": "Data & analytics leaders",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND (\"Data Analytics\" OR \"Business Intelligence\" OR \"Data Science\")",
-   "window_hours": 54,
-   "returned": 10,
+   "window_hours": 56,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:54:57Z",
-   "senior": 10,
-   "fresh": 1
+   "at": "2026-12-31T15:00:19Z",
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "S34",
@@ -476,12 +452,12 @@
    "label": "Fraud & AML analytics",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Fraud\" OR \"AML\" OR \"Financial Crime\") AND (\"SQL\" OR \"Python\" OR \"SAS\")",
-   "window_hours": 54,
-   "returned": 10,
+   "window_hours": 56,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:56:40Z",
-   "senior": 7,
-   "fresh": 3
+   "at": "2026-12-31T15:01:37Z",
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "S01",
@@ -489,10 +465,10 @@
    "label": "VP / SVP + Python",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Python\"",
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:57:33Z",
+   "at": "2026-12-31T15:02:20Z",
    "senior": 0,
    "fresh": 0
   },
@@ -502,9 +478,9 @@
    "label": "VP / SVP + Dashboards",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S16",
@@ -512,9 +488,9 @@
    "label": "Associate Director / Head + Power BI",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Power BI\"",
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S27",
@@ -522,9 +498,9 @@
    "label": "Director + Dashboards",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S04",
@@ -532,9 +508,9 @@
    "label": "Associate Director / Head + Python",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Python\"",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S30",
@@ -542,9 +518,9 @@
    "label": "Risk analytics leaders",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Risk Analytics\" OR \"Credit Risk\" OR \"Model Risk\")",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S06",
@@ -552,9 +528,9 @@
    "label": "AVP + SQL",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"SQL\"",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S02",
@@ -562,9 +538,9 @@
    "label": "AVP + Python",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Python\"",
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "skipped_budget"
+   "state": "skipped_throttled"
   },
   {
    "id": "S36",
@@ -572,12 +548,12 @@
    "label": "Marketing & customer analytics",
    "set": "Role themes",
    "keywords": "(\"Director\" OR \"Head of\" OR \"VP\" OR \"AVP\") AND (\"Marketing Analytics\" OR \"Customer Analytics\" OR \"Commercial Analytics\")",
-   "window_hours": 55,
-   "returned": 20,
+   "window_hours": 57,
+   "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T12:58:06Z",
-   "senior": 18,
-   "fresh": 12
+   "at": "2026-12-31T15:03:05Z",
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "S32",
@@ -585,10 +561,10 @@
    "label": "Data governance leaders",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Data Governance\" OR \"Data Quality\" OR \"Data Management\")",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T13:00:47Z",
+   "at": "2026-12-31T15:05:06Z",
    "senior": 0,
    "fresh": 0
   },
@@ -598,12 +574,9 @@
    "label": "Operations & transformation",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Transformation\" OR \"Business Analyst\" OR \"Operations\") AND (\"SQL\" OR \"Tableau\" OR \"Power BI\")",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:03:04Z",
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C094",
@@ -631,28 +604,9 @@
     "Tata Consultancy Services",
     "NTT DATA"
    ],
-   "window_hours": 57,
+   "window_hours": 59,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:05:22Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
-  },
-  {
-   "id": "S26",
-   "kind": "skill",
-   "label": "AVP + Dashboards",
-   "set": "Level × tool",
-   "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")",
-   "window_hours": 55,
-   "returned": 39,
-   "state": "ok",
-   "pages": 4,
-   "capped": true,
-   "at": "2026-12-31T13:09:41Z",
-   "senior": 18,
-   "fresh": 8
+   "state": "skipped_throttled"
   },
   {
    "id": "S05",
@@ -660,12 +614,9 @@
    "label": "VP / SVP + SQL",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"SQL\"",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:11:01Z",
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C221",
@@ -693,13 +644,9 @@
     "Synchrony",
     "HSBC"
    ],
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:13:20Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "S28",
@@ -707,12 +654,9 @@
    "label": "Associate Director / Head + Dashboards",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:15:36Z",
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C082",
@@ -740,7 +684,7 @@
     "Amazon",
     "Apex Group"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -756,7 +700,7 @@
    "employers": [
     "EXL"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -772,7 +716,7 @@
    "employers": [
     "State Street"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -782,7 +726,7 @@
    "label": "Associate Director / Head + SQL",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"SQL\"",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -792,7 +736,7 @@
    "label": "Finance & reporting leaders",
    "set": "Role themes",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"AVP\" OR \"Director\") AND (\"Financial Reporting\" OR \"FP&A\" OR \"Regulatory Reporting\" OR \"MIS\")",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -808,7 +752,7 @@
    "employers": [
     "Barclays"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -818,7 +762,7 @@
    "label": "AVP + Advanced Excel",
    "set": "Level × tool",
    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")",
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -834,7 +778,7 @@
    "employers": [
     "D. E. Shaw"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -864,7 +808,7 @@
     "Blackstone",
     "Procter & Gamble"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -894,7 +838,7 @@
     "Broadridge",
     "Numerix"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -924,7 +868,7 @@
     "InMobi",
     "JPMorgan Chase"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -954,7 +898,7 @@
     "Allianz",
     "Capgemini"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -984,7 +928,7 @@
     "Adobe",
     "SAS"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1014,7 +958,7 @@
     "HP",
     "Qualcomm"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1030,7 +974,7 @@
    "employers": [
     "BNP Paribas"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1060,7 +1004,7 @@
     "Celonis",
     "Datadog"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1090,7 +1034,7 @@
     "Teradata",
     "Macquarie Group"
    ],
-   "window_hours": 54,
+   "window_hours": 56,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1120,7 +1064,7 @@
     "Okta",
     "HighRadius"
    ],
-   "window_hours": 54,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -1150,13 +1094,9 @@
     "Salesforce",
     "Myntra"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:18:22Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C067",
@@ -1184,17 +1124,19 @@
     "Expedia Group",
     "Zomato"
    ],
-   "window_hours": 55,
-   "returned": 10,
-   "state": "throttled",
-   "at": "2026-12-31T13:20:24Z",
+   "window_hours": 57,
+   "returned": 16,
+   "state": "ok",
+   "pages": 2,
+   "capped": false,
+   "at": "2026-12-31T15:07:57Z",
    "per_employer": {
     "ss-and-c-technologies": {
      "returned": 2,
-     "fresh": 2
+     "fresh": 0
     },
     "google": {
-     "returned": 7,
+     "returned": 13,
      "fresh": 0
     },
     "linkedin": {
@@ -1203,42 +1145,6 @@
     }
    },
    "senior": 2,
-   "fresh": 2
-  },
-  {
-   "id": "C008",
-   "kind": "company",
-   "label": "UBS and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "ubs",
-    "smbc",
-    "lloyds-banking-group",
-    "td-bank",
-    "pnb-housing-finance",
-    "mahindra-finance",
-    "marsh-mclennan",
-    "wtw"
-   ],
-   "employers": [
-    "UBS",
-    "SMBC",
-    "Lloyds Banking Group",
-    "TD Bank",
-    "PNB Housing Finance",
-    "Mahindra Finance",
-    "Marsh McLennan",
-    "WTW"
-   ],
-   "window_hours": 55,
-   "returned": 0,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:23:12Z",
-   "per_employer": {},
-   "senior": 0,
    "fresh": 0
   },
   {
@@ -1267,267 +1173,27 @@
     "ServiceNow",
     "Zscaler"
    ],
-   "window_hours": 55,
-   "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:24:29Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
-  },
-  {
-   "id": "C260",
-   "kind": "company",
-   "label": "Freshworks and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "freshworks",
-    "hero-fincorp",
-    "muthoot-finance",
-    "mu-sigma",
-    "sutherland",
-    "nielseniq",
-    "experian",
-    "transunion"
-   ],
-   "employers": [
-    "Freshworks",
-    "Hero FinCorp",
-    "Muthoot Finance",
-    "Mu Sigma",
-    "Sutherland",
-    "NielsenIQ",
-    "Experian",
-    "TransUnion"
-   ],
-   "window_hours": 55,
-   "returned": 8,
+   "window_hours": 57,
+   "returned": 7,
    "state": "ok",
    "pages": 1,
    "capped": false,
-   "at": "2026-12-31T13:26:44Z",
+   "at": "2026-12-31T15:10:06Z",
    "per_employer": {
-    "nielseniq": {
-     "returned": 6,
-     "fresh": 2
-    },
-    "transunion": {
-     "returned": 1,
-     "fresh": 0
-    },
-    "experian": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 3,
-   "fresh": 2
-  },
-  {
-   "id": "C136",
-   "kind": "company",
-   "label": "LSEG and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "lseg",
-    "bloomberg",
-    "factset",
-    "american-express",
-    "invesco",
-    "nestl",
-    "the-coca-cola-company",
-    "mondelez-international"
-   ],
-   "employers": [
-    "LSEG",
-    "Bloomberg",
-    "FactSet",
-    "American Express",
-    "Invesco",
-    "Nestlé",
-    "The Coca-Cola Company",
-    "Mondelez International"
-   ],
-   "window_hours": 55,
-   "returned": 3,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:27:28Z",
-   "per_employer": {
-    "nestl": {
-     "returned": 3,
-     "fresh": 0
-    }
-   },
-   "senior": 0,
-   "fresh": 0
-  },
-  {
-   "id": "C084",
-   "kind": "company",
-   "label": "EY",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "ey"
-   ],
-   "employers": [
-    "EY"
-   ],
-   "window_hours": 55,
-   "returned": 20,
-   "state": "ok",
-   "pages": 2,
-   "capped": true,
-   "at": "2026-12-31T13:27:38Z",
-   "per_employer": {
-    "ey": {
-     "returned": 20,
-     "fresh": 3
-    }
-   },
-   "senior": 3,
-   "fresh": 3
-  },
-  {
-   "id": "C086",
-   "kind": "company",
-   "label": "PwC",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "pwc"
-   ],
-   "employers": [
-    "PwC"
-   ],
-   "window_hours": 55,
-   "returned": 20,
-   "state": "ok",
-   "pages": 2,
-   "capped": true,
-   "at": "2026-12-31T13:28:32Z",
-   "per_employer": {
-    "pwc": {
-     "returned": 20,
-     "fresh": 2
-    }
-   },
-   "senior": 3,
-   "fresh": 2
-  },
-  {
-   "id": "C056",
-   "kind": "company",
-   "label": "IDFC FIRST Bank",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "idfc-first-bank"
-   ],
-   "employers": [
-    "IDFC FIRST Bank"
-   ],
-   "window_hours": 55,
-   "returned": 20,
-   "state": "ok",
-   "pages": 2,
-   "capped": true,
-   "at": "2026-12-31T13:29:10Z",
-   "per_employer": {
-    "idfc-first-bank": {
-     "returned": 20,
-     "fresh": 1
-    }
-   },
-   "senior": 1,
-   "fresh": 1
-  },
-  {
-   "id": "C023",
-   "kind": "company",
-   "label": "Wells Fargo and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "wells-fargo",
-    "u-s-bank",
-    "capital-one",
-    "zs-associates",
-    "equifax",
-    "dun-and-bradstreet",
-    "metlife",
-    "bank-of-america"
-   ],
-   "employers": [
-    "Wells Fargo",
-    "U.S. Bank",
-    "Capital One",
-    "ZS Associates",
-    "Equifax",
-    "Dun & Bradstreet",
-    "MetLife",
-    "Bank of America"
-   ],
-   "window_hours": 55,
-   "returned": 19,
-   "state": "ok",
-   "pages": 2,
-   "capped": false,
-   "at": "2026-12-31T13:29:57Z",
-   "per_employer": {
-    "u-s-bank": {
-     "returned": 5,
-     "fresh": 0
-    },
-    "wells-fargo": {
-     "returned": 5,
-     "fresh": 0
-    },
-    "bank-of-america": {
-     "returned": 6,
-     "fresh": 0
-    },
-    "zs-associates": {
-     "returned": 1,
-     "fresh": 0
-    },
-    "equifax": {
-     "returned": 1,
-     "fresh": 0
-    },
-    "metlife": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 2,
-   "fresh": 0
-  },
-  {
-   "id": "C239",
-   "kind": "company",
-   "label": "Swiggy",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "swiggy"
-   ],
-   "employers": [
-    "Swiggy"
-   ],
-   "window_hours": 55,
-   "returned": 4,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:31:28Z",
-   "per_employer": {
-    "swiggy": {
+    "microsoft": {
      "returned": 4,
+     "fresh": 0
+    },
+    "zscaler": {
+     "returned": 1,
+     "fresh": 0
+    },
+    "franklin-templeton": {
+     "returned": 1,
+     "fresh": 0
+    },
+    "servicenow": {
+     "returned": 1,
      "fresh": 0
     }
    },
@@ -1546,35 +1212,15 @@
    "employers": [
     "Deloitte"
    ],
-   "window_hours": 55,
-   "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:31:42Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
-  },
-  {
-   "id": "C093",
-   "kind": "company",
-   "label": "Accenture",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "accenture"
-   ],
-   "employers": [
-    "Accenture"
-   ],
-   "window_hours": 55,
-   "returned": 4,
+   "window_hours": 57,
+   "returned": 20,
    "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:33:54Z",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:10:18Z",
    "per_employer": {
-    "accenture": {
-     "returned": 4,
+    "deloitte": {
+     "returned": 20,
      "fresh": 0
     }
    },
@@ -1607,13 +1253,15 @@
     "Databricks",
     "Deutsche Bank"
    ],
-   "window_hours": 55,
-   "returned": 10,
-   "state": "throttled",
-   "at": "2026-12-31T13:34:07Z",
+   "window_hours": 57,
+   "returned": 12,
+   "state": "ok",
+   "pages": 2,
+   "capped": false,
+   "at": "2026-12-31T15:10:37Z",
    "per_employer": {
     "cisco": {
-     "returned": 5,
+     "returned": 6,
      "fresh": 0
     },
     "databricks": {
@@ -1629,52 +1277,11 @@
      "fresh": 0
     },
     "max-life-insurance": {
-     "returned": 1,
+     "returned": 2,
      "fresh": 0
     }
    },
    "senior": 2,
-   "fresh": 0
-  },
-  {
-   "id": "C038",
-   "kind": "company",
-   "label": "Scotiabank and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "scotiabank",
-    "cibc",
-    "punjab-national-bank",
-    "bajaj-finserv",
-    "lendingkart",
-    "pine-labs",
-    "zurich-insurance",
-    "commonwealth-bank-of-australia"
-   ],
-   "employers": [
-    "Scotiabank",
-    "CIBC",
-    "Punjab National Bank",
-    "Bajaj Finserv",
-    "Lendingkart",
-    "Pine Labs",
-    "Zurich Insurance",
-    "Commonwealth Bank of Australia"
-   ],
-   "window_hours": 55,
-   "returned": 1,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:36:34Z",
-   "per_employer": {
-    "cibc": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 0,
    "fresh": 0
   },
   {
@@ -1703,97 +1310,11 @@
     "ICICI Prudential",
     "Jio Financial Services"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T13:38:50Z",
+   "at": "2026-12-31T15:11:36Z",
    "per_employer": {},
-   "senior": 0,
-   "fresh": 0
-  },
-  {
-   "id": "C208",
-   "kind": "company",
-   "label": "Sun Life and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "sun-life",
-    "twilio",
-    "zoho",
-    "samsara",
-    "agoda",
-    "lowe-s",
-    "tesco",
-    "mizuho"
-   ],
-   "employers": [
-    "Sun Life",
-    "Twilio",
-    "Zoho",
-    "Samsara",
-    "Agoda",
-    "Lowe's",
-    "Tesco",
-    "Mizuho"
-   ],
-   "window_hours": 55,
-   "returned": 2,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:41:03Z",
-   "per_employer": {
-    "mizuho": {
-     "returned": 1,
-     "fresh": 1
-    },
-    "agoda": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 1,
-   "fresh": 1
-  },
-  {
-   "id": "C099",
-   "kind": "company",
-   "label": "Grant Thornton and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "grant-thornton",
-    "global-payments",
-    "cred",
-    "fidelity-investments",
-    "vanguard",
-    "best-buy",
-    "unilever",
-    "swiss-re"
-   ],
-   "employers": [
-    "Grant Thornton",
-    "Global Payments",
-    "CRED",
-    "Fidelity Investments",
-    "Vanguard",
-    "Best Buy",
-    "Unilever",
-    "Swiss Re"
-   ],
-   "window_hours": 55,
-   "returned": 2,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:41:16Z",
-   "per_employer": {
-    "vanguard": {
-     "returned": 2,
-     "fresh": 0
-    }
-   },
    "senior": 0,
    "fresh": 0
   },
@@ -1823,58 +1344,13 @@
     "Cloudflare",
     "OakNorth"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "throttled",
-   "at": "2026-12-31T13:41:28Z",
+   "at": "2026-12-31T15:13:53Z",
    "per_employer": {},
    "senior": 0,
    "fresh": 0
-  },
-  {
-   "id": "C027",
-   "kind": "company",
-   "label": "PNC Financial Services and 7 more",
-   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
-   "mode": "company_filter",
-   "employer_ids": [
-    "pnc-financial-services",
-    "fis",
-    "airwallex",
-    "razorpay",
-    "ameriprise-financial",
-    "arcesium",
-    "ares-management",
-    "hdfc-bank"
-   ],
-   "employers": [
-    "PNC Financial Services",
-    "FIS",
-    "Airwallex",
-    "Razorpay",
-    "Ameriprise Financial",
-    "Arcesium",
-    "Ares Management",
-    "HDFC Bank"
-   ],
-   "window_hours": 55,
-   "returned": 5,
-   "state": "ok",
-   "pages": 1,
-   "capped": false,
-   "at": "2026-12-31T13:43:43Z",
-   "per_employer": {
-    "ares-management": {
-     "returned": 4,
-     "fresh": 4
-    },
-    "ameriprise-financial": {
-     "returned": 1,
-     "fresh": 0
-    }
-   },
-   "senior": 4,
-   "fresh": 4
   },
   {
    "id": "C132",
@@ -1902,13 +1378,9 @@
     "Bajaj Allianz",
     "Evalueserve"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:43:54Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C158",
@@ -1936,13 +1408,9 @@
     "Voya Financial",
     "AU Small Finance Bank"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:46:10Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C091",
@@ -1970,7 +1438,7 @@
     "Prudential plc",
     "Roland Berger"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2000,7 +1468,7 @@
     "Chubb",
     "Northern Trust"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2030,7 +1498,7 @@
     "PhonePe",
     "ICICI Bank"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2060,7 +1528,7 @@
     "BharatPe",
     "Bandhan Bank"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2090,7 +1558,7 @@
     "Aon",
     "NVIDIA"
    ],
-   "window_hours": 55,
+   "window_hours": 57,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2144,11 +1612,7 @@
    ],
    "window_hours": 72,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:48:59Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C283",
@@ -2161,11 +1625,7 @@
    ],
    "window_hours": 72,
    "returned": 0,
-   "state": "throttled",
-   "at": "2026-12-31T13:51:00Z",
-   "per_employer": {},
-   "senior": 0,
-   "fresh": 0
+   "state": "skipped_throttled"
   },
   {
    "id": "C287",
@@ -2303,7 +1763,7 @@
    "label": "Director + SAS",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"SAS\"",
-   "window_hours": 49,
+   "window_hours": 50,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2313,7 +1773,7 @@
    "label": "VP / SVP + SAS",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"SAS\"",
-   "window_hours": 49,
+   "window_hours": 50,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2323,7 +1783,7 @@
    "label": "VP / SVP + Power BI",
    "set": "Level × tool",
    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Power BI\"",
-   "window_hours": 48,
+   "window_hours": 50,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2333,7 +1793,7 @@
    "label": "Associate Director / Head + SAS",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"SAS\"",
-   "window_hours": 48,
+   "window_hours": 50,
    "returned": 0,
    "state": "skipped_throttled"
   },
@@ -2343,9 +1803,12 @@
    "label": "Director + SQL",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"SQL\"",
-   "window_hours": 49,
+   "window_hours": 50,
    "returned": 0,
-   "state": "skipped_throttled"
+   "state": "throttled",
+   "at": "2026-12-31T15:16:36Z",
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "S24",
@@ -2353,9 +1816,12 @@
    "label": "Associate Director / Head + Advanced Excel",
    "set": "Level × tool",
    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"Advanced Excel\" OR \"VBA\" OR \"Excel modelling\")",
-   "window_hours": 49,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "window_hours": 50,
+   "returned": 20,
+   "state": "throttled",
+   "at": "2026-12-31T15:18:37Z",
+   "senior": 15,
+   "fresh": 4
   },
   {
    "id": "S19",
@@ -2363,9 +1829,14 @@
    "label": "Director + Tableau",
    "set": "Level × tool",
    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Tableau\"",
-   "window_hours": 40,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "window_hours": 41,
+   "returned": 39,
+   "state": "ok",
+   "pages": 4,
+   "capped": true,
+   "at": "2026-12-31T15:21:47Z",
+   "senior": 32,
+   "fresh": 19
   },
   {
    "id": "C328",
@@ -2377,8 +1848,12 @@
     "first-citizens-bank"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 10,
+   "state": "throttled",
+   "at": "2026-12-31T15:25:34Z",
+   "per_employer": {},
+   "senior": 6,
+   "fresh": 4
   },
   {
    "id": "C329",
@@ -2390,8 +1865,12 @@
     "csb-bank"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 10,
+   "state": "throttled",
+   "at": "2026-12-31T15:28:37Z",
+   "per_employer": {},
+   "senior": 6,
+   "fresh": 4
   },
   {
    "id": "C330",
@@ -2403,8 +1882,14 @@
     "dtcc"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 20,
+   "state": "ok",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:31:09Z",
+   "per_employer": {},
+   "senior": 16,
+   "fresh": 10
   },
   {
    "id": "C331",
@@ -2416,8 +1901,12 @@
     "cme-group"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 10,
+   "state": "throttled",
+   "at": "2026-12-31T15:32:19Z",
+   "per_employer": {},
+   "senior": 9,
+   "fresh": 7
   },
   {
    "id": "C332",
@@ -2429,8 +1918,14 @@
     "swift"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 20,
+   "state": "ok",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:34:50Z",
+   "per_employer": {},
+   "senior": 16,
+   "fresh": 11
   },
   {
    "id": "C333",
@@ -2442,8 +1937,14 @@
     "finastra"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 20,
+   "state": "ok",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:35:44Z",
+   "per_employer": {},
+   "senior": 15,
+   "fresh": 10
   },
   {
    "id": "C334",
@@ -2455,8 +1956,12 @@
     "wolters-kluwer"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 10,
+   "state": "throttled",
+   "at": "2026-12-31T15:36:07Z",
+   "per_employer": {},
+   "senior": 10,
+   "fresh": 6
   },
   {
    "id": "C335",
@@ -2468,8 +1973,14 @@
     "verisk"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 20,
+   "state": "ok",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:39:01Z",
+   "per_employer": {},
+   "senior": 18,
+   "fresh": 13
   },
   {
    "id": "C336",
@@ -2482,7 +1993,11 @@
    ],
    "window_hours": 30,
    "returned": 0,
-   "state": "skipped_throttled"
+   "state": "throttled",
+   "at": "2026-12-31T15:43:39Z",
+   "per_employer": {},
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "C337",
@@ -2494,8 +2009,14 @@
     "alphasense"
    ],
    "window_hours": 30,
-   "returned": 0,
-   "state": "skipped_throttled"
+   "returned": 20,
+   "state": "ok",
+   "pages": 2,
+   "capped": true,
+   "at": "2026-12-31T15:45:58Z",
+   "per_employer": {},
+   "senior": 18,
+   "fresh": 12
   },
   {
    "id": "C338",
@@ -2508,7 +2029,11 @@
    ],
    "window_hours": 30,
    "returned": 0,
-   "state": "skipped_throttled"
+   "state": "throttled",
+   "at": "2026-12-31T15:46:34Z",
+   "per_employer": {},
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "C339",
@@ -2521,7 +2046,11 @@
    ],
    "window_hours": 30,
    "returned": 0,
-   "state": "skipped_throttled"
+   "state": "throttled",
+   "at": "2026-12-31T15:47:54Z",
+   "per_employer": {},
+   "senior": 0,
+   "fresh": 0
   },
   {
    "id": "C340",
@@ -2546,6 +2075,336 @@
     "charles-schwab"
    ],
    "window_hours": 30,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "S26",
+   "kind": "skill",
+   "label": "AVP + Dashboards",
+   "set": "Level × tool",
+   "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"dashboard\" OR \"dashboards\" OR \"MIS\")",
+   "window_hours": 6,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C190",
+   "kind": "company",
+   "label": "Ares Management",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "ares-management"
+   ],
+   "employers": [
+    "Ares Management"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C076",
+   "kind": "company",
+   "label": "Hero FinCorp and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "hero-fincorp",
+    "muthoot-finance",
+    "mu-sigma",
+    "sutherland",
+    "nielseniq",
+    "experian",
+    "transunion",
+    "freshworks"
+   ],
+   "employers": [
+    "Hero FinCorp",
+    "Muthoot Finance",
+    "Mu Sigma",
+    "Sutherland",
+    "NielsenIQ",
+    "Experian",
+    "TransUnion",
+    "Freshworks"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C084",
+   "kind": "company",
+   "label": "EY",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "ey"
+   ],
+   "employers": [
+    "EY"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C086",
+   "kind": "company",
+   "label": "PwC",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "pwc"
+   ],
+   "employers": [
+    "PwC"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C197",
+   "kind": "company",
+   "label": "Zurich Insurance and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "zurich-insurance",
+    "mizuho",
+    "sun-life",
+    "twilio",
+    "zoho",
+    "samsara",
+    "agoda",
+    "lowe-s"
+   ],
+   "employers": [
+    "Zurich Insurance",
+    "Mizuho",
+    "Sun Life",
+    "Twilio",
+    "Zoho",
+    "Samsara",
+    "Agoda",
+    "Lowe's"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C056",
+   "kind": "company",
+   "label": "IDFC FIRST Bank",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "idfc-first-bank"
+   ],
+   "employers": [
+    "IDFC FIRST Bank"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C008",
+   "kind": "company",
+   "label": "UBS and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "ubs",
+    "smbc",
+    "lloyds-banking-group",
+    "td-bank",
+    "pnb-housing-finance",
+    "mahindra-finance",
+    "marsh-mclennan",
+    "wtw"
+   ],
+   "employers": [
+    "UBS",
+    "SMBC",
+    "Lloyds Banking Group",
+    "TD Bank",
+    "PNB Housing Finance",
+    "Mahindra Finance",
+    "Marsh McLennan",
+    "WTW"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C136",
+   "kind": "company",
+   "label": "LSEG and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "lseg",
+    "bloomberg",
+    "factset",
+    "american-express",
+    "invesco",
+    "nestl",
+    "the-coca-cola-company",
+    "mondelez-international"
+   ],
+   "employers": [
+    "LSEG",
+    "Bloomberg",
+    "FactSet",
+    "American Express",
+    "Invesco",
+    "Nestlé",
+    "The Coca-Cola Company",
+    "Mondelez International"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C004",
+   "kind": "company",
+   "label": "Bank of America and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "bank-of-america",
+    "wells-fargo",
+    "u-s-bank",
+    "capital-one",
+    "zs-associates",
+    "equifax",
+    "dun-and-bradstreet",
+    "metlife"
+   ],
+   "employers": [
+    "Bank of America",
+    "Wells Fargo",
+    "U.S. Bank",
+    "Capital One",
+    "ZS Associates",
+    "Equifax",
+    "Dun & Bradstreet",
+    "MetLife"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C093",
+   "kind": "company",
+   "label": "Accenture",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "accenture"
+   ],
+   "employers": [
+    "Accenture"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C239",
+   "kind": "company",
+   "label": "Swiggy and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "swiggy",
+    "scotiabank",
+    "cibc",
+    "commonwealth-bank-of-australia",
+    "punjab-national-bank",
+    "bajaj-finserv",
+    "lendingkart",
+    "pine-labs"
+   ],
+   "employers": [
+    "Swiggy",
+    "Scotiabank",
+    "CIBC",
+    "Commonwealth Bank of Australia",
+    "Punjab National Bank",
+    "Bajaj Finserv",
+    "Lendingkart",
+    "Pine Labs"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C268",
+   "kind": "company",
+   "label": "Tesco and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "tesco",
+    "grant-thornton",
+    "global-payments",
+    "cred",
+    "fidelity-investments",
+    "vanguard",
+    "swiss-re",
+    "best-buy"
+   ],
+   "employers": [
+    "Tesco",
+    "Grant Thornton",
+    "Global Payments",
+    "CRED",
+    "Fidelity Investments",
+    "Vanguard",
+    "Swiss Re",
+    "Best Buy"
+   ],
+   "window_hours": 5,
+   "returned": 0,
+   "state": "skipped_throttled"
+  },
+  {
+   "id": "C271",
+   "kind": "company",
+   "label": "Unilever and 7 more",
+   "keywords": "\"vice president\" OR \"VP\" OR \"AVP\" OR \"director\" OR \"head of\"",
+   "mode": "company_filter",
+   "employer_ids": [
+    "unilever",
+    "pnc-financial-services",
+    "hdfc-bank",
+    "fis",
+    "airwallex",
+    "razorpay",
+    "ameriprise-financial",
+    "arcesium"
+   ],
+   "employers": [
+    "Unilever",
+    "PNC Financial Services",
+    "HDFC Bank",
+    "FIS",
+    "Airwallex",
+    "Razorpay",
+    "Ameriprise Financial",
+    "Arcesium"
+   ],
+   "window_hours": 5,
    "returned": 0,
    "state": "skipped_throttled"
   }
@@ -2576,7 +2435,7 @@
    "returned": 34,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "capco": {
    "name": "Capco",
@@ -2585,16 +2444,7 @@
    "returned": 659,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "airwallex": {
-   "name": "Airwallex",
-   "type": "ashby",
-   "state": "ok",
-   "returned": 517,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "sigmoid": {
    "name": "Sigmoid",
@@ -2603,7 +2453,16 @@
    "returned": 46,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "airwallex": {
+   "name": "Airwallex",
+   "type": "ashby",
+   "state": "ok",
+   "returned": 517,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "bajaj-finserv": {
    "name": "Bajaj Finserv",
@@ -2621,7 +2480,7 @@
    "returned": 390,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "stripe": {
    "name": "Stripe",
@@ -2630,7 +2489,7 @@
    "returned": 717,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "juniper-square": {
    "name": "Juniper Square",
@@ -2639,7 +2498,7 @@
    "returned": 40,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "adyen": {
    "name": "Adyen",
@@ -2648,7 +2507,7 @@
    "returned": 190,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "socure": {
    "name": "Socure",
@@ -2657,7 +2516,7 @@
    "returned": 72,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "aditya-birla-capital": {
    "name": "Aditya Birla Capital",
@@ -2675,7 +2534,7 @@
    "returned": 211,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "oliver-wyman": {
    "name": "Oliver Wyman",
@@ -2684,7 +2543,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "tekion": {
    "name": "Tekion",
@@ -2693,7 +2552,7 @@
    "returned": 44,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "razorpay": {
    "name": "Razorpay",
@@ -2702,7 +2561,7 @@
    "returned": 16,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "servicetitan": {
    "name": "ServiceTitan",
@@ -2711,7 +2570,7 @@
    "returned": 76,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "groww": {
    "name": "Groww",
@@ -2720,7 +2579,7 @@
    "returned": 9,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "equitas-small-finance-bank": {
    "name": "Equitas Small Finance Bank",
@@ -2738,7 +2597,7 @@
    "returned": 139,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "arcesium": {
    "name": "Arcesium",
@@ -2747,7 +2606,7 @@
    "returned": 43,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "goldman-sachs": {
    "name": "Goldman Sachs",
@@ -2756,7 +2615,7 @@
    "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "uipath": {
    "name": "UiPath",
@@ -2765,7 +2624,7 @@
    "returned": 104,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "point72": {
    "name": "Point72",
@@ -2774,7 +2633,7 @@
    "returned": 200,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "elevenlabs": {
    "name": "ElevenLabs",
@@ -2783,7 +2642,7 @@
    "returned": 66,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "wns": {
    "name": "WNS",
@@ -2792,7 +2651,7 @@
    "returned": 400,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "airbnb": {
    "name": "Airbnb",
@@ -2801,7 +2660,7 @@
    "returned": 197,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "marsh-mclennan": {
    "name": "Marsh McLennan",
@@ -2810,7 +2669,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "bank-of-america": {
    "name": "Bank of America",
@@ -2819,7 +2678,7 @@
    "returned": 2068,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "notion": {
    "name": "Notion",
@@ -2828,16 +2687,16 @@
    "returned": 174,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "databricks": {
    "name": "Databricks",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 684,
+   "returned": 683,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "openai": {
    "name": "OpenAI",
@@ -2846,7 +2705,7 @@
    "returned": 875,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "okta": {
    "name": "Okta",
@@ -2855,7 +2714,7 @@
    "returned": 307,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "clickhouse": {
    "name": "ClickHouse",
@@ -2864,7 +2723,25 @@
    "returned": 229,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "citi": {
+   "name": "Citi",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 2678,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "barclays": {
+   "name": "Barclays",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 337,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "zscaler": {
    "name": "Zscaler",
@@ -2873,7 +2750,7 @@
    "returned": 303,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "harvey": {
    "name": "Harvey",
@@ -2882,16 +2759,7 @@
    "returned": 324,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "mongodb": {
-   "name": "MongoDB",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 430,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "atlan-ash": {
    "name": "Atlan",
@@ -2900,70 +2768,16 @@
    "returned": 6,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "bny": {
-   "name": "BNY",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "rubrik": {
-   "name": "Rubrik",
+  "mongodb": {
+   "name": "MongoDB",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 235,
+   "returned": 430,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "hackerone": {
-   "name": "HackerOne",
-   "type": "ashby",
-   "state": "ok",
-   "returned": 15,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "zapier": {
-   "name": "Zapier",
-   "type": "ashby",
-   "state": "ok",
-   "returned": 1,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "cloudflare": {
-   "name": "Cloudflare",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 533,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "highradius": {
-   "name": "HighRadius",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 58,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "sutherland": {
-   "name": "Sutherland",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 291,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "paytm": {
    "name": "Paytm",
@@ -2972,52 +2786,43 @@
    "returned": 189,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "citi": {
-   "name": "Citi",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 2675,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "zoominfo": {
-   "name": "ZoomInfo",
+  "rubrik": {
+   "name": "Rubrik",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 69,
+   "returned": 239,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "inmobi": {
-   "name": "InMobi",
-   "type": "greenhouse",
+  "hackerone": {
+   "name": "HackerOne",
+   "type": "ashby",
    "state": "ok",
-   "returned": 55,
+   "returned": 15,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "westpac": {
-   "name": "Westpac",
+  "bny": {
+   "name": "BNY",
    "type": "oracle",
    "state": "ok",
-   "returned": 0,
+   "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "celonis": {
-   "name": "Celonis",
-   "type": "greenhouse",
+  "zapier": {
+   "name": "Zapier",
+   "type": "ashby",
    "state": "ok",
-   "returned": 238,
+   "returned": 1,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "cred": {
    "name": "CRED",
@@ -3026,88 +2831,43 @@
    "returned": 12,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "datadog": {
-   "name": "Datadog",
+  "sutherland": {
+   "name": "Sutherland",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 291,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "cloudflare": {
+   "name": "Cloudflare",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 373,
+   "returned": 531,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "twilio": {
-   "name": "Twilio",
+  "highradius": {
+   "name": "HighRadius",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 111,
+   "returned": 58,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "samsara": {
-   "name": "Samsara",
+  "zoominfo": {
+   "name": "ZoomInfo",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 307,
+   "returned": 69,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "barclays": {
-   "name": "Barclays",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 336,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "deutsche-bank": {
-   "name": "Deutsche Bank",
-   "type": "deutsche",
-   "state": "ok",
-   "returned": 152,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "agoda": {
-   "name": "Agoda",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 284,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "alphasense": {
-   "name": "AlphaSense",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 155,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "clearwater-analytics": {
-   "name": "Clearwater Analytics",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 14,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "aqr-capital-management": {
-   "name": "AQR Capital Management",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 42,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "zeta": {
    "name": "Zeta",
@@ -3116,16 +2876,34 @@
    "returned": 31,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "tower-research-capital": {
-   "name": "Tower Research Capital",
+  "inmobi": {
+   "name": "InMobi",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 87,
+   "returned": 55,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "westpac": {
+   "name": "Westpac",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 0,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "celonis": {
+   "name": "Celonis",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 238,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "fi-money": {
    "name": "Fi Money",
@@ -3134,43 +2912,61 @@
    "returned": 0,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "worldquant": {
-   "name": "WorldQuant",
+  "datadog": {
+   "name": "Datadog",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 79,
+   "returned": 373,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "nielseniq": {
-   "name": "NielsenIQ",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 485,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "qube-research-and-technologies": {
-   "name": "Qube Research & Technologies",
+  "twilio": {
+   "name": "Twilio",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 205,
+   "returned": 111,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "state-street": {
-   "name": "State Street",
-   "type": "phenom",
+  "deutsche-bank": {
+   "name": "Deutsche Bank",
+   "type": "deutsche",
    "state": "ok",
-   "returned": 20,
+   "returned": 153,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "samsara": {
+   "name": "Samsara",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 306,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "agoda": {
+   "name": "Agoda",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 284,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "alphasense": {
+   "name": "AlphaSense",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 154,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "nomura": {
    "name": "Nomura",
@@ -3179,7 +2975,34 @@
    "returned": 301,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "clearwater-analytics": {
+   "name": "Clearwater Analytics",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 14,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "aqr-capital-management": {
+   "name": "AQR Capital Management",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 42,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "tower-research-capital": {
+   "name": "Tower Research Capital",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 87,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "meesho": {
    "name": "Meesho",
@@ -3188,52 +3011,34 @@
    "returned": 61,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "optiver": {
-   "name": "Optiver",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 127,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "jump-trading": {
-   "name": "Jump Trading",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 58,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "icapital": {
-   "name": "iCapital",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 208,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "synchrony": {
-   "name": "Synchrony",
+  "wells-fargo": {
+   "name": "Wells Fargo",
    "type": "sitemap",
    "state": "ok",
-   "returned": 12,
+   "returned": 1102,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "payoneer": {
-   "name": "Payoneer",
+  "state-street": {
+   "name": "State Street",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "worldquant": {
+   "name": "WorldQuant",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 103,
+   "returned": 79,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "nium": {
    "name": "Nium",
@@ -3242,34 +3047,34 @@
    "returned": 40,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "tide": {
-   "name": "Tide",
+  "qube-research-and-technologies": {
+   "name": "Qube Research & Technologies",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 77,
+   "returned": 205,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "wells-fargo": {
-   "name": "Wells Fargo",
+  "synchrony": {
+   "name": "Synchrony",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1096,
+   "returned": 12,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "navan": {
-   "name": "Navan",
+  "optiver": {
+   "name": "Optiver",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 230,
+   "returned": 127,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "pnc-financial-services": {
    "name": "PNC Financial Services",
@@ -3278,25 +3083,16 @@
    "returned": 0,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "guidepoint": {
-   "name": "Guidepoint",
+  "jump-trading": {
+   "name": "Jump Trading",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 107,
+   "returned": 58,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "third-bridge": {
-   "name": "Third Bridge",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 132,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "tala": {
    "name": "Tala",
@@ -3305,7 +3101,70 @@
    "returned": 8,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "icapital": {
+   "name": "iCapital",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 208,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "payoneer": {
+   "name": "Payoneer",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 103,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "tide": {
+   "name": "Tide",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 78,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "standard-chartered": {
+   "name": "Standard Chartered",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 1025,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "navan": {
+   "name": "Navan",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 230,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "guidepoint": {
+   "name": "Guidepoint",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 107,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "third-bridge": {
+   "name": "Third Bridge",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 132,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "komodo-health": {
    "name": "Komodo Health",
@@ -3314,133 +3173,7 @@
    "returned": 21,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "experian": {
-   "name": "Experian",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 400,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "coupa": {
-   "name": "Coupa",
-   "type": "lever",
-   "state": "ok",
-   "returned": 37,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "standard-chartered": {
-   "name": "Standard Chartered",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 1024,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "anthropic": {
-   "name": "Anthropic",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 735,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "coupang": {
-   "name": "Coupang",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 671,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "smartsheet": {
-   "name": "Smartsheet",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 78,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "linkedin": {
-   "name": "LinkedIn",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 198,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "hevo": {
-   "name": "Hevo Data",
-   "type": "lever",
-   "state": "ok",
-   "returned": 38,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "nice": {
-   "name": "NICE",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 149,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "ing": {
-   "name": "ING",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 542,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "pubmatic": {
-   "name": "PubMatic",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 83,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "onetrust": {
-   "name": "OneTrust",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 114,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "royal-bank-of-canada": {
-   "name": "Royal Bank of Canada",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 0,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "five9": {
-   "name": "Five9",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 97,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "macquarie-group": {
    "name": "Macquarie Group",
@@ -3449,7 +3182,61 @@
    "returned": 76,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "ing": {
+   "name": "ING",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 543,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "anthropic": {
+   "name": "Anthropic",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 735,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "coupa": {
+   "name": "Coupa",
+   "type": "lever",
+   "state": "ok",
+   "returned": 37,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "royal-bank-of-canada": {
+   "name": "Royal Bank of Canada",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 0,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "coupang": {
+   "name": "Coupang",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 671,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "smartsheet": {
+   "name": "Smartsheet",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 78,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "bmo-financial-group": {
    "name": "BMO Financial Group",
@@ -3458,7 +3245,43 @@
    "returned": 0,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "nice": {
+   "name": "NICE",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 149,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "pubmatic": {
+   "name": "PubMatic",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 83,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "onetrust": {
+   "name": "OneTrust",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 114,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "five9": {
+   "name": "Five9",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 97,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "netskope": {
    "name": "Netskope",
@@ -3467,16 +3290,7 @@
    "returned": 127,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "freshworks": {
-   "name": "Freshworks",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 198,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "glean": {
    "name": "Glean",
@@ -3485,7 +3299,34 @@
    "returned": 112,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "hevo": {
+   "name": "Hevo Data",
+   "type": "lever",
+   "state": "ok",
+   "returned": 38,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "solarwinds": {
+   "name": "SolarWinds",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 71,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "anz": {
+   "name": "ANZ",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "pnb-housing-finance": {
    "name": "PNB Housing Finance",
@@ -3496,15 +3337,6 @@
    "error": "robots policy unavailable",
    "last_read": null
   },
-  "solarwinds": {
-   "name": "SolarWinds",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 71,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
   "motive": {
    "name": "Motive",
    "type": "greenhouse",
@@ -3512,7 +3344,7 @@
    "returned": 183,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "wiz": {
    "name": "Wiz",
@@ -3521,7 +3353,7 @@
    "returned": 80,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ivalua": {
    "name": "Ivalua",
@@ -3530,7 +3362,16 @@
    "returned": 28,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "hsbc": {
+   "name": "HSBC",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 186,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "sauce-labs": {
    "name": "Sauce Labs",
@@ -3539,7 +3380,7 @@
    "returned": 12,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "sambanova-systems": {
    "name": "SambaNova Systems",
@@ -3548,16 +3389,7 @@
    "returned": 98,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "anz": {
-   "name": "ANZ",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "tenstorrent": {
    "name": "Tenstorrent",
@@ -3566,7 +3398,16 @@
    "returned": 140,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "boston-consulting-group": {
+   "name": "Boston Consulting Group",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 10,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "singlestore": {
    "name": "SingleStore",
@@ -3575,7 +3416,7 @@
    "returned": 34,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "orion-innovation": {
    "name": "Orion Innovation",
@@ -3584,7 +3425,7 @@
    "returned": 90,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "mufg": {
    "name": "MUFG",
@@ -3602,7 +3443,7 @@
    "returned": 127,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "roblox": {
    "name": "Roblox",
@@ -3611,151 +3452,7 @@
    "returned": 251,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "purestorage": {
-   "name": "Pure Storage",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 451,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "imc": {
-   "name": "IMC Trading",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 141,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "appian": {
-   "name": "Appian",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 155,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "gitlab": {
-   "name": "GitLab",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 243,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "commvault": {
-   "name": "Commvault",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 52,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "elastic": {
-   "name": "Elastic",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 294,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "fivetran": {
-   "name": "Fivetran",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 169,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "6sense": {
-   "name": "6sense",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 33,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "hsbc": {
-   "name": "HSBC",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 186,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "toast": {
-   "name": "Toast",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 289,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "newrelic": {
-   "name": "New Relic",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 34,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "druva": {
-   "name": "Druva",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 19,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "boston-consulting-group": {
-   "name": "Boston Consulting Group",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 10,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "braze": {
-   "name": "Braze",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 379,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "figma": {
-   "name": "Figma",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 152,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "sumologic": {
-   "name": "Sumo Logic",
-   "type": "greenhouse",
-   "state": "ok",
-   "returned": 27,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "kroll": {
    "name": "Kroll",
@@ -3764,43 +3461,34 @@
    "returned": 335,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "flexport": {
-   "name": "Flexport",
+  "purestorage": {
+   "name": "Pure Storage",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 236,
+   "returned": 451,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "deloitte": {
-   "name": "Deloitte",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 250,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "mixpanel": {
-   "name": "Mixpanel",
+  "imc": {
+   "name": "IMC Trading",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 42,
+   "returned": 141,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "launchdarkly": {
-   "name": "LaunchDarkly",
+  "appian": {
+   "name": "Appian",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 28,
+   "returned": 155,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "evalueserve": {
    "name": "Evalueserve",
@@ -3811,50 +3499,176 @@
    "error": "needs its own reader",
    "last_read": null
   },
-  "neo4j": {
-   "name": "Neo4j",
+  "gitlab": {
+   "name": "GitLab",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 54,
+   "returned": 243,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "duolingo": {
-   "name": "Duolingo",
+  "commvault": {
+   "name": "Commvault",
    "type": "greenhouse",
    "state": "ok",
-   "returned": 61,
+   "returned": 52,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "pingidentity": {
-   "name": "Ping Identity",
-   "type": "greenhouse",
+  "nielseniq": {
+   "name": "NielsenIQ",
+   "type": "smartrecruiters",
    "state": "ok",
-   "returned": 59,
+   "returned": 490,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "elastic": {
+   "name": "Elastic",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 294,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "gartner": {
    "name": "Gartner",
    "type": "sitemap",
    "state": "ok",
-   "returned": 758,
+   "returned": 757,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "kotak-mahindra-bank": {
-   "name": "Kotak Mahindra Bank",
-   "type": "oracle",
+  "fivetran": {
+   "name": "Fivetran",
+   "type": "greenhouse",
    "state": "ok",
-   "returned": 575,
+   "returned": 169,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "6sense": {
+   "name": "6sense",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 33,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "toast": {
+   "name": "Toast",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 289,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "newrelic": {
+   "name": "New Relic",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 34,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "druva": {
+   "name": "Druva",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 19,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "braze": {
+   "name": "Braze",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 379,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "figma": {
+   "name": "Figma",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 152,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "sumologic": {
+   "name": "Sumo Logic",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 27,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "experian": {
+   "name": "Experian",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 400,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "flexport": {
+   "name": "Flexport",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 236,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "mixpanel": {
+   "name": "Mixpanel",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 42,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "launchdarkly": {
+   "name": "LaunchDarkly",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 28,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "deloitte": {
+   "name": "Deloitte",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 250,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "neo4j": {
+   "name": "Neo4j",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 55,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "idfc-first-bank": {
    "name": "IDFC FIRST Bank",
@@ -3863,52 +3677,16 @@
    "returned": 140,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "tata-capital": {
-   "name": "Tata Capital",
-   "type": "oracle",
+  "duolingo": {
+   "name": "Duolingo",
+   "type": "greenhouse",
    "state": "ok",
-   "returned": 25,
+   "returned": 61,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "fitch-group": {
-   "name": "Fitch Group",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 295,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "moody-s": {
-   "name": "Moody's",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 261,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "msci": {
-   "name": "MSCI",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 74,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "mastercard": {
-   "name": "Mastercard",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "equifax": {
    "name": "Equifax",
@@ -3917,16 +3695,97 @@
    "returned": 169,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "fiserv": {
-   "name": "Fiserv",
+  "pingidentity": {
+   "name": "Ping Identity",
+   "type": "greenhouse",
+   "state": "ok",
+   "returned": 59,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "linkedin": {
+   "name": "LinkedIn",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 198,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "fitch-group": {
+   "name": "Fitch Group",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 295,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "moody-s": {
+   "name": "Moody's",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 261,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "msci": {
+   "name": "MSCI",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 74,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "kotak-mahindra-bank": {
+   "name": "Kotak Mahindra Bank",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 575,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "freshworks": {
+   "name": "Freshworks",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 198,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "mastercard": {
+   "name": "Mastercard",
    "type": "phenom",
    "state": "ok",
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "tata-capital": {
+   "name": "Tata Capital",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 25,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "blackrock": {
+   "name": "BlackRock",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 189,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "fis": {
    "name": "FIS",
@@ -3935,52 +3794,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "kpmg": {
-   "name": "KPMG",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "blackrock": {
-   "name": "BlackRock",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 214,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "fidelity-investments": {
-   "name": "Fidelity Investments",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 753,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "franklin-templeton": {
-   "name": "Franklin Templeton",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "zurich-insurance": {
-   "name": "Zurich Insurance",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 3,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "payu": {
    "name": "PayU",
@@ -3989,7 +3803,52 @@
    "returned": 133,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "fiserv": {
+   "name": "Fiserv",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 27,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "fidelity-investments": {
+   "name": "Fidelity Investments",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 755,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "franklin-templeton": {
+   "name": "Franklin Templeton",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "zurich-insurance": {
+   "name": "Zurich Insurance",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 3,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "kpmg": {
+   "name": "KPMG",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "allianz": {
    "name": "Allianz",
@@ -3998,25 +3857,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "wtw": {
-   "name": "WTW",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 422,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "munich-re": {
-   "name": "Munich Re",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 1708,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "swiss-re": {
    "name": "Swiss Re",
@@ -4025,7 +3866,25 @@
    "returned": 24,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "wtw": {
+   "name": "WTW",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 421,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "munich-re": {
+   "name": "Munich Re",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 1709,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "adobe": {
    "name": "Adobe",
@@ -4034,15 +3893,15 @@
    "returned": 10,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "exl": {
-   "name": "EXL",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 125,
+  "expedia-group": {
+   "name": "Expedia Group",
+   "type": "sitemap",
+   "state": "blocked",
+   "returned": 0,
    "pages": 1,
-   "error": "",
+   "error": "HTTP 403",
    "last_read": "2026-12-31T13:53:40Z"
   },
   "cisco": {
@@ -4052,7 +3911,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "teradata": {
    "name": "Teradata",
@@ -4061,34 +3920,16 @@
    "returned": 213,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "expedia-group": {
-   "name": "Expedia Group",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 114,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "servicenow": {
    "name": "ServiceNow",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1028,
+   "returned": 1025,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "american-express": {
-   "name": "American Express",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 45,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "lowe-s": {
    "name": "Lowe's",
@@ -4097,25 +3938,16 @@
    "returned": 10,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "amazon": {
-   "name": "Amazon",
-   "type": "amazon",
-   "state": "ok",
-   "returned": 700,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "schroders": {
-   "name": "Schroders",
+  "exl": {
+   "name": "EXL",
    "type": "oracle",
    "state": "ok",
-   "returned": 0,
+   "returned": 125,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "sap": {
    "name": "SAP",
@@ -4124,7 +3956,61 @@
    "returned": 1583,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "unilever": {
+   "name": "Unilever",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 298,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "amazon": {
+   "name": "Amazon",
+   "type": "amazon",
+   "state": "ok",
+   "returned": 800,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "american-express": {
+   "name": "American Express",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 45,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "procter-and-gamble": {
+   "name": "Procter & Gamble",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "nestl": {
+   "name": "Nestlé",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "exxonmobil": {
+   "name": "ExxonMobil",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "lloyds-banking-group": {
    "name": "Lloyds Banking Group",
@@ -4135,59 +4021,23 @@
    "error": "asked us to slow down",
    "last_read": null
   },
-  "unilever": {
-   "name": "Unilever",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 298,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "procter-and-gamble": {
-   "name": "Procter & Gamble",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "nestl": {
-   "name": "Nestlé",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "chubb": {
-   "name": "Chubb",
+  "schroders": {
+   "name": "Schroders",
    "type": "oracle",
    "state": "ok",
-   "returned": 34,
+   "returned": 0,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ge-vernova": {
    "name": "GE Vernova",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1760,
+   "returned": 1761,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "exxonmobil": {
-   "name": "ExxonMobil",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ge-aerospace": {
    "name": "GE Aerospace",
@@ -4196,16 +4046,7 @@
    "returned": 10,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "caterpillar": {
-   "name": "Caterpillar",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 698,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "tesco": {
    "name": "Tesco",
@@ -4214,16 +4055,34 @@
    "returned": 41,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "caterpillar": {
+   "name": "Caterpillar",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 698,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "optum": {
    "name": "Optum",
    "type": "sitemap",
    "state": "ok",
-   "returned": 6471,
+   "returned": 6470,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "johnson-and-johnson": {
+   "name": "Johnson & Johnson",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 1108,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ford-motor-company": {
    "name": "Ford Motor Company",
@@ -4232,25 +4091,16 @@
    "returned": 694,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "oracle": {
-   "name": "Oracle",
+  "chubb": {
+   "name": "Chubb",
    "type": "oracle",
    "state": "ok",
-   "returned": 50,
+   "returned": 34,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "johnson-and-johnson": {
-   "name": "Johnson & Johnson",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 1107,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "astrazeneca": {
    "name": "AstraZeneca",
@@ -4259,16 +4109,7 @@
    "returned": 499,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "sanofi": {
-   "name": "Sanofi",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 798,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "evernorth": {
    "name": "Evernorth",
@@ -4277,43 +4118,25 @@
    "returned": 30,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "bosch": {
-   "name": "Bosch",
-   "type": "smartrecruiters",
+  "sanofi": {
+   "name": "Sanofi",
+   "type": "sitemap",
    "state": "ok",
-   "returned": 3700,
+   "returned": 680,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "takeda": {
    "name": "Takeda",
    "type": "sitemap",
    "state": "ok",
-   "returned": 891,
+   "returned": 881,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "honeywell": {
-   "name": "Honeywell",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "nagarro": {
-   "name": "Nagarro",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 99,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "gsk": {
    "name": "GSK",
@@ -4322,7 +4145,7 @@
    "returned": 30,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "eli-lilly": {
    "name": "Eli Lilly",
@@ -4331,16 +4154,16 @@
    "returned": 15,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "iq-eq": {
-   "name": "IQ-EQ",
-   "type": "smartrecruiters",
+  "oracle": {
+   "name": "Oracle",
+   "type": "oracle",
    "state": "ok",
-   "returned": 84,
+   "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "amgen": {
    "name": "Amgen",
@@ -4349,7 +4172,7 @@
    "returned": 1302,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "novo-nordisk": {
    "name": "Novo Nordisk",
@@ -4358,52 +4181,16 @@
    "returned": 27,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "wipro": {
    "name": "Wipro",
    "type": "sitemap",
    "state": "ok",
-   "returned": 6041,
+   "returned": 6036,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "wise": {
-   "name": "Wise",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 200,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "cognizant": {
-   "name": "Cognizant",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 1811,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "publicis-sapient": {
-   "name": "Publicis Sapient",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 284,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "emerson-electric": {
-   "name": "Emerson Electric",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 75,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "philips": {
    "name": "Philips",
@@ -4412,7 +4199,34 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "cognizant": {
+   "name": "Cognizant",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 1812,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "honeywell": {
+   "name": "Honeywell",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "publicis-sapient": {
+   "name": "Publicis Sapient",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 284,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "capgemini": {
    "name": "Capgemini",
@@ -4421,25 +4235,7 @@
    "returned": 42,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "ey": {
-   "name": "EY",
-   "type": "successfactors",
-   "state": "partial",
-   "returned": 1000,
-   "pages": 1,
-   "error": "safety limit reached",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "eversana": {
-   "name": "EVERSANA",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 200,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "charles-schwab": {
    "name": "Charles Schwab",
@@ -4448,7 +4244,7 @@
    "returned": 304,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "alter-domus": {
    "name": "Alter Domus",
@@ -4457,7 +4253,7 @@
    "returned": 197,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "clarivate": {
    "name": "Clarivate",
@@ -4466,16 +4262,16 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "assurant": {
-   "name": "Assurant",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 96,
+  "ey": {
+   "name": "EY",
+   "type": "successfactors",
+   "state": "partial",
+   "returned": 1000,
    "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "error": "safety limit reached",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "qbe": {
    "name": "QBE",
@@ -4484,7 +4280,16 @@
    "returned": 173,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "assurant": {
+   "name": "Assurant",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 96,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ntt-data": {
    "name": "NTT DATA",
@@ -4493,16 +4298,7 @@
    "returned": 30,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "csb-bank": {
-   "name": "CSB Bank",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "intuit": {
    "name": "Intuit",
@@ -4511,7 +4307,16 @@
    "returned": 583,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "emerson-electric": {
+   "name": "Emerson Electric",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 75,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "bread-financial": {
    "name": "Bread Financial",
@@ -4520,7 +4325,7 @@
    "returned": 12,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "abb": {
    "name": "ABB",
@@ -4529,7 +4334,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "abbott": {
    "name": "Abbott",
@@ -4538,7 +4343,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "danaher": {
    "name": "Danaher",
@@ -4547,7 +4352,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ge-healthcare": {
    "name": "GE HealthCare",
@@ -4556,16 +4361,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "dtcc": {
-   "name": "DTCC",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "roche": {
    "name": "Roche",
@@ -4574,7 +4370,16 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "csb-bank": {
+   "name": "CSB Bank",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "zimmer-biomet": {
    "name": "Zimmer Biomet",
@@ -4583,16 +4388,7 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "expeditors": {
-   "name": "Expeditors",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 588,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "boehringer-ingelheim": {
    "name": "Boehringer Ingelheim",
@@ -4601,25 +4397,7 @@
    "returned": 16,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "verisk": {
-   "name": "Verisk",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 4,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "thermo-fisher-scientific": {
-   "name": "Thermo Fisher Scientific",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 30,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "becton-dickinson": {
    "name": "Becton Dickinson",
@@ -4628,25 +4406,25 @@
    "returned": 973,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "thermo-fisher-scientific": {
+   "name": "Thermo Fisher Scientific",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 30,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "baxter": {
    "name": "Baxter",
    "type": "sitemap",
    "state": "ok",
-   "returned": 418,
+   "returned": 416,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "icon": {
-   "name": "ICON",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 855,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "boston-scientific": {
    "name": "Boston Scientific",
@@ -4655,16 +4433,25 @@
    "returned": 13,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "quest-diagnostics": {
    "name": "Quest Diagnostics",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1916,
+   "returned": 1913,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "dtcc": {
+   "name": "DTCC",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "kuehne-nagel": {
    "name": "Kuehne+Nagel",
@@ -4673,7 +4460,16 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "icon": {
+   "name": "ICON",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 854,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "mars": {
    "name": "Mars",
@@ -4682,52 +4478,25 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "the-citco-group": {
-   "name": "The Citco Group",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "louis-dreyfus-company": {
-   "name": "Louis Dreyfus Company",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 400,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "reckitt": {
-   "name": "Reckitt",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "loreal": {
    "name": "L'Oréal",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1087,
+   "returned": 1081,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "springer-nature": {
-   "name": "Springer Nature",
-   "type": "smartrecruiters",
+  "verisk": {
+   "name": "Verisk",
+   "type": "oracle",
    "state": "ok",
-   "returned": 6,
+   "returned": 4,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "adidas": {
    "name": "Adidas",
@@ -4736,61 +4505,70 @@
    "returned": 22,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "bosch": {
+   "name": "Bosch",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 3700,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ikea": {
    "name": "IKEA",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1195,
+   "returned": 1266,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ups": {
    "name": "UPS",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1233,
+   "returned": 1167,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "csc-global": {
-   "name": "CSC",
-   "type": "oracle",
+  "reckitt": {
+   "name": "Reckitt",
+   "type": "successfactors",
    "state": "ok",
-   "returned": 25,
+   "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "td-bank": {
-   "name": "TD Bank",
-   "type": "workday",
-   "state": "throttled",
-   "returned": 0,
+  "nagarro": {
+   "name": "Nagarro",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 99,
    "pages": 1,
-   "error": "asked us to slow down",
-   "last_read": null
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "3m": {
    "name": "3M",
    "type": "sitemap",
    "state": "ok",
-   "returned": 626,
+   "returned": 624,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "boeing": {
    "name": "Boeing",
    "type": "sitemap",
    "state": "ok",
-   "returned": 834,
+   "returned": 826,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "ecolab": {
    "name": "Ecolab",
@@ -4799,16 +4577,25 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "cibc": {
-   "name": "CIBC",
-   "type": "workday",
-   "state": "throttled",
-   "returned": 0,
+  "iq-eq": {
+   "name": "IQ-EQ",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 84,
    "pages": 1,
-   "error": "asked us to slow down",
-   "last_read": null
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "the-citco-group": {
+   "name": "The Citco Group",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "thales": {
    "name": "Thales",
@@ -4817,19 +4604,10 @@
    "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "aci-worldwide": {
-   "name": "ACI Worldwide",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 25,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "dbs-bank": {
-   "name": "DBS Bank",
+  "td-bank": {
+   "name": "TD Bank",
    "type": "workday",
    "state": "throttled",
    "returned": 0,
@@ -4844,25 +4622,133 @@
    "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "volvo-group": {
-   "name": "Volvo Group",
-   "type": "successfactors",
+  "wise": {
+   "name": "Wise",
+   "type": "smartrecruiters",
    "state": "ok",
-   "returned": 38,
+   "returned": 200,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "carrier": {
    "name": "Carrier",
    "type": "sitemap",
    "state": "ok",
-   "returned": 647,
+   "returned": 578,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "volvo-group": {
+   "name": "Volvo Group",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 39,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "csc-global": {
+   "name": "CSC",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 24,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "cibc": {
+   "name": "CIBC",
+   "type": "workday",
+   "state": "throttled",
+   "returned": 0,
+   "pages": 1,
+   "error": "asked us to slow down",
+   "last_read": null
+  },
+  "dhl": {
+   "name": "DHL",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 90,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "chevron": {
+   "name": "Chevron",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 98,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "dbs-bank": {
+   "name": "DBS Bank",
+   "type": "workday",
+   "state": "throttled",
+   "returned": 0,
+   "pages": 1,
+   "error": "asked us to slow down",
+   "last_read": null
+  },
+  "eversana": {
+   "name": "EVERSANA",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 200,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "trane-technologies": {
+   "name": "Trane Technologies",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "aci-worldwide": {
+   "name": "ACI Worldwide",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 25,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "att": {
+   "name": "AT&T",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 1640,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "halliburton": {
+   "name": "Halliburton",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 40,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "bhp": {
+   "name": "BHP",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 8,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "national-australia-bank": {
    "name": "National Australia Bank",
@@ -4873,41 +4759,50 @@
    "error": "asked us to slow down",
    "last_read": null
   },
-  "chevron": {
-   "name": "Chevron",
+  "zf-group": {
+   "name": "ZF Group",
+   "type": "successfactors",
+   "state": "ok",
+   "returned": 79,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "comcast": {
+   "name": "Comcast",
    "type": "sitemap",
    "state": "ok",
-   "returned": 98,
+   "returned": 539,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "eclerx": {
-   "name": "eClerx",
-   "type": "oracle",
+  "bt-group": {
+   "name": "BT Group",
+   "type": "sitemap",
    "state": "ok",
-   "returned": 50,
+   "returned": 200,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "trane-technologies": {
-   "name": "Trane Technologies",
-   "type": "phenom",
+  "disney": {
+   "name": "Disney",
+   "type": "sitemap",
    "state": "ok",
-   "returned": 20,
+   "returned": 709,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "dhl": {
-   "name": "DHL",
-   "type": "phenom",
+  "synopsys": {
+   "name": "Synopsys",
+   "type": "sitemap",
    "state": "ok",
-   "returned": 90,
+   "returned": 719,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "commonwealth-bank-of-australia": {
    "name": "Commonwealth Bank of Australia",
@@ -4918,50 +4813,50 @@
    "error": "asked us to slow down",
    "last_read": null
   },
-  "halliburton": {
-   "name": "Halliburton",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 40,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "zf-group": {
-   "name": "ZF Group",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 79,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "bhp": {
-   "name": "BHP",
-   "type": "successfactors",
-   "state": "ok",
-   "returned": 8,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "sixt": {
-   "name": "SIXT",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 693,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "att": {
-   "name": "AT&T",
+  "palo-alto-networks": {
+   "name": "Palo Alto Networks",
    "type": "sitemap",
    "state": "ok",
-   "returned": 1758,
+   "returned": 1157,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "arm": {
+   "name": "Arm",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 381,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "netapp": {
+   "name": "NetApp",
+   "type": "sitemap",
+   "state": "ok",
+   "returned": 294,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "hewlett-packard-enterprise": {
+   "name": "Hewlett Packard Enterprise",
+   "type": "phenom",
+   "state": "ok",
+   "returned": 20,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "eclerx": {
+   "name": "eClerx",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "pwc": {
    "name": "PwC",
@@ -4972,50 +4867,176 @@
    "error": "asked us to slow down",
    "last_read": null
   },
-  "bt-group": {
-   "name": "BT Group",
-   "type": "sitemap",
+  "ebay": {
+   "name": "eBay",
+   "type": "phenom",
    "state": "ok",
-   "returned": 199,
+   "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "comcast": {
-   "name": "Comcast",
-   "type": "sitemap",
+  "blue-yonder": {
+   "name": "Blue Yonder",
+   "type": "phenom",
    "state": "ok",
-   "returned": 539,
+   "returned": 20,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "synopsys": {
-   "name": "Synopsys",
-   "type": "sitemap",
+  "expeditors": {
+   "name": "Expeditors",
+   "type": "smartrecruiters",
    "state": "ok",
-   "returned": 719,
+   "returned": 588,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "palo-alto-networks": {
-   "name": "Palo Alto Networks",
-   "type": "sitemap",
+  "dp-world": {
+   "name": "DP World",
+   "type": "oracle",
    "state": "ok",
-   "returned": 1157,
+   "returned": 75,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "arm": {
-   "name": "Arm",
-   "type": "sitemap",
+  "daimler-truck": {
+   "name": "Daimler Truck",
+   "type": "oracle",
    "state": "ok",
-   "returned": 381,
+   "returned": 9,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "louis-dreyfus-company": {
+   "name": "Louis Dreyfus Company",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 400,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "springer-nature": {
+   "name": "Springer Nature",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 6,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "cummins": {
+   "name": "Cummins",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "technip-energies": {
+   "name": "Technip Energies",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 11,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "clean-harbors": {
+   "name": "Clean Harbors",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "sixt": {
+   "name": "SIXT",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 693,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "arista-networks": {
+   "name": "Arista Networks",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 194,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "wsp": {
+   "name": "WSP",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "arcadis": {
+   "name": "Arcadis",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 25,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "western-digital": {
+   "name": "Western Digital",
+   "type": "smartrecruiters",
+   "state": "ok",
+   "returned": 400,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "nokia": {
+   "name": "Nokia",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 50,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "coherent": {
+   "name": "Coherent",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 6,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "akamai": {
+   "name": "Akamai",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 10,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "expleo": {
+   "name": "Expleo",
+   "type": "oracle",
+   "state": "ok",
+   "returned": 42,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "accenture": {
    "name": "Accenture",
@@ -5026,41 +5047,14 @@
    "error": "asked us to slow down",
    "last_read": null
   },
-  "arista-networks": {
-   "name": "Arista Networks",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 194,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "hewlett-packard-enterprise": {
-   "name": "Hewlett Packard Enterprise",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "netapp": {
-   "name": "NetApp",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 294,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "dp-world": {
-   "name": "DP World",
+  "hexaware": {
+   "name": "Hexaware",
    "type": "oracle",
    "state": "ok",
-   "returned": 75,
+   "returned": 50,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "lseg": {
    "name": "LSEG",
@@ -5070,159 +5064,6 @@
    "pages": 1,
    "error": "asked us to slow down",
    "last_read": null
-  },
-  "disney": {
-   "name": "Disney",
-   "type": "sitemap",
-   "state": "ok",
-   "returned": 707,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "ebay": {
-   "name": "eBay",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "blue-yonder": {
-   "name": "Blue Yonder",
-   "type": "phenom",
-   "state": "ok",
-   "returned": 20,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "daimler-truck": {
-   "name": "Daimler Truck",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 9,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "western-digital": {
-   "name": "Western Digital",
-   "type": "smartrecruiters",
-   "state": "ok",
-   "returned": 400,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "cummins": {
-   "name": "Cummins",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "technip-energies": {
-   "name": "Technip Energies",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 12,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "visa": {
-   "name": "Visa",
-   "type": "workday",
-   "state": "ok",
-   "returned": 60,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "clean-harbors": {
-   "name": "Clean Harbors",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "wsp": {
-   "name": "WSP",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "arcadis": {
-   "name": "Arcadis",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 25,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "nokia": {
-   "name": "Nokia",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "coherent": {
-   "name": "Coherent",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 6,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "akamai": {
-   "name": "Akamai",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 10,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "expleo": {
-   "name": "Expleo",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 42,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "hexaware": {
-   "name": "Hexaware",
-   "type": "oracle",
-   "state": "ok",
-   "returned": 50,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
-  },
-  "first-citizens-bank": {
-   "name": "First Citizens Bank",
-   "type": "workday",
-   "state": "ok",
-   "returned": 16,
-   "pages": 1,
-   "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
   },
   "cme-group": {
    "name": "CME Group",
@@ -5308,20 +5149,11 @@
   "nasdaq": {
    "name": "Nasdaq",
    "type": "workday",
-   "state": "throttled",
-   "returned": 0,
-   "pages": 1,
-   "error": "asked us to slow down",
-   "last_read": "2026-12-29T07:06:09Z"
-  },
-  "ameriprise-financial": {
-   "name": "Ameriprise Financial",
-   "type": "workday",
    "state": "ok",
-   "returned": 24,
+   "returned": 2,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "transunion": {
    "name": "TransUnion",
@@ -5335,11 +5167,11 @@
   "fico": {
    "name": "FICO",
    "type": "workday",
-   "state": "throttled",
-   "returned": 0,
+   "state": "ok",
+   "returned": 7,
    "pages": 1,
-   "error": "asked us to slow down",
-   "last_read": "2026-12-30T09:30:49Z"
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "s-and-p-global": {
    "name": "S&P Global",
@@ -5395,6 +5227,15 @@
    "error": "asked us to slow down",
    "last_read": "2026-12-30T17:10:29Z"
   },
+  "paypal": {
+   "name": "PayPal",
+   "type": "workday",
+   "state": "ok",
+   "returned": 47,
+   "pages": 1,
+   "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
   "capital-one": {
    "name": "Capital One",
    "type": "workday",
@@ -5402,7 +5243,7 @@
    "returned": 6,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "kearney": {
    "name": "Kearney",
@@ -5411,7 +5252,7 @@
    "returned": 0,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "crowe": {
    "name": "Crowe",
@@ -5420,7 +5261,7 @@
    "returned": 39,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
   "genpact": {
    "name": "Genpact",
@@ -5429,16 +5270,16 @@
    "returned": 140,
    "pages": 1,
    "error": "",
-   "last_read": "2026-12-31T13:53:40Z"
+   "last_read": "2026-12-31T15:48:47Z"
   },
-  "paypal": {
-   "name": "PayPal",
+  "visa": {
+   "name": "Visa",
    "type": "workday",
    "state": "throttled",
    "returned": 0,
    "pages": 1,
    "error": "asked us to slow down",
-   "last_read": "2026-12-31T05:42:33Z"
+   "last_read": "2026-12-31T13:53:40Z"
   },
   "credit-saison-india": {
    "name": "Credit Saison India",
@@ -5447,6 +5288,15 @@
    "returned": 25,
    "pages": 1,
    "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "ameriprise-financial": {
+   "name": "Ameriprise Financial",
+   "type": "workday",
+   "state": "throttled",
+   "returned": 0,
+   "pages": 1,
+   "error": "asked us to slow down",
    "last_read": "2026-12-31T13:53:40Z"
   },
   "salesforce": {
@@ -5456,6 +5306,15 @@
    "returned": 60,
    "pages": 1,
    "error": "",
+   "last_read": "2026-12-31T15:48:47Z"
+  },
+  "first-citizens-bank": {
+   "name": "First Citizens Bank",
+   "type": "workday",
+   "state": "throttled",
+   "returned": 0,
+   "pages": 1,
+   "error": "asked us to slow down",
    "last_read": "2026-12-31T13:53:40Z"
   }
  },
@@ -5526,7 +5385,7 @@
   },
   {
    "kind": "Head",
-   "count": 93,
+   "count": 98,
    "with_tool": 18,
    "examples": [
     {
@@ -5582,7 +5441,7 @@
   },
   {
    "kind": "General Manager, DGM, AGM",
-   "count": 87,
+   "count": 91,
    "with_tool": 1,
    "examples": [
     {
@@ -5602,28 +5461,28 @@
      "url": "https://www.linkedin.com/jobs/view/4505733654"
     },
     {
-     "title": "Assistant General Manager - Finance - Container Freight Station - Nhava Sheva",
-     "company": "DP World",
+     "title": "GM - Sales",
+     "company": "Maestro Realtek",
      "tools": null,
-     "url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/29118"
+     "url": "https://www.linkedin.com/jobs/view/4505731658"
     },
     {
-     "title": "Assistant General Manager - Transformation- Forwarding Finance - Global Service Centre",
-     "company": "DP World",
+     "title": "Deputy General Manager - Service Delivery & Management",
+     "company": "Tata Communications",
      "tools": null,
-     "url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28291"
+     "url": "https://www.linkedin.com/jobs/view/4506548257"
     },
     {
-     "title": "Deputy General Manager - Logistics Transformation - SCO",
-     "company": "DP World",
+     "title": "DGM/GM - Merchant Servicing & Retention (FSE channel)",
+     "company": "Paytm",
      "tools": null,
-     "url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/29184"
+     "url": "https://www.linkedin.com/jobs/view/4507369017"
     },
     {
-     "title": "Assistant General Manager - Treasury - SCO",
-     "company": "DP World",
+     "title": "GM Sales",
+     "company": "Elite Elevators",
      "tools": null,
-     "url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/29169"
+     "url": "https://www.linkedin.com/jobs/view/4506505964"
     }
    ]
   },
@@ -6232,6 +6091,21 @@
    "indeed": 319,
    "portals_ok": 287,
    "observations": 19625
+  },
+  {
+   "started": "2026-12-31T15:48:47Z",
+   "duration_seconds": 2413,
+   "trigger": "schedule",
+   "qualified_primary": 41,
+   "qualified_secondary": 154,
+   "qualified_total": 807,
+   "tier1": 10,
+   "new": 6,
+   "linkedin_ok": 10,
+   "linkedin_queries": 110,
+   "indeed": 317,
+   "portals_ok": 286,
+   "observations": 19629
   }
  ]
 }
