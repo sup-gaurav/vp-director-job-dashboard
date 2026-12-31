@@ -910,5 +910,152 @@ class SiteTests(unittest.TestCase):
         self.assertIn('content="vp-director-job-dashboard"', page)
 
 
+class LinkedInResilienceTests(unittest.TestCase):
+    def setUp(self):
+        waits = unittest.mock.patch("time.sleep")
+        waits.start()
+        self.addCleanup(waits.stop)
+
+    def test_intermittent_throttle_with_progress_completes_ok(self):
+        # Hits 429 before page 1, after page 1, and after page 2, then finishes all 40 jobs cleanly.
+        jobs = [(n, n / 10, "Vice President, SQL", None, f"Firm {n}") for n in range(1, 41)]
+        base = FakeLinkedIn(jobs)
+        fail_on = {1, 3, 5}
+        calls = {"n": 0}
+
+        class FlakyLinkedIn:
+            def get(self, url, params=None, **kw):
+                calls["n"] += 1
+                if calls["n"] in fail_on:
+                    raise common.Throttled("HTTP 429")
+                return base.get(url, params=params, **kw)
+
+        s = scan()
+        s.li_http = FlakyLinkedIn()
+        q = next(x for x in s.linkedin_plan() if x["id"] == "S01")
+        with common.Budget(3600) as budget:
+            s.run_linkedin([q], budget)
+        self.assertEqual(s.queries[0]["state"], "ok")
+        self.assertEqual(s.queries[0]["returned"], 40)
+        self.assertEqual(s.guard.strikes, 0)
+        self.assertFalse(s.guard.aborted)
+        self.assertEqual(s.guard.events, 3)
+
+    def test_partial_progress_does_not_strike_but_zero_progress_aborts(self):
+        guard = linkedin.ThrottleGuard(waits=(1,), cooloff=10, max_strikes=2, max_retries=1)
+        budget = common.Budget(600).start()
+        # Partial progress never increments strikes or aborts.
+        for _ in range(4):
+            count = [0]
+
+            def partial():
+                if count[0] == 0:
+                    count[0] += 10
+                raise common.Throttled("HTTP 429")
+
+            self.assertIsNone(guard.run(partial, budget, progress=lambda c=count: c[0]))
+            self.assertEqual(guard.strikes, 0)
+            self.assertFalse(guard.aborted)
+
+        # Consecutive zero-progress failures cool off once, then abort after max_strikes more.
+        def always_blocked():
+            raise common.Throttled("HTTP 429")
+
+        self.assertIsNone(guard.run(always_blocked, budget, progress=lambda: 0))
+        self.assertEqual((guard.strikes, guard.cooled, guard.aborted), (1, False, False))
+        self.assertIsNone(guard.run(always_blocked, budget, progress=lambda: 0))
+        self.assertEqual((guard.strikes, guard.cooled, guard.aborted), (0, True, False))
+        self.assertIsNone(guard.run(always_blocked, budget, progress=lambda: 0))
+        self.assertEqual((guard.strikes, guard.cooled, guard.aborted), (1, True, False))
+        self.assertIsNone(guard.run(always_blocked, budget, progress=lambda: 0))
+        self.assertTrue(guard.aborted)
+
+    def test_http_accept_header_stateless_and_adaptive_pacing(self):
+        http = common.Http(min_gap=4.5, max_gap=7.5, stateless=True)
+        self.assertIn("text/html", http.session.headers["Accept"])
+        http.session.cookies.set("li_at", "dummy", domain="www.linkedin.com")
+        resp = types.SimpleNamespace(status_code=200, headers={}, text="ok")
+        seen_cookies = []
+
+        def fake_request(method, url, timeout=25, **kwargs):
+            seen_cookies.append(len(http.session.cookies))
+            return resp
+
+        with unittest.mock.patch.object(http.session, "request", side_effect=fake_request):
+            http.get("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search")
+        self.assertEqual(seen_cookies, [0])
+
+        # slow_down clears cookies and widens up to cap.
+        http.session.cookies.set("bcookie", "v1", domain="www.linkedin.com")
+        for _ in range(20):
+            http.slow_down()
+        self.assertEqual(len(http.session.cookies), 0)
+        self.assertEqual((http.min_gap, http.max_gap), (10.0, 15.0))
+
+        # ease_up returns gently toward baseline floor.
+        for _ in range(30):
+            http.ease_up()
+        self.assertEqual((http.min_gap, http.max_gap), (4.5, 7.5))
+
+        # set_floor raises the floor and prevents ease_up from dropping below it.
+        http.set_floor(6.5, 10.5)
+        self.assertEqual((http.min_gap, http.max_gap), (6.5, 10.5))
+        http.ease_up()
+        self.assertEqual((http.min_gap, http.max_gap), (6.5, 10.5))
+
+    def test_prior_guard_aborted_starts_shard_in_cautious_mode(self):
+        out = Path(_tmp) / "cautious-shard.json"
+        args = types.SimpleNamespace(
+            rescore=False, full=False, max_queries=2, max_details=0, no_secondary=True,
+            linkedin_minutes=10, detail_minutes=1, portal_minutes=1, indeed_minutes=1,
+            slice="1/1", linkedin_out=out, boards_out=None, shards_in=None,
+        )
+        # Fresh VM answers: cautious mode still runs and succeeds.
+        s = pipeline.Scan(args)
+        jobs = [(1, 1, "Vice President, SQL", None, "Firm 1")]
+        real_http = s.li_http
+        fake = FakeLinkedIn(jobs)
+
+        class AnsweringHttp:
+            def __init__(self, wrapped):
+                self.wrapped = wrapped
+                self.requests = 0
+
+            def __getattr__(self, name):
+                return getattr(self.wrapped, name)
+
+            def get(self, url, params=None, **kw):
+                self.requests += 1
+                return fake.get(url, params=params, **kw)
+
+        s.li_http = AnsweringHttp(real_http)
+        with unittest.mock.patch.dict(os.environ, {"LINKEDIN_PRIOR_GUARD": json.dumps({"aborted": True})}):
+            s.run()
+        self.assertGreaterEqual(s.li_http.min_gap, 6.5)
+        self.assertTrue(s.guard.cooled)
+        self.assertEqual(s.guard.max_strikes, 2)
+        self.assertFalse(s.guard.aborted)
+        self.assertEqual(sum(q["state"] == "ok" for q in s.queries), 4)
+
+        # Fresh VM also blocked: cautious mode aborts after 2 zero-progress queries.
+        args2 = types.SimpleNamespace(**{**vars(args), "max_queries": 2, "linkedin_out": Path(_tmp) / "cautious-blocked.json"})
+        s2 = pipeline.Scan(args2)
+        s2.li_http = FakeLinkedIn([], limit=0)
+        with unittest.mock.patch.dict(os.environ, {"LINKEDIN_PRIOR_GUARD": json.dumps({"aborted": True})}):
+            s2.run()
+        self.assertTrue(s2.guard.aborted)
+        self.assertEqual(sum(q["state"] == "throttled" for q in s2.queries), 2)
+        self.assertEqual(sum(q["state"] == "skipped_throttled" for q in s2.queries), 2)
+
+    def test_refresh_company_ids_ignores_shard1_guard_abort(self):
+        s = scan()
+        s.guard.aborted = True
+        s.detail_guard.aborted = False
+        with unittest.mock.patch.object(linkedin, "resolve_company_ids", return_value=[{"id": "999", "name": "Test Co"}]) as mock_res:
+            stats = s.refresh_company_ids(common.Budget(60).start(), limit=1)
+        self.assertEqual(stats["attempted"], 1)
+        self.assertEqual(mock_res.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

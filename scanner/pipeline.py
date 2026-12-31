@@ -48,9 +48,9 @@ class Scan:
         self.phases, self.queries, self.portal_status, self.observations = [], [], {}, []
         self.sources, self.funnel, self.touched = {}, {}, set()
         self.windows = self.scoring["windows"]
-        self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP") or 3.0), max_gap=float(os.environ.get("LI_MAX_GAP") or 5.0))
+        self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP") or 4.5), max_gap=float(os.environ.get("LI_MAX_GAP") or 7.5), stateless=True)
         self.guard = linkedin.ThrottleGuard()
-        self.detail_guard = linkedin.ThrottleGuard(waits=(20, 60), cooloff=90, max_strikes=3)
+        self.detail_guard = linkedin.ThrottleGuard(waits=(8, 18, 35, 60), cooloff=90, max_strikes=3)
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
 
@@ -132,7 +132,13 @@ class Scan:
                 return linkedin.search(self.li_http, q["keywords"], "India", int(window * 3600), q["max_pages"], budget, q.get("company_ids"), cards, stop)
 
             try:
-                result = self.guard.run(ask, budget)
+                result = self.guard.run(
+                    ask,
+                    budget,
+                    progress=lambda: len(cards),
+                    on_throttle=getattr(self.li_http, "slow_down", None),
+                    on_ok=getattr(self.li_http, "ease_up", None),
+                )
                 status = result[1] if result else {"state": "throttled", "returned": len(cards)}      # pages read before the limit still count
             except ConnectionError as exc:
                 status = {"state": "network_error", "error": str(exc)[:160], "returned": len(cards)}
@@ -162,7 +168,7 @@ class Scan:
         reject = re.compile(self.search["linkedin"]["company_name_reject"], re.I)
         waiting = [e for e in self.employers["employers"] if not e["linkedin_ids"] and not self.archive["learned"].get(e["id"], {}).get("linkedin_ids") and (self.archive["learned"].get(e["id"], {}).get("ids_at") or "") < stale]
         for emp in waiting[:limit]:
-            if budget.spent or self.guard.aborted:
+            if budget.spent or self.detail_guard.aborted:
                 break
             accept = lambda label, emp=emp: not reject.search(label or "") and (self.scorer.match_employer(label) or {}).get("id") == emp["id"]  # noqa: E731
             stats["attempted"] += 1
@@ -415,7 +421,12 @@ class Scan:
             if budget.spent or self.detail_guard.aborted:
                 break
             try:
-                detail = self.detail_guard.run(lambda job_id=job_id: linkedin.fetch_detail(self.li_http, job_id), budget)
+                detail = self.detail_guard.run(
+                    lambda job_id=job_id: linkedin.fetch_detail(self.li_http, job_id),
+                    budget,
+                    on_throttle=getattr(self.li_http, "slow_down", None),
+                    on_ok=getattr(self.li_http, "ease_up", None),
+                )
             except ConnectionError:
                 detail = None
             if not detail:
@@ -583,7 +594,10 @@ class Scan:
             number, parts = map(int, args.slice.split("/"))
             prior = json.loads(os.environ.get("LINKEDIN_PRIOR_GUARD") or "{}")
             if prior.get("aborted"):
-                self.guard.aborted = True      # LinkedIn already told an earlier slice to stop
+                if hasattr(self.li_http, "set_floor"):
+                    self.li_http.set_floor(max(self.li_http.min_gap, 6.5), max(self.li_http.max_gap, 10.5))
+                self.guard.cooled = True
+                self.guard.max_strikes = 2
             with li_budget:
                 self.run_linkedin(plan.part(planned, number, parts), li_budget)
             return self.write_shard(args.linkedin_out, f"linkedin-{number}")

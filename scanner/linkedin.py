@@ -219,36 +219,56 @@ def fetch_detail(http: Http, job_id: str) -> dict:
 class ThrottleGuard:
     """Back off when LinkedIn rate limits; stop the phase rather than hammer it."""
 
-    def __init__(self, waits=(25, 75), cooloff=150, max_strikes=3):
-        self.waits, self.cooloff, self.max_strikes = waits, cooloff, max_strikes
+    def __init__(self, waits=(8, 18, 35, 60), cooloff=120, max_strikes=3, max_retries=10):
+        self.waits = tuple(waits)
+        self.cooloff = cooloff
+        self.max_strikes = max_strikes
+        self.max_retries = max_retries
         self.strikes = 0
         self.cooled = False
         self.aborted = False
         self.events = 0
 
-    def run(self, fn, budget: Budget):
+    def run(self, fn, budget: Budget, progress=None, on_throttle=None, on_ok=None):
         """Call fn(); returns its value or None when the call stayed throttled."""
         if self.aborted:
             return None
-        for wait in (0,) + tuple(self.waits):
-            if wait:
-                if budget.left < wait + 5:
-                    break
-                time.sleep(wait)
+        initial = progress() if progress is not None else 0
+        stalls = 0
+        retries = 0
+        while True:
+            before = progress() if progress is not None else 0
             try:
                 value = fn()
                 self.strikes = 0
+                if on_ok:
+                    on_ok()
                 return value
             except Throttled:
                 self.events += 1
-        self.strikes += 1
-        if self.strikes >= self.max_strikes:
-            if self.cooled or budget.left < self.cooloff + 30:
-                self.aborted = True
-            else:
-                self.cooled = True
-                self.strikes = 0
-                time.sleep(self.cooloff)
+                if on_throttle:
+                    on_throttle()
+                if progress is not None and progress() > before:
+                    stalls = 0
+                    self.strikes = 0
+                stalls += 1
+                retries += 1
+                if stalls > len(self.waits) or retries > self.max_retries:
+                    break
+                wait = self.waits[stalls - 1]
+                if budget.left < wait + 5:
+                    break
+                if wait:
+                    time.sleep(wait)
+        if progress is None or progress() <= initial:
+            self.strikes += 1
+            if self.strikes >= self.max_strikes:
+                if self.cooled or budget.left < self.cooloff + 30:
+                    self.aborted = True
+                else:
+                    self.cooled = True
+                    self.strikes = 0
+                    time.sleep(self.cooloff)
         return None
 
 

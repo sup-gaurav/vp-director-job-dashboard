@@ -108,11 +108,17 @@ class Budget:
 class Http:
     """Small polite client: per-host/cluster pacing, bounded retries, no bypass tricks."""
 
-    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25, retry_throttled=False, shared_pace=None):
+    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25, retry_throttled=False, shared_pace=None, stateless=False):
         self.session = requests.Session()
-        self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
+        self.session.headers.update({
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        })
         self.min_gap, self.max_gap, self.timeout = min_gap, max_gap, timeout
+        self._base_gap = (min_gap, max_gap)
         self.retry_throttled = retry_throttled
+        self.stateless = stateless
         if shared_pace is not None:
             self._locks, self._next, self._guard = shared_pace
         else:
@@ -121,6 +127,26 @@ class Http:
             self._guard = threading.Lock()
         self.requests = 0
         self.failures = 0
+
+    def set_floor(self, min_gap: float, max_gap: float):
+        """Raise the minimum pacing floor for subsequent requests and ease_up calls."""
+        self._base_gap = (min_gap, max_gap)
+        self.min_gap = max(self.min_gap, min_gap)
+        self.max_gap = max(self.max_gap, max_gap, self.min_gap + 1.0)
+
+    def slow_down(self, step_min: float = 0.75, step_max: float = 1.25, cap_min: float = 10.0, cap_max: float = 15.0):
+        """Clear cookies and widen pacing gaps up to caps after rate limiting."""
+        self.session.cookies.clear()
+        hi_min = max(cap_min, self._base_gap[0])
+        hi_max = max(cap_max, self._base_gap[1])
+        self.min_gap = min(hi_min, round(self.min_gap + step_min, 2))
+        self.max_gap = min(hi_max, round(max(self.min_gap + 1.0, self.max_gap + step_max), 2))
+
+    def ease_up(self, step_min: float = 0.5, step_max: float = 0.75):
+        """Gently step pacing gaps back toward the baseline floor after a clean request."""
+        base_min, base_max = self._base_gap
+        self.min_gap = max(base_min, round(self.min_gap - step_min, 2))
+        self.max_gap = max(base_max, round(max(self.min_gap + 1.0, self.max_gap - step_max), 2))
 
     @staticmethod
     def _pace_key(host: str) -> str:
@@ -145,6 +171,8 @@ class Http:
             self._pace(host)
             self.requests += 1
             try:
+                if self.stateless:
+                    self.session.cookies.clear()
                 resp = self.session.request(method, url, timeout=self.timeout, **kwargs)
             except requests.RequestException as exc:
                 last = exc
