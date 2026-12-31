@@ -17,6 +17,23 @@ from .common import iso, parse_iso
 OVERLAP_HOURS = 3           # LinkedIn can list a job some time after its posting time
 UNKNOWN_PER_DAY = 1.0       # assumed listings a day from an employer not searched on its own yet
 KEEP = 0.6                  # weight of the past when a new measurement comes in
+PORTAL_FRESH_HOURS = 48     # employers read directly within this window of the latest portal scan skip LinkedIn company searches
+PORTAL_ARCHIVE_MAX_AGE_DAYS = 7
+
+
+def portal_covered_ids(archive, now) -> set[str]:
+    """Employer ids whose direct career portal succeeded within PORTAL_FRESH_HOURS of the latest portal read.
+
+    Uses the deterministic latest timestamp in archive["sites"] so every shard computes the exact same plan.
+    """
+    sites = archive.get("sites") or {}
+    parsed = {eid: ts for eid, raw in sites.items() if (ts := parse_iso(raw)) is not None}
+    if not parsed:
+        return set()
+    latest = max(parsed.values())
+    if (now - latest).total_seconds() > PORTAL_ARCHIVE_MAX_AGE_DAYS * 86400:
+        return set()
+    return {eid for eid, ts in parsed.items() if (latest - ts).total_seconds() <= PORTAL_FRESH_HOURS * 3600}
 
 
 def hours_back(last, now, first, longest):
@@ -64,7 +81,9 @@ def build(search, employers, archive, now, windows, full=False):
     for q in cfg["skill_queries"]:
         add({"id": q["id"], "kind": "skill", "label": q["label"], "set": q["set"], "keywords": q["keywords"], "max_pages": cfg["max_pages_skill"]}, [memory.get(q["id"], {})], [via[q["id"]] / cfg["max_pages_skill"]])
 
-    waiting = sorted(employers, key=lambda e: (-know(e).get("missed", 0), know(e).get("searched_at") or "", e["n"]))
+    covered = set() if full else portal_covered_ids(archive, now)
+    li_employers = [e for e in employers if e["id"] not in covered or e.get("grade_in_description")]
+    waiting = sorted(li_employers, key=lambda e: (-know(e).get("missed", 0), know(e).get("searched_at") or "", e["n"]))
     named, unnamed = [e for e in waiting if ids(e)], [e for e in waiting if not ids(e)]
     busy = [e for e in named if per_day(e) >= cfg["busy_per_day"]]
     quiet = [e for e in named if per_day(e) < cfg["busy_per_day"]]
@@ -86,6 +105,8 @@ def build(search, employers, archive, now, windows, full=False):
 def part(plan, number, parts):
     """One of `parts` consecutive pieces with about the same number of requests, so the first machine runs the most useful searches."""
     total, done, out = sum(q["max_pages"] for q in plan), 0, []
+    if not plan or not total:
+        return []
     for q in plan:
         if min(parts, int(done * parts / total) + 1) == number:
             out.append(q)

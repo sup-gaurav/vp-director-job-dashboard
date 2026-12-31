@@ -20,32 +20,75 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # LinkedIn is read in four parts, one after another, so it is never asked by several machines at once.
-  linkedin1:
+  # LinkedIn runs in 8 small independent shards (4 at a time), so each fresh VM IP only makes ~7-10 requests.
+  linkedin:
     if: >-
       github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/linkedin-shard.yml
-    with:
-      slice: "1"
-  linkedin2:
-    needs: linkedin1
-    uses: ./.github/workflows/linkedin-shard.yml
-    with:
-      slice: "2"
-      prior_guard: ${{ needs.linkedin1.outputs.guard }}
-  linkedin3:
-    needs: linkedin2
-    uses: ./.github/workflows/linkedin-shard.yml
-    with:
-      slice: "3"
-      prior_guard: ${{ needs.linkedin2.outputs.guard }}
-  linkedin4:
-    needs: linkedin3
-    uses: ./.github/workflows/linkedin-shard.yml
-    with:
-      slice: "4"
-      prior_guard: ${{ needs.linkedin3.outputs.guard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slice: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          SLICE: ${{ matrix.slice }}
+          LINKEDIN_MINUTES: "15"
+        run: python -u -m scanner.pipeline --slice "$SLICE/8" --linkedin-out "shards/linkedin-$SLICE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-linkedin-${{ matrix.slice }}
+          path: shards/linkedin-${{ matrix.slice }}.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # Automatic catch-up wave on 3 fresh VMs: retries only LinkedIn queries not yet answered "ok".
+  linkedin_catchup:
+    needs: linkedin
+    if: >-
+      always() && !cancelled() && (github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slice: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-linkedin-*
+          path: prior-shards
+          merge-multiple: true
+      - env:
+          SLICE: ${{ matrix.slice }}
+          LINKEDIN_MINUTES: "15"
+        run: python -u -m scanner.pipeline --slice "$SLICE/3" --retry-shards 'prior-shards/*.json' --linkedin-out "shards/catchup-$SLICE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-catchup-${{ matrix.slice }}
+          path: shards/catchup-${{ matrix.slice }}.json
+          if-no-files-found: error
+          retention-days: 1
 
   # Indeed, Naukri and employer career sites run at the same time as LinkedIn.
   boards:
@@ -72,12 +115,12 @@ jobs:
           retention-days: 1
 
   finish:
-    needs: [linkedin1, linkedin2, linkedin3, linkedin4, boards]
+    needs: [linkedin, linkedin_catchup, boards]
     if: >-
       always() && !cancelled() && (github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     permissions:
       contents: write
       pages: write
@@ -112,7 +155,8 @@ jobs:
 
       - name: Merge, read descriptions, score and publish data
         env:
-          LINKEDIN_MINUTES: "20"
+          LINKEDIN_MINUTES: "12"
+          DETAIL_MINUTES: "18"
           SCAN_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'issues' && 'dashboard request' || 'manual' }}
         run: python -u -m scanner.pipeline --shards-in 'shards/*.json'
 

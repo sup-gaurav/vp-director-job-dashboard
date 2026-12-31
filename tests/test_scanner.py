@@ -990,7 +990,7 @@ class LinkedInResilienceTests(unittest.TestCase):
         for _ in range(20):
             http.slow_down()
         self.assertEqual(len(http.session.cookies), 0)
-        self.assertEqual((http.min_gap, http.max_gap), (10.0, 15.0))
+        self.assertEqual((http.min_gap, http.max_gap), (8.0, 13.0))
 
         # ease_up returns gently toward baseline floor.
         for _ in range(30):
@@ -1055,6 +1055,124 @@ class LinkedInResilienceTests(unittest.TestCase):
             stats = s.refresh_company_ids(common.Budget(60).start(), limit=1)
         self.assertEqual(stats["attempted"], 1)
         self.assertEqual(mock_res.call_count, 1)
+
+    def test_public_search_single_request_and_authwall_checks(self):
+        card = '<li><div data-entity-urn="urn:li:jobPosting:{0}"><h3 class="base-search-card__title">VP Data</h3><h4 class="base-search-card__subtitle">Bank {0}</h4><span class="job-search-card__location">Mumbai, India</span><time>2 hours ago</time></div></li>'
+
+        class StubHttp:
+            def __init__(self, responses):
+                self.responses = list(responses)
+                self.calls = []
+
+            def get(self, url, params=None, **kw):
+                self.calls.append((url, params))
+                return self.responses.pop(0)
+
+        budget = common.Budget(60).start()
+        # 60 cards in 1 request sets capped=True and never hits SEARCH_API.
+        html60 = '<ul class="jobs-search__results-list">' + "".join(card.format(i) for i in range(1, 61)) + '</ul>'
+        h60 = StubHttp([types.SimpleNamespace(status_code=200, text=html60, url=linkedin.PUBLIC_SEARCH)])
+        cards, st = linkedin.search(h60, "VP Python", "India", 86400, 4, budget)
+        self.assertEqual((len(h60.calls), h60.calls[0][0], len(cards), st["state"], st["capped"]), (1, linkedin.PUBLIC_SEARCH, 60, "ok", True))
+
+        # 12 cards on PUBLIC_SEARCH completes in 1 request with capped=False.
+        html12 = '<ul class="jobs-search__results-list">' + "".join(card.format(i) for i in range(1, 13)) + '</ul>'
+        h12 = StubHttp([types.SimpleNamespace(status_code=200, text=html12, url=linkedin.PUBLIC_SEARCH)])
+        cards12, st12 = linkedin.search(h12, "VP", "India", 86400, 4, budget)
+        self.assertEqual((len(h12.calls), len(cards12), st12["state"], st12["capped"]), (1, 12, "ok", False))
+
+        # Genuine 0-result public search page containing navbar "Sign in to LinkedIn" is ok, not Throttled.
+        empty = '<div class="jobs-search-no-results">Sign in to LinkedIn to save</div>'
+        h0 = StubHttp([types.SimpleNamespace(status_code=200, text=empty, url=linkedin.PUBLIC_SEARCH)])
+        cards0, st0 = linkedin.search(h0, "rare", "India", 86400, 4, budget)
+        self.assertEqual((cards0, st0["state"], st0["returned"]), ([], "ok", 0))
+
+        # Redirect to /authwall raises Throttled.
+        hr = StubHttp([types.SimpleNamespace(status_code=200, text=html12, url="https://www.linkedin.com/authwall?trk=foo")])
+        with self.assertRaises(common.Throttled):
+            linkedin.search(hr, "VP", "India", 86400, 4, budget)
+
+        # Authwall-only HTML without search results markers raises Throttled.
+        ha = StubHttp([types.SimpleNamespace(status_code=200, text="<html>Sign in to LinkedIn</html>", url=linkedin.PUBLIC_SEARCH)])
+        with self.assertRaises(common.Throttled):
+            linkedin.search(ha, "VP", "India", 86400, 4, budget)
+
+    def test_portal_covered_employers_skip_linkedin_company_search(self):
+        self.assertEqual(plan.part([], 1, 3), [])
+        fresh_emp = next(e for e in EMPLOYERS["employers"] if not e.get("grade_in_description"))
+        grade_emp = next(e for e in EMPLOYERS["employers"] if e.get("grade_in_description"))
+        stale_emp = next(e for e in EMPLOYERS["employers"] if e["id"] != fresh_emp["id"] and not e.get("grade_in_description"))
+        archive = {
+            "jobs": {},
+            "learned": {},
+            "searches": {},
+            "sites": {
+                fresh_emp["id"]: common.iso(NOW),
+                grade_emp["id"]: common.iso(NOW),
+                stale_emp["id"]: common.iso(NOW - timedelta(hours=60)),
+            },
+        }
+        covered = plan.portal_covered_ids(archive, NOW)
+        self.assertIn(fresh_emp["id"], covered)
+        self.assertNotIn(stale_emp["id"], covered)
+        planned = plan.build(SEARCH, EMPLOYERS["employers"], archive, NOW, SCORING["windows"], full=False)
+        members = {m for q in planned for m in q.get("employer_ids", [])}
+        self.assertNotIn(fresh_emp["id"], members)
+        self.assertIn(grade_emp["id"], members)
+        self.assertIn(stale_emp["id"], members)
+        full_plan = plan.build(SEARCH, EMPLOYERS["employers"], archive, NOW, SCORING["windows"], full=True)
+        full_members = {m for q in full_plan for m in q.get("employer_ids", [])}
+        self.assertIn(fresh_emp["id"], full_members)
+        # Archive older than PORTAL_ARCHIVE_MAX_AGE_DAYS falls back to empty covered set.
+        self.assertEqual(plan.portal_covered_ids(archive, NOW + timedelta(days=8)), set())
+
+    def test_retry_shards_and_read_shards_deduplication(self):
+        shard_dir = Path(_tmp) / "retry-test"
+        shard_dir.mkdir(parents=True, exist_ok=True)
+        prior_path = shard_dir / "linkedin-1.json"
+        catchup_path = shard_dir / "catchup-1.json"
+        args = types.SimpleNamespace(
+            rescore=False, full=False, max_queries=2, max_details=0, no_secondary=True,
+            linkedin_minutes=10, detail_minutes=1, portal_minutes=1, indeed_minutes=1,
+            slice="1/1", linkedin_out=prior_path, boards_out=None, shards_in=None, retry_shards=None,
+        )
+        # Initial shard gets 2 ok, then hits 429 on queries 3 and 4 (remaining skipped_throttled).
+        s1 = pipeline.Scan(args)
+        jobs = [(1, 1, "Vice President, SQL", None, "Firm 1")]
+        s1.li_http = FakeLinkedIn(jobs, limit=2)
+        s1.run()
+        self.assertEqual(sum(q["state"] == "ok" for q in s1.queries), 2)
+        ok_initial = {q["id"] for q in s1.queries if q["state"] == "ok"}
+
+        # Catch-up shard retries ONLY the 2 missed queries and succeeds.
+        retry_args = types.SimpleNamespace(**{**vars(args), "linkedin_out": catchup_path, "retry_shards": str(shard_dir / "linkedin-*.json")})
+        s2 = pipeline.Scan(retry_args)
+        s2.li_http = FakeLinkedIn(jobs)
+        s2.run()
+        retried_ids = {q["id"] for q in s2.queries}
+        self.assertEqual(len(retried_ids), 2)
+        self.assertTrue(retried_ids.isdisjoint(ok_initial))
+        self.assertTrue(all(q["state"] == "ok" for q in s2.queries))
+
+        # Merging both shards keeps unique ok records and clears aborted.
+        merged = pipeline.Scan(types.SimpleNamespace(**{**vars(args), "linkedin_out": None, "shards_in": str(shard_dir / "*.json")}))
+        merged.read_shards(str(shard_dir / "*.json"))
+        self.assertEqual(len(merged.queries), 4)
+        self.assertTrue(all(q["state"] == "ok" for q in merged.queries))
+        self.assertFalse(merged.guard.aborted)
+
+        # If a skipped_throttled query remains unrecovered, aborted stays True.
+        leftover_dir = Path(_tmp) / "retry-leftover"
+        leftover_dir.mkdir(parents=True, exist_ok=True)
+        leftover = leftover_dir / "linkedin-1.json"
+        leftover.write_text(json.dumps({
+            "schema": 2, "kind": "linkedin-1", "guard": {"aborted": True, "cooled": True, "strikes": 3, "events": 9},
+            "requests": 3, "queries": [{"id": "S01", "kind": "skill", "state": "ok", "returned": 10}, {"id": "S02", "kind": "skill", "state": "skipped_throttled", "returned": 0}],
+            "portals": {}, "phases": [], "observations": [], "seen": 0, "checked": {}, "left_out": {},
+        }), encoding="utf-8")
+        still = pipeline.Scan(types.SimpleNamespace(**{**vars(args), "linkedin_out": None, "shards_in": str(leftover_dir / "*.json")}))
+        still.read_shards(str(leftover_dir / "*.json"))
+        self.assertTrue(still.guard.aborted)
 
 
 if __name__ == "__main__":

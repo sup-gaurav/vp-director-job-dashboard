@@ -48,9 +48,9 @@ class Scan:
         self.phases, self.queries, self.portal_status, self.observations = [], [], {}, []
         self.sources, self.funnel, self.touched = {}, {}, set()
         self.windows = self.scoring["windows"]
-        self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP") or 4.5), max_gap=float(os.environ.get("LI_MAX_GAP") or 7.5), stateless=True)
+        self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP") or 3.5), max_gap=float(os.environ.get("LI_MAX_GAP") or 6.5), stateless=True)
         self.guard = linkedin.ThrottleGuard()
-        self.detail_guard = linkedin.ThrottleGuard(waits=(8, 18, 35, 60), cooloff=90, max_strikes=3)
+        self.detail_guard = linkedin.ThrottleGuard(waits=(6, 15, 30), cooloff=60, max_strikes=3)
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
 
@@ -166,7 +166,9 @@ class Scan:
         """Look up LinkedIn's id for employers that lack one, so later searches can be limited to that employer."""
         stats, stale = {"attempted": 0, "found": 0}, iso(self.started - timedelta(days=30))
         reject = re.compile(self.search["linkedin"]["company_name_reject"], re.I)
+        covered = plan.portal_covered_ids(self.archive, self.started)
         waiting = [e for e in self.employers["employers"] if not e["linkedin_ids"] and not self.archive["learned"].get(e["id"], {}).get("linkedin_ids") and (self.archive["learned"].get(e["id"], {}).get("ids_at") or "") < stale]
+        waiting.sort(key=lambda e: (e["id"] in covered, e["n"]))
         for emp in waiting[:limit]:
             if budget.spent or self.detail_guard.aborted:
                 break
@@ -542,12 +544,26 @@ class Scan:
 
     def read_shards(self, pattern):
         done = set()
+        li_by_id: dict[str, dict] = {}
+        li_order: list[str] = []
+        other_queries: list[dict] = []
+        any_shard_aborted = False
+        rank = lambda q: (q.get("state") == "ok", q.get("returned") or 0, q.get("state") not in ("skipped_throttled", "skipped_budget", "not_collected"))  # noqa: E731
         for path in sorted(glob.glob(pattern)):
             shard = json.loads(Path(path).read_text(encoding="utf-8"))
             if shard.get("schema") != 2:
                 raise ValueError(f"Unsupported shard: {path}")
             done.add(shard["kind"])
-            self.queries += shard["queries"]
+            for q in shard["queries"]:
+                if q.get("kind") in ("skill", "company"):
+                    qid = q["id"]
+                    if qid not in li_by_id:
+                        li_order.append(qid)
+                        li_by_id[qid] = q
+                    elif rank(q) > rank(li_by_id[qid]):
+                        li_by_id[qid] = q
+                else:
+                    other_queries.append(q)
             self.portal_status.update(shard["portals"])
             self.phases += [p for p in shard["phases"] if not p["name"].startswith("LinkedIn")]
             self.funnel["observations"] = self.funnel.get("observations", 0) + shard["seen"]
@@ -555,13 +571,18 @@ class Scan:
             self.archive["left_out"].update(shard.get("left_out", {}))
             self.li_http.requests += shard["requests"]
             self.guard.events += shard["guard"]["events"]
-            self.guard.aborted |= shard["guard"]["aborted"]
+            any_shard_aborted |= bool(shard["guard"]["aborted"])
             for row in shard["observations"]:
                 row["seen_at"] = parse_iso(row["seen_at"])
                 if row["estimate"]:
                     *dates, precision = row["estimate"]
                     row["estimate"] = (*map(parse_iso, dates), precision)
                 self.observations.append(row)
+        self.queries += [li_by_id[qid] for qid in li_order] + other_queries
+        li_final = [q for q in self.queries if q.get("kind") in ("skill", "company")]
+        self.guard.aborted = any(q.get("state") == "skipped_throttled" for q in li_final) or (
+            bool(li_final) and all(q.get("state") != "ok" for q in li_final) and any_shard_aborted
+        )
         return done
 
     # ------------------------------------------------------------ run
@@ -598,6 +619,19 @@ class Scan:
                     self.li_http.set_floor(max(self.li_http.min_gap, 6.5), max(self.li_http.max_gap, 10.5))
                 self.guard.cooled = True
                 self.guard.max_strikes = 2
+            if getattr(args, "retry_shards", None):
+                ok_ids = {
+                    q["id"]
+                    for path in sorted(glob.glob(args.retry_shards))
+                    for q in json.loads(Path(path).read_text(encoding="utf-8")).get("queries", [])
+                    if q.get("kind") in ("skill", "company") and q.get("state") == "ok"
+                }
+                missed = [q for q in planned if q["id"] not in ok_ids]
+                todo = plan.part(missed, number, parts)
+                print(f"Retry slice {number}/{parts}: {len(todo)} of {len(missed)} missed LinkedIn queries (already ok: {len(ok_ids)})", flush=True)
+                with li_budget:
+                    self.run_linkedin(todo, li_budget)
+                return self.write_shard(args.linkedin_out, f"linkedin-retry-{number}")
             with li_budget:
                 self.run_linkedin(plan.part(planned, number, parts), li_budget)
             return self.write_shard(args.linkedin_out, f"linkedin-{number}")
@@ -676,6 +710,7 @@ def main():
     p.add_argument("--portal-minutes", type=float, default=minutes("PORTAL_MINUTES", 50))
     p.add_argument("--indeed-minutes", type=float, default=minutes("INDEED_MINUTES", 10))
     p.add_argument("--slice", default="1/1", help="which part of the LinkedIn plan to run, such as 2/4")
+    p.add_argument("--retry-shards", metavar="GLOB", help="only run LinkedIn queries not yet ok in prior shard files")
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--linkedin-out", type=Path)
     modes.add_argument("--boards-out", type=Path)

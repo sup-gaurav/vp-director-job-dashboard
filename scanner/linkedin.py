@@ -103,7 +103,19 @@ def looks_blocked(markup: str) -> bool:
     return "authwall" in low or "sign in to linkedin" in low or "captcha" in low
 
 
-PAGE = 10       # listings on a full page
+PAGE = 10       # listings on a full API page
+FULL_PAGE = 60  # listings on a full public search page
+
+
+def is_public_search_page(markup: str) -> bool:
+    """True when markup looks like LinkedIn's public logged-out search results page."""
+    low = (markup or "").lower()
+    return any(marker in low for marker in (
+        "jobs-search__results-list",
+        "results-context-header",
+        "jobs-search-no-results",
+        "no-results",
+    ))
 
 
 def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None, read=None, nothing_new=None):
@@ -119,19 +131,24 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
         if budget.spent:
             status["state"] = "budget_exhausted"
             break
+        endpoint = PUBLIC_SEARCH if start == 0 else SEARCH_API
         params = {"keywords": keywords, "location": location, "f_TPR": f"r{seconds}", "sortBy": "DD", "start": start}
         if company_ids:
             params["f_C"] = ",".join(company_ids)
-        resp = http.get(SEARCH_API, params=params)
+        resp = http.get(endpoint, params=params)
         pages += 1
         if resp.status_code == 400 and start > 0:
             break  # LinkedIn answers 400 past the last page
         if resp.status_code != 200:
             status["state"] = f"http_{resp.status_code}"
             break
-        if looks_blocked(resp.text):
+        final_url = str(getattr(resp, "url", "") or "").lower()
+        if any(path in final_url for path in ("/authwall", "/uas/login", "/checkpoint/")):
             raise Throttled("login wall")
         found = parse_cards(resp.text)
+        full_page = endpoint == PUBLIC_SEARCH and (is_public_search_page(resp.text) or len(found) > PAGE)
+        if not found and not full_page and looks_blocked(resp.text):
+            raise Throttled("login wall")
         page = [c for c in found if c["job_id"] not in seen]
         if not page:
             break
@@ -139,6 +156,9 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
             seen.add(card["job_id"])
         cards.extend(page)
         start += len(page)
+        if full_page:
+            status["capped"] = len(found) >= FULL_PAGE
+            break
         if len(found) < PAGE:
             break  # a short page is the last one
         if nothing_new and nothing_new(page):
@@ -219,7 +239,7 @@ def fetch_detail(http: Http, job_id: str) -> dict:
 class ThrottleGuard:
     """Back off when LinkedIn rate limits; stop the phase rather than hammer it."""
 
-    def __init__(self, waits=(8, 18, 35, 60), cooloff=120, max_strikes=3, max_retries=10):
+    def __init__(self, waits=(6, 15, 30), cooloff=60, max_strikes=3, max_retries=8):
         self.waits = tuple(waits)
         self.cooloff = cooloff
         self.max_strikes = max_strikes

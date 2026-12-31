@@ -134,7 +134,7 @@ class Http:
         self.min_gap = max(self.min_gap, min_gap)
         self.max_gap = max(self.max_gap, max_gap, self.min_gap + 1.0)
 
-    def slow_down(self, step_min: float = 0.75, step_max: float = 1.25, cap_min: float = 10.0, cap_max: float = 15.0):
+    def slow_down(self, step_min: float = 0.75, step_max: float = 1.25, cap_min: float = 8.0, cap_max: float = 13.0):
         """Clear cookies and widen pacing gaps up to caps after rate limiting."""
         self.session.cookies.clear()
         hi_min = max(cap_min, self._base_gap[0])
