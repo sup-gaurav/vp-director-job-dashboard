@@ -1,13 +1,13 @@
 name: VP and Director job scan
 
 # Three ways in, one scan:
-#   schedule           every 6 hours: 02:15, 08:15, 14:15 and 20:15 UTC (07:45, 13:45, 19:45 and 01:45 IST)
+#   schedule           every 3 hours (odd minute): 02:23, 05:23, 08:23, 11:23, 14:23, 17:23, 20:23 and 23:23 UTC (07:53, 10:53, 13:53, 16:53, 19:53, 22:53, 01:53 and 04:53 IST)
 #   workflow_dispatch  "Run workflow" on GitHub, or the dashboard Refresh button with a saved token
 #   issues             the dashboard's "Open scan request" link; only the repository owner's request runs
 on:
   schedule:
-    - cron: "15 2 * * *"              # also sends the daily top-10 list
-    - cron: "15 8,14,20 * * *"
+    - cron: "23 2 * * *"              # also sends the daily top-10 list
+    - cron: "23 5,8,11,14,17,20,23 * * *"
   workflow_dispatch:
   issues:
     types: [opened]
@@ -140,7 +140,7 @@ jobs:
 
       - name: Daily top-10 list
         # GitHub emails the owner about the new issue. Turn it off with the repository variable DIGEST_ISSUE=off.
-        if: github.event.schedule == '15 2 * * *' && vars.DIGEST_ISSUE != 'off'
+        if: github.event.schedule == '23 2 * * *' && vars.DIGEST_ISSUE != 'off'
         run: |
           gh label create digest --repo "$GITHUB_REPOSITORY" --color 0d5c4a --description "Daily top-10 list" --force
           for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --label digest --state open --json number --jq '.[].number'); do
