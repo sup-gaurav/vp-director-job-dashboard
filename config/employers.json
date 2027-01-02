@@ -10162,6 +10162,7322 @@
    "grade_in_description": false,
    "linkedin_ids": [],
    "read_careers": false
+  },
+  {
+   "n": 455,
+   "id": "evercore",
+   "name": "Evercore",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Independent investment banking, M&A advisory and financial analytics",
+   "query": "Evercore",
+   "aliases": [
+    "Evercore"
+   ],
+   "careers_url": "https://www.evercore.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 456,
+   "id": "lazard",
+   "name": "Lazard",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Financial advisory, asset management and quantitative analytics",
+   "query": "Lazard",
+   "aliases": [
+    "Lazard",
+    "Lazard Freres"
+   ],
+   "careers_url": "https://www.lazard.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 457,
+   "id": "moelis-and-company",
+   "name": "Moelis & Company",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Global independent investment bank and advisory analytics",
+   "query": "Moelis & Company",
+   "aliases": [
+    "Moelis & Company",
+    "Moelis"
+   ],
+   "careers_url": "https://www.moelis.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 458,
+   "id": "rothschild-and-co",
+   "name": "Rothschild & Co",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Global financial advisory, wealth and asset management",
+   "query": "Rothschild & Co",
+   "aliases": [
+    "Rothschild & Co",
+    "Rothschild"
+   ],
+   "careers_url": "https://www.rothschildandco.com/en/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 459,
+   "id": "guggenheim-partners",
+   "name": "Guggenheim Partners",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Investment banking, asset management and risk analytics",
+   "query": "Guggenheim Partners",
+   "aliases": [
+    "Guggenheim Partners",
+    "Guggenheim"
+   ],
+   "careers_url": "https://www.guggenheimpartners.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 460,
+   "id": "raymond-james",
+   "name": "Raymond James",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Capital markets, wealth management and data analytics",
+   "query": "Raymond James",
+   "aliases": [
+    "Raymond James",
+    "Raymond James Financial"
+   ],
+   "careers_url": "https://www.raymondjames.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 461,
+   "id": "stifel-financial",
+   "name": "Stifel Financial",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Investment banking, equity research and financial analytics",
+   "query": "Stifel Financial",
+   "aliases": [
+    "Stifel Financial",
+    "Stifel"
+   ],
+   "careers_url": "https://www.stifel.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 462,
+   "id": "piper-sandler",
+   "name": "Piper Sandler",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Investment banking, institutional brokerage and research",
+   "query": "Piper Sandler",
+   "aliases": [
+    "Piper Sandler"
+   ],
+   "careers_url": "https://www.pipersandler.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 463,
+   "id": "william-blair",
+   "name": "William Blair",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Investment banking, equity research and asset management",
+   "query": "William Blair",
+   "aliases": [
+    "William Blair"
+   ],
+   "careers_url": "https://www.williamblair.com/Careers.aspx",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 464,
+   "id": "houlihan-lokey",
+   "name": "Houlihan Lokey",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Global M&A, restructuring and financial valuation analytics",
+   "query": "Houlihan Lokey",
+   "aliases": [
+    "Houlihan Lokey"
+   ],
+   "careers_url": "https://hl.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 465,
+   "id": "cantor-fitzgerald",
+   "name": "Cantor Fitzgerald",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Capital markets, institutional equities and fintech analytics",
+   "query": "Cantor Fitzgerald",
+   "aliases": [
+    "Cantor Fitzgerald"
+   ],
+   "careers_url": "https://www.cantor.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 466,
+   "id": "bgc-group",
+   "name": "BGC Group",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Global brokerage, electronic trading and market data",
+   "query": "BGC Group",
+   "aliases": [
+    "BGC Group",
+    "BGC Partners"
+   ],
+   "careers_url": "https://www.bgcg.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 467,
+   "id": "marex",
+   "name": "Marex",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Financial services platform, commodities and clearing analytics",
+   "query": "Marex",
+   "aliases": [
+    "Marex",
+    "Marex Group"
+   ],
+   "careers_url": "https://www.marex.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 468,
+   "id": "tp-icap",
+   "name": "TP ICAP",
+   "category": "A",
+   "tier": "A3",
+   "focus": "Interdealer brokerage, data and analytics",
+   "query": "TP ICAP",
+   "aliases": [
+    "TP ICAP"
+   ],
+   "careers_url": "https://tpicap.com/tpicap/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 469,
+   "id": "daiwa-securities",
+   "name": "Daiwa Securities",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Japanese investment banking, capital markets and research",
+   "query": "Daiwa Securities",
+   "aliases": [
+    "Daiwa Securities",
+    "Daiwa Capital Markets"
+   ],
+   "careers_url": "https://www.daiwa-grp.jp/english/recruit/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 470,
+   "id": "commerzbank",
+   "name": "Commerzbank",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Corporate banking, capital markets and risk analytics",
+   "query": "Commerzbank",
+   "aliases": [
+    "Commerzbank"
+   ],
+   "careers_url": "https://jobs.commerzbank.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 471,
+   "id": "unicredit",
+   "name": "UniCredit",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Pan-European corporate, investment banking and risk",
+   "query": "UniCredit",
+   "aliases": [
+    "UniCredit"
+   ],
+   "careers_url": "https://careers.unicredit.eu/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 472,
+   "id": "intesa-sanpaolo",
+   "name": "Intesa Sanpaolo",
+   "category": "A",
+   "tier": "A2",
+   "focus": "Corporate & investment banking, risk and analytics",
+   "query": "Intesa Sanpaolo",
+   "aliases": [
+    "Intesa Sanpaolo"
+   ],
+   "careers_url": "https://jobs.intesasanpaolo.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 473,
+   "id": "citizens-financial-group",
+   "name": "Citizens Financial Group",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US retail and commercial banking analytics hub",
+   "query": "Citizens Financial Group",
+   "aliases": [
+    "Citizens Financial Group",
+    "Citizens Bank"
+   ],
+   "careers_url": "https://jobs.citizensbank.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 474,
+   "id": "fifth-third-bank",
+   "name": "Fifth Third Bank",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US regional banking, credit risk and digital analytics",
+   "query": "Fifth Third Bank",
+   "aliases": [
+    "Fifth Third Bank",
+    "Fifth Third"
+   ],
+   "careers_url": "https://careers.53.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 475,
+   "id": "keybank",
+   "name": "KeyBank",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US commercial banking, risk and analytics",
+   "query": "KeyBank",
+   "aliases": [
+    "KeyBank",
+    "KeyCorp"
+   ],
+   "careers_url": "https://www.key.com/about/careers/index.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 476,
+   "id": "regions-financial",
+   "name": "Regions Financial",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US consumer and corporate banking analytics",
+   "query": "Regions Financial",
+   "aliases": [
+    "Regions Financial",
+    "Regions Bank"
+   ],
+   "careers_url": "https://careers.regions.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 477,
+   "id": "mandt-bank",
+   "name": "M&T Bank",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US banking, credit risk and enterprise data",
+   "query": "M&T Bank",
+   "aliases": [
+    "M&T Bank",
+    "M&T Bank Corporation"
+   ],
+   "careers_url": "https://www.mtb.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 478,
+   "id": "huntington-bancshares",
+   "name": "Huntington Bancshares",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US regional banking, risk and customer analytics",
+   "query": "Huntington Bancshares",
+   "aliases": [
+    "Huntington Bancshares",
+    "Huntington Bank"
+   ],
+   "careers_url": "https://www.huntington.com/About-Us/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 479,
+   "id": "truist-financial",
+   "name": "Truist Financial",
+   "category": "B",
+   "tier": "B1",
+   "focus": "US banking, insurance and enterprise analytics",
+   "query": "Truist Financial",
+   "aliases": [
+    "Truist Financial",
+    "Truist"
+   ],
+   "careers_url": "https://careers.truist.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 480,
+   "id": "comerica",
+   "name": "Comerica",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Commercial banking, treasury and risk analytics",
+   "query": "Comerica",
+   "aliases": [
+    "Comerica",
+    "Comerica Bank"
+   ],
+   "careers_url": "https://www.comerica.com/about-us/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 481,
+   "id": "ally-financial",
+   "name": "Ally Financial",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Digital financial services, auto finance and risk analytics",
+   "query": "Ally Financial",
+   "aliases": [
+    "Ally Financial"
+   ],
+   "careers_url": "https://www.ally.com/about/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 482,
+   "id": "discover-financial-services",
+   "name": "Discover Financial Services",
+   "category": "B",
+   "tier": "B1",
+   "focus": "Credit cards, digital banking and fraud analytics",
+   "query": "Discover Financial Services",
+   "aliases": [
+    "Discover Financial Services",
+    "Discover Financial"
+   ],
+   "careers_url": "https://jobs.discover.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 483,
+   "id": "nordea",
+   "name": "Nordea",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Nordic universal banking, risk and data analytics",
+   "query": "Nordea",
+   "aliases": [
+    "Nordea",
+    "Nordea Bank"
+   ],
+   "careers_url": "https://www.nordea.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 484,
+   "id": "danske-bank",
+   "name": "Danske Bank",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Nordic banking, compliance, risk and India GCC",
+   "query": "Danske Bank",
+   "aliases": [
+    "Danske Bank"
+   ],
+   "careers_url": "https://danskebank.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 485,
+   "id": "seb",
+   "name": "SEB",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Nordic corporate banking, markets and technology",
+   "query": "SEB",
+   "aliases": [
+    "SEB",
+    "Skandinaviska Enskilda Banken"
+   ],
+   "careers_url": "https://sebgroup.com/career",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 486,
+   "id": "swedbank",
+   "name": "Swedbank",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Nordic retail and corporate banking analytics",
+   "query": "Swedbank",
+   "aliases": [
+    "Swedbank"
+   ],
+   "careers_url": "https://www.swedbank.com/work-with-us.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 487,
+   "id": "kbc-group",
+   "name": "KBC Group",
+   "category": "B",
+   "tier": "B2",
+   "focus": "European bancassurance, risk and data analytics",
+   "query": "KBC Group",
+   "aliases": [
+    "KBC Group",
+    "KBC Bank"
+   ],
+   "careers_url": "https://www.kbc.com/en/career.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 488,
+   "id": "bbva",
+   "name": "BBVA",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Global banking, digital finance and AI analytics",
+   "query": "BBVA",
+   "aliases": [
+    "BBVA"
+   ],
+   "careers_url": "https://careers.bbva.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 489,
+   "id": "caixabank",
+   "name": "CaixaBank",
+   "category": "B",
+   "tier": "B2",
+   "focus": "European retail banking, insurance and risk analytics",
+   "query": "CaixaBank",
+   "aliases": [
+    "CaixaBank"
+   ],
+   "careers_url": "https://www.caixabank.com/en/talent/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 490,
+   "id": "erste-group",
+   "name": "Erste Group",
+   "category": "B",
+   "tier": "B2",
+   "focus": "Central European banking, risk and data engineering",
+   "query": "Erste Group",
+   "aliases": [
+    "Erste Group"
+   ],
+   "careers_url": "https://www.erstegroup.com/en/career",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 491,
+   "id": "raiffeisen-bank-international",
+   "name": "Raiffeisen Bank International",
+   "category": "B",
+   "tier": "B2",
+   "focus": "European corporate banking and risk analytics",
+   "query": "Raiffeisen Bank International",
+   "aliases": [
+    "Raiffeisen Bank International",
+    "RBI Bank"
+   ],
+   "careers_url": "https://www.rbinternational.com/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 492,
+   "id": "ocbc-bank",
+   "name": "OCBC Bank",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Singapore banking, wealth management and analytics",
+   "query": "OCBC Bank",
+   "aliases": [
+    "OCBC Bank",
+    "Oversea-Chinese Banking Corporation"
+   ],
+   "careers_url": "https://www.ocbc.com/group/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 493,
+   "id": "united-overseas-bank",
+   "name": "United Overseas Bank",
+   "category": "B",
+   "tier": "B4",
+   "focus": "ASEAN banking, risk and digital technology",
+   "query": "United Overseas Bank",
+   "aliases": [
+    "United Overseas Bank",
+    "UOB Bank"
+   ],
+   "careers_url": "https://www.uobgroup.com/uobgroup/careers/index.page",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 494,
+   "id": "maybank",
+   "name": "Maybank",
+   "category": "B",
+   "tier": "B4",
+   "focus": "Southeast Asian banking, risk and digital analytics",
+   "query": "Maybank",
+   "aliases": [
+    "Maybank",
+    "Malayan Banking"
+   ],
+   "careers_url": "https://www.maybank.com/en/careers/index.page",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 495,
+   "id": "cimb-group",
+   "name": "CIMB Group",
+   "category": "B",
+   "tier": "B4",
+   "focus": "ASEAN universal banking, markets and data analytics",
+   "query": "CIMB Group",
+   "aliases": [
+    "CIMB Group",
+    "CIMB Bank"
+   ],
+   "careers_url": "https://www.cimb.com/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 496,
+   "id": "abu-dhabi-commercial-bank",
+   "name": "Abu Dhabi Commercial Bank",
+   "category": "B",
+   "tier": "B5",
+   "focus": "Gulf commercial banking, risk and analytics",
+   "query": "Abu Dhabi Commercial Bank",
+   "aliases": [
+    "Abu Dhabi Commercial Bank",
+    "ADCB"
+   ],
+   "careers_url": "https://www.adcb.com/en/about-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 497,
+   "id": "icici-securities",
+   "name": "ICICI Securities",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Retail broking, wealth management and research analytics",
+   "query": "ICICI Securities",
+   "aliases": [
+    "ICICI Securities",
+    "I-Sec"
+   ],
+   "careers_url": "https://www.icicisecurities.com/careers.aspx",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 498,
+   "id": "kotak-securities",
+   "name": "Kotak Securities",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Institutional and retail broking analytics",
+   "query": "Kotak Securities",
+   "aliases": [
+    "Kotak Securities"
+   ],
+   "careers_url": "https://www.kotaksecurities.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 499,
+   "id": "motilal-oswal-financial-services",
+   "name": "Motilal Oswal Financial Services",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Asset management, broking and wealth analytics",
+   "query": "Motilal Oswal Financial Services",
+   "aliases": [
+    "Motilal Oswal Financial Services",
+    "Motilal Oswal"
+   ],
+   "careers_url": "https://www.motilaloswal.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 500,
+   "id": "nuvama-wealth",
+   "name": "Nuvama Wealth",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Wealth management, asset servicing and capital markets",
+   "query": "Nuvama Wealth",
+   "aliases": [
+    "Nuvama Wealth",
+    "Nuvama"
+   ],
+   "careers_url": "https://www.nuvama.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 501,
+   "id": "360-one-wam",
+   "name": "360 ONE WAM",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Wealth and alternate asset management analytics",
+   "query": "360 ONE WAM",
+   "aliases": [
+    "360 ONE WAM",
+    "IIFL Wealth"
+   ],
+   "careers_url": "https://www.360.one/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 502,
+   "id": "zerodha",
+   "name": "Zerodha",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Retail broking platform, fintech data and risk analytics",
+   "query": "Zerodha",
+   "aliases": [
+    "Zerodha"
+   ],
+   "careers_url": "https://careers.zerodha.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 503,
+   "id": "angel-one",
+   "name": "Angel One",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Digital broking, lending and customer analytics",
+   "query": "Angel One",
+   "aliases": [
+    "Angel One"
+   ],
+   "careers_url": "https://www.angelone.in/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 504,
+   "id": "upstox",
+   "name": "Upstox",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Wealth tech, digital broking and product analytics",
+   "query": "Upstox",
+   "aliases": [
+    "Upstox"
+   ],
+   "careers_url": "https://upstox.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 505,
+   "id": "five-star-business-finance",
+   "name": "Five-Star Business Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "MSME secured lending and credit risk analytics",
+   "query": "Five-Star Business Finance",
+   "aliases": [
+    "Five-Star Business Finance"
+   ],
+   "careers_url": "https://fivestargroup.in/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 506,
+   "id": "aptus-value-housing-finance",
+   "name": "Aptus Value Housing Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Affordable housing finance and portfolio analytics",
+   "query": "Aptus Value Housing Finance",
+   "aliases": [
+    "Aptus Value Housing Finance",
+    "Aptus"
+   ],
+   "careers_url": "https://www.aptusindia.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 507,
+   "id": "aavas-financiers",
+   "name": "Aavas Financiers",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Retail housing finance and credit analytics",
+   "query": "Aavas Financiers",
+   "aliases": [
+    "Aavas Financiers"
+   ],
+   "careers_url": "https://www.aavas.in/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 508,
+   "id": "can-fin-homes",
+   "name": "Can Fin Homes",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Housing finance, underwriting and risk analytics",
+   "query": "Can Fin Homes",
+   "aliases": [
+    "Can Fin Homes"
+   ],
+   "careers_url": "https://www.canfinhomes.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 509,
+   "id": "sundaram-finance",
+   "name": "Sundaram Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Commercial vehicle finance, NBFC and analytics",
+   "query": "Sundaram Finance",
+   "aliases": [
+    "Sundaram Finance"
+   ],
+   "careers_url": "https://www.sundaramfinance.in/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 510,
+   "id": "manappuram-finance",
+   "name": "Manappuram Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Gold loans, NBFC and credit risk analytics",
+   "query": "Manappuram Finance",
+   "aliases": [
+    "Manappuram Finance"
+   ],
+   "careers_url": "https://www.manappuram.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 511,
+   "id": "iifl-finance",
+   "name": "IIFL Finance",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Retail lending, gold loans and risk analytics",
+   "query": "IIFL Finance",
+   "aliases": [
+    "IIFL Finance"
+   ],
+   "careers_url": "https://www.iifl.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 512,
+   "id": "edelweiss-financial-services",
+   "name": "Edelweiss Financial Services",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Asset management, credit, insurance and analytics",
+   "query": "Edelweiss Financial Services",
+   "aliases": [
+    "Edelweiss Financial Services",
+    "Edelweiss"
+   ],
+   "careers_url": "https://www.edelweissfin.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 513,
+   "id": "jm-financial",
+   "name": "JM Financial",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Investment banking, wealth and credit analytics",
+   "query": "JM Financial",
+   "aliases": [
+    "JM Financial"
+   ],
+   "careers_url": "https://www.jmfl.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 514,
+   "id": "northern-arc-capital",
+   "name": "Northern Arc Capital",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Debt capital markets, retail lending and credit analytics",
+   "query": "Northern Arc Capital",
+   "aliases": [
+    "Northern Arc Capital",
+    "Northern Arc"
+   ],
+   "careers_url": "https://www.northernarc.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 515,
+   "id": "vivriti-capital",
+   "name": "Vivriti Capital",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Enterprise credit, debt marketplace and analytics",
+   "query": "Vivriti Capital",
+   "aliases": [
+    "Vivriti Capital"
+   ],
+   "careers_url": "https://www.vivriticapital.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 516,
+   "id": "clix-capital",
+   "name": "Clix Capital",
+   "category": "C",
+   "tier": "C2",
+   "focus": "Digital NBFC, MSME lending and risk analytics",
+   "query": "Clix Capital",
+   "aliases": [
+    "Clix Capital"
+   ],
+   "careers_url": "https://www.clix.capital/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 517,
+   "id": "bank-of-india",
+   "name": "Bank of India",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Public sector banking, risk and digital analytics",
+   "query": "Bank of India",
+   "aliases": [
+    "Bank of India"
+   ],
+   "careers_url": "https://bankofindia.co.in/career",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 518,
+   "id": "canara-bank",
+   "name": "Canara Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Public sector banking, treasury and analytics",
+   "query": "Canara Bank",
+   "aliases": [
+    "Canara Bank"
+   ],
+   "careers_url": "https://canarabank.com/pages/Careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 519,
+   "id": "union-bank-of-india",
+   "name": "Union Bank of India",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Public sector banking, credit risk and analytics",
+   "query": "Union Bank of India",
+   "aliases": [
+    "Union Bank of India"
+   ],
+   "careers_url": "https://www.unionbankofindia.co.in/english/recruitment.aspx",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 520,
+   "id": "karur-vysya-bank",
+   "name": "Karur Vysya Bank",
+   "category": "C",
+   "tier": "C1",
+   "focus": "Indian private sector banking and retail analytics",
+   "query": "Karur Vysya Bank",
+   "aliases": [
+    "Karur Vysya Bank",
+    "KVB Bank"
+   ],
+   "careers_url": "https://www.kvb.co.in/about-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 521,
+   "id": "lek-consulting",
+   "name": "L.E.K. Consulting",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Global strategy consulting and commercial analytics",
+   "query": "L.E.K. Consulting",
+   "aliases": [
+    "L.E.K. Consulting",
+    "LEK Consulting"
+   ],
+   "careers_url": "https://www.lek.com/join-lek",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 522,
+   "id": "simon-kucher",
+   "name": "Simon-Kucher",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Pricing, commercial strategy and growth analytics",
+   "query": "Simon-Kucher",
+   "aliases": [
+    "Simon-Kucher",
+    "Simon-Kucher & Partners"
+   ],
+   "careers_url": "https://www.simon-kucher.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 523,
+   "id": "arthur-d-little",
+   "name": "Arthur D. Little",
+   "category": "D",
+   "tier": "D2",
+   "focus": "Global management consulting and innovation strategy",
+   "query": "Arthur D. Little",
+   "aliases": [
+    "Arthur D. Little"
+   ],
+   "careers_url": "https://www.adlittle.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 524,
+   "id": "bearingpoint",
+   "name": "BearingPoint",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Management and technology consulting across Europe & India",
+   "query": "BearingPoint",
+   "aliases": [
+    "BearingPoint"
+   ],
+   "careers_url": "https://www.bearingpoint.com/en/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 525,
+   "id": "sia-partners",
+   "name": "Sia Partners",
+   "category": "D",
+   "tier": "D3",
+   "focus": "AI, data science and management consulting",
+   "query": "Sia Partners",
+   "aliases": [
+    "Sia Partners"
+   ],
+   "careers_url": "https://www.sia-partners.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 526,
+   "id": "forvis-mazars",
+   "name": "Forvis Mazars",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Global audit, tax, risk and advisory services",
+   "query": "Forvis Mazars",
+   "aliases": [
+    "Forvis Mazars",
+    "Mazars"
+   ],
+   "careers_url": "https://www.forvismazars.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 527,
+   "id": "rsm-international",
+   "name": "RSM International",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Audit, tax, risk and consulting services",
+   "query": "RSM International",
+   "aliases": [
+    "RSM International",
+    "RSM India",
+    "RSM US"
+   ],
+   "careers_url": "https://www.rsm.global/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 528,
+   "id": "baker-tilly",
+   "name": "Baker Tilly",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Advisory, risk, tax and assurance services",
+   "query": "Baker Tilly",
+   "aliases": [
+    "Baker Tilly"
+   ],
+   "careers_url": "https://www.bakertilly.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 529,
+   "id": "baringa",
+   "name": "Baringa",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Energy, financial services and analytics consulting",
+   "query": "Baringa",
+   "aliases": [
+    "Baringa",
+    "Baringa Partners"
+   ],
+   "careers_url": "https://www.baringa.com/en/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 530,
+   "id": "pa-consulting",
+   "name": "PA Consulting",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Innovation, transformation and analytics consulting",
+   "query": "PA Consulting",
+   "aliases": [
+    "PA Consulting"
+   ],
+   "careers_url": "https://www.paconsulting.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 531,
+   "id": "slalom",
+   "name": "Slalom",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Cloud, data engineering and strategy consulting",
+   "query": "Slalom",
+   "aliases": [
+    "Slalom"
+   ],
+   "careers_url": "https://www.slalom.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 532,
+   "id": "west-monroe",
+   "name": "West Monroe",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Digital, data and operations consulting",
+   "query": "West Monroe",
+   "aliases": [
+    "West Monroe"
+   ],
+   "careers_url": "https://www.westmonroe.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 533,
+   "id": "huron-consulting",
+   "name": "Huron Consulting",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Healthcare, finance and analytics advisory",
+   "query": "Huron Consulting",
+   "aliases": [
+    "Huron Consulting",
+    "Huron"
+   ],
+   "careers_url": "https://www.huronconsultinggroup.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 534,
+   "id": "guidehouse",
+   "name": "Guidehouse",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Financial crime, risk, energy and analytics advisory",
+   "query": "Guidehouse",
+   "aliases": [
+    "Guidehouse"
+   ],
+   "careers_url": "https://guidehouse.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 535,
+   "id": "ankura",
+   "name": "Ankura",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Risk, disputes, forensics and data advisory",
+   "query": "Ankura",
+   "aliases": [
+    "Ankura"
+   ],
+   "careers_url": "https://ankura.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 536,
+   "id": "charles-river-associates",
+   "name": "Charles River Associates",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Economic, financial and litigation analytics",
+   "query": "Charles River Associates",
+   "aliases": [
+    "Charles River Associates"
+   ],
+   "careers_url": "https://www.crai.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 537,
+   "id": "cornerstone-research",
+   "name": "Cornerstone Research",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Economic and financial litigation consulting",
+   "query": "Cornerstone Research",
+   "aliases": [
+    "Cornerstone Research"
+   ],
+   "careers_url": "https://www.cornerstone.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 538,
+   "id": "nera-economic-consulting",
+   "name": "NERA Economic Consulting",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Economic consulting and quantitative analysis",
+   "query": "NERA Economic Consulting",
+   "aliases": [
+    "NERA Economic Consulting",
+    "NERA"
+   ],
+   "careers_url": "https://www.nera.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 539,
+   "id": "korn-ferry",
+   "name": "Korn Ferry",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Organizational consulting and talent analytics",
+   "query": "Korn Ferry",
+   "aliases": [
+    "Korn Ferry"
+   ],
+   "careers_url": "https://www.kornferry.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 540,
+   "id": "spencer-stuart",
+   "name": "Spencer Stuart",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Executive advisory and leadership analytics",
+   "query": "Spencer Stuart",
+   "aliases": [
+    "Spencer Stuart"
+   ],
+   "careers_url": "https://www.spencerstuart.com/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 541,
+   "id": "russell-reynolds-associates",
+   "name": "Russell Reynolds Associates",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Leadership advisory and data-driven search",
+   "query": "Russell Reynolds Associates",
+   "aliases": [
+    "Russell Reynolds Associates"
+   ],
+   "careers_url": "https://www.russellreynolds.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 542,
+   "id": "egon-zehnder",
+   "name": "Egon Zehnder",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Leadership advisory and board analytics",
+   "query": "Egon Zehnder",
+   "aliases": [
+    "Egon Zehnder"
+   ],
+   "careers_url": "https://www.egonzehnder.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 543,
+   "id": "forrester-research",
+   "name": "Forrester Research",
+   "category": "D",
+   "tier": "D3",
+   "focus": "Market research, technology and analytics advisory",
+   "query": "Forrester Research",
+   "aliases": [
+    "Forrester Research",
+    "Forrester"
+   ],
+   "careers_url": "https://www.forrester.com/about-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 544,
+   "id": "quantiphi",
+   "name": "Quantiphi",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Applied AI, data engineering and cloud analytics",
+   "query": "Quantiphi",
+   "aliases": [
+    "Quantiphi"
+   ],
+   "careers_url": "https://quantiphi.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 545,
+   "id": "infogain",
+   "name": "Infogain",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Digital engineering, AI and data analytics services",
+   "query": "Infogain",
+   "aliases": [
+    "Infogain"
+   ],
+   "careers_url": "https://www.infogain.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 546,
+   "id": "cartesian-consulting",
+   "name": "Cartesian Consulting",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Marketing, customer and pricing analytics",
+   "query": "Cartesian Consulting",
+   "aliases": [
+    "Cartesian Consulting"
+   ],
+   "careers_url": "https://cartesianconsulting.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 547,
+   "id": "merkle",
+   "name": "Merkle",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Customer experience, marketing and data analytics",
+   "query": "Merkle",
+   "aliases": [
+    "Merkle"
+   ],
+   "careers_url": "https://www.merkle.com/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 548,
+   "id": "dentsu",
+   "name": "Dentsu",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Media, marketing science and analytics global hub",
+   "query": "Dentsu",
+   "aliases": [
+    "Dentsu",
+    "Dentsu Global Services"
+   ],
+   "careers_url": "https://www.dentsu.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 549,
+   "id": "publicis-groupe",
+   "name": "Publicis Groupe",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global marketing, media and data analytics hub",
+   "query": "Publicis Groupe",
+   "aliases": [
+    "Publicis Groupe",
+    "Publicis"
+   ],
+   "careers_url": "https://www.publicisgroupe.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 550,
+   "id": "wpp",
+   "name": "WPP",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global advertising, consumer insights and data analytics",
+   "query": "WPP",
+   "aliases": [
+    "WPP",
+    "GroupM"
+   ],
+   "careers_url": "https://www.wpp.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 551,
+   "id": "omnicom-group",
+   "name": "Omnicom Group",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Marketing science, media and analytics services",
+   "query": "Omnicom Group",
+   "aliases": [
+    "Omnicom Group",
+    "Omnicom Global Solutions"
+   ],
+   "careers_url": "https://www.omnicomgroup.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 552,
+   "id": "ipsos",
+   "name": "Ipsos",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global market research, consumer and data analytics",
+   "query": "Ipsos",
+   "aliases": [
+    "Ipsos"
+   ],
+   "careers_url": "https://www.ipsos.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 553,
+   "id": "circana",
+   "name": "Circana",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Retail, CPG consumer data and predictive analytics",
+   "query": "Circana",
+   "aliases": [
+    "Circana",
+    "IRI"
+   ],
+   "careers_url": "https://www.circana.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 554,
+   "id": "yougov",
+   "name": "YouGov",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Global research data, surveys and analytics",
+   "query": "YouGov",
+   "aliases": [
+    "YouGov"
+   ],
+   "careers_url": "https://jobs.yougov.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 555,
+   "id": "euromonitor-international",
+   "name": "Euromonitor International",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Market research, forecasting and commercial analytics",
+   "query": "Euromonitor International",
+   "aliases": [
+    "Euromonitor International",
+    "Euromonitor"
+   ],
+   "careers_url": "https://www.euromonitor.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 556,
+   "id": "globaldata",
+   "name": "GlobalData",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Industry intelligence, data science and analytics",
+   "query": "GlobalData",
+   "aliases": [
+    "GlobalData"
+   ],
+   "careers_url": "https://www.globaldata.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 557,
+   "id": "wood-mackenzie",
+   "name": "Wood Mackenzie",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Energy, commodities research and data analytics",
+   "query": "Wood Mackenzie",
+   "aliases": [
+    "Wood Mackenzie"
+   ],
+   "careers_url": "https://www.woodmac.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 558,
+   "id": "argus-media",
+   "name": "Argus Media",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Commodity pricing, market intelligence and analytics",
+   "query": "Argus Media",
+   "aliases": [
+    "Argus Media"
+   ],
+   "careers_url": "https://www.argusmedia.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 559,
+   "id": "rystad-energy",
+   "name": "Rystad Energy",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Energy research, modelling and analytics",
+   "query": "Rystad Energy",
+   "aliases": [
+    "Rystad Energy"
+   ],
+   "careers_url": "https://www.rystadenergy.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 560,
+   "id": "preqin",
+   "name": "Preqin",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Private markets data, benchmarks and analytics",
+   "query": "Preqin",
+   "aliases": [
+    "Preqin"
+   ],
+   "careers_url": "https://www.preqin.com/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 561,
+   "id": "pitchbook",
+   "name": "PitchBook",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Private capital market data and financial research",
+   "query": "PitchBook",
+   "aliases": [
+    "PitchBook",
+    "PitchBook Data"
+   ],
+   "careers_url": "https://pitchbook.com/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 562,
+   "id": "alphasights",
+   "name": "AlphaSights",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Knowledge on demand and investment research",
+   "query": "AlphaSights",
+   "aliases": [
+    "AlphaSights"
+   ],
+   "careers_url": "https://www.alphasights.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 563,
+   "id": "glg",
+   "name": "GLG",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Expert network and institutional research services",
+   "query": "GLG",
+   "aliases": [
+    "GLG",
+    "Gerson Lehrman Group"
+   ],
+   "careers_url": "https://glginsights.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 564,
+   "id": "dialectica",
+   "name": "Dialectica",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Information services and primary research",
+   "query": "Dialectica",
+   "aliases": [
+    "Dialectica"
+   ],
+   "careers_url": "https://dialecticanet.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 565,
+   "id": "tresvista",
+   "name": "TresVista",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Investment research, finance and data analytics",
+   "query": "TresVista",
+   "aliases": [
+    "TresVista"
+   ],
+   "careers_url": "https://www.tresvista.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 566,
+   "id": "rocsearch",
+   "name": "RocSearch",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Research, financial modelling and analytics",
+   "query": "RocSearch",
+   "aliases": [
+    "RocSearch"
+   ],
+   "careers_url": "https://www.rocsearch.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 567,
+   "id": "aranca",
+   "name": "Aranca",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Investment research, valuation and analytics",
+   "query": "Aranca",
+   "aliases": [
+    "Aranca"
+   ],
+   "careers_url": "https://www.aranca.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 568,
+   "id": "decimal-point-analytics",
+   "name": "Decimal Point Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Financial data science and AI analytics",
+   "query": "Decimal Point Analytics",
+   "aliases": [
+    "Decimal Point Analytics"
+   ],
+   "careers_url": "https://www.decimalpointanalytics.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 569,
+   "id": "straive",
+   "name": "Straive",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Data solutions, AI and content analytics",
+   "query": "Straive",
+   "aliases": [
+    "Straive"
+   ],
+   "careers_url": "https://www.straive.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 570,
+   "id": "celebal-technologies",
+   "name": "Celebal Technologies",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Enterprise AI, Databricks and cloud data analytics",
+   "query": "Celebal Technologies",
+   "aliases": [
+    "Celebal Technologies"
+   ],
+   "careers_url": "https://celebaltech.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 571,
+   "id": "blend360",
+   "name": "Blend360",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Data science, AI and marketing analytics",
+   "query": "Blend360",
+   "aliases": [
+    "Blend360"
+   ],
+   "careers_url": "https://www.blend360.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 572,
+   "id": "cboe-global-markets",
+   "name": "Cboe Global Markets",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Derivatives exchange, market data and analytics",
+   "query": "Cboe Global Markets",
+   "aliases": [
+    "Cboe Global Markets",
+    "Cboe"
+   ],
+   "careers_url": "https://www.cboe.com/about/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 573,
+   "id": "euronext",
+   "name": "Euronext",
+   "category": "F",
+   "tier": "F3",
+   "focus": "European exchange, clearing and market data",
+   "query": "Euronext",
+   "aliases": [
+    "Euronext"
+   ],
+   "careers_url": "https://www.euronext.com/en/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 574,
+   "id": "deutsche-boerse",
+   "name": "Deutsche Boerse",
+   "category": "F",
+   "tier": "F3",
+   "focus": "European exchange, clearing, index and data analytics",
+   "query": "Deutsche Boerse",
+   "aliases": [
+    "Deutsche Boerse",
+    "Deutsche Börse"
+   ],
+   "careers_url": "https://careers.deutsche-boerse.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 575,
+   "id": "six-group",
+   "name": "SIX Group",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Swiss exchange, securities services and financial data",
+   "query": "SIX Group",
+   "aliases": [
+    "SIX Group",
+    "SIX Financial Information"
+   ],
+   "careers_url": "https://www.six-group.com/en/company/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 576,
+   "id": "singapore-exchange",
+   "name": "Singapore Exchange",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Asian exchange, derivatives and market data",
+   "query": "Singapore Exchange",
+   "aliases": [
+    "Singapore Exchange",
+    "SGX"
+   ],
+   "careers_url": "https://www.sgx.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 577,
+   "id": "euroclear",
+   "name": "Euroclear",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Post-trade settlement, collateral and data analytics",
+   "query": "Euroclear",
+   "aliases": [
+    "Euroclear"
+   ],
+   "careers_url": "https://www.euroclear.com/about/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 578,
+   "id": "tradeweb",
+   "name": "Tradeweb",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Electronic fixed income trading and market analytics",
+   "query": "Tradeweb",
+   "aliases": [
+    "Tradeweb",
+    "Tradeweb Markets"
+   ],
+   "careers_url": "https://www.tradeweb.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 579,
+   "id": "marketaxess",
+   "name": "MarketAxess",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Electronic bond trading, liquidity and data analytics",
+   "query": "MarketAxess",
+   "aliases": [
+    "MarketAxess"
+   ],
+   "careers_url": "https://www.marketaxess.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 580,
+   "id": "virtu-financial",
+   "name": "Virtu Financial",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Electronic market making and execution analytics",
+   "query": "Virtu Financial",
+   "aliases": [
+    "Virtu Financial"
+   ],
+   "careers_url": "https://www.virtu.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 581,
+   "id": "interactive-brokers",
+   "name": "Interactive Brokers",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Global electronic brokerage and quantitative systems",
+   "query": "Interactive Brokers",
+   "aliases": [
+    "Interactive Brokers"
+   ],
+   "careers_url": "https://www.interactivebrokers.com/en/general/about/careers.php",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 582,
+   "id": "murex",
+   "name": "Murex",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Capital markets trading, treasury and risk platform",
+   "query": "Murex",
+   "aliases": [
+    "Murex"
+   ],
+   "careers_url": "https://www.murex.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 583,
+   "id": "simcorp",
+   "name": "SimCorp",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Investment management software and portfolio analytics",
+   "query": "SimCorp",
+   "aliases": [
+    "SimCorp"
+   ],
+   "careers_url": "https://www.simcorp.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 584,
+   "id": "temenos",
+   "name": "Temenos",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Core banking software, SaaS and analytics",
+   "query": "Temenos",
+   "aliases": [
+    "Temenos"
+   ],
+   "careers_url": "https://www.temenos.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 585,
+   "id": "backbase",
+   "name": "Backbase",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Digital banking platform and customer analytics",
+   "query": "Backbase",
+   "aliases": [
+    "Backbase"
+   ],
+   "careers_url": "https://www.backbase.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 586,
+   "id": "ncino",
+   "name": "nCino",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Cloud banking, commercial lending and risk analytics",
+   "query": "nCino",
+   "aliases": [
+    "nCino"
+   ],
+   "careers_url": "https://www.ncino.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 587,
+   "id": "blackline",
+   "name": "BlackLine",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Financial close automation and accounting analytics",
+   "query": "BlackLine",
+   "aliases": [
+    "BlackLine"
+   ],
+   "careers_url": "https://www.blackline.com/about/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 588,
+   "id": "workiva",
+   "name": "Workiva",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Financial reporting, ESG and regulatory data platform",
+   "query": "Workiva",
+   "aliases": [
+    "Workiva"
+   ],
+   "careers_url": "https://www.workiva.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 589,
+   "id": "onestream",
+   "name": "OneStream",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Corporate performance management and FP&A analytics",
+   "query": "OneStream",
+   "aliases": [
+    "OneStream"
+   ],
+   "careers_url": "https://www.onestream.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 590,
+   "id": "anaplan",
+   "name": "Anaplan",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Enterprise planning, FP&A and supply chain modelling",
+   "query": "Anaplan",
+   "aliases": [
+    "Anaplan"
+   ],
+   "careers_url": "https://www.anaplan.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 591,
+   "id": "kyriba",
+   "name": "Kyriba",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Treasury management, liquidity and payments analytics",
+   "query": "Kyriba",
+   "aliases": [
+    "Kyriba"
+   ],
+   "careers_url": "https://www.kyriba.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 592,
+   "id": "thomson-reuters",
+   "name": "Thomson Reuters",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Legal, tax, risk and financial data GCC",
+   "query": "Thomson Reuters",
+   "aliases": [
+    "Thomson Reuters"
+   ],
+   "careers_url": "https://careers.thomsonreuters.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 593,
+   "id": "relx",
+   "name": "RELX",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Information analytics (LexisNexis, Elsevier) GCC",
+   "query": "RELX",
+   "aliases": [
+    "RELX",
+    "LexisNexis",
+    "Elsevier"
+   ],
+   "careers_url": "https://www.relx.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 594,
+   "id": "dow-jones",
+   "name": "Dow Jones",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Financial news, risk data and intelligence",
+   "query": "Dow Jones",
+   "aliases": [
+    "Dow Jones"
+   ],
+   "careers_url": "https://www.dowjones.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 595,
+   "id": "costar-group",
+   "name": "CoStar Group",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Commercial real estate data and analytics",
+   "query": "CoStar Group",
+   "aliases": [
+    "CoStar Group"
+   ],
+   "careers_url": "https://www.costargroup.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 596,
+   "id": "block-inc",
+   "name": "Block Inc",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Payments, Cash App, Square and risk analytics",
+   "query": "Block Inc",
+   "aliases": [
+    "Block Inc",
+    "Square Inc"
+   ],
+   "careers_url": "https://block.xyz/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 597,
+   "id": "toast-inc",
+   "name": "Toast Inc",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Restaurant payments, POS and commerce analytics",
+   "query": "Toast Inc",
+   "aliases": [
+    "Toast Inc"
+   ],
+   "careers_url": "https://careers.toasttab.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 598,
+   "id": "marqeta",
+   "name": "Marqeta",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Card issuing, payments platform and risk analytics",
+   "query": "Marqeta",
+   "aliases": [
+    "Marqeta"
+   ],
+   "careers_url": "https://www.marqeta.com/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 599,
+   "id": "checkoutcom",
+   "name": "Checkout.com",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global payment processing and fraud analytics",
+   "query": "Checkout.com",
+   "aliases": [
+    "Checkout.com"
+   ],
+   "careers_url": "https://www.checkout.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 600,
+   "id": "klarna",
+   "name": "Klarna",
+   "category": "G",
+   "tier": "G1",
+   "focus": "BNPL, consumer credit and payments analytics",
+   "query": "Klarna",
+   "aliases": [
+    "Klarna"
+   ],
+   "careers_url": "https://www.klarna.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 601,
+   "id": "affirm",
+   "name": "Affirm",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Point-of-sale credit, underwriting and risk analytics",
+   "query": "Affirm",
+   "aliases": [
+    "Affirm"
+   ],
+   "careers_url": "https://www.affirm.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 602,
+   "id": "chime",
+   "name": "Chime",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Consumer fintech, banking and fraud analytics",
+   "query": "Chime",
+   "aliases": [
+    "Chime",
+    "Chime Financial"
+   ],
+   "careers_url": "https://www.chime.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 603,
+   "id": "nubank",
+   "name": "Nubank",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Digital banking, credit modelling and data science",
+   "query": "Nubank",
+   "aliases": [
+    "Nubank"
+   ],
+   "careers_url": "https://international.nubank.com.br/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 604,
+   "id": "monzo",
+   "name": "Monzo",
+   "category": "G",
+   "tier": "G1",
+   "focus": "UK digital banking, financial crime and analytics",
+   "query": "Monzo",
+   "aliases": [
+    "Monzo"
+   ],
+   "careers_url": "https://monzo.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 605,
+   "id": "brex",
+   "name": "Brex",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Corporate cards, spend management and risk analytics",
+   "query": "Brex",
+   "aliases": [
+    "Brex"
+   ],
+   "careers_url": "https://www.brex.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 606,
+   "id": "ramp",
+   "name": "Ramp",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Finance automation, corporate cards and analytics",
+   "query": "Ramp",
+   "aliases": [
+    "Ramp"
+   ],
+   "careers_url": "https://ramp.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 607,
+   "id": "plaid",
+   "name": "Plaid",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Open banking APIs, risk and financial data",
+   "query": "Plaid",
+   "aliases": [
+    "Plaid"
+   ],
+   "careers_url": "https://plaid.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 608,
+   "id": "bill-holdings",
+   "name": "BILL Holdings",
+   "category": "G",
+   "tier": "G1",
+   "focus": "SMB financial operations, payments and analytics",
+   "query": "BILL Holdings",
+   "aliases": [
+    "BILL Holdings"
+   ],
+   "careers_url": "https://www.bill.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 609,
+   "id": "remitly",
+   "name": "Remitly",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Cross-border payments, fraud and risk analytics",
+   "query": "Remitly",
+   "aliases": [
+    "Remitly"
+   ],
+   "careers_url": "https://www.remitly.com/us/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 610,
+   "id": "western-union",
+   "name": "Western Union",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global money transfer, compliance and analytics GCC",
+   "query": "Western Union",
+   "aliases": [
+    "Western Union"
+   ],
+   "careers_url": "https://careers.westernunion.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 611,
+   "id": "euronet-worldwide",
+   "name": "Euronet Worldwide",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Global payments processing, ATM and fintech hub",
+   "query": "Euronet Worldwide",
+   "aliases": [
+    "Euronet Worldwide"
+   ],
+   "careers_url": "https://www.euronetworldwide.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 612,
+   "id": "corpay",
+   "name": "Corpay",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Corporate payments, FX and spend analytics",
+   "query": "Corpay",
+   "aliases": [
+    "Corpay",
+    "FLEETCOR"
+   ],
+   "careers_url": "https://www.corpay.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 613,
+   "id": "wex",
+   "name": "WEX",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Commercial payments, benefits and data analytics",
+   "query": "WEX",
+   "aliases": [
+    "WEX"
+   ],
+   "careers_url": "https://www.wexinc.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 614,
+   "id": "jack-henry-and-associates",
+   "name": "Jack Henry & Associates",
+   "category": "G",
+   "tier": "G1",
+   "focus": "Banking technology, payments and data analytics",
+   "query": "Jack Henry & Associates",
+   "aliases": [
+    "Jack Henry & Associates",
+    "Jack Henry"
+   ],
+   "careers_url": "https://www.jackhenry.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 615,
+   "id": "cashfree-payments",
+   "name": "Cashfree Payments",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Indian payment gateway, payouts and risk analytics",
+   "query": "Cashfree Payments",
+   "aliases": [
+    "Cashfree Payments",
+    "Cashfree"
+   ],
+   "careers_url": "https://www.cashfree.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 616,
+   "id": "juspay",
+   "name": "Juspay",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Payment orchestration, UPI and analytics platform",
+   "query": "Juspay",
+   "aliases": [
+    "Juspay"
+   ],
+   "careers_url": "https://juspay.in/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 617,
+   "id": "billdesk",
+   "name": "BillDesk",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Digital bill payments, gateway and transaction analytics",
+   "query": "BillDesk",
+   "aliases": [
+    "BillDesk"
+   ],
+   "careers_url": "https://www.billdesk.com/web/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 618,
+   "id": "mobikwik",
+   "name": "MobiKwik",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Digital wallet, BNPL credit and risk analytics",
+   "query": "MobiKwik",
+   "aliases": [
+    "MobiKwik"
+   ],
+   "careers_url": "https://www.mobikwik.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 619,
+   "id": "m2p-fintech",
+   "name": "M2P Fintech",
+   "category": "G",
+   "tier": "G2",
+   "focus": "API banking, card issuing and fintech infrastructure",
+   "query": "M2P Fintech",
+   "aliases": [
+    "M2P Fintech"
+   ],
+   "careers_url": "https://m2pfintech.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 620,
+   "id": "pimco",
+   "name": "PIMCO",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global fixed income asset management and quant analytics",
+   "query": "PIMCO",
+   "aliases": [
+    "PIMCO"
+   ],
+   "careers_url": "https://www.pimco.com/en-us/our-firm/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 621,
+   "id": "wellington-management",
+   "name": "Wellington Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Institutional asset management and investment analytics",
+   "query": "Wellington Management",
+   "aliases": [
+    "Wellington Management"
+   ],
+   "careers_url": "https://www.wellington.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 622,
+   "id": "capital-group",
+   "name": "Capital Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global active asset management and India capability centre",
+   "query": "Capital Group",
+   "aliases": [
+    "Capital Group"
+   ],
+   "careers_url": "https://www.capitalgroup.com/about-us/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 623,
+   "id": "nuveen",
+   "name": "Nuveen",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Asset management, alternatives and data analytics",
+   "query": "Nuveen",
+   "aliases": [
+    "Nuveen"
+   ],
+   "careers_url": "https://www.nuveen.com/en-us/about-us/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 624,
+   "id": "neuberger-berman",
+   "name": "Neuberger Berman",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private, employee-owned investment management",
+   "query": "Neuberger Berman",
+   "aliases": [
+    "Neuberger Berman"
+   ],
+   "careers_url": "https://www.nb.com/en/global/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 625,
+   "id": "alliancebernstein",
+   "name": "AllianceBernstein",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global asset management, research and India GCC",
+   "query": "AllianceBernstein",
+   "aliases": [
+    "AllianceBernstein"
+   ],
+   "careers_url": "https://www.alliancebernstein.com/corporate/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 626,
+   "id": "janus-henderson",
+   "name": "Janus Henderson",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global asset management, risk and analytics",
+   "query": "Janus Henderson",
+   "aliases": [
+    "Janus Henderson"
+   ],
+   "careers_url": "https://www.janushenderson.com/en-us/investor/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 627,
+   "id": "mfs-investment-management",
+   "name": "MFS Investment Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Active asset management and quantitative research",
+   "query": "MFS Investment Management",
+   "aliases": [
+    "MFS Investment Management"
+   ],
+   "careers_url": "https://www.mfs.com/en-us/individual-investor/about-us/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 628,
+   "id": "dimensional-fund-advisors",
+   "name": "Dimensional Fund Advisors",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Systematic investing and quantitative analytics",
+   "query": "Dimensional Fund Advisors",
+   "aliases": [
+    "Dimensional Fund Advisors"
+   ],
+   "careers_url": "https://www.dimensional.com/us-en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 629,
+   "id": "amundi",
+   "name": "Amundi",
+   "category": "H",
+   "tier": "H1",
+   "focus": "European asset management, risk and investment data",
+   "query": "Amundi",
+   "aliases": [
+    "Amundi"
+   ],
+   "careers_url": "https://about.amundi.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 630,
+   "id": "legal-and-general",
+   "name": "Legal & General",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Asset management, pensions and actuarial analytics",
+   "query": "Legal & General",
+   "aliases": [
+    "Legal & General",
+    "LGIM"
+   ],
+   "careers_url": "https://careers.legalandgeneral.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 631,
+   "id": "abrdn",
+   "name": "Abrdn",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global investment management and data analytics",
+   "query": "Abrdn",
+   "aliases": [
+    "Abrdn"
+   ],
+   "careers_url": "https://www.abrdn.com/en-gb/corporate/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 632,
+   "id": "man-group",
+   "name": "Man Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Systematic hedge fund and quantitative analytics",
+   "query": "Man Group",
+   "aliases": [
+    "Man Group"
+   ],
+   "careers_url": "https://www.man.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 633,
+   "id": "bridgewater-associates",
+   "name": "Bridgewater Associates",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Systematic macro hedge fund and investment research",
+   "query": "Bridgewater Associates",
+   "aliases": [
+    "Bridgewater Associates"
+   ],
+   "careers_url": "https://www.bridgewater.com/working-at-bridgewater",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 634,
+   "id": "citadel",
+   "name": "Citadel",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Multi-strategy hedge fund and quantitative systems",
+   "query": "Citadel",
+   "aliases": [
+    "Citadel",
+    "Citadel Securities"
+   ],
+   "careers_url": "https://www.citadel.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 635,
+   "id": "two-sigma",
+   "name": "Two Sigma",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Quantitative investment management and data science",
+   "query": "Two Sigma",
+   "aliases": [
+    "Two Sigma"
+   ],
+   "careers_url": "https://www.twosigma.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 636,
+   "id": "millennium-management",
+   "name": "Millennium Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global multi-strategy hedge fund and India GCC",
+   "query": "Millennium Management",
+   "aliases": [
+    "Millennium Management"
+   ],
+   "careers_url": "https://www.mlp.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 637,
+   "id": "balyasny-asset-management",
+   "name": "Balyasny Asset Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global multi-strategy hedge fund and data analytics",
+   "query": "Balyasny Asset Management",
+   "aliases": [
+    "Balyasny Asset Management"
+   ],
+   "careers_url": "https://www.bamfunds.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 638,
+   "id": "marshall-wace",
+   "name": "Marshall Wace",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Alternative asset management and quant research",
+   "query": "Marshall Wace",
+   "aliases": [
+    "Marshall Wace"
+   ],
+   "careers_url": "https://www.mwam.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 639,
+   "id": "schonfeld-strategic-advisors",
+   "name": "Schonfeld Strategic Advisors",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Multi-manager hedge fund and quant engineering",
+   "query": "Schonfeld Strategic Advisors",
+   "aliases": [
+    "Schonfeld Strategic Advisors",
+    "Schonfeld"
+   ],
+   "careers_url": "https://www.schonfeld.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 640,
+   "id": "jane-street",
+   "name": "Jane Street",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Quantitative trading and liquidity research",
+   "query": "Jane Street",
+   "aliases": [
+    "Jane Street"
+   ],
+   "careers_url": "https://www.janestreet.com/join-jane-street/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 641,
+   "id": "hudson-river-trading",
+   "name": "Hudson River Trading",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Algorithmic trading and quantitative research",
+   "query": "Hudson River Trading",
+   "aliases": [
+    "Hudson River Trading"
+   ],
+   "careers_url": "https://www.hudsonrivertrading.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 642,
+   "id": "imc-trading",
+   "name": "IMC Trading",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global market maker and quantitative analytics",
+   "query": "IMC Trading",
+   "aliases": [
+    "IMC Trading"
+   ],
+   "careers_url": "https://www.imc.com/us/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 643,
+   "id": "susquehanna-international-group",
+   "name": "Susquehanna International Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Quantitative trading, options and research",
+   "query": "Susquehanna International Group",
+   "aliases": [
+    "Susquehanna International Group",
+    "SIG Trading"
+   ],
+   "careers_url": "https://careers.sig.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 644,
+   "id": "drw",
+   "name": "DRW",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Diversified trading firm and quantitative research",
+   "query": "DRW",
+   "aliases": [
+    "DRW"
+   ],
+   "careers_url": "https://drw.com/work-at-drw",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 645,
+   "id": "flow-traders",
+   "name": "Flow Traders",
+   "category": "H",
+   "tier": "H1",
+   "focus": "ETF market making and trading analytics",
+   "query": "Flow Traders",
+   "aliases": [
+    "Flow Traders"
+   ],
+   "careers_url": "https://www.flowtraders.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 646,
+   "id": "kkr",
+   "name": "KKR",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global private equity, credit and portfolio analytics",
+   "query": "KKR",
+   "aliases": [
+    "KKR"
+   ],
+   "careers_url": "https://www.kkr.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 647,
+   "id": "the-carlyle-group",
+   "name": "The Carlyle Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private equity, global credit and data analytics",
+   "query": "The Carlyle Group",
+   "aliases": [
+    "The Carlyle Group",
+    "Carlyle Group"
+   ],
+   "careers_url": "https://www.carlyle.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 648,
+   "id": "tpg",
+   "name": "TPG",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Alternative asset management and investment analytics",
+   "query": "TPG",
+   "aliases": [
+    "TPG"
+   ],
+   "careers_url": "https://www.tpg.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 649,
+   "id": "warburg-pincus",
+   "name": "Warburg Pincus",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global growth private equity and portfolio analytics",
+   "query": "Warburg Pincus",
+   "aliases": [
+    "Warburg Pincus"
+   ],
+   "careers_url": "https://warburgpincus.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 650,
+   "id": "bain-capital",
+   "name": "Bain Capital",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private equity, credit and operational analytics",
+   "query": "Bain Capital",
+   "aliases": [
+    "Bain Capital"
+   ],
+   "careers_url": "https://www.baincapital.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 651,
+   "id": "advent-international",
+   "name": "Advent International",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global private equity and data-driven investing",
+   "query": "Advent International",
+   "aliases": [
+    "Advent International"
+   ],
+   "careers_url": "https://www.adventinternational.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 652,
+   "id": "cvc-capital-partners",
+   "name": "CVC Capital Partners",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private equity, credit and secondaries analytics",
+   "query": "CVC Capital Partners",
+   "aliases": [
+    "CVC Capital Partners"
+   ],
+   "careers_url": "https://www.cvc.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 653,
+   "id": "eqt-group",
+   "name": "EQT Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Purpose-driven private equity and AI analytics",
+   "query": "EQT Group",
+   "aliases": [
+    "EQT Group"
+   ],
+   "careers_url": "https://eqtgroup.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 654,
+   "id": "brookfield-asset-management",
+   "name": "Brookfield Asset Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Infrastructure, renewable, real estate and credit",
+   "query": "Brookfield Asset Management",
+   "aliases": [
+    "Brookfield Asset Management",
+    "Brookfield"
+   ],
+   "careers_url": "https://www.brookfield.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 655,
+   "id": "partners-group",
+   "name": "Partners Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global private markets investing and data analytics",
+   "query": "Partners Group",
+   "aliases": [
+    "Partners Group"
+   ],
+   "careers_url": "https://www.partnersgroup.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 656,
+   "id": "general-atlantic",
+   "name": "General Atlantic",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Global growth equity and investment analytics",
+   "query": "General Atlantic",
+   "aliases": [
+    "General Atlantic"
+   ],
+   "careers_url": "https://www.generalatlantic.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 657,
+   "id": "silver-lake",
+   "name": "Silver Lake",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Technology private equity and portfolio research",
+   "query": "Silver Lake",
+   "aliases": [
+    "Silver Lake"
+   ],
+   "careers_url": "https://www.silverlake.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 658,
+   "id": "oaktree-capital-management",
+   "name": "Oaktree Capital Management",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Alternative credit and distressed debt analytics",
+   "query": "Oaktree Capital Management",
+   "aliases": [
+    "Oaktree Capital Management",
+    "Oaktree Capital"
+   ],
+   "careers_url": "https://www.oaktreecapital.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 659,
+   "id": "arthur-j-gallagher",
+   "name": "Arthur J. Gallagher",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global insurance brokerage, risk and India GCC",
+   "query": "Arthur J. Gallagher",
+   "aliases": [
+    "Arthur J. Gallagher",
+    "Gallagher"
+   ],
+   "careers_url": "https://jobs.ajg.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 660,
+   "id": "lockton",
+   "name": "Lockton",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Independent insurance brokerage and risk analytics",
+   "query": "Lockton",
+   "aliases": [
+    "Lockton"
+   ],
+   "careers_url": "https://global.lockton.com/gb/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 661,
+   "id": "howden-group",
+   "name": "Howden Group",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global insurance intermediary and actuarial analytics",
+   "query": "Howden Group",
+   "aliases": [
+    "Howden Group"
+   ],
+   "careers_url": "https://www.howdengroup.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 662,
+   "id": "travelers",
+   "name": "Travelers",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Property & casualty insurance and actuarial analytics",
+   "query": "Travelers",
+   "aliases": [
+    "Travelers",
+    "The Travelers Companies"
+   ],
+   "careers_url": "https://careers.travelers.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 663,
+   "id": "progressive",
+   "name": "Progressive",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Auto insurance, telematics pricing and analytics",
+   "query": "Progressive",
+   "aliases": [
+    "Progressive"
+   ],
+   "careers_url": "https://www.progressive.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 664,
+   "id": "allstate",
+   "name": "Allstate",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Property & casualty insurance and India analytics hub",
+   "query": "Allstate",
+   "aliases": [
+    "Allstate"
+   ],
+   "careers_url": "https://www.allstate.jobs/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 665,
+   "id": "liberty-mutual",
+   "name": "Liberty Mutual",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global P&C insurance, risk and data science",
+   "query": "Liberty Mutual",
+   "aliases": [
+    "Liberty Mutual"
+   ],
+   "careers_url": "https://jobs.libertymutualgroup.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 666,
+   "id": "the-hartford",
+   "name": "The Hartford",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Commercial insurance, underwriting and analytics",
+   "query": "The Hartford",
+   "aliases": [
+    "The Hartford"
+   ],
+   "careers_url": "https://www.thehartford.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 667,
+   "id": "elevance-health",
+   "name": "Elevance Health",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Health benefits, Carelon and India analytics GCC",
+   "query": "Elevance Health",
+   "aliases": [
+    "Elevance Health",
+    "Carelon"
+   ],
+   "careers_url": "https://careers.elevancehealth.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 668,
+   "id": "humana",
+   "name": "Humana",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Healthcare insurance, clinical and claims analytics",
+   "query": "Humana",
+   "aliases": [
+    "Humana"
+   ],
+   "careers_url": "https://careers.humana.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 669,
+   "id": "cvs-health",
+   "name": "CVS Health",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Healthcare, Aetna insurance and retail analytics",
+   "query": "CVS Health",
+   "aliases": [
+    "CVS Health",
+    "Aetna"
+   ],
+   "careers_url": "https://jobs.cvshealth.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 670,
+   "id": "manulife",
+   "name": "Manulife",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Insurance, wealth management and Asia analytics",
+   "query": "Manulife",
+   "aliases": [
+    "Manulife",
+    "John Hancock"
+   ],
+   "careers_url": "https://careers.manulife.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 671,
+   "id": "aviva",
+   "name": "Aviva",
+   "category": "H",
+   "tier": "H2",
+   "focus": "UK insurance, pensions and actuarial analytics",
+   "query": "Aviva",
+   "aliases": [
+    "Aviva"
+   ],
+   "careers_url": "https://careers.aviva.co.uk/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 672,
+   "id": "generali",
+   "name": "Generali",
+   "category": "H",
+   "tier": "H2",
+   "focus": "European insurance, asset management and data",
+   "query": "Generali",
+   "aliases": [
+    "Generali"
+   ],
+   "careers_url": "https://www.generali.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 673,
+   "id": "hannover-re",
+   "name": "Hannover Re",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global reinsurance, actuarial and risk modelling",
+   "query": "Hannover Re",
+   "aliases": [
+    "Hannover Re"
+   ],
+   "careers_url": "https://www.hannover-re.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 674,
+   "id": "tokio-marine",
+   "name": "Tokio Marine",
+   "category": "H",
+   "tier": "H2",
+   "focus": "Global P&C insurance, reinsurance and analytics",
+   "query": "Tokio Marine",
+   "aliases": [
+    "Tokio Marine"
+   ],
+   "careers_url": "https://www.tokiomarinehd.com/en/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 675,
+   "id": "amd",
+   "name": "AMD",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Semiconductors, AI compute and data engineering GCC",
+   "query": "AMD",
+   "aliases": [
+    "AMD",
+    "Advanced Micro Devices"
+   ],
+   "careers_url": "https://careers.amd.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 676,
+   "id": "broadcom",
+   "name": "Broadcom",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Semiconductors, enterprise software and analytics",
+   "query": "Broadcom",
+   "aliases": [
+    "Broadcom"
+   ],
+   "careers_url": "https://www.broadcom.com/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 677,
+   "id": "texas-instruments",
+   "name": "Texas Instruments",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Analog semiconductors and India R&D analytics hub",
+   "query": "Texas Instruments",
+   "aliases": [
+    "Texas Instruments"
+   ],
+   "careers_url": "https://careers.ti.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 678,
+   "id": "micron-technology",
+   "name": "Micron Technology",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Memory semiconductors, smart fab and data science",
+   "query": "Micron Technology",
+   "aliases": [
+    "Micron Technology",
+    "Micron"
+   ],
+   "careers_url": "https://careers.micron.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 679,
+   "id": "applied-materials",
+   "name": "Applied Materials",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Semiconductor equipment, manufacturing and analytics",
+   "query": "Applied Materials",
+   "aliases": [
+    "Applied Materials"
+   ],
+   "careers_url": "https://careers.appliedmaterials.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 680,
+   "id": "lam-research",
+   "name": "Lam Research",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Wafer fabrication systems and data analytics GCC",
+   "query": "Lam Research",
+   "aliases": [
+    "Lam Research"
+   ],
+   "careers_url": "https://careers.lamresearch.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 681,
+   "id": "kla-corporation",
+   "name": "KLA Corporation",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Semiconductor process control and AI analytics",
+   "query": "KLA Corporation",
+   "aliases": [
+    "KLA Corporation",
+    "KLA"
+   ],
+   "careers_url": "https://careers.kla.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 682,
+   "id": "marvell-technology",
+   "name": "Marvell Technology",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Data infrastructure semiconductors and analytics",
+   "query": "Marvell Technology",
+   "aliases": [
+    "Marvell Technology"
+   ],
+   "careers_url": "https://www.marvell.com/company/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 683,
+   "id": "mediatek",
+   "name": "MediaTek",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Fabless semiconductors and India R&D hub",
+   "query": "MediaTek",
+   "aliases": [
+    "MediaTek"
+   ],
+   "careers_url": "https://careers.mediatek.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 684,
+   "id": "cadence-design-systems",
+   "name": "Cadence Design Systems",
+   "category": "I",
+   "tier": "I1",
+   "focus": "EDA software, silicon systems and analytics",
+   "query": "Cadence Design Systems",
+   "aliases": [
+    "Cadence Design Systems",
+    "Cadence"
+   ],
+   "careers_url": "https://www.cadence.com/en_US/home/company/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 685,
+   "id": "nxp-semiconductors",
+   "name": "NXP Semiconductors",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Automotive & IoT semiconductors and India GCC",
+   "query": "NXP Semiconductors",
+   "aliases": [
+    "NXP Semiconductors"
+   ],
+   "careers_url": "https://www.nxp.com/company/about-nxp/careers:CAREERS",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 686,
+   "id": "infineon-technologies",
+   "name": "Infineon Technologies",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Power semiconductors, automotive and analytics",
+   "query": "Infineon Technologies",
+   "aliases": [
+    "Infineon Technologies"
+   ],
+   "careers_url": "https://www.infineon.com/cms/en/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 687,
+   "id": "stmicroelectronics",
+   "name": "STMicroelectronics",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Semiconductors, IoT and manufacturing analytics",
+   "query": "STMicroelectronics",
+   "aliases": [
+    "STMicroelectronics"
+   ],
+   "careers_url": "https://careers.st.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 688,
+   "id": "analog-devices",
+   "name": "Analog Devices",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Signal processing semiconductors and India R&D",
+   "query": "Analog Devices",
+   "aliases": [
+    "Analog Devices"
+   ],
+   "careers_url": "https://careers.analog.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 689,
+   "id": "onsemi",
+   "name": "onsemi",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Intelligent power and sensing semiconductor hub",
+   "query": "onsemi",
+   "aliases": [
+    "onsemi"
+   ],
+   "careers_url": "https://www.onsemi.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 690,
+   "id": "microchip-technology",
+   "name": "Microchip Technology",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Microcontrollers, embedded systems and analytics",
+   "query": "Microchip Technology",
+   "aliases": [
+    "Microchip Technology"
+   ],
+   "careers_url": "https://careers.microchip.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 691,
+   "id": "renesas-electronics",
+   "name": "Renesas Electronics",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Automotive and embedded semiconductor R&D",
+   "query": "Renesas Electronics",
+   "aliases": [
+    "Renesas Electronics"
+   ],
+   "careers_url": "https://jobs.renesas.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 692,
+   "id": "zoom-communications",
+   "name": "Zoom Communications",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Collaboration SaaS, AI and product analytics",
+   "query": "Zoom Communications",
+   "aliases": [
+    "Zoom Communications",
+    "Zoom Video"
+   ],
+   "careers_url": "https://careers.zoom.us/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 693,
+   "id": "hubspot",
+   "name": "HubSpot",
+   "category": "I",
+   "tier": "I2",
+   "focus": "CRM platform, RevOps and customer analytics",
+   "query": "HubSpot",
+   "aliases": [
+    "HubSpot"
+   ],
+   "careers_url": "https://www.hubspot.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 694,
+   "id": "zendesk",
+   "name": "Zendesk",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Customer service SaaS, AI and product analytics",
+   "query": "Zendesk",
+   "aliases": [
+    "Zendesk"
+   ],
+   "careers_url": "https://www.zendesk.com/jobs/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 695,
+   "id": "docusign",
+   "name": "DocuSign",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Intelligent agreement management and analytics",
+   "query": "DocuSign",
+   "aliases": [
+    "DocuSign"
+   ],
+   "careers_url": "https://careers.docusign.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 696,
+   "id": "dropbox",
+   "name": "Dropbox",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Cloud collaboration, AI search and analytics",
+   "query": "Dropbox",
+   "aliases": [
+    "Dropbox"
+   ],
+   "careers_url": "https://jobs.dropbox.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 697,
+   "id": "crowdstrike",
+   "name": "CrowdStrike",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Cloud cybersecurity, threat intelligence and data",
+   "query": "CrowdStrike",
+   "aliases": [
+    "CrowdStrike"
+   ],
+   "careers_url": "https://www.crowdstrike.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 698,
+   "id": "fortinet",
+   "name": "Fortinet",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Network security, SIEM and threat analytics",
+   "query": "Fortinet",
+   "aliases": [
+    "Fortinet"
+   ],
+   "careers_url": "https://www.fortinet.com/corporate/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 699,
+   "id": "check-point-software",
+   "name": "Check Point Software",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Cybersecurity platforms and threat analytics",
+   "query": "Check Point Software",
+   "aliases": [
+    "Check Point Software"
+   ],
+   "careers_url": "https://careers.checkpoint.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 700,
+   "id": "sentinelone",
+   "name": "SentinelOne",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Autonomous cybersecurity and security data lake",
+   "query": "SentinelOne",
+   "aliases": [
+    "SentinelOne"
+   ],
+   "careers_url": "https://www.sentinelone.com/jobs/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 701,
+   "id": "cyberark",
+   "name": "CyberArk",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Identity security, IAM and risk analytics",
+   "query": "CyberArk",
+   "aliases": [
+    "CyberArk"
+   ],
+   "careers_url": "https://www.cyberark.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 702,
+   "id": "qualys",
+   "name": "Qualys",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Cloud security, vulnerability and risk analytics",
+   "query": "Qualys",
+   "aliases": [
+    "Qualys"
+   ],
+   "careers_url": "https://www.qualys.com/company/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 703,
+   "id": "sailpoint",
+   "name": "SailPoint",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Identity governance, access and analytics",
+   "query": "SailPoint",
+   "aliases": [
+    "SailPoint"
+   ],
+   "careers_url": "https://www.sailpoint.com/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 704,
+   "id": "proofpoint",
+   "name": "Proofpoint",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Email security, DLP and threat analytics",
+   "query": "Proofpoint",
+   "aliases": [
+    "Proofpoint"
+   ],
+   "careers_url": "https://www.proofpoint.com/us/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 705,
+   "id": "elastic",
+   "name": "Elastic",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Search, observability and security analytics",
+   "query": "Elastic",
+   "aliases": [
+    "Elastic"
+   ],
+   "careers_url": "https://www.elastic.co/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 706,
+   "id": "confluent",
+   "name": "Confluent",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Data streaming, Kafka and real-time analytics",
+   "query": "Confluent",
+   "aliases": [
+    "Confluent"
+   ],
+   "careers_url": "https://careers.confluent.io/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 707,
+   "id": "gitlab",
+   "name": "GitLab",
+   "category": "I",
+   "tier": "I2",
+   "focus": "DevSecOps platform and engineering analytics",
+   "query": "GitLab",
+   "aliases": [
+    "GitLab"
+   ],
+   "careers_url": "https://about.gitlab.com/jobs/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 708,
+   "id": "github",
+   "name": "GitHub",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Developer platform, Copilot AI and analytics",
+   "query": "GitHub",
+   "aliases": [
+    "GitHub"
+   ],
+   "careers_url": "https://github.com/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 709,
+   "id": "dynatrace",
+   "name": "Dynatrace",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Observability, AIOps and cloud analytics",
+   "query": "Dynatrace",
+   "aliases": [
+    "Dynatrace"
+   ],
+   "careers_url": "https://careers.dynatrace.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 710,
+   "id": "new-relic",
+   "name": "New Relic",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Full-stack observability and telemetry analytics",
+   "query": "New Relic",
+   "aliases": [
+    "New Relic"
+   ],
+   "careers_url": "https://newrelic.com/about/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 711,
+   "id": "informatica",
+   "name": "Informatica",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise cloud data management and governance",
+   "query": "Informatica",
+   "aliases": [
+    "Informatica"
+   ],
+   "careers_url": "https://careers.informatica.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 712,
+   "id": "qlik",
+   "name": "Qlik",
+   "category": "I",
+   "tier": "I2",
+   "focus": "BI, data integration and visual analytics",
+   "query": "Qlik",
+   "aliases": [
+    "Qlik"
+   ],
+   "careers_url": "https://www.qlik.com/us/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 713,
+   "id": "alteryx",
+   "name": "Alteryx",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Analytics automation and data prep software",
+   "query": "Alteryx",
+   "aliases": [
+    "Alteryx"
+   ],
+   "careers_url": "https://www.alteryx.com/about-us/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 714,
+   "id": "thoughtspot",
+   "name": "ThoughtSpot",
+   "category": "I",
+   "tier": "I2",
+   "focus": "AI-powered BI and search-driven analytics",
+   "query": "ThoughtSpot",
+   "aliases": [
+    "ThoughtSpot"
+   ],
+   "careers_url": "https://www.thoughtspot.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 715,
+   "id": "microstrategy",
+   "name": "MicroStrategy",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise BI and AI analytics platform",
+   "query": "MicroStrategy",
+   "aliases": [
+    "MicroStrategy",
+    "Strategy Inc"
+   ],
+   "careers_url": "https://www.strategy.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 716,
+   "id": "palantir-technologies",
+   "name": "Palantir Technologies",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Enterprise data platforms, Foundry and AI",
+   "query": "Palantir Technologies",
+   "aliases": [
+    "Palantir Technologies",
+    "Palantir"
+   ],
+   "careers_url": "https://www.palantir.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 717,
+   "id": "c3ai",
+   "name": "C3.ai",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise AI applications and predictive analytics",
+   "query": "C3.ai",
+   "aliases": [
+    "C3.ai"
+   ],
+   "careers_url": "https://c3.ai/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 718,
+   "id": "openai",
+   "name": "OpenAI",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Frontier AI research, enterprise platforms and data",
+   "query": "OpenAI",
+   "aliases": [
+    "OpenAI"
+   ],
+   "careers_url": "https://openai.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 719,
+   "id": "figma",
+   "name": "Figma",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Collaborative design platform and product analytics",
+   "query": "Figma",
+   "aliases": [
+    "Figma"
+   ],
+   "careers_url": "https://www.figma.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 720,
+   "id": "canva",
+   "name": "Canva",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Visual communication platform and growth analytics",
+   "query": "Canva",
+   "aliases": [
+    "Canva"
+   ],
+   "careers_url": "https://www.lifeatcanva.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 721,
+   "id": "asana",
+   "name": "Asana",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Work management SaaS and enterprise analytics",
+   "query": "Asana",
+   "aliases": [
+    "Asana"
+   ],
+   "careers_url": "https://asana.com/jobs",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 722,
+   "id": "braze",
+   "name": "Braze",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Customer engagement, messaging and CRM analytics",
+   "query": "Braze",
+   "aliases": [
+    "Braze"
+   ],
+   "careers_url": "https://www.braze.com/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 723,
+   "id": "amplitude",
+   "name": "Amplitude",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Digital product analytics and experimentation",
+   "query": "Amplitude",
+   "aliases": [
+    "Amplitude"
+   ],
+   "careers_url": "https://amplitude.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 724,
+   "id": "sprinklr",
+   "name": "Sprinklr",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Unified customer experience and social analytics",
+   "query": "Sprinklr",
+   "aliases": [
+    "Sprinklr"
+   ],
+   "careers_url": "https://www.sprinklr.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 725,
+   "id": "cvent",
+   "name": "Cvent",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Event management SaaS and India tech hub",
+   "query": "Cvent",
+   "aliases": [
+    "Cvent"
+   ],
+   "careers_url": "https://careers.cvent.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 726,
+   "id": "qualtrics",
+   "name": "Qualtrics",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Experience management and survey analytics",
+   "query": "Qualtrics",
+   "aliases": [
+    "Qualtrics"
+   ],
+   "careers_url": "https://www.qualtrics.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 727,
+   "id": "ringcentral",
+   "name": "RingCentral",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Cloud communications and contact center analytics",
+   "query": "RingCentral",
+   "aliases": [
+    "RingCentral"
+   ],
+   "careers_url": "https://careers.ringcentral.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 728,
+   "id": "procore-technologies",
+   "name": "Procore Technologies",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Construction software and project analytics",
+   "query": "Procore Technologies",
+   "aliases": [
+    "Procore Technologies"
+   ],
+   "careers_url": "https://careers.procore.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 729,
+   "id": "autodesk",
+   "name": "Autodesk",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Design, engineering SaaS and India R&D hub",
+   "query": "Autodesk",
+   "aliases": [
+    "Autodesk"
+   ],
+   "careers_url": "https://www.autodesk.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 730,
+   "id": "ansys",
+   "name": "Ansys",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Engineering simulation and digital twin analytics",
+   "query": "Ansys",
+   "aliases": [
+    "Ansys"
+   ],
+   "careers_url": "https://careers.ansys.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 731,
+   "id": "ptc",
+   "name": "PTC",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Industrial IoT, PLM and CAD software hub",
+   "query": "PTC",
+   "aliases": [
+    "PTC"
+   ],
+   "careers_url": "https://www.ptc.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 732,
+   "id": "dassault-systemes",
+   "name": "Dassault Systemes",
+   "category": "I",
+   "tier": "I1",
+   "focus": "3D engineering, simulation and industrial software",
+   "query": "Dassault Systemes",
+   "aliases": [
+    "Dassault Systemes",
+    "Dassault Systèmes"
+   ],
+   "careers_url": "https://www.3ds.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 733,
+   "id": "trimble",
+   "name": "Trimble",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Geospatial, construction and logistics analytics",
+   "query": "Trimble",
+   "aliases": [
+    "Trimble"
+   ],
+   "careers_url": "https://careers.trimble.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 734,
+   "id": "hexagon",
+   "name": "Hexagon",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Digital reality, sensor software and India hub",
+   "query": "Hexagon",
+   "aliases": [
+    "Hexagon"
+   ],
+   "careers_url": "https://hexagon.com/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 735,
+   "id": "esri",
+   "name": "Esri",
+   "category": "I",
+   "tier": "I2",
+   "focus": "GIS mapping, spatial data science and analytics",
+   "query": "Esri",
+   "aliases": [
+    "Esri"
+   ],
+   "careers_url": "https://www.esri.com/en-us/about/careers/overview",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 736,
+   "id": "electronic-arts",
+   "name": "Electronic Arts",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Interactive gaming, live ops and player analytics",
+   "query": "Electronic Arts",
+   "aliases": [
+    "Electronic Arts"
+   ],
+   "careers_url": "https://www.ea.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 737,
+   "id": "ubisoft",
+   "name": "Ubisoft",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Video game development and telemetry analytics",
+   "query": "Ubisoft",
+   "aliases": [
+    "Ubisoft"
+   ],
+   "careers_url": "https://www.ubisoft.com/en-us/company/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 738,
+   "id": "netflix",
+   "name": "Netflix",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Streaming entertainment, recommendations and data",
+   "query": "Netflix",
+   "aliases": [
+    "Netflix"
+   ],
+   "careers_url": "https://jobs.netflix.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 739,
+   "id": "spotify",
+   "name": "Spotify",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Audio streaming, personalization and analytics",
+   "query": "Spotify",
+   "aliases": [
+    "Spotify"
+   ],
+   "careers_url": "https://www.lifeatspotify.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 740,
+   "id": "pinterest",
+   "name": "Pinterest",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Visual discovery, ads and data science",
+   "query": "Pinterest",
+   "aliases": [
+    "Pinterest"
+   ],
+   "careers_url": "https://www.pinterestcareers.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 741,
+   "id": "doordash",
+   "name": "DoorDash",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Local commerce, logistics optimization and analytics",
+   "query": "DoorDash",
+   "aliases": [
+    "DoorDash"
+   ],
+   "careers_url": "https://careers.doordash.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 742,
+   "id": "grab",
+   "name": "Grab",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Superapp, fintech, mobility and data science",
+   "query": "Grab",
+   "aliases": [
+    "Grab"
+   ],
+   "careers_url": "https://grab.careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 743,
+   "id": "rakuten",
+   "name": "Rakuten",
+   "category": "I",
+   "tier": "I1",
+   "focus": "E-commerce, fintech, telecom and India GCC",
+   "query": "Rakuten",
+   "aliases": [
+    "Rakuten"
+   ],
+   "careers_url": "https://corp.rakuten.co.jp/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 744,
+   "id": "shopify",
+   "name": "Shopify",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Global commerce platform and merchant analytics",
+   "query": "Shopify",
+   "aliases": [
+    "Shopify"
+   ],
+   "careers_url": "https://www.shopify.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 745,
+   "id": "godaddy",
+   "name": "GoDaddy",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Small business cloud, domains and India GCC",
+   "query": "GoDaddy",
+   "aliases": [
+    "GoDaddy"
+   ],
+   "careers_url": "https://careers.godaddy/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 746,
+   "id": "red-hat",
+   "name": "Red Hat",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Enterprise open-source cloud and Linux hub",
+   "query": "Red Hat",
+   "aliases": [
+    "Red Hat"
+   ],
+   "careers_url": "https://www.redhat.com/en/jobs",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 747,
+   "id": "nutanix",
+   "name": "Nutanix",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Hybrid multicloud software and India R&D hub",
+   "query": "Nutanix",
+   "aliases": [
+    "Nutanix"
+   ],
+   "careers_url": "https://careers.nutanix.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 748,
+   "id": "pure-storage",
+   "name": "Pure Storage",
+   "category": "I",
+   "tier": "I2",
+   "focus": "Enterprise data storage and fleet analytics",
+   "query": "Pure Storage",
+   "aliases": [
+    "Pure Storage"
+   ],
+   "careers_url": "https://www.purestorage.com/company/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 749,
+   "id": "samsung-electronics",
+   "name": "Samsung Electronics",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Consumer tech, semiconductors, AI and India R&D",
+   "query": "Samsung Electronics",
+   "aliases": [
+    "Samsung Electronics",
+    "Samsung R&D"
+   ],
+   "careers_url": "https://www.samsung.com/in/about-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 750,
+   "id": "sony-group",
+   "name": "Sony Group",
+   "category": "I",
+   "tier": "I1",
+   "focus": "Entertainment, imaging, gaming and India GCC",
+   "query": "Sony Group",
+   "aliases": [
+    "Sony Group",
+    "Sony India Software"
+   ],
+   "careers_url": "https://www.sony.com/en/SonyInfo/Careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 751,
+   "id": "costco-wholesale",
+   "name": "Costco Wholesale",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global retail membership, supply chain and India GCC",
+   "query": "Costco Wholesale",
+   "aliases": [
+    "Costco Wholesale",
+    "Costco"
+   ],
+   "careers_url": "https://www.costco.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 752,
+   "id": "the-home-depot",
+   "name": "The Home Depot",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Home improvement retail, merchandising and analytics",
+   "query": "The Home Depot",
+   "aliases": [
+    "The Home Depot",
+    "Home Depot"
+   ],
+   "careers_url": "https://careers.homedepot.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 753,
+   "id": "nike",
+   "name": "Nike",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Sportswear, direct-to-consumer and India GCC",
+   "query": "Nike",
+   "aliases": [
+    "Nike"
+   ],
+   "careers_url": "https://jobs.nike.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 754,
+   "id": "pvh-corp",
+   "name": "PVH Corp",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Apparel retail, supply chain and data analytics",
+   "query": "PVH Corp",
+   "aliases": [
+    "PVH Corp",
+    "Tommy Hilfiger",
+    "Calvin Klein"
+   ],
+   "careers_url": "https://www.pvh.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 755,
+   "id": "ralph-lauren",
+   "name": "Ralph Lauren",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Luxury apparel, e-commerce and analytics",
+   "query": "Ralph Lauren",
+   "aliases": [
+    "Ralph Lauren"
+   ],
+   "careers_url": "https://careers.ralphlauren.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 756,
+   "id": "handm-group",
+   "name": "H&M Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global fashion retail, supply chain and AI GCC",
+   "query": "H&M Group",
+   "aliases": [
+    "H&M Group"
+   ],
+   "careers_url": "https://career.hm.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 757,
+   "id": "marks-and-spencer",
+   "name": "Marks & Spencer",
+   "category": "J",
+   "tier": "J1",
+   "focus": "UK retail, food, fashion and India technology hub",
+   "query": "Marks & Spencer",
+   "aliases": [
+    "Marks & Spencer"
+   ],
+   "careers_url": "https://jobs.marksandspencer.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 758,
+   "id": "carrefour",
+   "name": "Carrefour",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global grocery retail, merchandising and analytics",
+   "query": "Carrefour",
+   "aliases": [
+    "Carrefour"
+   ],
+   "careers_url": "https://recrute.carrefour.fr/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 759,
+   "id": "ahold-delhaize",
+   "name": "Ahold Delhaize",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Grocery retail, digital commerce and analytics",
+   "query": "Ahold Delhaize",
+   "aliases": [
+    "Ahold Delhaize"
+   ],
+   "careers_url": "https://www.aholddelhaize.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 760,
+   "id": "starbucks",
+   "name": "Starbucks",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global coffee retail, loyalty and data analytics",
+   "query": "Starbucks",
+   "aliases": [
+    "Starbucks"
+   ],
+   "careers_url": "https://careers.starbucks.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 761,
+   "id": "mcdonalds",
+   "name": "McDonald's",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global QSR, digital ordering and India capability hub",
+   "query": "McDonald's",
+   "aliases": [
+    "McDonald's",
+    "McDonalds"
+   ],
+   "careers_url": "https://careers.mcdonalds.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 762,
+   "id": "yum-brands",
+   "name": "Yum! Brands",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global QSR (KFC, Pizza Hut) digital and analytics",
+   "query": "Yum! Brands",
+   "aliases": [
+    "Yum! Brands"
+   ],
+   "careers_url": "https://jobs.yum.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 763,
+   "id": "kraft-heinz",
+   "name": "Kraft Heinz",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Food & beverage CPG, revenue and supply chain GCC",
+   "query": "Kraft Heinz",
+   "aliases": [
+    "Kraft Heinz"
+   ],
+   "careers_url": "https://careers.kraftheinz.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 764,
+   "id": "general-mills",
+   "name": "General Mills",
+   "category": "J",
+   "tier": "J1",
+   "focus": "CPG food, commercial analytics and India GCC",
+   "query": "General Mills",
+   "aliases": [
+    "General Mills"
+   ],
+   "careers_url": "https://careers.generalmills.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 765,
+   "id": "kellanova",
+   "name": "Kellanova",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global snacking CPG and India analytics hub",
+   "query": "Kellanova",
+   "aliases": [
+    "Kellanova",
+    "Kellogg's"
+   ],
+   "careers_url": "https://jobs.kellanova.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 766,
+   "id": "the-hershey-company",
+   "name": "The Hershey Company",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Confectionery CPG and retail analytics",
+   "query": "The Hershey Company",
+   "aliases": [
+    "The Hershey Company",
+    "Hershey"
+   ],
+   "careers_url": "https://careers.thehersheycompany.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 767,
+   "id": "cargill",
+   "name": "Cargill",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global agri-commodities, risk and India GCC",
+   "query": "Cargill",
+   "aliases": [
+    "Cargill"
+   ],
+   "careers_url": "https://careers.cargill.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 768,
+   "id": "adm",
+   "name": "ADM",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Agricultural processing, trading and analytics",
+   "query": "ADM",
+   "aliases": [
+    "ADM",
+    "Archer Daniels Midland"
+   ],
+   "careers_url": "https://www.adm.com/en-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 769,
+   "id": "diageo",
+   "name": "Diageo",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global spirits, commercial analytics and India GCC",
+   "query": "Diageo",
+   "aliases": [
+    "Diageo"
+   ],
+   "careers_url": "https://www.diageo.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 770,
+   "id": "pernod-ricard",
+   "name": "Pernod Ricard",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global wines & spirits, pricing and analytics",
+   "query": "Pernod Ricard",
+   "aliases": [
+    "Pernod Ricard"
+   ],
+   "careers_url": "https://www.pernod-ricard.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 771,
+   "id": "ab-inbev",
+   "name": "AB InBev",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global brewing, demand analytics and India GCC",
+   "query": "AB InBev",
+   "aliases": [
+    "AB InBev",
+    "Anheuser-Busch InBev"
+   ],
+   "careers_url": "https://www.ab-inbev.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 772,
+   "id": "heineken",
+   "name": "Heineken",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global brewing, supply chain and digital GCC",
+   "query": "Heineken",
+   "aliases": [
+    "Heineken"
+   ],
+   "careers_url": "https://careers.theheinekencompany.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 773,
+   "id": "the-estee-lauder-companies",
+   "name": "The Estee Lauder Companies",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Prestige beauty, retail and data analytics",
+   "query": "The Estee Lauder Companies",
+   "aliases": [
+    "The Estee Lauder Companies",
+    "Estee Lauder"
+   ],
+   "careers_url": "https://www.elcompanies.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 774,
+   "id": "henkel",
+   "name": "Henkel",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Consumer brands, adhesives and India GCC",
+   "query": "Henkel",
+   "aliases": [
+    "Henkel"
+   ],
+   "careers_url": "https://www.henkel.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 775,
+   "id": "colgate-palmolive",
+   "name": "Colgate-Palmolive",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Consumer goods, supply chain and analytics hub",
+   "query": "Colgate-Palmolive",
+   "aliases": [
+    "Colgate-Palmolive"
+   ],
+   "careers_url": "https://jobs.colgate.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 776,
+   "id": "kimberly-clark",
+   "name": "Kimberly-Clark",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Personal care CPG, finance and India GCC",
+   "query": "Kimberly-Clark",
+   "aliases": [
+    "Kimberly-Clark"
+   ],
+   "careers_url": "https://www.careersatkc.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 777,
+   "id": "haleon",
+   "name": "Haleon",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Consumer healthcare, commercial and data GCC",
+   "query": "Haleon",
+   "aliases": [
+    "Haleon"
+   ],
+   "careers_url": "https://careers.haleon.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 778,
+   "id": "kenvue",
+   "name": "Kenvue",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Consumer health, supply chain and India GCC",
+   "query": "Kenvue",
+   "aliases": [
+    "Kenvue"
+   ],
+   "careers_url": "https://www.kenvue.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 779,
+   "id": "danone",
+   "name": "Danone",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Dairy & nutrition CPG, supply chain and analytics",
+   "query": "Danone",
+   "aliases": [
+    "Danone"
+   ],
+   "careers_url": "https://careers.danone.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 780,
+   "id": "bristol-myers-squibb",
+   "name": "Bristol Myers Squibb",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Biopharma R&D, clinical and Hyderabad GCC",
+   "query": "Bristol Myers Squibb",
+   "aliases": [
+    "Bristol Myers Squibb",
+    "BMS Pharma"
+   ],
+   "careers_url": "https://careers.bms.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 781,
+   "id": "gilead-sciences",
+   "name": "Gilead Sciences",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Biopharma, clinical data and commercial analytics",
+   "query": "Gilead Sciences",
+   "aliases": [
+    "Gilead Sciences"
+   ],
+   "careers_url": "https://gilead.wd1.myworkdayjobs.com/gileadcareers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 782,
+   "id": "biogen",
+   "name": "Biogen",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Neuroscience biopharma and real-world analytics",
+   "query": "Biogen",
+   "aliases": [
+    "Biogen"
+   ],
+   "careers_url": "https://www.biogen.com/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 783,
+   "id": "moderna",
+   "name": "Moderna",
+   "category": "J",
+   "tier": "J1",
+   "focus": "mRNA biotech, clinical AI and digital analytics",
+   "query": "Moderna",
+   "aliases": [
+    "Moderna"
+   ],
+   "careers_url": "https://www.modernatx.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 784,
+   "id": "bayer",
+   "name": "Bayer",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Pharma, crop science and India capability centre",
+   "query": "Bayer",
+   "aliases": [
+    "Bayer"
+   ],
+   "careers_url": "https://www.bayer.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 785,
+   "id": "merck-kgaa",
+   "name": "Merck KGaA",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Life science, healthcare and India analytics hub",
+   "query": "Merck KGaA",
+   "aliases": [
+    "Merck KGaA"
+   ],
+   "careers_url": "https://www.merckgroup.com/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 786,
+   "id": "teva-pharmaceutical",
+   "name": "Teva Pharmaceutical",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Generic pharma, supply chain and analytics",
+   "query": "Teva Pharmaceutical",
+   "aliases": [
+    "Teva Pharmaceutical"
+   ],
+   "careers_url": "https://careers.tevapharm.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 787,
+   "id": "viatris",
+   "name": "Viatris",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global healthcare, operations and analytics",
+   "query": "Viatris",
+   "aliases": [
+    "Viatris"
+   ],
+   "careers_url": "https://www.viatris.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 788,
+   "id": "sun-pharmaceutical",
+   "name": "Sun Pharmaceutical",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Specialty pharma, commercial and data analytics",
+   "query": "Sun Pharmaceutical",
+   "aliases": [
+    "Sun Pharmaceutical",
+    "Sun Pharma"
+   ],
+   "careers_url": "https://sunpharma.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 789,
+   "id": "dr-reddys-laboratories",
+   "name": "Dr. Reddy's Laboratories",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global pharma, digital supply chain and analytics",
+   "query": "Dr. Reddy's Laboratories",
+   "aliases": [
+    "Dr. Reddy's Laboratories",
+    "Dr Reddys"
+   ],
+   "careers_url": "https://careers.drreddys.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 790,
+   "id": "cipla",
+   "name": "Cipla",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Pharmaceuticals, operations and commercial analytics",
+   "query": "Cipla",
+   "aliases": [
+    "Cipla"
+   ],
+   "careers_url": "https://www.cipla.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 791,
+   "id": "labcorp",
+   "name": "Labcorp",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Clinical diagnostics, trials and data analytics",
+   "query": "Labcorp",
+   "aliases": [
+    "Labcorp"
+   ],
+   "careers_url": "https://careers.labcorp.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 792,
+   "id": "parexel",
+   "name": "Parexel",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Clinical research, biostatistics and India hub",
+   "query": "Parexel",
+   "aliases": [
+    "Parexel"
+   ],
+   "careers_url": "https://jobs.parexel.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 793,
+   "id": "agilent-technologies",
+   "name": "Agilent Technologies",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Life sciences instruments, software and GCC",
+   "query": "Agilent Technologies",
+   "aliases": [
+    "Agilent Technologies"
+   ],
+   "careers_url": "https://careers.agilent.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 794,
+   "id": "stryker",
+   "name": "Stryker",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Medical technology, R&D and India analytics GCC",
+   "query": "Stryker",
+   "aliases": [
+    "Stryker"
+   ],
+   "careers_url": "https://careers.stryker.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 795,
+   "id": "siemens-healthineers",
+   "name": "Siemens Healthineers",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Medical imaging, AI diagnostics and India hub",
+   "query": "Siemens Healthineers",
+   "aliases": [
+    "Siemens Healthineers"
+   ],
+   "careers_url": "https://www.siemens-healthineers.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 796,
+   "id": "general-motors",
+   "name": "General Motors",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Automotive engineering, EV and India tech centre",
+   "query": "General Motors",
+   "aliases": [
+    "General Motors"
+   ],
+   "careers_url": "https://search-careers.gm.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 797,
+   "id": "stellantis",
+   "name": "Stellantis",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global automaker, software and India capability hub",
+   "query": "Stellantis",
+   "aliases": [
+    "Stellantis"
+   ],
+   "careers_url": "https://careers.stellantis.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 798,
+   "id": "volkswagen-group",
+   "name": "Volkswagen Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Automotive software, mobility and India GCC",
+   "query": "Volkswagen Group",
+   "aliases": [
+    "Volkswagen Group",
+    "VW Group"
+   ],
+   "careers_url": "https://www.volkswagen-group.com/en/careers-15898",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 799,
+   "id": "bmw-group",
+   "name": "BMW Group",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Luxury automotive, software and India tech hub",
+   "query": "BMW Group",
+   "aliases": [
+    "BMW Group"
+   ],
+   "careers_url": "https://www.bmwgroup.jobs/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 800,
+   "id": "hyundai-motor",
+   "name": "Hyundai Motor",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Automotive R&D, EV and connected car analytics",
+   "query": "Hyundai Motor",
+   "aliases": [
+    "Hyundai Motor"
+   ],
+   "careers_url": "https://talent.hyundai.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 801,
+   "id": "continental-ag",
+   "name": "Continental AG",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Automotive systems, software and India GCC",
+   "query": "Continental AG",
+   "aliases": [
+    "Continental AG",
+    "Continental"
+   ],
+   "careers_url": "https://www.continental.com/en/career/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 802,
+   "id": "deere-and-company",
+   "name": "Deere & Company",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Precision agriculture, industrial AI and India GCC",
+   "query": "Deere & Company",
+   "aliases": [
+    "Deere & Company",
+    "John Deere"
+   ],
+   "careers_url": "https://careers.deere.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 803,
+   "id": "eaton",
+   "name": "Eaton",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Intelligent power management and India GCC",
+   "query": "Eaton",
+   "aliases": [
+    "Eaton"
+   ],
+   "careers_url": "https://jobs.eaton.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 804,
+   "id": "rockwell-automation",
+   "name": "Rockwell Automation",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Industrial automation, smart factory and analytics",
+   "query": "Rockwell Automation",
+   "aliases": [
+    "Rockwell Automation"
+   ],
+   "careers_url": "https://www.rockwellautomation.com/en-us/company/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 805,
+   "id": "atlas-copco",
+   "name": "Atlas Copco",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Industrial compressors, engineering and India hub",
+   "query": "Atlas Copco",
+   "aliases": [
+    "Atlas Copco"
+   ],
+   "careers_url": "https://www.atlascopco.com/en-in/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 806,
+   "id": "linde",
+   "name": "Linde",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Industrial gases, engineering and analytics GCC",
+   "query": "Linde",
+   "aliases": [
+    "Linde"
+   ],
+   "careers_url": "https://www.linde.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 807,
+   "id": "basf",
+   "name": "BASF",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global chemicals, supply chain and India hub",
+   "query": "BASF",
+   "aliases": [
+    "BASF"
+   ],
+   "careers_url": "https://www.basf.com/global/en/careers.html",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 808,
+   "id": "slb",
+   "name": "SLB",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Energy technology, digital subsurface and India hub",
+   "query": "SLB",
+   "aliases": [
+    "SLB",
+    "Schlumberger"
+   ],
+   "careers_url": "https://careers.slb.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 809,
+   "id": "baker-hughes",
+   "name": "Baker Hughes",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Energy technology, turbomachinery and analytics",
+   "query": "Baker Hughes",
+   "aliases": [
+    "Baker Hughes"
+   ],
+   "careers_url": "https://careers.bakerhughes.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 810,
+   "id": "totalenergies",
+   "name": "TotalEnergies",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Multi-energy trading, renewables and analytics",
+   "query": "TotalEnergies",
+   "aliases": [
+    "TotalEnergies"
+   ],
+   "careers_url": "https://jobs.totalenergies.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 811,
+   "id": "airbus",
+   "name": "Airbus",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Aerospace engineering, aviation data and India GCC",
+   "query": "Airbus",
+   "aliases": [
+    "Airbus"
+   ],
+   "careers_url": "https://www.airbus.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 812,
+   "id": "rtx",
+   "name": "RTX",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Aerospace & defense, Collins/Pratt India hubs",
+   "query": "RTX",
+   "aliases": [
+    "RTX",
+    "Raytheon",
+    "Collins Aerospace"
+   ],
+   "careers_url": "https://careers.rtx.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 813,
+   "id": "rolls-royce",
+   "name": "Rolls-Royce",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Aerospace propulsion, digital twin and India GCC",
+   "query": "Rolls-Royce",
+   "aliases": [
+    "Rolls-Royce"
+   ],
+   "careers_url": "https://careers.rolls-royce.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 814,
+   "id": "vodafone",
+   "name": "Vodafone",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global telecom, networks and _VOIS India GCC",
+   "query": "Vodafone",
+   "aliases": [
+    "Vodafone",
+    "VOIS"
+   ],
+   "careers_url": "https://careers.vodafone.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 815,
+   "id": "ericsson",
+   "name": "Ericsson",
+   "category": "J",
+   "tier": "J1",
+   "focus": "5G telecom networks, AI ops and India hub",
+   "query": "Ericsson",
+   "aliases": [
+    "Ericsson"
+   ],
+   "careers_url": "https://www.ericsson.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 816,
+   "id": "fedex",
+   "name": "FedEx",
+   "category": "J",
+   "tier": "J1",
+   "focus": "Global express logistics, routing AI and India GCC",
+   "query": "FedEx",
+   "aliases": [
+    "FedEx"
+   ],
+   "careers_url": "https://careers.fedex.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 817,
+   "id": "coforge",
+   "name": "Coforge",
+   "category": "K",
+   "tier": "K1",
+   "focus": "BFSI digital services, data engineering and AI",
+   "query": "Coforge",
+   "aliases": [
+    "Coforge"
+   ],
+   "careers_url": "https://careers.coforge.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 818,
+   "id": "kpit-technologies",
+   "name": "KPIT Technologies",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Automotive software engineering and analytics",
+   "query": "KPIT Technologies",
+   "aliases": [
+    "KPIT Technologies"
+   ],
+   "careers_url": "https://www.kpit.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 819,
+   "id": "tata-elxsi",
+   "name": "Tata Elxsi",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Design, embedded software and AI engineering",
+   "query": "Tata Elxsi",
+   "aliases": [
+    "Tata Elxsi"
+   ],
+   "careers_url": "https://www.tataelxsi.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 820,
+   "id": "tata-technologies",
+   "name": "Tata Technologies",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Global ER&D, automotive and digital engineering",
+   "query": "Tata Technologies",
+   "aliases": [
+    "Tata Technologies"
+   ],
+   "careers_url": "https://www.tatatechnologies.com/in/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 821,
+   "id": "landt-technology-services",
+   "name": "L&T Technology Services",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Engineering R&D, digital manufacturing and AI",
+   "query": "L&T Technology Services",
+   "aliases": [
+    "L&T Technology Services",
+    "LTTS"
+   ],
+   "careers_url": "https://www.ltts.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 822,
+   "id": "cyient",
+   "name": "Cyient",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Engineering, geospatial and data analytics services",
+   "query": "Cyient",
+   "aliases": [
+    "Cyient"
+   ],
+   "careers_url": "https://careers.cyient.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 823,
+   "id": "happiest-minds-technologies",
+   "name": "Happiest Minds Technologies",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital engineering, cloud and AI analytics",
+   "query": "Happiest Minds Technologies",
+   "aliases": [
+    "Happiest Minds Technologies",
+    "Happiest Minds"
+   ],
+   "careers_url": "https://www.happiestminds.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 824,
+   "id": "birlasoft",
+   "name": "Birlasoft",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Enterprise digital, ERP and analytics services",
+   "query": "Birlasoft",
+   "aliases": [
+    "Birlasoft"
+   ],
+   "careers_url": "https://www.birlasoft.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 825,
+   "id": "sonata-software",
+   "name": "Sonata Software",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Modernization, Microsoft cloud and data analytics",
+   "query": "Sonata Software",
+   "aliases": [
+    "Sonata Software"
+   ],
+   "careers_url": "https://www.sonata-software.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 826,
+   "id": "zensar-technologies",
+   "name": "Zensar Technologies",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Experience engineering, data and AI services",
+   "query": "Zensar Technologies",
+   "aliases": [
+    "Zensar Technologies",
+    "Zensar"
+   ],
+   "careers_url": "https://www.zensar.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 827,
+   "id": "mastek",
+   "name": "Mastek",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Cloud transformation, Oracle and data analytics",
+   "query": "Mastek",
+   "aliases": [
+    "Mastek"
+   ],
+   "careers_url": "https://www.mastek.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 828,
+   "id": "firstsource-solutions",
+   "name": "Firstsource Solutions",
+   "category": "K",
+   "tier": "K1",
+   "focus": "BPM, healthcare, BFSI and analytics operations",
+   "query": "Firstsource Solutions",
+   "aliases": [
+    "Firstsource Solutions",
+    "Firstsource"
+   ],
+   "careers_url": "https://www.firstsource.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 829,
+   "id": "teleperformance",
+   "name": "Teleperformance",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital business services, CX and AI analytics",
+   "query": "Teleperformance",
+   "aliases": [
+    "Teleperformance"
+   ],
+   "careers_url": "https://www.teleperformance.com/en-us/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 830,
+   "id": "sopra-steria",
+   "name": "Sopra Steria",
+   "category": "K",
+   "tier": "K1",
+   "focus": "European IT consulting, digital and India hub",
+   "query": "Sopra Steria",
+   "aliases": [
+    "Sopra Steria"
+   ],
+   "careers_url": "https://www.soprasteria.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 831,
+   "id": "cgi",
+   "name": "CGI",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Global IT consulting, managed services and analytics",
+   "query": "CGI",
+   "aliases": [
+    "CGI"
+   ],
+   "careers_url": "https://www.cgi.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 832,
+   "id": "kyndryl",
+   "name": "Kyndryl",
+   "category": "K",
+   "tier": "K1",
+   "focus": "IT infrastructure, cloud and AIOps services",
+   "query": "Kyndryl",
+   "aliases": [
+    "Kyndryl"
+   ],
+   "careers_url": "https://www.kyndryl.com/us/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 833,
+   "id": "globant",
+   "name": "Globant",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital native engineering, AI and data studios",
+   "query": "Globant",
+   "aliases": [
+    "Globant"
+   ],
+   "careers_url": "https://www.globant.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 834,
+   "id": "ust",
+   "name": "UST",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital transformation, cloud and AI engineering",
+   "query": "UST",
+   "aliases": [
+    "UST",
+    "UST Global"
+   ],
+   "careers_url": "https://www.ust.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 835,
+   "id": "brillio",
+   "name": "Brillio",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital engineering, data analytics and AI",
+   "query": "Brillio",
+   "aliases": [
+    "Brillio"
+   ],
+   "careers_url": "https://www.brillio.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 836,
+   "id": "citiustech",
+   "name": "CitiusTech",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Healthcare technology, interoperability and analytics",
+   "query": "CitiusTech",
+   "aliases": [
+    "CitiusTech"
+   ],
+   "careers_url": "https://www.citiustech.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 837,
+   "id": "veeva-systems",
+   "name": "Veeva Systems",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Life sciences cloud software and clinical analytics",
+   "query": "Veeva Systems",
+   "aliases": [
+    "Veeva Systems",
+    "Veeva"
+   ],
+   "careers_url": "https://careers.veeva.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 838,
+   "id": "guidewire-software",
+   "name": "Guidewire Software",
+   "category": "K",
+   "tier": "K1",
+   "focus": "P&C insurance cloud platform and analytics",
+   "query": "Guidewire Software",
+   "aliases": [
+    "Guidewire Software",
+    "Guidewire"
+   ],
+   "careers_url": "https://careers.guidewire.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 839,
+   "id": "indegene",
+   "name": "Indegene",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Life sciences commercialization and AI analytics",
+   "query": "Indegene",
+   "aliases": [
+    "Indegene"
+   ],
+   "careers_url": "https://careers.indegene.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 840,
+   "id": "sagility",
+   "name": "Sagility",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Healthcare payer/provider operations and analytics",
+   "query": "Sagility",
+   "aliases": [
+    "Sagility"
+   ],
+   "careers_url": "https://www.sagilityhealth.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 841,
+   "id": "endava",
+   "name": "Endava",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital product engineering and data services",
+   "query": "Endava",
+   "aliases": [
+    "Endava"
+   ],
+   "careers_url": "https://www.endava.com/en/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 842,
+   "id": "luxoft",
+   "name": "Luxoft",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Automotive, banking IT and data engineering",
+   "query": "Luxoft",
+   "aliases": [
+    "Luxoft"
+   ],
+   "careers_url": "https://career.luxoft.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 843,
+   "id": "softserve",
+   "name": "SoftServe",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Digital consulting, AI and cloud engineering",
+   "query": "SoftServe",
+   "aliases": [
+    "SoftServe"
+   ],
+   "careers_url": "https://career.softserveinc.com/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 844,
+   "id": "encora",
+   "name": "Encora",
+   "category": "K",
+   "tier": "K1",
+   "focus": "Product engineering, cloud and data analytics",
+   "query": "Encora",
+   "aliases": [
+    "Encora"
+   ],
+   "careers_url": "https://www.encora.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 845,
+   "id": "polestar-analytics",
+   "name": "Polestar Analytics",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Supply chain, finance and enterprise data analytics",
+   "query": "Polestar Analytics",
+   "aliases": [
+    "Polestar Analytics"
+   ],
+   "careers_url": "https://www.polestaranalytics.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 846,
+   "id": "searce",
+   "name": "Searce",
+   "category": "E",
+   "tier": "E1",
+   "focus": "Cloud modernization, AI and data engineering",
+   "query": "Searce",
+   "aliases": [
+    "Searce"
+   ],
+   "careers_url": "https://www.searce.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 847,
+   "id": "corelogic",
+   "name": "CoreLogic",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Property intelligence, risk and real estate analytics",
+   "query": "CoreLogic",
+   "aliases": [
+    "CoreLogic"
+   ],
+   "careers_url": "https://www.corelogic.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 848,
+   "id": "envestnet",
+   "name": "Envestnet",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Wealth management technology and data analytics",
+   "query": "Envestnet",
+   "aliases": [
+    "Envestnet"
+   ],
+   "careers_url": "https://www.envestnet.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 849,
+   "id": "sei-investments",
+   "name": "SEI Investments",
+   "category": "F",
+   "tier": "F3",
+   "focus": "Investment processing, asset management and data",
+   "query": "SEI Investments",
+   "aliases": [
+    "SEI Investments"
+   ],
+   "careers_url": "https://www.seic.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 850,
+   "id": "digit-insurance",
+   "name": "Digit Insurance",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Digital general insurance and pricing analytics",
+   "query": "Digit Insurance",
+   "aliases": [
+    "Digit Insurance",
+    "Go Digit"
+   ],
+   "careers_url": "https://www.godigit.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 851,
+   "id": "acko",
+   "name": "Acko",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Digital insurance, underwriting and data science",
+   "query": "Acko",
+   "aliases": [
+    "Acko",
+    "Acko General Insurance"
+   ],
+   "careers_url": "https://www.acko.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 852,
+   "id": "cleartax",
+   "name": "ClearTax",
+   "category": "G",
+   "tier": "G2",
+   "focus": "Tax SaaS, GST compliance and fintech analytics",
+   "query": "ClearTax",
+   "aliases": [
+    "ClearTax",
+    "Clear Fintech"
+   ],
+   "careers_url": "https://cleartax.in/s/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 853,
+   "id": "khatabook",
+   "name": "Khatabook",
+   "category": "G",
+   "tier": "G2",
+   "focus": "SMB ledger, lending and product analytics",
+   "query": "Khatabook",
+   "aliases": [
+    "Khatabook"
+   ],
+   "careers_url": "https://khatabook.com/careers",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
+  },
+  {
+   "n": 854,
+   "id": "stepstone-group",
+   "name": "StepStone Group",
+   "category": "H",
+   "tier": "H1",
+   "focus": "Private markets investing and portfolio analytics",
+   "query": "StepStone Group",
+   "aliases": [
+    "StepStone Group"
+   ],
+   "careers_url": "https://www.stepstonegroup.com/careers/",
+   "portal_url": "",
+   "feed_note": "Searched on LinkedIn and Indeed",
+   "grade_in_description": false,
+   "linkedin_ids": [],
+   "read_careers": false
   }
  ],
  "extra_boards": [

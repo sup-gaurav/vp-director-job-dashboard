@@ -9,9 +9,9 @@
   ],
   "max_pages_company": 2,
   "max_pages_skill": 4,
-  "rotate": 6,
+  "rotate": 2,
   "busy_per_day": 5,
-  "group_size": 8,
+  "group_size": 2,
   "group_listings": 10,
   "max_pages_group": 3,
   "company_name_reject": "stadium|plaza|foundation|chapter|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|ayco|\\bpage\\b|fort ?,|alumni|\\bfans?\\b|recruit",
@@ -231,6 +231,1520 @@
     "set": "Role themes",
     "label": "Marketing & customer analytics",
     "keywords": "(\"Director\" OR \"Head of\" OR \"VP\" OR \"AVP\") AND (\"Marketing Analytics\" OR \"Customer Analytics\" OR \"Commercial Analytics\")"
+   },
+   {
+    "id": "S37",
+    "set": "Level × tool",
+    "label": "VP / SVP + Snowflake",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Snowflake\""
+   },
+   {
+    "id": "S38",
+    "set": "Level × tool",
+    "label": "AVP + Snowflake",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Snowflake\""
+   },
+   {
+    "id": "S39",
+    "set": "Level × tool",
+    "label": "Director + Snowflake",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Snowflake\""
+   },
+   {
+    "id": "S40",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Snowflake",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Snowflake\""
+   },
+   {
+    "id": "S41",
+    "set": "Level × tool",
+    "label": "VP / SVP + Databricks",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Databricks\""
+   },
+   {
+    "id": "S42",
+    "set": "Level × tool",
+    "label": "AVP + Databricks",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Databricks\""
+   },
+   {
+    "id": "S43",
+    "set": "Level × tool",
+    "label": "Director + Databricks",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Databricks\""
+   },
+   {
+    "id": "S44",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Databricks",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Databricks\""
+   },
+   {
+    "id": "S45",
+    "set": "Level × tool",
+    "label": "VP / SVP + Spark / PySpark",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"Spark\" OR \"PySpark\")"
+   },
+   {
+    "id": "S46",
+    "set": "Level × tool",
+    "label": "AVP + Spark / PySpark",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"Spark\" OR \"PySpark\")"
+   },
+   {
+    "id": "S47",
+    "set": "Level × tool",
+    "label": "Director + Spark / PySpark",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"Spark\" OR \"PySpark\")"
+   },
+   {
+    "id": "S48",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Spark / PySpark",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"Spark\" OR \"PySpark\")"
+   },
+   {
+    "id": "S49",
+    "set": "Level × tool",
+    "label": "VP / SVP + Alteryx",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"Alteryx\""
+   },
+   {
+    "id": "S50",
+    "set": "Level × tool",
+    "label": "AVP + Alteryx",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"Alteryx\""
+   },
+   {
+    "id": "S51",
+    "set": "Level × tool",
+    "label": "Director + Alteryx",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"Alteryx\""
+   },
+   {
+    "id": "S52",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Alteryx",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"Alteryx\""
+   },
+   {
+    "id": "S53",
+    "set": "Level × tool",
+    "label": "VP / SVP + Qlik",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"Qlik\" OR \"QlikView\" OR \"Qlik Sense\")"
+   },
+   {
+    "id": "S54",
+    "set": "Level × tool",
+    "label": "AVP + Qlik",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"Qlik\" OR \"QlikView\" OR \"Qlik Sense\")"
+   },
+   {
+    "id": "S55",
+    "set": "Level × tool",
+    "label": "Director + Qlik",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"Qlik\" OR \"QlikView\" OR \"Qlik Sense\")"
+   },
+   {
+    "id": "S56",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Qlik",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"Qlik\" OR \"QlikView\" OR \"Qlik Sense\")"
+   },
+   {
+    "id": "S57",
+    "set": "Level × tool",
+    "label": "VP / SVP + Looker",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"Looker\" OR \"Data Studio\" OR \"Looker Studio\")"
+   },
+   {
+    "id": "S58",
+    "set": "Level × tool",
+    "label": "AVP + Looker",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"Looker\" OR \"Data Studio\" OR \"Looker Studio\")"
+   },
+   {
+    "id": "S59",
+    "set": "Level × tool",
+    "label": "Director + Looker",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"Looker\" OR \"Data Studio\" OR \"Looker Studio\")"
+   },
+   {
+    "id": "S60",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Looker",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"Looker\" OR \"Data Studio\" OR \"Looker Studio\")"
+   },
+   {
+    "id": "S61",
+    "set": "Level × tool",
+    "label": "VP / SVP + Cloud DW",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"BigQuery\" OR \"Redshift\" OR \"Synapse\")"
+   },
+   {
+    "id": "S62",
+    "set": "Level × tool",
+    "label": "AVP + Cloud DW",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"BigQuery\" OR \"Redshift\" OR \"Synapse\")"
+   },
+   {
+    "id": "S63",
+    "set": "Level × tool",
+    "label": "Director + Cloud DW",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"BigQuery\" OR \"Redshift\" OR \"Synapse\")"
+   },
+   {
+    "id": "S64",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Cloud DW",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"BigQuery\" OR \"Redshift\" OR \"Synapse\")"
+   },
+   {
+    "id": "S65",
+    "set": "Level × tool",
+    "label": "VP / SVP + VBA / Macros",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"VBA\" OR \"Excel macros\" OR \"macro automation\")"
+   },
+   {
+    "id": "S66",
+    "set": "Level × tool",
+    "label": "AVP + VBA / Macros",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"VBA\" OR \"Excel macros\" OR \"macro automation\")"
+   },
+   {
+    "id": "S67",
+    "set": "Level × tool",
+    "label": "Director + VBA / Macros",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"VBA\" OR \"Excel macros\" OR \"macro automation\")"
+   },
+   {
+    "id": "S68",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + VBA / Macros",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"VBA\" OR \"Excel macros\" OR \"macro automation\")"
+   },
+   {
+    "id": "S69",
+    "set": "Level × tool",
+    "label": "VP / SVP + SPSS / Stata",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"SPSS\" OR \"Stata\")"
+   },
+   {
+    "id": "S70",
+    "set": "Level × tool",
+    "label": "AVP + SPSS / Stata",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"SPSS\" OR \"Stata\")"
+   },
+   {
+    "id": "S71",
+    "set": "Level × tool",
+    "label": "Director + SPSS / Stata",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"SPSS\" OR \"Stata\")"
+   },
+   {
+    "id": "S72",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + SPSS / Stata",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"SPSS\" OR \"Stata\")"
+   },
+   {
+    "id": "S73",
+    "set": "Level × tool",
+    "label": "VP / SVP + Enterprise BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"MicroStrategy\" OR \"Cognos\" OR \"ThoughtSpot\" OR \"Domo\" OR \"Superset\")"
+   },
+   {
+    "id": "S74",
+    "set": "Level × tool",
+    "label": "AVP + Enterprise BI",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"MicroStrategy\" OR \"Cognos\" OR \"ThoughtSpot\" OR \"Domo\" OR \"Superset\")"
+   },
+   {
+    "id": "S75",
+    "set": "Level × tool",
+    "label": "Director + Enterprise BI",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"MicroStrategy\" OR \"Cognos\" OR \"ThoughtSpot\" OR \"Domo\" OR \"Superset\")"
+   },
+   {
+    "id": "S76",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Enterprise BI",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"MicroStrategy\" OR \"Cognos\" OR \"ThoughtSpot\" OR \"Domo\" OR \"Superset\")"
+   },
+   {
+    "id": "S77",
+    "set": "Level × tool",
+    "label": "VP / SVP + SQL + dbt",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND \"SQL\" AND (\"dbt\" OR \"analytics engineering\")"
+   },
+   {
+    "id": "S78",
+    "set": "Level × tool",
+    "label": "AVP + SQL + dbt",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND \"SQL\" AND (\"dbt\" OR \"analytics engineering\")"
+   },
+   {
+    "id": "S79",
+    "set": "Level × tool",
+    "label": "Director + SQL + dbt",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND \"SQL\" AND (\"dbt\" OR \"analytics engineering\")"
+   },
+   {
+    "id": "S80",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + SQL + dbt",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND \"SQL\" AND (\"dbt\" OR \"analytics engineering\")"
+   },
+   {
+    "id": "S81",
+    "set": "Level × tool",
+    "label": "VP / SVP + Cloud Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\") AND (\"AWS\" OR \"Azure\" OR \"GCP\") AND (\"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S82",
+    "set": "Level × tool",
+    "label": "AVP + Cloud Analytics",
+    "keywords": "(\"AVP\" OR \"Assistant Vice President\" OR \"Associate Vice President\") AND (\"AWS\" OR \"Azure\" OR \"GCP\") AND (\"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S83",
+    "set": "Level × tool",
+    "label": "Director + Cloud Analytics",
+    "keywords": "(\"Director\" OR \"Executive Director\" OR \"Managing Director\") AND (\"AWS\" OR \"Azure\" OR \"GCP\") AND (\"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S84",
+    "set": "Level × tool",
+    "label": "Assoc Dir / Head + Cloud Analytics",
+    "keywords": "(\"Associate Director\" OR \"Head of\") AND (\"AWS\" OR \"Azure\" OR \"GCP\") AND (\"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S85",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Python",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND \"Python\""
+   },
+   {
+    "id": "S86",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + SQL",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND \"SQL\""
+   },
+   {
+    "id": "S87",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + SAS",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND \"SAS\""
+   },
+   {
+    "id": "S88",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Power BI",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND \"Power BI\""
+   },
+   {
+    "id": "S89",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Tableau",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND \"Tableau\""
+   },
+   {
+    "id": "S90",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Snowflake / Databricks",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND (\"Snowflake\" OR \"Databricks\")"
+   },
+   {
+    "id": "S91",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Excel / Dashboards",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND (\"Advanced Excel\" OR \"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S92",
+    "set": "Executive × tool",
+    "label": "SVP / EVP + Risk / Analytics",
+    "keywords": "(\"SVP\" OR \"Senior Vice President\" OR \"EVP\" OR \"Executive Vice President\") AND (\"Data Analytics\" OR \"Risk Analytics\" OR \"Credit Risk\" OR \"BI\")"
+   },
+   {
+    "id": "S93",
+    "set": "Executive × tool",
+    "label": "MD / ED + Python",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND \"Python\""
+   },
+   {
+    "id": "S94",
+    "set": "Executive × tool",
+    "label": "MD / ED + SQL",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND \"SQL\""
+   },
+   {
+    "id": "S95",
+    "set": "Executive × tool",
+    "label": "MD / ED + SAS",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND \"SAS\""
+   },
+   {
+    "id": "S96",
+    "set": "Executive × tool",
+    "label": "MD / ED + Power BI",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND \"Power BI\""
+   },
+   {
+    "id": "S97",
+    "set": "Executive × tool",
+    "label": "MD / ED + Tableau",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND \"Tableau\""
+   },
+   {
+    "id": "S98",
+    "set": "Executive × tool",
+    "label": "MD / ED + Snowflake / Databricks",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND (\"Snowflake\" OR \"Databricks\")"
+   },
+   {
+    "id": "S99",
+    "set": "Executive × tool",
+    "label": "MD / ED + Excel / Dashboards",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND (\"Advanced Excel\" OR \"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S100",
+    "set": "Executive × tool",
+    "label": "MD / ED + Risk / Analytics",
+    "keywords": "(\"Managing Director\" OR \"Executive Director\") AND (\"Data Analytics\" OR \"Risk Analytics\" OR \"Credit Risk\" OR \"BI\")"
+   },
+   {
+    "id": "S101",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Python",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND \"Python\""
+   },
+   {
+    "id": "S102",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + SQL",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND \"SQL\""
+   },
+   {
+    "id": "S103",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + SAS",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND \"SAS\""
+   },
+   {
+    "id": "S104",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Power BI",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND \"Power BI\""
+   },
+   {
+    "id": "S105",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Tableau",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND \"Tableau\""
+   },
+   {
+    "id": "S106",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Snowflake / Databricks",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND (\"Snowflake\" OR \"Databricks\")"
+   },
+   {
+    "id": "S107",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Excel / Dashboards",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND (\"Advanced Excel\" OR \"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S108",
+    "set": "Executive × tool",
+    "label": "CDO / CAO / CAIO + Risk / Analytics",
+    "keywords": "(\"Chief Data Officer\" OR \"Chief Analytics Officer\" OR \"Chief AI Officer\") AND (\"Data Analytics\" OR \"Risk Analytics\" OR \"Credit Risk\" OR \"BI\")"
+   },
+   {
+    "id": "S109",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Python",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND \"Python\""
+   },
+   {
+    "id": "S110",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + SQL",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND \"SQL\""
+   },
+   {
+    "id": "S111",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + SAS",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND \"SAS\""
+   },
+   {
+    "id": "S112",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Power BI",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND \"Power BI\""
+   },
+   {
+    "id": "S113",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Tableau",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND \"Tableau\""
+   },
+   {
+    "id": "S114",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Snowflake / Databricks",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND (\"Snowflake\" OR \"Databricks\")"
+   },
+   {
+    "id": "S115",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Excel / Dashboards",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND (\"Advanced Excel\" OR \"dashboard\" OR \"dashboards\" OR \"MIS\")"
+   },
+   {
+    "id": "S116",
+    "set": "Executive × tool",
+    "label": "Principal / DVP + Risk / Analytics",
+    "keywords": "(\"Principal Data\" OR \"Principal Analytics\" OR \"DVP\" OR \"Deputy Vice President\") AND (\"Data Analytics\" OR \"Risk Analytics\" OR \"Credit Risk\" OR \"BI\")"
+   },
+   {
+    "id": "S117",
+    "set": "Domain × tool",
+    "label": "Credit Risk + SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Credit Risk\" AND \"SAS\""
+   },
+   {
+    "id": "S118",
+    "set": "Domain × tool",
+    "label": "Credit Risk + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Credit Risk\" AND \"Python\""
+   },
+   {
+    "id": "S119",
+    "set": "Domain × tool",
+    "label": "Credit Risk + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Credit Risk\" AND \"SQL\""
+   },
+   {
+    "id": "S120",
+    "set": "Domain × tool",
+    "label": "Credit Strategy + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Credit Strategy\" OR \"Credit Policy\" OR \"Credit Analytics\")"
+   },
+   {
+    "id": "S121",
+    "set": "Domain × tool",
+    "label": "IFRS 9 / CECL + SAS/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"IFRS 9\" OR \"IFRS9\" OR \"CECL\") AND (\"SAS\" OR \"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S122",
+    "set": "Domain × tool",
+    "label": "Basel / RWA + Risk Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Basel\" OR \"RWA\" OR \"IRB\") AND (\"Risk\" OR \"SQL\" OR \"SAS\" OR \"Python\")"
+   },
+   {
+    "id": "S123",
+    "set": "Domain × tool",
+    "label": "Stress Testing / CCAR + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Stress Testing\" OR \"CCAR\" OR \"ICAAP\" OR \"PPNR\") AND (\"Python\" OR \"SAS\" OR \"SQL\")"
+   },
+   {
+    "id": "S124",
+    "set": "Domain × tool",
+    "label": "PD / LGD / EAD Modelling",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"PD\" OR \"LGD\" OR \"EAD\" OR \"Scorecard\") AND (\"SAS\" OR \"Python\" OR \"Credit Risk\")"
+   },
+   {
+    "id": "S125",
+    "set": "Domain × tool",
+    "label": "Retail Credit Risk + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Retail Credit\" OR \"Consumer Credit\" OR \"Cards Risk\") AND (\"SAS\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S126",
+    "set": "Domain × tool",
+    "label": "Wholesale / Corporate Credit Risk",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Wholesale Credit\" OR \"Corporate Credit\" OR \"Commercial Credit\") AND (\"Risk\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S127",
+    "set": "Domain × tool",
+    "label": "Collections Analytics + SQL/SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Collections\" AND (\"Analytics\" OR \"SQL\" OR \"SAS\" OR \"Python\")"
+   },
+   {
+    "id": "S128",
+    "set": "Domain × tool",
+    "label": "Underwriting Analytics + Risk",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Underwriting\" AND (\"Analytics\" OR \"SQL\" OR \"Python\" OR \"SAS\")"
+   },
+   {
+    "id": "S129",
+    "set": "Domain × tool",
+    "label": "Model Risk Management + Python/SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Model Risk\" OR \"MRM\") AND (\"Python\" OR \"SAS\" OR \"SQL\")"
+   },
+   {
+    "id": "S130",
+    "set": "Domain × tool",
+    "label": "Model Validation + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Model Validation\" AND \"Python\""
+   },
+   {
+    "id": "S131",
+    "set": "Domain × tool",
+    "label": "Model Validation + SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Model Validation\" AND \"SAS\""
+   },
+   {
+    "id": "S132",
+    "set": "Domain × tool",
+    "label": "Model Development + SAS/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Model Development\" AND (\"SAS\" OR \"Python\")"
+   },
+   {
+    "id": "S133",
+    "set": "Domain × tool",
+    "label": "Quant Analytics + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Quantitative\" OR \"Quant\") AND \"Python\" AND (\"Risk\" OR \"Finance\" OR \"Analytics\")"
+   },
+   {
+    "id": "S134",
+    "set": "Domain × tool",
+    "label": "AI Model Governance / SR 11-7",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"SR 11-7\" OR \"Model Governance\" OR \"AI Governance\") AND (\"Python\" OR \"Risk\" OR \"Model\")"
+   },
+   {
+    "id": "S135",
+    "set": "Domain × tool",
+    "label": "Econometrics / Forecasting",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Econometrics\" OR \"Time Series\" OR \"Forecasting\") AND (\"Python\" OR \"SAS\" OR \"SQL\")"
+   },
+   {
+    "id": "S136",
+    "set": "Domain × tool",
+    "label": "Portfolio Analytics + Banking",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Portfolio Analytics\" AND (\"SQL\" OR \"Python\" OR \"SAS\" OR \"Tableau\")"
+   },
+   {
+    "id": "S137",
+    "set": "Domain × tool",
+    "label": "Decision Science + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Decision Science\" AND (\"Python\" OR \"SQL\" OR \"SAS\")"
+   },
+   {
+    "id": "S138",
+    "set": "Domain × tool",
+    "label": "Statistical Modelling + SAS/SPSS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Statistical\" OR \"Predictive Modeling\") AND (\"SAS\" OR \"SPSS\" OR \"Python\")"
+   },
+   {
+    "id": "S139",
+    "set": "Domain × tool",
+    "label": "Market Risk + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Market Risk\" AND (\"Python\" OR \"SQL\" OR \"VBA\" OR \"Power BI\")"
+   },
+   {
+    "id": "S140",
+    "set": "Domain × tool",
+    "label": "Liquidity Risk / ALM + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Liquidity Risk\" OR \"ALM\" OR \"FRTB\") AND (\"SQL\" OR \"Python\" OR \"SAS\" OR \"Excel\")"
+   },
+   {
+    "id": "S141",
+    "set": "Domain × tool",
+    "label": "Operational Risk + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Operational Risk\" AND (\"Analytics\" OR \"Power BI\" OR \"Tableau\" OR \"SQL\")"
+   },
+   {
+    "id": "S142",
+    "set": "Domain × tool",
+    "label": "Enterprise Risk + Reporting",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Enterprise Risk\" AND (\"Reporting\" OR \"Dashboard\" OR \"Power BI\" OR \"Tableau\")"
+   },
+   {
+    "id": "S143",
+    "set": "Domain × tool",
+    "label": "Climate Risk + Python/Data",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Climate Risk\" OR \"ESG Risk\") AND (\"Python\" OR \"SQL\" OR \"Analytics\")"
+   },
+   {
+    "id": "S144",
+    "set": "Domain × tool",
+    "label": "Third-Party / Vendor Risk Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Third Party Risk\" OR \"Vendor Risk\") AND (\"Analytics\" OR \"Power BI\" OR \"SQL\")"
+   },
+   {
+    "id": "S145",
+    "set": "Domain × tool",
+    "label": "Counterparty Credit Risk",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Counterparty Credit\" OR \"CCR\" OR \"XVA\") AND (\"Python\" OR \"SQL\" OR \"Risk\")"
+   },
+   {
+    "id": "S146",
+    "set": "Domain × tool",
+    "label": "Regulatory Risk + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Regulatory Risk\" OR \"Risk Reporting\") AND (\"SQL\" OR \"SAS\" OR \"Power BI\" OR \"Tableau\")"
+   },
+   {
+    "id": "S147",
+    "set": "Domain × tool",
+    "label": "Fraud Analytics + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Fraud\" AND \"Python\""
+   },
+   {
+    "id": "S148",
+    "set": "Domain × tool",
+    "label": "Fraud Analytics + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Fraud\" AND \"SQL\""
+   },
+   {
+    "id": "S149",
+    "set": "Domain × tool",
+    "label": "Fraud Risk + SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Fraud\" AND \"SAS\""
+   },
+   {
+    "id": "S150",
+    "set": "Domain × tool",
+    "label": "AML / FCC + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"AML\" OR \"Financial Crime\" OR \"FCC\") AND (\"Analytics\" OR \"SQL\" OR \"Python\" OR \"SAS\")"
+   },
+   {
+    "id": "S151",
+    "set": "Domain × tool",
+    "label": "Transaction Monitoring + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Transaction Monitoring\" AND (\"SQL\" OR \"Python\" OR \"SAS\")"
+   },
+   {
+    "id": "S152",
+    "set": "Domain × tool",
+    "label": "KYC / Sanctions + Data Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"KYC\" OR \"Sanctions\") AND (\"Analytics\" OR \"SQL\" OR \"Power BI\" OR \"Python\")"
+   },
+   {
+    "id": "S153",
+    "set": "Domain × tool",
+    "label": "Payments Fraud / Trust & Safety",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Payments Fraud\" OR \"Trust and Safety\") AND (\"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S154",
+    "set": "Domain × tool",
+    "label": "Cyber Risk Analytics + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Cyber Risk\" OR \"Security Analytics\") AND (\"Python\" OR \"SQL\" OR \"Splunk\")"
+   },
+   {
+    "id": "S155",
+    "set": "Domain × tool",
+    "label": "Anti-Bribery / Compliance Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Compliance Analytics\" AND (\"SQL\" OR \"Python\" OR \"Power BI\" OR \"Tableau\")"
+   },
+   {
+    "id": "S156",
+    "set": "Domain × tool",
+    "label": "Internal Audit Analytics + SQL/Power BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Audit\" AND (\"Analytics\" OR \"Data Analytics\") AND (\"SQL\" OR \"Power BI\" OR \"Python\")"
+   },
+   {
+    "id": "S157",
+    "set": "Domain × tool",
+    "label": "FP&A + Power BI / Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"FP&A\" AND (\"Power BI\" OR \"Tableau\" OR \"SQL\")"
+   },
+   {
+    "id": "S158",
+    "set": "Domain × tool",
+    "label": "FP&A + Advanced Excel / VBA",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"FP&A\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Anaplan\")"
+   },
+   {
+    "id": "S159",
+    "set": "Domain × tool",
+    "label": "Financial Reporting + Power BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Financial Reporting\" AND (\"Power BI\" OR \"Tableau\" OR \"SQL\")"
+   },
+   {
+    "id": "S160",
+    "set": "Domain × tool",
+    "label": "Financial Planning + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Financial Planning\" AND (\"Analytics\" OR \"Dashboard\" OR \"SQL\" OR \"Power BI\")"
+   },
+   {
+    "id": "S161",
+    "set": "Domain × tool",
+    "label": "Regulatory Reporting + SQL/SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Regulatory Reporting\" AND (\"SQL\" OR \"SAS\" OR \"Alteryx\" OR \"Power BI\")"
+   },
+   {
+    "id": "S162",
+    "set": "Domain × tool",
+    "label": "Management Reporting / MIS + Excel",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Management Reporting\" OR \"MIS\") AND (\"Power BI\" OR \"Excel\" OR \"SQL\")"
+   },
+   {
+    "id": "S163",
+    "set": "Domain × tool",
+    "label": "MIS Reporting + SQL/VBA",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"MIS\" AND (\"SQL\" OR \"VBA\" OR \"Tableau\" OR \"Power BI\")"
+   },
+   {
+    "id": "S164",
+    "set": "Domain × tool",
+    "label": "Finance Transformation + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Finance Transformation\" AND (\"SQL\" OR \"Power BI\" OR \"Alteryx\" OR \"Python\")"
+   },
+   {
+    "id": "S165",
+    "set": "Domain × tool",
+    "label": "Treasury Analytics + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Treasury\" AND (\"Analytics\" OR \"SQL\" OR \"Python\" OR \"Power BI\")"
+   },
+   {
+    "id": "S166",
+    "set": "Domain × tool",
+    "label": "Valuation / Finance Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Valuation\" OR \"Product Control\") AND (\"Python\" OR \"SQL\" OR \"VBA\")"
+   },
+   {
+    "id": "S167",
+    "set": "Domain × tool",
+    "label": "CFO Analytics / Finance Data",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Finance Analytics\" OR \"Finance Data\") AND (\"SQL\" OR \"Power BI\" OR \"Tableau\")"
+   },
+   {
+    "id": "S168",
+    "set": "Domain × tool",
+    "label": "Revenue Accounting / Tax Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Tax Analytics\" OR \"Controllership\") AND (\"Alteryx\" OR \"Power BI\" OR \"SQL\")"
+   },
+   {
+    "id": "S169",
+    "set": "Domain × tool",
+    "label": "ESG / Sustainability Reporting Data",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"ESG\" OR \"Sustainability\") AND (\"Reporting\" OR \"Analytics\") AND (\"Power BI\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S170",
+    "set": "Domain × tool",
+    "label": "Business Finance + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Business Finance\" AND (\"SQL\" OR \"Power BI\" OR \"Advanced Excel\")"
+   },
+   {
+    "id": "S171",
+    "set": "Domain × tool",
+    "label": "Data Engineering + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Engineering\" AND (\"Python\" OR \"SQL\" OR \"Spark\")"
+   },
+   {
+    "id": "S172",
+    "set": "Domain × tool",
+    "label": "Data Engineering + Snowflake/Databricks",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Engineering\" AND (\"Snowflake\" OR \"Databricks\")"
+   },
+   {
+    "id": "S173",
+    "set": "Domain × tool",
+    "label": "Data Platform + Cloud DW",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Platform\" AND (\"Snowflake\" OR \"Databricks\" OR \"BigQuery\" OR \"Redshift\")"
+   },
+   {
+    "id": "S174",
+    "set": "Domain × tool",
+    "label": "Lakehouse / Data Architecture",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Data Architecture\" OR \"Lakehouse\") AND (\"Databricks\" OR \"Snowflake\" OR \"Spark\")"
+   },
+   {
+    "id": "S175",
+    "set": "Domain × tool",
+    "label": "Data Governance + Banking/Finance",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Governance\" AND (\"SQL\" OR \"Collibra\" OR \"Informatica\" OR \"BCBS 239\")"
+   },
+   {
+    "id": "S176",
+    "set": "Domain × tool",
+    "label": "BCBS 239 / Data Lineage",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"BCBS 239\" OR \"Data Lineage\" OR \"Metadata\") AND (\"Data\" OR \"Governance\")"
+   },
+   {
+    "id": "S177",
+    "set": "Domain × tool",
+    "label": "Data Quality + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Quality\" AND (\"SQL\" OR \"Python\" OR \"Informatica\")"
+   },
+   {
+    "id": "S178",
+    "set": "Domain × tool",
+    "label": "Master Data Management / MDM",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Master Data\" OR \"MDM\") AND (\"Data\" OR \"Governance\" OR \"SQL\")"
+   },
+   {
+    "id": "S179",
+    "set": "Domain × tool",
+    "label": "Business Intelligence + Power BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Business Intelligence\" AND \"Power BI\""
+   },
+   {
+    "id": "S180",
+    "set": "Domain × tool",
+    "label": "Business Intelligence + Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Business Intelligence\" AND \"Tableau\""
+   },
+   {
+    "id": "S181",
+    "set": "Domain × tool",
+    "label": "BI & Analytics + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Business Intelligence\" AND \"SQL\""
+   },
+   {
+    "id": "S182",
+    "set": "Domain × tool",
+    "label": "Enterprise Data + Strategy",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Enterprise Data\" OR \"Data Strategy\") AND (\"Python\" OR \"SQL\" OR \"Snowflake\")"
+   },
+   {
+    "id": "S183",
+    "set": "Domain × tool",
+    "label": "ETL / Data Pipeline Leadership",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"ETL\" OR \"Data Pipelines\") AND (\"Python\" OR \"SQL\" OR \"Databricks\" OR \"Alteryx\")"
+   },
+   {
+    "id": "S184",
+    "set": "Domain × tool",
+    "label": "Reporting Automation + Alteryx/Power BI",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Reporting Automation\" AND (\"Alteryx\" OR \"Power BI\" OR \"VBA\" OR \"Python\")"
+   },
+   {
+    "id": "S185",
+    "set": "Domain × tool",
+    "label": "Data Science + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND \"Data Science\" AND \"Python\""
+   },
+   {
+    "id": "S186",
+    "set": "Domain × tool",
+    "label": "Data Science + SQL/Databricks",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Science\" AND (\"SQL\" OR \"Databricks\" OR \"Spark\")"
+   },
+   {
+    "id": "S187",
+    "set": "Domain × tool",
+    "label": "Machine Learning + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND \"Machine Learning\" AND \"Python\""
+   },
+   {
+    "id": "S188",
+    "set": "Domain × tool",
+    "label": "Applied AI + Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND (\"Applied AI\" OR \"AI/ML\") AND \"Python\""
+   },
+   {
+    "id": "S189",
+    "set": "Domain × tool",
+    "label": "GenAI / LLM + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Generative AI\" OR \"GenAI\" OR \"LLM\") AND (\"Python\" OR \"Data\" OR \"Analytics\")"
+   },
+   {
+    "id": "S190",
+    "set": "Domain × tool",
+    "label": "AI Strategy + Data",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"Director\" OR \"Head of\") AND \"AI Strategy\" AND (\"Data\" OR \"Analytics\" OR \"Python\")"
+   },
+   {
+    "id": "S191",
+    "set": "Domain × tool",
+    "label": "NLP / Computer Vision Leadership",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"NLP\" OR \"Natural Language\") AND \"Python\""
+   },
+   {
+    "id": "S192",
+    "set": "Domain × tool",
+    "label": "MLOps / AI Platform Leadership",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"MLOps\" OR \"AI Platform\") AND (\"Python\" OR \"Databricks\" OR \"Snowflake\")"
+   },
+   {
+    "id": "S193",
+    "set": "Domain × tool",
+    "label": "Optimization / Operations Research",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Operations Research\" OR \"Optimization\") AND (\"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S194",
+    "set": "Domain × tool",
+    "label": "Advanced Analytics + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Advanced Analytics\" AND (\"Python\" OR \"SQL\" OR \"SAS\")"
+   },
+   {
+    "id": "S195",
+    "set": "Domain × tool",
+    "label": "Predictive Analytics + SAS/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Predictive Analytics\" AND (\"SAS\" OR \"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S196",
+    "set": "Domain × tool",
+    "label": "Data Science + Banking/Risk",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Science\" AND (\"Bank\" OR \"Credit\" OR \"Risk\" OR \"Fintech\")"
+   },
+   {
+    "id": "S197",
+    "set": "Domain × tool",
+    "label": "Data Science + Retail/CPG",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Data Science\" AND (\"Retail\" OR \"CPG\" OR \"E-commerce\" OR \"Consumer\")"
+   },
+   {
+    "id": "S198",
+    "set": "Domain × tool",
+    "label": "Agentic AI / Automation Leader",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Agentic AI\" OR \"AI Automation\") AND (\"Python\" OR \"Data\")"
+   },
+   {
+    "id": "S199",
+    "set": "Domain × tool",
+    "label": "Customer Analytics + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Customer Analytics\" AND (\"SQL\" OR \"Python\" OR \"Tableau\" OR \"SAS\")"
+   },
+   {
+    "id": "S200",
+    "set": "Domain × tool",
+    "label": "Marketing Analytics + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Marketing Analytics\" AND (\"Python\" OR \"SQL\" OR \"Tableau\" OR \"Power BI\")"
+   },
+   {
+    "id": "S201",
+    "set": "Domain × tool",
+    "label": "MMM / Attribution Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Marketing Mix\" OR \"MMM\" OR \"Attribution\") AND (\"Python\" OR \"SQL\" OR \"Analytics\")"
+   },
+   {
+    "id": "S202",
+    "set": "Domain × tool",
+    "label": "CRM / Lifecycle Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"CRM Analytics\" OR \"Retention\" OR \"Loyalty\") AND (\"SQL\" OR \"Python\" OR \"Tableau\")"
+   },
+   {
+    "id": "S203",
+    "set": "Domain × tool",
+    "label": "Pricing Analytics + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Pricing Analytics\" OR \"Dynamic Pricing\") AND (\"Python\" OR \"SQL\" OR \"SAS\")"
+   },
+   {
+    "id": "S204",
+    "set": "Domain × tool",
+    "label": "Revenue Growth Management / RGM",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Revenue Growth Management\" OR \"RGM\" OR \"Revenue Analytics\") AND (\"Power BI\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S205",
+    "set": "Domain × tool",
+    "label": "Commercial Analytics + Power BI/Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Commercial Analytics\" AND (\"Power BI\" OR \"Tableau\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S206",
+    "set": "Domain × tool",
+    "label": "Product Analytics + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Product Analytics\" AND (\"SQL\" OR \"Python\" OR \"Looker\" OR \"Tableau\")"
+   },
+   {
+    "id": "S207",
+    "set": "Domain × tool",
+    "label": "Growth Analytics + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Growth Analytics\" AND (\"SQL\" OR \"Python\" OR \"Looker\")"
+   },
+   {
+    "id": "S208",
+    "set": "Domain × tool",
+    "label": "Sales Operations / RevOps Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Sales Analytics\" OR \"RevOps\" OR \"Sales Operations\") AND (\"Power BI\" OR \"Tableau\" OR \"SQL\")"
+   },
+   {
+    "id": "S209",
+    "set": "Domain × tool",
+    "label": "Digital Analytics + BigQuery/Looker",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Digital Analytics\" AND (\"SQL\" OR \"BigQuery\" OR \"Looker\" OR \"Tableau\")"
+   },
+   {
+    "id": "S210",
+    "set": "Domain × tool",
+    "label": "Consumer Insights + Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Consumer Insights\" OR \"Shopper Insights\") AND (\"Python\" OR \"Tableau\" OR \"Power BI\" OR \"SPSS\")"
+   },
+   {
+    "id": "S211",
+    "set": "Domain × tool",
+    "label": "Supply Chain Analytics + Python/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Supply Chain\" AND (\"Analytics\" OR \"SQL\" OR \"Python\" OR \"Power BI\")"
+   },
+   {
+    "id": "S212",
+    "set": "Domain × tool",
+    "label": "Demand Planning / Forecasting + SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Demand Planning\" OR \"Inventory Optimization\") AND (\"Python\" OR \"SQL\" OR \"Tableau\")"
+   },
+   {
+    "id": "S213",
+    "set": "Domain × tool",
+    "label": "Logistics / Network Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Logistics Analytics\" OR \"Fulfillment\") AND (\"SQL\" OR \"Python\" OR \"Power BI\")"
+   },
+   {
+    "id": "S214",
+    "set": "Domain × tool",
+    "label": "Operations Analytics + Power BI/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Operations Analytics\" AND (\"Power BI\" OR \"SQL\" OR \"Tableau\" OR \"Excel\")"
+   },
+   {
+    "id": "S215",
+    "set": "Domain × tool",
+    "label": "Procurement / Spend Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Procurement Analytics\" OR \"Spend Analytics\") AND (\"Power BI\" OR \"SQL\" OR \"Tableau\")"
+   },
+   {
+    "id": "S216",
+    "set": "Domain × tool",
+    "label": "People / HR Analytics + Power BI/SQL",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"People Analytics\" OR \"HR Analytics\") AND (\"Power BI\" OR \"Tableau\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S217",
+    "set": "Domain × tool",
+    "label": "Workforce Analytics + Excel/Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Workforce\" AND (\"Analytics\" OR \"Reporting\") AND (\"Power BI\" OR \"Tableau\" OR \"SQL\")"
+   },
+   {
+    "id": "S218",
+    "set": "Domain × tool",
+    "label": "Contact Center / CX Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Contact Center\" OR \"Customer Experience\") AND (\"Analytics\" OR \"Power BI\" OR \"SQL\")"
+   },
+   {
+    "id": "S219",
+    "set": "Domain × tool",
+    "label": "Process Analytics / Automation",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Process Analytics\" OR \"Process Mining\" OR \"Operational Excellence\") AND (\"Power BI\" OR \"SQL\" OR \"Alteryx\")"
+   },
+   {
+    "id": "S220",
+    "set": "Domain × tool",
+    "label": "Manufacturing / Smart Factory Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Manufacturing Analytics\" OR \"Industry 4.0\") AND (\"Python\" OR \"Power BI\" OR \"SQL\")"
+   },
+   {
+    "id": "S221",
+    "set": "Domain × tool",
+    "label": "Pharma Commercial Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Pharma\" OR \"Commercial Excellence\") AND (\"Analytics\" OR \"SQL\" OR \"Python\" OR \"Tableau\")"
+   },
+   {
+    "id": "S222",
+    "set": "Domain × tool",
+    "label": "Healthcare Analytics + SQL/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Healthcare Analytics\" AND (\"SQL\" OR \"Python\" OR \"Power BI\" OR \"Tableau\")"
+   },
+   {
+    "id": "S223",
+    "set": "Domain × tool",
+    "label": "Clinical / RWE Analytics + SAS/Python",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Real World Evidence\" OR \"RWE\" OR \"Clinical Data\") AND (\"SAS\" OR \"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S224",
+    "set": "Domain × tool",
+    "label": "Biostatistics / Clinical SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Biostatistics\" OR \"Statistical Programming\") AND \"SAS\""
+   },
+   {
+    "id": "S225",
+    "set": "Domain × tool",
+    "label": "Claims / Health Plan Analytics",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Claims Analytics\" AND (\"SQL\" OR \"Python\" OR \"SAS\" OR \"Power BI\")"
+   },
+   {
+    "id": "S226",
+    "set": "Domain × tool",
+    "label": "Actuarial Analytics + Python/SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Actuarial\" AND (\"Python\" OR \"SAS\" OR \"SQL\" OR \"Power BI\")"
+   },
+   {
+    "id": "S227",
+    "set": "Domain × tool",
+    "label": "Insurance Pricing + Python/SAS",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Insurance\" AND \"Pricing\" AND (\"Python\" OR \"SAS\" OR \"SQL\")"
+   },
+   {
+    "id": "S228",
+    "set": "Domain × tool",
+    "label": "Catastrophe / Risk Modelling",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND (\"Catastrophe\" OR \"Reserving\") AND (\"Analytics\" OR \"Python\" OR \"SQL\" OR \"SAS\")"
+   },
+   {
+    "id": "S229",
+    "set": "Domain × tool",
+    "label": "Insurance Analytics + Power BI/Tableau",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Insurance Analytics\" AND (\"Power BI\" OR \"Tableau\" OR \"SQL\" OR \"Python\")"
+   },
+   {
+    "id": "S230",
+    "set": "Domain × tool",
+    "label": "Life Sciences Data + Databricks",
+    "keywords": "(\"Vice President\" OR \"VP\" OR \"SVP\" OR \"AVP\" OR \"Director\" OR \"Head of\") AND \"Life Sciences\" AND (\"Databricks\" OR \"Snowflake\" OR \"Python\" OR \"SQL\")"
+   },
+   {
+    "id": "S231",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S232",
+    "set": "City hub × tool",
+    "label": "Bengaluru: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S233",
+    "set": "City hub × tool",
+    "label": "Bengaluru: SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SAS\"",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S234",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Power BI",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Power BI\"",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S235",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Tableau\"",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S236",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Snowflake / Databricks",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Snowflake\" OR \"Databricks\")",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S237",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Data Analytics / Science",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Data Science\" OR \"BI\")",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S238",
+    "set": "City hub × tool",
+    "label": "Bengaluru: Risk / Fraud Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Risk Analytics\" OR \"Credit Risk\" OR \"Fraud\")",
+    "location": "Bengaluru, Karnataka, India"
+   },
+   {
+    "id": "S239",
+    "set": "City hub × tool",
+    "label": "Mumbai: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S240",
+    "set": "City hub × tool",
+    "label": "Mumbai: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S241",
+    "set": "City hub × tool",
+    "label": "Mumbai: SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SAS\"",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S242",
+    "set": "City hub × tool",
+    "label": "Mumbai: Power BI",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Power BI\"",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S243",
+    "set": "City hub × tool",
+    "label": "Mumbai: Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Tableau\"",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S244",
+    "set": "City hub × tool",
+    "label": "Mumbai: Credit Risk / MRM",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Credit Risk\" OR \"Model Risk\" OR \"Risk Analytics\")",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S245",
+    "set": "City hub × tool",
+    "label": "Mumbai: MIS / FP&A / Reporting",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"MIS\" OR \"FP&A\" OR \"Financial Reporting\" OR \"Regulatory Reporting\")",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S246",
+    "set": "City hub × tool",
+    "label": "Mumbai: Data / Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Business Intelligence\" OR \"Data Science\")",
+    "location": "Mumbai, Maharashtra, India"
+   },
+   {
+    "id": "S247",
+    "set": "City hub × tool",
+    "label": "Gurugram: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S248",
+    "set": "City hub × tool",
+    "label": "Gurugram: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S249",
+    "set": "City hub × tool",
+    "label": "Gurugram: SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SAS\"",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S250",
+    "set": "City hub × tool",
+    "label": "Gurugram: Power BI",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Power BI\"",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S251",
+    "set": "City hub × tool",
+    "label": "Gurugram: Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Tableau\"",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S252",
+    "set": "City hub × tool",
+    "label": "Gurugram: Credit / Fraud Risk",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Credit Risk\" OR \"Fraud\" OR \"Risk Analytics\")",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S253",
+    "set": "City hub × tool",
+    "label": "Gurugram: Excel / Dashboards / MIS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Advanced Excel\" OR \"dashboard\" OR \"MIS\" OR \"VBA\")",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S254",
+    "set": "City hub × tool",
+    "label": "Gurugram: Data / Commercial Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Commercial Analytics\" OR \"Marketing Analytics\")",
+    "location": "Gurugram, Haryana, India"
+   },
+   {
+    "id": "S255",
+    "set": "City hub × tool",
+    "label": "Hyderabad: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S256",
+    "set": "City hub × tool",
+    "label": "Hyderabad: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S257",
+    "set": "City hub × tool",
+    "label": "Hyderabad: Power BI / Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Power BI\" OR \"Tableau\")",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S258",
+    "set": "City hub × tool",
+    "label": "Hyderabad: SAS / Risk",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"SAS\" OR \"Credit Risk\" OR \"Risk Analytics\")",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S259",
+    "set": "City hub × tool",
+    "label": "Hyderabad: Snowflake / Databricks",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Snowflake\" OR \"Databricks\")",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S260",
+    "set": "City hub × tool",
+    "label": "Hyderabad: Pharma / Health Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Pharma\" OR \"Healthcare\" OR \"Clinical\" OR \"Data Analytics\")",
+    "location": "Hyderabad, Telangana, India"
+   },
+   {
+    "id": "S261",
+    "set": "City hub × tool",
+    "label": "Pune: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S262",
+    "set": "City hub × tool",
+    "label": "Pune: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S263",
+    "set": "City hub × tool",
+    "label": "Pune: SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SAS\"",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S264",
+    "set": "City hub × tool",
+    "label": "Pune: Power BI / Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Power BI\" OR \"Tableau\")",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S265",
+    "set": "City hub × tool",
+    "label": "Pune: Risk / Finance Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Credit Risk\" OR \"Risk Analytics\" OR \"Financial Reporting\" OR \"FP&A\")",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S266",
+    "set": "City hub × tool",
+    "label": "Pune: Data / BI Leadership",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Business Intelligence\" OR \"Data Science\")",
+    "location": "Pune, Maharashtra, India"
+   },
+   {
+    "id": "S267",
+    "set": "City hub × tool",
+    "label": "Chennai: Python",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"Python\"",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S268",
+    "set": "City hub × tool",
+    "label": "Chennai: SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SQL\"",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S269",
+    "set": "City hub × tool",
+    "label": "Chennai: SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND \"SAS\"",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S270",
+    "set": "City hub × tool",
+    "label": "Chennai: Power BI / Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Power BI\" OR \"Tableau\")",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S271",
+    "set": "City hub × tool",
+    "label": "Chennai: Risk / Banking Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Credit Risk\" OR \"Risk Analytics\" OR \"Fraud\" OR \"AML\")",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S272",
+    "set": "City hub × tool",
+    "label": "Chennai: Data / Analytics Leadership",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Data Science\" OR \"Business Intelligence\")",
+    "location": "Chennai, Tamil Nadu, India"
+   },
+   {
+    "id": "S273",
+    "set": "City hub × tool",
+    "label": "Noida: Python / SQL",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Python\" OR \"SQL\")",
+    "location": "Noida, Uttar Pradesh, India"
+   },
+   {
+    "id": "S274",
+    "set": "City hub × tool",
+    "label": "Noida: SAS / Risk",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"SAS\" OR \"Credit Risk\" OR \"Risk Analytics\")",
+    "location": "Noida, Uttar Pradesh, India"
+   },
+   {
+    "id": "S275",
+    "set": "City hub × tool",
+    "label": "Noida: Power BI / Tableau",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Power BI\" OR \"Tableau\")",
+    "location": "Noida, Uttar Pradesh, India"
+   },
+   {
+    "id": "S276",
+    "set": "City hub × tool",
+    "label": "Noida: Data / MIS / Reporting",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"MIS\" OR \"dashboard\" OR \"Reporting\")",
+    "location": "Noida, Uttar Pradesh, India"
+   },
+   {
+    "id": "S277",
+    "set": "City hub × tool",
+    "label": "Kolkata: Python / SQL / SAS",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Python\" OR \"SQL\" OR \"SAS\")",
+    "location": "Kolkata, West Bengal, India"
+   },
+   {
+    "id": "S278",
+    "set": "City hub × tool",
+    "label": "Kolkata: Power BI / Risk / Analytics",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Power BI\" OR \"Tableau\" OR \"Risk Analytics\" OR \"Data Analytics\")",
+    "location": "Kolkata, West Bengal, India"
+   },
+   {
+    "id": "S279",
+    "set": "City hub × tool",
+    "label": "Ahmedabad: Python / SQL / Power BI",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Python\" OR \"SQL\" OR \"Power BI\")",
+    "location": "Ahmedabad, Gujarat, India"
+   },
+   {
+    "id": "S280",
+    "set": "City hub × tool",
+    "label": "Ahmedabad: Analytics / Risk / Finance",
+    "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Director\" OR \"Vice President\") AND (\"Data Analytics\" OR \"Risk Analytics\" OR \"MIS\" OR \"Financial Reporting\")",
+    "location": "Ahmedabad, Gujarat, India"
    }
   ]
  },

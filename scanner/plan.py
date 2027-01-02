@@ -79,7 +79,10 @@ def build(search, employers, archive, now, windows, full=False):
         plan.append((-max(r.get("missed", 0) for r in records), -found, len(plan), q))
 
     for q in cfg["skill_queries"]:
-        add({"id": q["id"], "kind": "skill", "label": q["label"], "set": q["set"], "keywords": q["keywords"], "max_pages": cfg["max_pages_skill"]}, [memory.get(q["id"], {})], [via[q["id"]] / cfg["max_pages_skill"]])
+        item = {"id": q["id"], "kind": "skill", "label": q["label"], "set": q["set"], "keywords": q["keywords"], "max_pages": cfg["max_pages_skill"]}
+        if q.get("location"):
+            item["location"] = q["location"]
+        add(item, [memory.get(q["id"], {})], [via[q["id"]] / cfg["max_pages_skill"]])
 
     covered = set() if full else portal_covered_ids(archive, now)
     li_employers = [e for e in employers if e["id"] not in covered or e.get("grade_in_description")]

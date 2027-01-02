@@ -114,8 +114,8 @@ const exLabel = id => (S.cfg.scoring.exclusions.find(x => x.id === id) || {}).la
 const emp = id => S.cfg.employers.find(e => e.id === id);
 const bandCls = b => b === 'Tier 1' ? 't1' : b === 'Tier 2' ? 't2' : b === 'Tier 3' ? 't3' : 'x';
 const applyUrl = j => safeUrl(j.apply_url) || safeUrl((j.sources.find(s => s.platform === 'linkedin') || j.sources[0] || {}).url);
-const liUrl = (keywords, seconds = 86400, levels = '4,5,6', ids = null) =>
-  'https://www.linkedin.com/jobs/search/?' + new URLSearchParams({keywords, location: 'India', ...(ids?.length ? {f_C: ids.join(',')} : {}), f_TPR: 'r' + seconds, sortBy: 'DD', ...(levels ? {f_E: levels} : {})});
+const liUrl = (keywords, seconds = 86400, levels = '4,5,6', ids = null, location = 'India') =>
+  'https://www.linkedin.com/jobs/search/?' + new URLSearchParams({keywords, location: location || 'India', ...(ids?.length ? {f_C: ids.join(',')} : {}), f_TPR: 'r' + seconds, sortBy: 'DD', ...(levels ? {f_E: levels} : {})});
 const indeedUrl = (q, days = 1) => 'https://in.indeed.com/jobs?' + new URLSearchParams({q, l: 'India', fromage: days, sort: 'date'});
 const google = q => 'https://www.google.com/search?' + new URLSearchParams({q});
 function nkUrl({k, l, experience}) {

@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # LinkedIn runs in 8 small independent shards (4 at a time), so each fresh VM IP only makes ~7-10 requests.
+  # LinkedIn Pass 1: 40 independent shards (~14 queries per fresh VM IP, max 16 concurrent + 1 boards = 17 <= 20).
   linkedin:
     if: >-
       github.event_name != 'issues' ||
@@ -29,9 +29,9 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 16
       matrix:
-        slice: [1, 2, 3, 4, 5, 6, 7, 8]
+        slice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,28 +43,25 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           SLICE: ${{ matrix.slice }}
-          LINKEDIN_MINUTES: "15"
-        run: python -u -m scanner.pipeline --slice "$SLICE/8" --linkedin-out "shards/linkedin-$SLICE.json"
+          LINKEDIN_MINUTES: "16"
+        run: python -u -m scanner.pipeline --slice "$SLICE/40" --linkedin-out "shards/p1-$SLICE.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: shard-linkedin-${{ matrix.slice }}
-          path: shards/linkedin-${{ matrix.slice }}.json
+          name: shard-p1-${{ matrix.slice }}
+          path: shards/p1-${{ matrix.slice }}.json
           if-no-files-found: error
           retention-days: 1
 
-  # Automatic catch-up wave on 3 fresh VMs: retries only LinkedIn queries not yet answered "ok".
-  linkedin_catchup:
+  # Aggregator 1: summarizes Pass 1 into one tiny artifact so catch-up workers avoid N×M artifact downloads.
+  linkedin_prep1:
     needs: linkedin
     if: >-
       always() && !cancelled() && (github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        slice: [1, 2, 3]
+    timeout-minutes: 10
+    outputs:
+      has_missed: ${{ steps.prep.outputs.has_missed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,17 +73,130 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          pattern: shard-linkedin-*
-          path: prior-shards
+          pattern: shard-p1-*
+          path: p1
           merge-multiple: true
-      - env:
-          SLICE: ${{ matrix.slice }}
-          LINKEDIN_MINUTES: "15"
-        run: python -u -m scanner.pipeline --slice "$SLICE/3" --retry-shards 'prior-shards/*.json' --linkedin-out "shards/catchup-$SLICE.json"
+      - id: prep
+        run: |
+          python -u -m scanner.pipeline --prep-retry-in 'p1/*.json' --prep-retry-out catchup-p1.json
+          echo "has_missed=$(jq -r '.missed_count > 0' catchup-p1.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: shard-catchup-${{ matrix.slice }}
-          path: shards/catchup-${{ matrix.slice }}.json
+          name: catchup-state-p1
+          path: catchup-p1.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # LinkedIn Pass 2: 20 fresh VMs retry only queries not yet answered "ok".
+  linkedin_catchup1:
+    needs: linkedin_prep1
+    if: >-
+      always() && !cancelled() && needs.linkedin_prep1.outputs.has_missed == 'true' && (github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        slice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: catchup-state-p1
+          path: .
+      - env:
+          SLICE: ${{ matrix.slice }}
+          LINKEDIN_MINUTES: "16"
+        run: python -u -m scanner.pipeline --slice "$SLICE/20" --retry-ok-file catchup-p1.json --linkedin-out "shards/p2-$SLICE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-p2-${{ matrix.slice }}
+          path: shards/p2-${{ matrix.slice }}.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # Aggregator 2: merges Pass 1 + Pass 2 ok_ids into one artifact for Pass 3.
+  linkedin_prep2:
+    needs: [linkedin_prep1, linkedin_catchup1]
+    if: >-
+      always() && !cancelled() && needs.linkedin_prep1.outputs.has_missed == 'true' && (github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_missed: ${{ steps.prep.outputs.has_missed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: catchup-state-p1
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-p2-*
+          path: p2
+          merge-multiple: true
+      - id: prep
+        run: |
+          python -u -m scanner.pipeline --prior-ok-file catchup-p1.json --prep-retry-in 'p2/*.json' --prep-retry-out catchup-p2.json
+          echo "has_missed=$(jq -r '.missed_count > 0' catchup-p2.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catchup-state-p2
+          path: catchup-p2.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # LinkedIn Pass 3: 10 fresh VMs sweep any remaining missed queries.
+  linkedin_catchup2:
+    needs: linkedin_prep2
+    if: >-
+      always() && !cancelled() && needs.linkedin_prep2.outputs.has_missed == 'true' && (github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        slice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: catchup-state-p2
+          path: .
+      - env:
+          SLICE: ${{ matrix.slice }}
+          LINKEDIN_MINUTES: "14"
+        run: python -u -m scanner.pipeline --slice "$SLICE/10" --retry-ok-file catchup-p2.json --linkedin-out "shards/p3-$SLICE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-p3-${{ matrix.slice }}
+          path: shards/p3-${{ matrix.slice }}.json
           if-no-files-found: error
           retention-days: 1
 
@@ -115,7 +225,7 @@ jobs:
           retention-days: 1
 
   finish:
-    needs: [linkedin, linkedin_catchup, boards]
+    needs: [linkedin, linkedin_catchup1, linkedin_catchup2, boards]
     if: >-
       always() && !cancelled() && (github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))

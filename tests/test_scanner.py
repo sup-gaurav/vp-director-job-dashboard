@@ -1174,6 +1174,87 @@ class LinkedInResilienceTests(unittest.TestCase):
         still.read_shards(str(leftover_dir / "*.json"))
         self.assertTrue(still.guard.aborted)
 
+    def test_prep_retry_and_retry_ok_file_round_trip(self):
+        prep_dir = Path(_tmp) / "prep-test"
+        prep_dir.mkdir(parents=True, exist_ok=True)
+        p1 = prep_dir / "p1-1.json"
+        p2 = prep_dir / "p2-1.json"
+        state1 = prep_dir / "catchup-p1.json"
+        state2 = prep_dir / "catchup-p2.json"
+        p3 = prep_dir / "p3-1.json"
+
+        base_args = dict(
+            rescore=False, full=False, max_queries=2, max_details=0, no_secondary=True,
+            linkedin_minutes=10, detail_minutes=1, portal_minutes=1, indeed_minutes=1,
+            slice="1/1", linkedin_out=None, boards_out=None, shards_in=None,
+            retry_shards=None, prep_retry_in=None, prep_retry_out=None, prior_ok_file=None, retry_ok_file=None,
+        )
+        # Pass 1 gets 2 ok out of 4 planned queries.
+        s1 = pipeline.Scan(types.SimpleNamespace(**{**base_args, "linkedin_out": p1}))
+        jobs = [(1, 1, "Vice President, SQL", None, "Firm 1")]
+        s1.li_http = FakeLinkedIn(jobs, limit=2)
+        s1.run()
+        ok1 = {q["id"] for q in s1.queries if q["state"] == "ok"}
+        self.assertEqual(len(ok1), 2)
+
+        # Prep 1 aggregates p1 into a compact ok_ids JSON.
+        pipeline.Scan(types.SimpleNamespace(**{**base_args, "prep_retry_in": str(prep_dir / "p1-*.json"), "prep_retry_out": state1})).run()
+        st1 = json.loads(state1.read_text(encoding="utf-8"))
+        self.assertEqual(set(st1["ok_ids"]), ok1)
+        self.assertEqual((st1["missed_count"], st1["planned_count"]), (2, 4))
+
+        # Pass 2 retries only missed queries using retry_ok_file and answers 1 more.
+        s2 = pipeline.Scan(types.SimpleNamespace(**{**base_args, "linkedin_out": p2, "retry_ok_file": state1}))
+        s2.li_http = FakeLinkedIn(jobs, limit=1)
+        s2.run()
+        self.assertTrue({q["id"] for q in s2.queries}.isdisjoint(ok1))
+        self.assertEqual(sum(q["state"] == "ok" for q in s2.queries), 1)
+
+        # Prep 2 unions prior state1 + p2 into state2.
+        pipeline.Scan(types.SimpleNamespace(**{**base_args, "prior_ok_file": state1, "prep_retry_in": str(prep_dir / "p2-*.json"), "prep_retry_out": state2})).run()
+        st2 = json.loads(state2.read_text(encoding="utf-8"))
+        self.assertEqual((len(st2["ok_ids"]), st2["missed_count"]), (3, 1))
+
+        # Pass 3 sweeps the final 1 missed query.
+        s3 = pipeline.Scan(types.SimpleNamespace(**{**base_args, "linkedin_out": p3, "retry_ok_file": state2}))
+        s3.li_http = FakeLinkedIn(jobs)
+        s3.run()
+        self.assertEqual(len(s3.queries), 1)
+        self.assertEqual(s3.queries[0]["state"], "ok")
+
+    def test_skill_query_location_propagates_to_search(self):
+        cfg = json.loads(json.dumps(SEARCH))
+        cfg["linkedin"]["skill_queries"] = [
+            {"id": "S01", "set": "City", "label": "Bengaluru Python", "keywords": '"VP" AND "Python"', "location": "Bengaluru, Karnataka, India"},
+            {"id": "S02", "set": "India", "label": "India SQL", "keywords": '"VP" AND "SQL"'},
+        ]
+        planned = plan.build(cfg, [], {"jobs": {}, "learned": {}, "searches": {}, "sites": {}}, NOW, SCORING["windows"])
+        by_id = {q["id"]: q for q in planned}
+        self.assertEqual(by_id["S01"].get("location"), "Bengaluru, Karnataka, India")
+        self.assertNotIn("location", by_id["S02"])
+
+        seen_locs = {}
+
+        def fake_search(http, kw, loc, *rest):
+            seen_locs[kw] = loc
+            return [], {"state": "ok", "pages": 1, "returned": 0, "capped": False}
+
+        s = scan()
+        with unittest.mock.patch.object(linkedin, "search", side_effect=fake_search):
+            with common.Budget(60) as budget:
+                s.run_linkedin(planned, budget)
+        self.assertEqual(seen_locs['"VP" AND "Python"'], "Bengaluru, Karnataka, India")
+        self.assertEqual(seen_locs['"VP" AND "SQL"'], "India")
+        rec_by_id = {q["id"]: q for q in s.queries}
+        self.assertEqual(rec_by_id["S01"].get("location"), "Bengaluru, Karnataka, India")
+
+    def test_expanded_catalog_and_500_plus_plan_denominator(self):
+        self.assertGreaterEqual(len(EMPLOYERS["employers"]), 850)
+        self.assertGreaterEqual(len(SEARCH["linkedin"]["skill_queries"]), 280)
+        archive = {"jobs": {}, "learned": {}, "searches": {}, "sites": {}}
+        planned = plan.build(SEARCH, EMPLOYERS["employers"], archive, NOW, SCORING["windows"], full=False)
+        self.assertGreaterEqual(len(planned), 500)
+
 
 if __name__ == "__main__":
     unittest.main()

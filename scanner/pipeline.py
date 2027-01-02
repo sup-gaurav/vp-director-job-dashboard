@@ -114,7 +114,7 @@ class Scan:
         known |= {m[1] for m in (re.search(r"linkedin\.com/jobs/view/(\d+)", u) for u in self.archive["checked"]) if m}
         for q in queries:
             window = hours or q["hours"]
-            record = {k: q[k] for k in ("id", "kind", "label", "set", "keywords", "mode", "employer_ids", "employers") if k in q}
+            record = {k: q[k] for k in ("id", "kind", "label", "set", "keywords", "location", "mode", "employer_ids", "employers") if k in q}
             record.update(window_hours=window, returned=0)
             self.queries.append(record)
             if self.guard.aborted or budget.spent:
@@ -129,7 +129,7 @@ class Scan:
                 return bool(last and bounds and bounds[0] > age_hours(last, seen_at) and all(c["job_id"] in known for c in page))
 
             def ask(q=q, cards=cards, stop=nothing_new):
-                return linkedin.search(self.li_http, q["keywords"], "India", int(window * 3600), q["max_pages"], budget, q.get("company_ids"), cards, stop)
+                return linkedin.search(self.li_http, q["keywords"], q.get("location") or "India", int(window * 3600), q["max_pages"], budget, q.get("company_ids"), cards, stop)
 
             try:
                 result = self.guard.run(
@@ -610,6 +610,22 @@ class Scan:
         if args.rescore:
             return self.rescore()
         planned, primary = self.linkedin_plan(), self.windows["primary_hours"]
+        if getattr(args, "prep_retry_out", None):
+            ok_ids: set[str] = set()
+            prior_file = getattr(args, "prior_ok_file", None)
+            if prior_file and Path(prior_file).is_file():
+                ok_ids.update(json.loads(Path(prior_file).read_text(encoding="utf-8")).get("ok_ids", []))
+            if getattr(args, "prep_retry_in", None):
+                for path in sorted(glob.glob(args.prep_retry_in)):
+                    for q in json.loads(Path(path).read_text(encoding="utf-8")).get("queries", []):
+                        if q.get("kind") in ("skill", "company") and q.get("state") == "ok":
+                            ok_ids.add(q["id"])
+            missed = [q["id"] for q in planned if q["id"] not in ok_ids]
+            out_path = Path(args.prep_retry_out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps({"ok_ids": sorted(ok_ids), "missed_count": len(missed), "planned_count": len(planned)}, ensure_ascii=False), encoding="utf-8")
+            print(f"Catch-up prep: {len(ok_ids)} ok, {len(missed)} missed of {len(planned)} planned", flush=True)
+            return
         li_budget, detail_budget = Budget(args.linkedin_minutes * 60), Budget(args.detail_minutes * 60)
         if args.linkedin_out:
             number, parts = map(int, args.slice.split("/"))
@@ -619,13 +635,18 @@ class Scan:
                     self.li_http.set_floor(max(self.li_http.min_gap, 6.5), max(self.li_http.max_gap, 10.5))
                 self.guard.cooled = True
                 self.guard.max_strikes = 2
-            if getattr(args, "retry_shards", None):
-                ok_ids = {
-                    q["id"]
-                    for path in sorted(glob.glob(args.retry_shards))
-                    for q in json.loads(Path(path).read_text(encoding="utf-8")).get("queries", [])
-                    if q.get("kind") in ("skill", "company") and q.get("state") == "ok"
-                }
+            retry_ok_file = getattr(args, "retry_ok_file", None)
+            retry_shards = getattr(args, "retry_shards", None)
+            if retry_ok_file or retry_shards:
+                if retry_ok_file:
+                    ok_ids = set(json.loads(Path(retry_ok_file).read_text(encoding="utf-8")).get("ok_ids", []))
+                else:
+                    ok_ids = {
+                        q["id"]
+                        for path in sorted(glob.glob(retry_shards))
+                        for q in json.loads(Path(path).read_text(encoding="utf-8")).get("queries", [])
+                        if q.get("kind") in ("skill", "company") and q.get("state") == "ok"
+                    }
                 missed = [q for q in planned if q["id"] not in ok_ids]
                 todo = plan.part(missed, number, parts)
                 print(f"Retry slice {number}/{parts}: {len(todo)} of {len(missed)} missed LinkedIn queries (already ok: {len(ok_ids)})", flush=True)
@@ -643,7 +664,7 @@ class Scan:
             self.read_shards(args.shards_in)
             have = {q["id"] for q in self.queries}
             missing = [q for q in planned if q["id"] not in have]
-            self.queries += [{**{k: q[k] for k in ("id", "kind", "label", "keywords", "mode", "employer_ids", "employers") if k in q}, "window_hours": q["hours"], "state": "not_collected", "returned": 0} for q in missing]
+            self.queries += [{**{k: q[k] for k in ("id", "kind", "label", "keywords", "location", "mode", "employer_ids", "employers") if k in q}, "window_hours": q["hours"], "state": "not_collected", "returned": 0} for q in missing]
         else:
             with li_budget:
                 self.run_linkedin(planned, li_budget)
@@ -711,7 +732,11 @@ def main():
     p.add_argument("--indeed-minutes", type=float, default=minutes("INDEED_MINUTES", 10))
     p.add_argument("--slice", default="1/1", help="which part of the LinkedIn plan to run, such as 2/4")
     p.add_argument("--retry-shards", metavar="GLOB", help="only run LinkedIn queries not yet ok in prior shard files")
+    p.add_argument("--prep-retry-in", metavar="GLOB", help="glob of completed shard JSONs to summarize ok_ids for catch-up")
+    p.add_argument("--prior-ok-file", type=Path, help="previous catch-up ok_ids JSON to union into --prep-retry-out")
+    p.add_argument("--retry-ok-file", type=Path, help="JSON file containing ok_ids to skip when retrying missed queries")
     modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--prep-retry-out", type=Path, help="write catch-up ok_ids state JSON and exit")
     modes.add_argument("--linkedin-out", type=Path)
     modes.add_argument("--boards-out", type=Path)
     modes.add_argument("--shards-in", metavar="GLOB")
